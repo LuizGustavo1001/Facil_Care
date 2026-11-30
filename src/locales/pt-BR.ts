@@ -94,7 +94,7 @@ export default {
         cancel: "Cancelar",
 
         yes: "Sim",
-        no: "No",
+        no: "Não",
 
         deleteAccount: "Apagar Dados",
         homePage: "Voltar à página inicial",

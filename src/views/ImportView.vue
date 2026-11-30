@@ -8,7 +8,7 @@
         @click="snackbar.clear"
     />
 
-    <AppHeader :title="utils.getPageTitle(currentImportType as string)" />
+    <AppHeader :title="utils.getPageTitle(currentBackupType as string)" />
 
     <main class="main regular">
       <!-- 1. IMPORT VIA P2P -->
@@ -21,7 +21,7 @@
         <div v-if="peerStatus === PEER_STATUS.CONNECTING" class="status-box">
           <Spinner />
           <Badge
-              :text="`${getActionLabel(PAGES.IMPORT_P2P, 'finding')}...`"
+              :text="`${backup.getActionLabel(PAGES.IMPORT, PAGES.IMPORT_P2P, 'finding')}...`"
               :color="BUTTON_COLORS.BLUE"
           />
         </div>
@@ -30,7 +30,7 @@
         <div v-if="peerStatus === PEER_STATUS.TRANSFERRING" class="status-box">
           <Spinner />
           <Badge
-              :text="`${getActionLabel(PAGES.IMPORT_P2P, 'receiving')}...`"
+              :text="`${backup.getActionLabel(PAGES.IMPORT, PAGES.IMPORT_P2P, 'receiving')}...`"
               :color="BUTTON_COLORS.BLUE"
           />
         </div>
@@ -42,7 +42,7 @@
               :color="BUTTON_COLORS.GREEN"
               size="50px"
           />
-          <p>{{ getActionLabel(PAGES.IMPORT_P2P, 'done') }}!</p>
+          <p>{{ backup.getActionLabel(PAGES.IMPORT, PAGES.IMPORT_P2P, 'done') }}!</p>
 
           <ActionButton
               :tag="BUTTON_TAGS.BUTTON"
@@ -70,7 +70,7 @@
 
       <!-- 2. IMPORT SCANNING THE QR CODE -->
       <section
-          v-if="currentImportType === PAGES.IMPORT_QR_CODE"
+          v-if="currentBackupType === PAGES.IMPORT_QR_CODE"
           class="main-section center text-center align-center gap-1"
       >
         <!-- QR Code Scanner -->
@@ -81,9 +81,9 @@
         />
 
         <div class="section-title-container flex flex-column gap-05">
-          <h1>{{  getCategoryTitle(PAGES.IMPORT_QR_CODE).title }}</h1>
+          <h1>{{ backup.getCategoryTitle("import", PAGES.IMPORT_QR_CODE) }}</h1>
           <p
-              v-for="(text, index) of getSubTypeDescription().regulars"
+              v-for="(text, index) of backup.getSubTypeDescription('import', currentBackupType).regulars"
               :key="index"
               class="section-description text-muted"
           >
@@ -91,7 +91,7 @@
           </p>
 
           <p
-              v-for="(text, index) of getSubTypeDescription().destructives"
+              v-for="(text, index) of backup.getSubTypeDescription('import', currentBackupType).destructives"
               :key="index"
               class="section-description text-destructive"
           >
@@ -112,7 +112,7 @@
             v-if="!isQrScannerOpen"
             :tag="BUTTON_TAGS.BUTTON"
             :padding="BUTTON_PADDING.LARGE"
-            :title="getActionLabel(PAGES.IMPORT_QR_CODE, 'readQRCode')"
+            :title="backup.getActionLabel(PAGES.IMPORT, PAGES.IMPORT_QR_CODE, 'readQRCode')"
             :leftIcon="icons['qr-code-fill']"
             style="margin: 0 auto"
             @click="openQRScanner"
@@ -121,7 +121,7 @@
         <Badge
             v-if="qrScannerError"
             :color="BUTTON_COLORS.RED"
-            :text="getActionLabel(PAGES.IMPORT_QR_CODE, qrScannerError)"
+            :text="backup.getActionLabel(PAGES.IMPORT, PAGES.IMPORT_QR_CODE, qrScannerError)"
         />
 
         <ActionButton
@@ -134,7 +134,7 @@
       </section>
 
       <!-- 3. IMPORT VIA LOCAL FILE (Fallback too) -->
-      <section v-else class="main-section center text-center align-center gap-1">
+      <section v-if="currentBackupType === PAGES.IMPORT_FILE" class="main-section center text-center align-center gap-1">
         <ShapedBgIcon
             :icon="pages[PAGES.IMPORT_FILE].iconLine"
             :color="pages[PAGES.IMPORT_FILE].color"
@@ -142,9 +142,9 @@
         />
 
         <div class="section-title-container flex flex-column gap-05">
-          <h1>{{  getCategoryTitle(PAGES.IMPORT_FILE).title }}</h1>
+          <h1>{{ backup.getCategoryTitle("import", PAGES.IMPORT_FILE) }}</h1>
           <p
-              v-for="(text, index) of getSubTypeDescription().regulars"
+              v-for="(text, index) of backup.getSubTypeDescription('import', currentBackupType).regulars"
               :key="index"
               class="section-description text-muted"
           >
@@ -152,7 +152,7 @@
           </p>
 
           <p
-              v-for="(text, index) of getSubTypeDescription().destructives"
+              v-for="(text, index) of backup.getSubTypeDescription('import', currentBackupType).destructives"
               :key="index"
               class="section-description text-destructive"
           >
@@ -173,8 +173,8 @@
             :tag="BUTTON_TAGS.BUTTON"
             :padding="BUTTON_PADDING.LARGE"
             :title="isDexieImporting
-                ? getActionLabel(PAGES.IMPORT_FILE, 'restoring')
-                : getActionLabel(PAGES.IMPORT_FILE, 'selectFile')
+                ? backup.getActionLabel(PAGES.IMPORT, PAGES.IMPORT_FILE, 'restoring')
+                : backup.getActionLabel(PAGES.IMPORT, PAGES.IMPORT_FILE, 'selectFile')
             "
             :leftIcon="isDexieImporting
                 ? ''
@@ -226,7 +226,7 @@
   import { usePeerSync } from "../composables/usePeerSync"
   import { useUtils } from "../composables/useUtils"
   import { useNavigation } from "../composables/useNavigation"
-  import { useI18n } from "vue-i18n"
+  import { useBackup } from "../composables/components/useBackup"
 
   import { PAGES } from "../constants/sysPages"
   import { BUTTON_COLORS, BUTTON_PADDING } from "../constants/components/appButtons"
@@ -247,13 +247,13 @@
   import Spinner from "../components/common/Spinner.vue"
 
   // COMPOSABLES
-  const { tm } = useI18n()
   const utils = useUtils()
   const snackbar = useSnackbar()
   const p2p = usePeerSync()
   const route = useRoute()
   const dexieBackup = useDexieBackup()
   const navigation = useNavigation()
+  const backup = useBackup()
 
   // STATES
   const fileInput = ref<HTMLElement | null>(null)
@@ -276,45 +276,11 @@
 
   const isSnackbarOpen = computed<boolean>(() => snackbar.isActive.value)
 
-  const currentImportType = computed<string | null>(() => {
-    const category = route.params.type
-
-    if (typeof category !== "string") return null
-
-    return category !== "string" ? category : null
+  const currentBackupType = computed<string | null>(() => {
+    return backup.getCurrentBackupType(route.params.type)
   })
 
   // FUNCTIONS
-  // Returns the current translated import status
-  const getActionLabel = (category: string, action: string): string => {
-    const key = `views.${PAGES.IMPORT}.categories.${category}.badges.${action}`
-
-    return utils.getTranslate(key)
-  }
-
-  // Returns selected export option description
-  const getSubTypeDescription = ():  Record<string, any> => {
-    const regularKeys = `views.${PAGES.IMPORT}.categories.${currentImportType.value}.regularSubtitles`
-    const destructiveKeys = `views.${PAGES.IMPORT}.categories.${currentImportType.value}.destructiveSubtitles`
-
-    const regulars = tm(regularKeys)
-    const destructives = tm(destructiveKeys)
-
-    return {
-      regulars,
-      destructives
-    }
-  }
-
-  // Returns the translated title of the selected import way (title & subtitle)
-  const getCategoryTitle = (category: string): Record<string, string> => {
-    const key = `views.import.categories.${category}`
-
-    return {
-      title: utils.getTranslate(`${key}.title`),
-      subtitle: utils.getTranslate(`${key}.subtitle`)
-    }
-  }
 
   // Handles manual import (.json file via input)
   const handleFileSelect = async (event: Event): Promise<void> => {

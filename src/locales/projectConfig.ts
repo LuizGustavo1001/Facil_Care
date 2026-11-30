@@ -34,7 +34,7 @@ export const weekDaysFormat = {
     [WEEK_DAYS.WEDNESDAY]: { value: 3, label: WEEK_DAYS.WEDNESDAY },
     [WEEK_DAYS.THURSDAY]: { value: 4, label: WEEK_DAYS.THURSDAY },
     [WEEK_DAYS.FRIDAY]: { value: 5, label: WEEK_DAYS.FRIDAY },
-    [WEEK_DAYS.SATURDAY]: { value: 6, label: WEEK_DAYS.SATURDAY },
+    [WEEK_DAYS.SATURDAY]: { value: 6, label: WEEK_DAYS.SATURDAY }
 }
 
 export const pages = {
@@ -228,15 +228,15 @@ export const pages = {
         id: PAGES.EXPORT_QR_CODE,
         iconFill: icons["qr-code-fill"],
         iconLine: icons["qr-code-line"],
-        color: BUTTON_COLORS.GREEN,
         href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}/${PAGES.EXPORT_QR_CODE}`,
+        color: BUTTON_COLORS.GREEN
     },
     [PAGES.EXPORT_JSON]: {
         id: PAGES.EXPORT_JSON,
         iconFill: icons["folder-open-fill"],
         iconLine: icons["folder-open-line"],
-        color: BUTTON_COLORS.YELLOW,
         href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}/${PAGES.EXPORT_JSON}`,
+        color: BUTTON_COLORS.YELLOW
     },
 
     [PAGES.IMPORT]: {
@@ -250,15 +250,15 @@ export const pages = {
         id: PAGES.IMPORT_QR_CODE,
         iconFill: icons["qr-scan-fill"],
         iconLine: icons["qr-scan-line"],
-        color: BUTTON_COLORS.YELLOW,
         href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}/${PAGES.IMPORT_QR_CODE}`,
+        color: BUTTON_COLORS.YELLOW
     },
     [PAGES.IMPORT_FILE]: {
         id: PAGES.IMPORT_FILE,
         iconFill: icons["file-download-fill"],
         iconLine: icons["file-download-line"],
-        color: BUTTON_COLORS.BLUE,
         href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}/${PAGES.IMPORT_FILE}`,
+        color: BUTTON_COLORS.BLUE
     },
 
     [PAGES.USER_MANUAL]: {
@@ -322,7 +322,7 @@ export const servicesView = [
         id: "others",
         buttons: [
             pages[PAGES.CAREGIVERS],
-            pages[PAGES.DOCTORS],
+            pages[PAGES.DOCTORS]
         ]
     }
 ]
@@ -1894,7 +1894,7 @@ export const aboutView = {
     social: [
         socialMedias['github']
     ],
-    version: "2.0.3"
+    version: "2.0.4"
 }
 
 export const weekScheculeView = {

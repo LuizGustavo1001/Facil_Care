@@ -9,7 +9,7 @@ export default {
         [PAGES.HOME]: "Home Page",
         [PAGES.SERVICES]: "Manage Medical Data",
         [PAGES.PATIENT_DATA]: "Patient Data",
-        [PAGES.WEEK_SCHEDULE]: "Week Medicine Schedule",
+        [PAGES.WEEK_SCHEDULE]: "Week Medication Schedule",
 
         [PAGES.VITAL_SIGNS]: "Vital Signs",
         [PAGES.FOLLOW_UPS]: "Physiological and Behavioral Monitoring",
@@ -17,7 +17,7 @@ export default {
 
         [PAGES.EMERGENCY_DATA]: "Emergency Data",
 
-        [PAGES.MEDICINES]: "Medicines",
+        [PAGES.MEDICINES]: "Medications",
         [PAGES.ALLERGIES]: "Allergies",
         [PAGES.DOCTORS]: "Doctors",
         [PAGES.CAREGIVERS]: "Caregivers",
@@ -64,7 +64,7 @@ export default {
         [PAGES.HOME]: "Home",
         [PAGES.SERVICES]: "Services",
         [PAGES.PATIENT_DATA]: "Patient Data",
-        [PAGES.WEEK_SCHEDULE]: "Week Medicine Schedule",
+        [PAGES.WEEK_SCHEDULE]: "Week Medication Schedule",
 
         [PAGES.MONITORING]: "Monitoring",
         [PAGES.MANAGE]: "Manage",
@@ -109,7 +109,7 @@ export default {
         notFoundCard: {
             item: "No item found..",
             notification: "No new notification found...",
-            noMedicinesToday: "There are no medicines to be administered today!"
+            noMedicinesToday: "There are no medications to be administered today!"
         },
         vitalSign: "Vital Sign",
         followUp: "Follow Up",
@@ -117,7 +117,7 @@ export default {
         systolic: "Systolic",
         diastolic: "Diastolic",
         delete: "Delete",
-        viewAdministered: "View Administered Medicines"
+        viewAdministered: "View Administered Medications"
     },
 
     options: {
@@ -183,8 +183,8 @@ export default {
 
     views: {
         [PAGES.HOME]: {
-            todaysMedicines: "Daily Medicines",
-            newMedicine: "New Medicine",
+            todaysMedicines: "Daily Medications",
+            newMedicine: "New Medication",
             quickAccess: {
                 [PAGES.VITAL_SIGNS]: { title: "Vital Signs" },
                 [PAGES.EMERGENCY_DATA]: { title: "Emergency" },
@@ -207,12 +207,12 @@ export default {
         },
 
         [PAGES.WEEK_SCHEDULE]: {
-            subtitle: "View here the medicines the patient should take each day of the week"
+            subtitle: "View here the medications the patient should take each day of the week"
         },
 
         [PAGES.REGISTER]: {
             categories: {
-                [PAGES.MEDICINES]: { title: "Medicine" },
+                [PAGES.MEDICINES]: { title: "Medication" },
 
                 [PAGES.BODY_TEMPERATURE]: { title: "Body Temperature" },
                 [PAGES.BLOOD_PRESSURE]: { title: "Blood Pressure" },
@@ -287,7 +287,7 @@ export default {
                     title: "Others",
                     buttons: {
                         [PAGES.DOCTORS]: { title: "Registered Doctors" },
-                        [PAGES.MEDICINES]: { title: "Registered Medicines" },
+                        [PAGES.MEDICINES]: { title: "Registered Medications" },
                         [PAGES.CAREGIVERS]: { title: "Registered Caregivers" }
                     }
                 }
@@ -298,7 +298,7 @@ export default {
 
         [PAGES.MEDICINES]: {
             categories: {
-                registers: { title: "Registered Medicines" }
+                registers: { title: "Registered Medication" }
             }
         },
 
@@ -492,7 +492,7 @@ export default {
                             title: "Registered Data Responsiblity",
                             regularSubtitles: [
                                 `FacilCare acts strictly as a tool to assist with and organize the caregiver's routine`,
-                                `We are not responsible for incorrect dosage, schedules, or the medicine name registered, as it 
+                                `We are not responsible for incorrect dosage, schedules, or the medication name registered, as it 
                                 is the sole responsibility of the user to register and verify the data correctly`
                             ]
                         },
@@ -549,7 +549,7 @@ export default {
                         {
                             title: "Notifications (under development)",
                             regularSubtitles: [
-                                `Notifications are used only to trigger visual and sound alerts at the exact administration time for each registered medicine`
+                                `Notifications are used only to trigger visual and sound alerts at the exact administration time for each registered medication`
                             ]
                         },
                         {
@@ -601,7 +601,7 @@ export default {
         [PAGES.HOME]: {
             buttons: {
                 primary: {
-                    title: "Administer Medicine"
+                    title: "Administer Medication"
                 }
             }
         },
@@ -695,7 +695,7 @@ export default {
         [PAGES.MEDICINES]: {
             buttons: {
                 primary: {
-                    title: "Record New Medicine"
+                    title: "Record New Medication"
                 }
             }
         },
@@ -1164,7 +1164,7 @@ export default {
 
         [PAGES.MEDICINES]: {
             header: {
-                title: "Medicine Data"
+                title: "Medication Data"
             },
 
             main: {
@@ -1173,7 +1173,7 @@ export default {
                         label: "Administration Days"
                     },
                     name: {
-                        label: "Medicine's Name",
+                        label: "Medication Name",
                         placeholder: "Tylenol - 500mg"
                     },
                     routeAdmin: {
@@ -1486,28 +1486,28 @@ export default {
         },
 
         NoMedicineFound: {
-            title: "No medicine was found"
+            title: "No medcation was found"
         },
         MedicineNotFound: {
-            title: "The selected medicine was not found"
+            title: "The selected medication was not found"
         },
         MedicineUpdated: {
-            title: "The selected medicine was updated successfully"
+            title: "The selected medication was updated successfully"
         },
         MedicineDeleted: {
-            title: "The selected medicine was deleted successfully"
+            title: "The selected medication was deleted successfully"
         },
         MedicineCreated: {
-            title: "The medicine was added successfully"
+            title: "The medication was added successfully"
         },
         MedicineCreationFailed: {
-            title: "Error trying to add new medicine, try again later"
+            title: "Error trying to add new medication, try again later"
         },
         MedicineUpdateFailed: {
-            title: "Error trying to update medicine data, try again later"
+            title: "Error trying to update medication data, try again later"
         },
         MedicineDeleteFailed: {
-            title: "Error trying to remove medicine, try again later"
+            title: "Error trying to remove medication, try again later"
         },
 
         MedicineScheduleEmpty: {
@@ -1530,7 +1530,7 @@ export default {
         },
 
         NoMedicineForToday: {
-            title: "There are no medicines to be administered today!"
+            title: "There are no medication to be administered today!"
         },
 
         InvalidDateInterval: {

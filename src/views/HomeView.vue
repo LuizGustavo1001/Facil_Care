@@ -70,14 +70,12 @@
     </main>
 
     <!-- Add New Medicine Button -->
-    <ActionButton
+    <IconBtn
         :tag="BUTTON_TAGS.ROUTER"
-        :to="pages[PAGES.MEDICINES].href"
-        :rightIcon="icons['add']"
-        :title="utils.getTranslate(`views.${PAGES.HOME}.newMedicine`)"
-        :padding="BUTTON_PADDING.MEDIUM"
-        class="fixed add-new-medicine-button width-fit"
-        style="align-self: flex-end"
+        :padding="PADDING_SIZE.SMALL"
+        to="/register/medicines"
+        :icon="icons['pill-add-fill']"
+        class="width-fit fixed add-new-medicine-button"
     />
 
     <NavigationBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.HOME)?.id" />
@@ -122,7 +120,10 @@
 
   .add-new-medicine-button {
     bottom: 5em;
-    right: 1em;
+    right: 2em;
+
+    align-self: flex-end;
+    box-shadow: 0 3px 5px 5px var(--color-shadow-subtle);
 
     z-index: 8;
   }
@@ -162,6 +163,7 @@
   import { PAGES } from "../constants/sysPages"
   import { HEADER_TYPES, HEADER_VARIANTS } from "../constants/components/appHeader"
   import { BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/appButtons"
+  import { PADDING_SIZE } from "../constants/spacing"
 
   import type { IFormattedMedicine } from "../interfaces/IMedicine"
   import type { IPatient } from "../interfaces/IPatient"
@@ -174,7 +176,7 @@
   import Badge from "../components/common/Badge.vue"
   import FeaturedItem from "../components/common/FeaturedItem.vue"
   import MedicineList from "../components/layout/MedicineList.vue"
-  import ActionButton from "../components/buttons/ActionButton.vue"
+  import IconBtn from "../components/buttons/IconBtn.vue"
 
   // COMPOSABLES
   const snackbar = useSnackbar()

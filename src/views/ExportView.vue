@@ -13,7 +13,7 @@
     <main class="main regular">
       <!-- 1. Export Via QR Code -->
       <section
-          v-if="currentExportType === PAGES.EXPORT_QR_CODE"
+          v-if="currentBackupType === PAGES.EXPORT_QR_CODE"
           class="main-section center text-center align-center gap-1"
       >
         <!-- QR Code Scanner -->
@@ -24,9 +24,9 @@
         />
 
         <div class="section-title-container flex flex-column gap-05">
-          <h1>{{ getSubTypeTitle() }}</h1>
+          <h1>{{ backup.getCategoryTitle("export",  currentBackupType) }}</h1>
           <p
-              v-for="(text, index) of getSubTypeDescription().regulars"
+              v-for="(text, index) of  backup.getSubTypeDescription('export', currentBackupType).regulars"
               :key="index"
               class="section-description text-muted"
           >
@@ -34,7 +34,7 @@
           </p>
 
           <p
-              v-for="(text, index) of getSubTypeDescription().destructives"
+              v-for="(text, index) of  backup.getSubTypeDescription('export', currentBackupType).destructives"
               :key="index"
               class="section-description text-destructive"
           >
@@ -51,7 +51,7 @@
                 :variant="ACTION_BUTTON_VARIANTS.BRAND"
                 :padding="BUTTON_PADDING.LARGE"
                 :leftIcon="icons['qr-code-fill']"
-                :title="getActionLabel('generate')"
+                :title="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'generate')"
                 @click="handleStartP2PSession"
             />
           </div>
@@ -59,12 +59,12 @@
           <div>
             <!-- Status: Waiting Conection -->
             <div v-if="peerStatus === PEER_STATUS.WAITING" class="qr-wrapper flex flex-column gap-1 align-center">
-              <div v-if="isQRCodeGenerating" class="loading">{{ getActionLabel('generating') }}...</div>
+              <div v-if="isQRCodeGenerating" class="loading">{{ backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'generating') }}...</div>
 
               <template v-else-if="qrCodeURL">
                 <img :src="qrCodeURL" alt="QR Code" class="qr-image">
                 <Badge
-                    :text="getActionLabel('awaiting')"
+                    :text="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'awaiting')"
                     :color="BUTTON_COLORS.YELLOW"
                     :spacing="BUTTON_PADDING.SMALL"
                 />
@@ -75,7 +75,7 @@
                   :padding="BUTTON_PADDING.LARGE"
                   :variant="ACTION_BUTTON_VARIANTS.SUBTLE"
                   :leftIcon="icons['shut-down-line']"
-                  :title="getActionLabel('cancel')"
+                  :title="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'cancel')"
                   @click="handleCancelP2P"
               />
             </div>
@@ -84,7 +84,7 @@
             <div v-if="peerStatus === PEER_STATUS.TRANSFERRING" class="status-wrapper">
               <Spinner />
               <Badge
-                  :text="getActionLabel('connectionEstablished')"
+                  :text="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'connectionEstablished')"
                   :color="BUTTON_COLORS.BLUE"
                   :spacing="BUTTON_PADDING.SMALL"
               />
@@ -98,7 +98,7 @@
                   size="50px"
               />
 
-              <p>{{ getActionLabel('done') }}!</p>
+              <p>{{ backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'done') }}!</p>
 
               <ActionButton
                   :tag="BUTTON_TAGS.BUTTON"
@@ -127,7 +127,7 @@
 
       <!-- 2. Export Via Backup File (JSON) -->
       <section
-        v-else-if="currentExportType === PAGES.EXPORT_JSON"
+        v-else-if="currentBackupType === PAGES.EXPORT_JSON"
         class="main-section center text-center align-center gap-1"
       >
         <!-- Backup File Export Explanation -->
@@ -139,9 +139,9 @@
           />
 
           <div class="section-title-container flex flex-column gap-05">
-            <h1>{{ getSubTypeTitle() }}</h1>
+            <h1>{{ backup.getCategoryTitle("export",  currentBackupType) }}</h1>
             <p
-                v-for="(text, index) of getSubTypeDescription().regulars"
+                v-for="(text, index) of backup.getSubTypeDescription('export', currentBackupType).regulars"
                 :key="index"
                 class="section-description text-muted"
             >
@@ -149,7 +149,7 @@
             </p>
 
             <p
-                v-for="(text, index) of getSubTypeDescription().destructives"
+                v-for="(text, index) of  backup.getSubTypeDescription('export', currentBackupType).destructives"
                 :key="index"
                 class="section-description text-destructive"
             >
@@ -163,8 +163,8 @@
               :tag="BUTTON_TAGS.BUTTON"
               :padding="BUTTON_PADDING.LARGE"
               :title="isDexieExporting
-                ? getActionLabel('exporting')
-                : getActionLabel('download')"
+                ? backup.getActionLabel('export', PAGES.EXPORT_JSON, 'exporting')
+                : backup.getActionLabel('export', PAGES.EXPORT_JSON, 'download')"
               :leftIcon="isDexieExporting
                 ? ''
                 : icons['save-fill']"
@@ -205,9 +205,9 @@
   import { useSnackbar } from "../composables/components/useSnackbar"
   import { useQRCode } from "../composables/useQRCode"
   import { usePeerSync } from "../composables/usePeerSync"
-  import { useI18n } from "vue-i18n"
   import { useUtils } from "../composables/useUtils"
   import { useNavigation } from "../composables/useNavigation"
+  import { useBackup } from "../composables/components/useBackup"
 
   import { PAGES } from "../constants/sysPages"
   import { BUTTON_COLORS, BUTTON_PADDING } from "../constants/components/appButtons"
@@ -228,7 +228,6 @@
   import Spinner from "../components/common/Spinner.vue"
 
   // COMPOSABLES
-  const { tm } = useI18n()
   const utils = useUtils()
   const snackbar = useSnackbar()
   const qrCode = useQRCode()
@@ -236,6 +235,7 @@
   const route = useRoute()
   const dexieBackup = useDexieBackup()
   const navigation = useNavigation()
+  const backup = useBackup()
 
   // COMPUTED PROPERTIES
   const isSnackbarOpen = computed<boolean>(() => snackbar.isActive.value)
@@ -251,39 +251,11 @@
   const dexieError = computed<DexieError>(() => dexieBackup.error.value)
 
   // COMPUTED PROPERTIES
-  const currentExportType = computed<string | null>(() => {
-    const category = route.params.type
-
-    if(typeof category !== "string") return null
-
-    return category !== "string" ? category : null
+  const currentBackupType = computed<string | null>(() => {
+    return backup.getCurrentBackupType(route.params.type)
   })
 
   // FUNCTIONS
-  const getSubTypeTitle = (): string => {
-    const key = `views.${PAGES.EXPORT}.categories.${currentExportType.value}.title`
-    return utils.getTranslate(key)
-  }
-
-  // Returns selected export option description
-  const getSubTypeDescription = ():  Record<string, any> => {
-    const regularKeys = `views.${PAGES.EXPORT}.categories.${currentExportType.value}.regularSubtitles`
-    const destructiveKeys = `views.${PAGES.EXPORT}.categories.${currentExportType.value}.destructiveSubtitles`
-
-    const regulars = tm(regularKeys)
-    const destructives = tm(destructiveKeys)
-
-    return {
-      regulars,
-      destructives
-    }
-  }
-
-  // Returns the current translated export status
-  const getActionLabel = (action: string): string => {
-    const key = `views.${PAGES.EXPORT}.categories.${currentExportType.value}.badges.${action}`
-    return utils.getTranslate(key)
-  }
 
   // Starts P2P session and generate QR Code
   const handleStartP2PSession = async (): Promise<void> => {

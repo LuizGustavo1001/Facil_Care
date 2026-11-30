@@ -57,7 +57,7 @@ body.dark {
 
     /* Text Color */
     --color-text-primary: var(--gray-100);
-    --color-text-primary-muted: var(--gray-400);
+    --color-text-primary-muted: var(--gray-300);
     --color-text-primary-subtle: var(--gray-200);
 
     --color-text-inverse: var(--gray-900);
@@ -75,7 +75,7 @@ body.dark {
     --color-text-purple: var(--purple-100);
 
     --color-text-btn-primary: var(--gray-100);
-    --color-text-btn-primary-subtle: var(--gray-400);
+    --color-text-btn-primary-subtle: var(--gray-300);
 
     --color-text-btn-brand: var(--gray-100);
     --color-text-btn-brand-subtle: var(--gray-400);
