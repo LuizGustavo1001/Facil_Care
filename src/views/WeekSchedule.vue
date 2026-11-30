@@ -10,7 +10,7 @@
 
     <AppHeader
         :title="utils.getPageTitle(PAGES['WEEK_SCHEDULE'])"
-        :leftIcon="pages[PAGES.WEEK_SCHEDULE].iconFill"
+        :leftIcon="pages[PAGES.WEEK_SCHEDULE].iconLine"
         :hasNotifications="false"
         :type="HEADER_TYPES['NO_BUTTON']"
     />

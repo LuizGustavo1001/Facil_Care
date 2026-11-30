@@ -19,13 +19,13 @@
 
           <div class="flex flex-column">
             <p class="truncate-single">
-              <span class="semi-bold-weight">{{ medicine.name }}</span>
-              <span class="capitalize-words medium-weight">
+              <span class="medium-weight">{{ medicine.name }}</span>
+              <span class="capitalize-words normal-weight">
                 ({{ utils.getRouteAdminLabel(medicine.routeAdmin) }})
               </span>
             </p>
 
-            <p class="text-muted truncate-single">{{ medicine.observations }}</p>
+            <p class="text-muted truncate-single normal-weight">{{ medicine.observations }}</p>
           </div>
         </div>
 

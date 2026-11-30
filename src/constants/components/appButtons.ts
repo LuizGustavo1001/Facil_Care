@@ -56,3 +56,8 @@ export const BUTTON_PADDING = {
     MEDIUM: { paddingInline: `var(--spacing-md)`, paddingBlock: `var(--spacing-sm)` },
     LARGE: { paddingInline: `var(--spacing-lg)`, paddingBlock: `var(--spacing-md)` },
 } as const
+
+export const ACTION_BUTTON_COMPONENTS = {
+    REGULAR: "action-button",
+    COLORFUL: "colorful"
+} as const

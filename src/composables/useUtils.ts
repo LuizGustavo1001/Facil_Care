@@ -1,5 +1,5 @@
 import { useI18n } from "vue-i18n"
-import type {BorderType, PaddingSize} from "../types/spacing"
+import type { BorderSize, PaddingSize } from "../types/spacing"
 import type { DayPeriod } from "../types/date"
 import type { ButtonColor } from "../types/components/appButtons"
 
@@ -76,7 +76,9 @@ export function useUtils() {
     }
 
     // Returns the CSS styles that represents the selected radius key
-    const getBorderRadius = (radiusKey: BorderType)=> {
+    const getBorderRadius = (radiusKey: BorderSize)=> {
+        if(radiusKey === BORDER_RADIUS.NONE) return ""
+
         return Object.values(BORDER_RADIUS).includes(radiusKey)
             ? { borderRadius: `var(--radius-${radiusKey})` }
             : {}

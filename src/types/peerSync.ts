@@ -1,18 +1,4 @@
-// P2P connection states
-export type PeerStatus =
-    | "idle"
-    | "waiting"
-    | "connecting"
-    | "transferring"
-    | "done"
-    | "error"
+import { PEER_STATUS, PEER_SYNC_ERROR } from "../constants/peerSync"
 
-// P2P error identifiers
-export type PeerSyncError =
-    | "HostConnectionFailed"
-    | "HostNotFound"
-    | "P2PExportFailed"
-    | "P2PImportFailed"
-    | "P2PReceiveFailed"
-    | "P2PConnectionInterrupted"
-    | null
+export type PeerStatus = typeof PEER_STATUS[keyof typeof PEER_STATUS]
+export type PeerSyncError = typeof PEER_SYNC_ERROR[keyof typeof PEER_SYNC_ERROR]

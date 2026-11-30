@@ -2,8 +2,11 @@ import { onUnmounted, ref } from "vue"
 import { exportDB, importInto } from "dexie-export-import"
 import Peer from "peerjs"
 import type { DataConnection } from "peerjs"
+
 import db from "../database/db.js"
+
 import type { PeerStatus, PeerSyncError } from "../types/peerSync"
+import { PEER_STATUS, PEER_SYNC_ERROR } from "../constants/peerSync"
 
 /**
  * PeerJS connection configuration.
@@ -67,8 +70,8 @@ const isDatabaseBackupMessage = (data: unknown): data is DatabaseBackupMessage =
  **/
 export function usePeerSync(){
     const peerId = ref<string | null>(null)
-    const peerStatus = ref<PeerStatus>('idle')
-    const peerError = ref<PeerSyncError>(null)
+    const peerStatus = ref<PeerStatus>(PEER_STATUS.IDLE)
+    const peerError = ref<PeerSyncError>(PEER_SYNC_ERROR.NULL)
 
     let peerInstance: Peer | null = null
     let activeConnection: DataConnection | null = null
@@ -94,7 +97,7 @@ export function usePeerSync(){
         // 3. Update peerId status
         peerId.value = null
         if(!keepStatus) {
-            peerStatus.value = 'idle'
+            peerStatus.value = PEER_STATUS.IDLE
         }
     }
 
@@ -105,8 +108,8 @@ export function usePeerSync(){
      **/
     const startHostSession = () => {
         closeSession()
-        peerStatus.value = 'waiting'
-        peerError.value = null
+        peerStatus.value = PEER_STATUS.WAITING
+        peerError.value = PEER_SYNC_ERROR.NULL
 
         return new Promise((resolve, reject) => {
             // iceServers setup
@@ -121,7 +124,7 @@ export function usePeerSync(){
                 activeConnection = conn
 
                 conn.on('open', async () => {
-                    peerStatus.value = 'transferring'
+                    peerStatus.value = PEER_STATUS.TRANSFERRING
 
                     try {
                         // Export Dexie database
@@ -131,30 +134,30 @@ export function usePeerSync(){
                         // Send database string data directly via WebRTC
                         const message: DatabaseBackupMessage = {
                             type: "DATABASE_BACKUP",
-                            payload: jsonText,
+                            payload: jsonText
                         }
 
                         conn.send(message)
 
-                        peerStatus.value = 'done'
+                        peerStatus.value = PEER_STATUS.DONE
                     } catch(err) {
-                        peerStatus.value = 'error'
-                        peerError.value = 'P2PExportFailed'
+                        peerStatus.value = PEER_STATUS.ERROR
+                        peerError.value = PEER_SYNC_ERROR.EXPORT_FAILED
                         console.error('[usePeerSync]: ', err)
                     }
 
                     conn.on('close',  () => {
-                        if(peerStatus.value !== 'done'){
-                            peerStatus.value = 'error'
-                            peerError.value = 'P2PConnectionInterrupted'
+                        if(peerStatus.value !== PEER_STATUS.DONE) {
+                            peerStatus.value = PEER_STATUS.ERROR
+                            peerError.value = PEER_SYNC_ERROR.CONNECTION_INTERRUPTED
                         }
                     })
                 })
             })
 
             peerInstance.on('error', (err) => {
-                peerStatus.value = 'error'
-                peerError.value = 'HostConnectionFailed'
+                peerStatus.value = PEER_STATUS.ERROR
+                peerError.value = PEER_SYNC_ERROR.HOST_CONNECTION_FAILED
 
                 console.error('[usePeerSync]: ', err)
 
@@ -168,25 +171,22 @@ export function usePeerSync(){
      *
      * @param hostPeerId Emitter ID from URL *(?peerId=<xxx>)*
      **/
-    const connectToHostAndImport = (hostPeerId: string) => {
+    const connectToHostAndImport = (hostPeerId: string): Promise<void> => {
         closeSession()
-        peerStatus.value = 'connecting'
-        peerError.value = null
+        peerStatus.value = PEER_STATUS.CONNECTING
+        peerError.value = PEER_SYNC_ERROR.NULL
 
         return new Promise<void>((resolve, reject) => {
             const peer = new Peer(peerOptions)
             peerInstance = peer
 
-            let settled = false
+            let settled: boolean = false
 
-            const rejectTransfer = (
-                error: PeerSyncError,
-                cause?: unknown
-            ): void => {
-                if (settled) return
+            const rejectTransfer = (error: PeerSyncError, cause?: unknown): void => {
+                if(settled) return
 
                 settled = true
-                peerStatus.value = "error"
+                peerStatus.value = PEER_STATUS.ERROR
                 peerError.value = error
 
                 if(cause) {
@@ -198,7 +198,7 @@ export function usePeerSync(){
             }
 
             peer.on("error", (err) => {
-                rejectTransfer("HostNotFound", err)
+                rejectTransfer(PEER_SYNC_ERROR.HOST_NOT_FOUND, err)
             })
 
             peer.on("open", () => {
@@ -206,7 +206,7 @@ export function usePeerSync(){
                 activeConnection = conn
 
                 conn.on("open", () => {
-                    peerStatus.value = "transferring"
+                    peerStatus.value = PEER_STATUS.TRANSFERRING
                 })
 
                 conn.on("data", async (data: unknown) => {
@@ -220,17 +220,17 @@ export function usePeerSync(){
                             { type: "application/json" }
                         )
 
-                        // Import database and replace existing tables.
+                        // Import database and replace existing tables
                         await importInto(db, blob, {
                             clearTablesBeforeImport: true,
                         })
 
                         settled = true
-                        peerStatus.value = "done"
+                        peerStatus.value = PEER_STATUS.DONE
 
                         resolve()
                     } catch(err: unknown) {
-                        rejectTransfer("P2PImportFailed", err)
+                        rejectTransfer(PEER_SYNC_ERROR.IMPORT_FAILED, err)
 
                     } finally {
                         if(settled) closeSession(true)
@@ -238,12 +238,12 @@ export function usePeerSync(){
                 })
 
                 conn.on("error", (err) => {
-                    rejectTransfer("P2PReceiveFailed", err)
+                    rejectTransfer(PEER_SYNC_ERROR.RECEIVE_FAILED, err)
                 })
 
                 conn.on("close", () => {
-                    if (!settled) {
-                        rejectTransfer("P2PConnectionInterrupted")
+                    if(!settled) {
+                        rejectTransfer(PEER_SYNC_ERROR.CONNECTION_INTERRUPTED)
                     }
                 })
             })

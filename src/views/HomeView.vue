@@ -13,7 +13,7 @@
     <header class="home-hero flex-shrink">
       <AppHeader
           :title="utils.getPageTitle(PAGES['HOME'])"
-          :leftIcon="pages[PAGES.HOME].iconFill"
+          :leftIcon="pages[PAGES.HOME].iconLine"
           :hasNotifications="false"
           :type="HEADER_TYPES['NO_BUTTON']"
           :variant="HEADER_VARIANTS.TRANSPARENT"
@@ -33,18 +33,18 @@
               :text="date.getFullDate()"
               :icon="icons['time-fill']"
               :spacing="BUTTON_PADDING.SMALL"
-              style="box-shadow: 0 0 4px 0px var(--color-shadow-default)"
+              style="box-shadow: 0 0 4px 0 var(--color-shadow-default)"
           />
         </div>
       </section>
     </header>
 
     <!-- Main Content -->
-    <main class="home-content flex flex-column flex-grow-1">
+    <main class="home-content flex flex-column flex-grow-1" style="gap: 2em;">
       <!-- Quick Access -->
       <section class="quick-access flex flex-column gap-05">
         <div class="section-title-container">
-          <h2 class="section-title text-uppercase text-muted">{{ utils.getTranslate(`utils.quickAccess`) }}</h2>
+          <p class="category-title text-uppercase">{{ utils.getTranslate(`utils.quickAccess`) }}</p>
         </div>
 
         <div class="quick-access-list flex gap-15 overflow-scroll">
@@ -52,7 +52,7 @@
               v-for="item in homeView.quickAccess"
               :key="item?.id"
               class="list-item"
-              :icon="item.iconFill"
+              :icon="item.iconLine"
               :label="getQuickAccessItemTitle(item.id)"
               :to="item.href"
           />
@@ -62,7 +62,7 @@
       <!-- Today's Medicine -->
       <section class="home-medicines flex flex-column gap-05 flex-grow-1">
         <div class="section-title-container">
-          <h2 class="section-title text-uppercase text-muted">{{ utils.getTranslate(`views.${PAGES.HOME}.todaysMedicines`) }}</h2>
+          <p class="category-title text-uppercase">{{ utils.getTranslate(`views.${PAGES.HOME}.todaysMedicines`) }}</p>
         </div>
 
         <MedicineList :medicineList="medicines" />

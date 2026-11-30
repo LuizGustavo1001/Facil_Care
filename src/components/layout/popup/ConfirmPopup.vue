@@ -16,22 +16,21 @@
 
     <!-- Buttons -->
     <template #footer>
-      <div class="popup-btns gap-1">
+      <div class="popup-btns flex align-center gap-1">
         <ActionButton
           :title="cancelLabelText"
           :tag="BUTTON_TAGS.BUTTON"
           :type="BUTTON_TAGS.BUTTON"
           :variant="ACTION_BUTTON_VARIANTS.DESTRUCTIVE"
           :alignCenter="true"
-          :padding="BUTTON_PADDING.LARGE"
           @click="handleCancel"
         />
 
         <ActionButton
           :title="confirmLabelText"
           :tag="BUTTON_TAGS.BUTTON"
+          :variant="ACTION_BUTTON_VARIANTS.SUBTLE"
           :alignCenter="true"
-          :padding="BUTTON_PADDING.LARGE"
           @click="handleConfirm($event)"
         />
       </div>
@@ -41,8 +40,11 @@
 
 <style scoped>
   .popup-btns {
-    display: grid;
-    grid-template-columns: auto 65%;
+    align-self: flex-end;
+    margin-top: 1em;
+  }
+  .popup-btns .action-btn {
+    min-width: 100px;
   }
 </style>
 
@@ -95,13 +97,13 @@
 
   const confirmLabelText = computed(() => {
     return props.confirmLabel === ""
-        ? utils.getTranslate("utils.confirm")
+        ? utils.getTranslate("utils.yes")
         : props.confirmLabel
   })
 
   const cancelLabelText = computed(() => {
     return props.cancelLabel === ""
-        ? utils.getTranslate("utils.cancel")
+        ? utils.getTranslate("utils.no")
         : props.cancelLabel
   })
 </script>

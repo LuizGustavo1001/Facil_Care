@@ -1,0 +1,122 @@
+<template>
+  <article
+      class="item-card flex flex-column gap-03"
+      :class="[variantClass]"
+      :style="[
+        props.padding,
+        utils.getBorderRadius(props.borderRadius)
+      ]"
+  >
+  <span
+      v-if="title || $slots.title"
+      class="title truncate-multi width-full"
+  >
+    <slot name="title">{{ title }}</slot>
+  </span>
+
+  <span
+      v-if="description || $slots.description"
+      class="description flex flex-column text-muted"
+  >
+    <slot name="description">{{ description }}</slot>
+  </span>
+
+  </article>
+</template>
+
+<style scoped>
+  .item-card .title {
+    font-size: var(--font-button-title);
+    font-weight: var(--medium-weight);
+  }
+
+  .item-card .description {
+    font-size: var(--font-button-description);
+    font-weight: var(--normal-weight);
+    white-space: pre-line;
+    line-height: 1.5em;
+  }
+
+  /* VARIANTS */
+  /* 1. Transparent */
+  .item-card.transparent {
+    background: transparent;
+    color: var(--color-text-btn-primary);
+  }
+
+
+  /* 2. Subtle */
+  .item-card.subtle {
+    background: var(--color-bg-subtle);
+    color: var(--color-text-btn-primary);
+  }
+
+  /* 3. Destructive */
+  .item-card.destructive {
+    color: var(--color-text-red);
+    background: var(--color-bg-red);
+  }
+
+  /* 4. Primary */
+  .item-card.primary {
+    background: var(--color-bg-primary);
+    color: var(--color-text-btn-primary);
+  }
+
+  /* 5. WBorder */
+  .item-card.wBorder {
+    background: transparent;
+
+    border: 1px solid var(--color-border-default);
+    color: var(--color-text-primary);
+  }
+</style>
+
+<script setup lang="ts">
+  import { computed } from "vue"
+
+  import type { ItemCardVariant } from "../../types/components/appCards"
+  import type { BorderSize } from "../../types/spacing"
+  import type { ButtonPadding } from "../../types/components/appButtons"
+
+  import { useUtils } from "../../composables/useUtils"
+
+  import { BUTTON_PADDING } from "../../constants/components/appButtons"
+  import { BORDER_RADIUS } from "../../constants/spacing"
+  import { ITEM_CARD_VARIANTS } from "../../constants/components/appCards"
+
+  // INTEFACES & TYPES
+  export interface ItemCardProps {
+    variant?: ItemCardVariant
+
+    padding?: ButtonPadding
+    borderRadius?: BorderSize
+
+    title: string
+    description?: string
+
+    alignCenter?: boolean
+  }
+
+  // PROPS WITH DEFAULTS
+  const props = withDefaults(defineProps<ItemCardProps>(), {
+    variant: ITEM_CARD_VARIANTS.SUBTLE,
+
+    padding: () => BUTTON_PADDING.MEDIUM,
+    borderRadius: BORDER_RADIUS.FULL,
+
+    description: "",
+
+    alignCenter: false
+  })
+
+  // COMPOSABLES
+  const utils = useUtils()
+
+  // COMPUTED
+  const variantClass = computed<ItemCardVariant>(() => {
+    return Object.values(ITEM_CARD_VARIANTS).includes(props.variant)
+        ? props.variant
+        : ITEM_CARD_VARIANTS.SUBTLE
+  })
+</script>

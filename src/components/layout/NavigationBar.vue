@@ -109,7 +109,7 @@
       flex-direction: row;
       gap: 0.5em;
 
-      border-radius: var(--radius-full);
+      border-radius: var(--radius-sm);
     }
 
     .nav-item.active,
@@ -133,8 +133,8 @@
       width: fit-content;
       gap: 0.3em;
 
-      border-radius: var(--radius-full);
-      box-shadow: none;
+      border-radius: var(--radius-md);
+      box-shadow: 0 4px 5px 2px var(--color-shadow-subtle);
     }
   }
 </style>

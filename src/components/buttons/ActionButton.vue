@@ -57,12 +57,12 @@
 
   .btn-content .btn-content-title {
     font-size: var(--font-button-title);
-    font-weight: var(--semi-bold-weight);
+    font-weight: var(--medium-weight);
   }
 
   .btn-content .btn-content-description {
     font-size: var(--font-button-description);
-    font-weight: var(--medium-weight);
+    font-weight: var(--normal-weight);
   }
 
   /* VARIANTS */
@@ -136,7 +136,7 @@
   import { computed } from "vue"
 
   import type { ActionBtnVariant, ButtonPadding, ButtonTag } from "../../types/components/appButtons"
-  import type { BorderType } from "../../types/spacing"
+  import type { BorderSize } from "../../types/spacing"
 
   import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/appButtons"
   import { BORDER_RADIUS } from "../../constants/spacing"
@@ -165,7 +165,7 @@
     target?: string
 
     padding?: ButtonPadding
-    borderRadius?: BorderType
+    borderRadius?: BorderSize
     alignCenter?: boolean
 
     title?: string | null

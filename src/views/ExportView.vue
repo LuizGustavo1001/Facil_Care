@@ -11,18 +11,20 @@
     <AppHeader :title="utils.getPageTitle(PAGES['EXPORT'])" />
 
     <main class="main regular">
-      <!-- Export Via QR Code -->
+      <!-- 1. Export Via QR Code -->
       <section
-        v-if="currentExportType === PAGES.EXPORT_QR_CODE"
-        class="main-section regular gap-1"
+          v-if="currentExportType === PAGES.EXPORT_QR_CODE"
+          class="main-section center text-center align-center gap-1"
       >
-        <!-- QR Code Export Explanation -->
-        <div v-if="peerStatus !== 'done'" class="section-title-container flex flex-column gap-03">
-          <div class="flex align-center gap-03">
-            <Icon :icon="icons['qr-code-fill']" size="25px" />
-            <h2 class="section-title">{{ getSubTypeTitle() }}</h2>
-          </div>
+        <!-- QR Code Scanner -->
+        <ShapedBgIcon
+            :icon="pages[PAGES.EXPORT_QR_CODE].iconLine"
+            :color="pages[PAGES.EXPORT_QR_CODE].color"
+            size="50px"
+        />
 
+        <div class="section-title-container flex flex-column gap-05">
+          <h1>{{ getSubTypeTitle() }}</h1>
           <p
               v-for="(text, index) of getSubTypeDescription().regulars"
               :key="index"
@@ -32,18 +34,18 @@
           </p>
 
           <p
-            v-for="(text, index) of getSubTypeDescription().destructives"
-            :key="index"
-            class="section-description text-destructive"
+              v-for="(text, index) of getSubTypeDescription().destructives"
+              :key="index"
+              class="section-description text-destructive"
           >
             {{ text }}.
           </p>
-       </div>
+        </div>
 
         <!-- QR Code Hero -->
-        <div class="section-hero flex-grow-1 flex flex-column gap-03 justify-center align-center text-center">
+        <div class="section-hero flex flex-column gap-03 justify-center align-center text-center">
           <!-- Generate Button/Restart -->
-          <div v-if="peerStatus === 'idle'" class="actions">
+          <div v-if="peerStatus === PEER_STATUS.IDLE" class="actions">
             <ActionButton
                 :tag="BUTTON_TAGS.BUTTON"
                 :variant="ACTION_BUTTON_VARIANTS.BRAND"
@@ -56,12 +58,16 @@
 
           <div>
             <!-- Status: Waiting Conection -->
-            <div v-if="peerStatus === 'waiting'" class="qr-wrapper flex flex-column gap-1 align-center">
-              <div v-if="isQRCodeGenerating" class="loading"> {{ getActionLabel('generating') }}...</div>
+            <div v-if="peerStatus === PEER_STATUS.WAITING" class="qr-wrapper flex flex-column gap-1 align-center">
+              <div v-if="isQRCodeGenerating" class="loading">{{ getActionLabel('generating') }}...</div>
 
               <template v-else-if="qrCodeURL">
                 <img :src="qrCodeURL" alt="QR Code" class="qr-image">
-                <Badge :text="getActionLabel('awaiting')" :color="BUTTON_COLORS.YELLOW" :spacing="BUTTON_PADDING.SMALL" />
+                <Badge
+                    :text="getActionLabel('awaiting')"
+                    :color="BUTTON_COLORS.YELLOW"
+                    :spacing="BUTTON_PADDING.SMALL"
+                />
               </template>
 
               <ActionButton
@@ -75,14 +81,22 @@
             </div>
 
             <!-- Status: Transferring -->
-            <div v-if="peerStatus === 'transferring'" class="status-wrapper">
-              <div class="spinner" />
-              <Badge :text="getActionLabel('connectionEstablished')" :color="BUTTON_COLORS.BLUE" :spacing="BUTTON_PADDING.SMALL" />
+            <div v-if="peerStatus === PEER_STATUS.TRANSFERRING" class="status-wrapper">
+              <Spinner />
+              <Badge
+                  :text="getActionLabel('connectionEstablished')"
+                  :color="BUTTON_COLORS.BLUE"
+                  :spacing="BUTTON_PADDING.SMALL"
+              />
             </div>
 
             <!-- Status: Done -->
-            <div v-if="peerStatus === 'done'" class="status-wrapper">
-              <ShapedBgIcon :icon="icons['user-smile-fill']" size="50px" :color="BUTTON_COLORS.GREEN" />
+            <div v-if="peerStatus === PEER_STATUS.DONE" class="status-wrapper">
+              <ShapedBgIcon
+                  :icon="icons['user-smile-fill']"
+                  :color="BUTTON_COLORS.GREEN"
+                  size="50px"
+              />
 
               <p>{{ getActionLabel('done') }}!</p>
 
@@ -96,25 +110,36 @@
             </div>
 
             <!-- P2P Errors -->
-            <div v-if="qrCodeError || peerError" class="error-message">
-              {{ qrCodeError || peerError }}.
-            </div>
+            <Badge
+                v-if="qrCodeError"
+                :color="BUTTON_COLORS.RED"
+                :text="snackbar.getWarningTitle(qrCodeError as WarningCode)"
+            />
+
+            <Badge
+                v-if="peerError"
+                :color="BUTTON_COLORS.RED"
+                :text="snackbar.getWarningTitle(peerError as WarningCode)"
+            />
           </div>
         </div>
       </section>
 
-      <!-- Export Via Backup File (JSON) -->
+      <!-- 2. Export Via Backup File (JSON) -->
       <section
         v-else-if="currentExportType === PAGES.EXPORT_JSON"
         class="main-section center text-center align-center gap-1"
       >
         <!-- Backup File Export Explanation -->
         <div class="section-title-container flex flex-column gap-05 align-center">
-          <ShapedBgIcon :icon="icons['folder-open-line']" size="50px" :color="BUTTON_COLORS.YELLOW" />
+          <ShapedBgIcon
+              :icon="pages[PAGES.EXPORT_JSON].iconLine"
+              :color="pages[PAGES.EXPORT_JSON].color"
+              size="50px"
+          />
 
-          <h1>{{ getSubTypeTitle() }}</h1>
-
-          <div class="flex flex-column gap-03">
+          <div class="section-title-container flex flex-column gap-05">
+            <h1>{{ getSubTypeTitle() }}</h1>
             <p
                 v-for="(text, index) of getSubTypeDescription().regulars"
                 :key="index"
@@ -148,7 +173,11 @@
           />
 
           <!-- Errors -->
-          <p v-if="dexieError" class="error-message"> {{ dexieError }}.</p>
+          <Badge
+              v-if="dexieError"
+              :color="BUTTON_COLORS.RED"
+              :text="snackbar.getWarningTitle(dexieError as WarningCode)"
+          />
         </div>
       </section>
     </main>
@@ -169,6 +198,7 @@
 <script setup lang="ts">
   import { computed, watch } from "vue"
   import { icons } from "../assets/icons/icons"
+  import { pages } from "../locales/projectConfig"
 
   import { useDexieBackup } from "../composables/useDexieBackup"
   import { useRoute } from "vue-router"
@@ -182,6 +212,7 @@
   import { PAGES } from "../constants/sysPages"
   import { BUTTON_COLORS, BUTTON_PADDING } from "../constants/components/appButtons"
   import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../constants/components/appButtons"
+  import { PEER_STATUS } from "../constants/peerSync"
 
   import type { WarningCode } from "../types/components/snackbar"
   import type { QRCodeError, QRCodeURL } from "../types/qrCode"
@@ -191,10 +222,10 @@
   import AppHeader from "../components/layout/AppHeader.vue"
   import Snackbar from "../components/feedback/Snackbar.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
-  import Icon from "../components/icons/Icon.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import Badge from "../components/common/Badge.vue"
   import ShapedBgIcon from "../components/icons/ShapedBgIcon.vue"
+  import Spinner from "../components/common/Spinner.vue"
 
   // COMPOSABLES
   const { tm } = useI18n()
@@ -223,7 +254,7 @@
   const currentExportType = computed<string | null>(() => {
     const category = route.params.type
 
-    if (typeof category !== "string") return null
+    if(typeof category !== "string") return null
 
     return category !== "string" ? category : null
   })
@@ -244,7 +275,7 @@
 
     return {
       regulars,
-      destructives,
+      destructives
     }
   }
 
@@ -285,7 +316,6 @@
   // WATCHERS
   watch([qrCode.error, p2p.peerError], ([newQrCodeError, newPeerError]) => {
     if(newQrCodeError) snackbar.open(newQrCodeError as WarningCode)
-
     if(newPeerError) snackbar.open(newPeerError as WarningCode)
   })
 </script>

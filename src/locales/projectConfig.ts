@@ -4,7 +4,7 @@ import { THEME_PREFERENCES } from "../constants/sysThemes"
 import { LANGUAGES } from "../constants/sysLanguages"
 import { PAGES } from "../constants/sysPages"
 import { UNITS } from "../constants/sysUnits"
-import { BUTTON_COLORS } from "../constants/components/appButtons"
+import { ACTION_BUTTON_COMPONENTS, BUTTON_COLORS } from "../constants/components/appButtons"
 import { WEEK_DAYS } from "../constants/date"
 
 import type { FormRegularTemplate } from "../interfaces/IForm"
@@ -216,11 +216,12 @@ export const pages = {
         href: `/${PAGES.PREFERENCES}`,
         color: BUTTON_COLORS.YELLOW
     },
+
     [PAGES.EXPORT]: {
         id: PAGES['EXPORT'],
         iconFill: icons["upload"],
         iconLine: icons["upload"],
-        href: `/backup/${PAGES.EXPORT}`,
+        href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}`,
         color: BUTTON_COLORS.GREEN
     },
     [PAGES.EXPORT_QR_CODE]: {
@@ -228,36 +229,36 @@ export const pages = {
         iconFill: icons["qr-code-fill"],
         iconLine: icons["qr-code-line"],
         color: BUTTON_COLORS.GREEN,
-        href: `/backup/${PAGES.EXPORT}/${PAGES.EXPORT_QR_CODE}`,
+        href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}/${PAGES.EXPORT_QR_CODE}`,
     },
     [PAGES.EXPORT_JSON]: {
         id: PAGES.EXPORT_JSON,
         iconFill: icons["folder-open-fill"],
         iconLine: icons["folder-open-line"],
         color: BUTTON_COLORS.YELLOW,
-        href: `/backup/${PAGES.EXPORT}/${PAGES.EXPORT_JSON}`,
+        href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}/${PAGES.EXPORT_JSON}`,
     },
 
     [PAGES.IMPORT]: {
         id: PAGES['IMPORT'],
         iconFill: icons["import-fill"],
         iconLine: icons["import-line"],
-        href: `/backup/${PAGES.IMPORT}`,
+        href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}`,
         color: BUTTON_COLORS.YELLOW
     },
     [PAGES.IMPORT_QR_CODE]: {
         id: PAGES.IMPORT_QR_CODE,
-        iconFill: icons["qr-code-fill"],
-        iconLine: icons["qr-code-line"],
+        iconFill: icons["qr-scan-fill"],
+        iconLine: icons["qr-scan-line"],
         color: BUTTON_COLORS.YELLOW,
-        href: `/backup/${PAGES.IMPORT}/${PAGES.IMPORT_QR_CODE}`,
+        href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}/${PAGES.IMPORT_QR_CODE}`,
     },
     [PAGES.IMPORT_FILE]: {
         id: PAGES.IMPORT_FILE,
-        iconFill: icons["folder-open-fill"],
-        iconLine: icons["folder-open-line"],
+        iconFill: icons["file-download-fill"],
+        iconLine: icons["file-download-line"],
         color: BUTTON_COLORS.BLUE,
-        href: `/backup/${PAGES.IMPORT}/${PAGES.IMPORT_FILE}`,
+        href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}/${PAGES.IMPORT_FILE}`,
     },
 
     [PAGES.USER_MANUAL]: {
@@ -414,7 +415,7 @@ export const emergencyDataView = {
         {
             id: "patient",
             icon: icons['user-fill'],
-            component: "alt",
+            component: ACTION_BUTTON_COMPONENTS.COLORFUL,
             action: "popup",
 
             buttons: [
@@ -444,27 +445,27 @@ export const emergencyDataView = {
         {
             ...pages[PAGES.EMERGENCY_CONTACTS],
             edit: true,
-            component: "default",
+            component: "item-card",
             action: "none"
         },
 
         {
             ...pages[PAGES.ALLERGIES],
             edit: true,
-            component: "default",
+            component: "item-card",
             action: "none"
         },
 
         {
             ...pages[PAGES.HEALTH_PLANS],
             edit: true,
-            component: "default",
+            component: "item-card",
             action: "none"
         },
 
         {
             id: "others",
-            component: "alt",
+            component: ACTION_BUTTON_COMPONENTS.COLORFUL,
             action: "internalLink",
 
             buttons: [
@@ -662,6 +663,7 @@ export const warningMessages = {
     P2PImportFailed: "error",
     P2PConnectionInterrupted: "warning",
     P2PReceiveFailed: "error",
+    HostConnectionFailed: "error",
     JSONImportSuccess: "success",
     exportJSONSuccess: "success",
     QRCodeGenFailed: "error",

@@ -104,7 +104,12 @@
   import type { FormContext } from "../types/components/appPopup"
 
   import { PAGES } from "../constants/sysPages"
-  import { ACTION_BUTTON_COLORFUL_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/appButtons"
+  import {
+    ACTION_BUTTON_COLORFUL_VARIANTS,
+    ACTION_BUTTON_COMPONENTS,
+    BUTTON_PADDING,
+    BUTTON_TAGS
+  } from "../constants/components/appButtons"
   import { BORDER_RADIUS } from "../constants/spacing"
 
   import AppHeader from "../components/layout/AppHeader.vue"
@@ -115,7 +120,7 @@
   import AppOverlay from "../components/layout/AppOverlay.vue"
   import FormPopup from "../components/layout/popup/FormPopup.vue"
   import Icon from "../components/icons/Icon.vue"
-
+  import ItemCard from "../components/common/ItemCard.vue"
 
   // TYPES & INTERFACES
   // Emegergency data button template
@@ -293,9 +298,14 @@
 
   // Returns the current button component
   const buttonComponent = (category: CategoryConfig): Component => {
-    return category.component === "alt"
-        ? ActionButtonColorful
-        : ActionButton
+    switch(category.component) {
+      case ACTION_BUTTON_COMPONENTS.COLORFUL:
+        return ActionButtonColorful
+      case ACTION_BUTTON_COMPONENTS.REGULAR:
+        return ActionButton
+      default:
+        return ItemCard
+    }
   }
 
   // Returns the current button properties
@@ -308,7 +318,7 @@
 
   // Returns the current button component properties
   const getButtonPropsComponent = (category: CategoryConfig, button: ButtonConfig): Record<string, unknown> => {
-    if(category.component === "alt") {
+    if(category.component === ACTION_BUTTON_COMPONENTS.COLORFUL) {
       const title = category.action === "popup"
           ? form.getInputLabel(button.id, button as any)
           : getButtonTitle(category, button)
@@ -322,13 +332,13 @@
       }
     }
 
-    // category.component === "default"
+    // Fallback
     return {
       title: getButtonTitle(category, button),
       description: getButtonSubtitle(category, button),
-      padding: BUTTON_PADDING.MEDIUM,
+      padding: BUTTON_PADDING.LARGE,
       variant: ACTION_BUTTON_COLORFUL_VARIANTS.SUBTLE,
-      borderRadius: BORDER_RADIUS.SMALL
+      borderRadius: BORDER_RADIUS.NONE
     }
   }
 

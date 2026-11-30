@@ -4,7 +4,7 @@
       :class="[
           computedType,
           computedVariant
-        ]"
+      ]"
   >
     <!-- App Header -->
     <div class="flex align-center gap-05 flex-grow-1">

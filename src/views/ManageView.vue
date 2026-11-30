@@ -38,9 +38,7 @@
           @confirm="confirmPopup.handleConfirm"
       />
 
-      <AppHeader
-          :title="utils.getPageTitle(currentCategory as string)"
-      />
+      <AppHeader :title="utils.getPageTitle(currentCategory as string)" />
 
       <main class="main regular gap-2">
         <!-- Registries List -->
@@ -49,16 +47,16 @@
             <h2 class="section-title text-muted">{{ getCategoryTitle(currentCategory as string) }}</h2>
           </div>
 
-          <ul class="list buttons-wrapper">
+          <ul class="list buttons-wrapper overflow-hidden">
             <li v-for="item in formattedData" :key="item.id" class="flex align-center gap-05">
               <ActionButton
                   :tag="BUTTON_TAGS.BUTTON"
                   :rightIcon="icons['pencil-line']"
-                  rightIconSize="23px"
+                  rightIconSize="20px"
                   :title="item.title"
                   :description="item.description"
                   :variant="ACTION_BUTTON_VARIANTS.SUBTLE"
-                  :borderRadius="BORDER_RADIUS.MEDIUM"
+                  :borderRadius="BORDER_RADIUS.EXTRA_SMALL_2"
                   class="width-full"
                   @click.stop="handleButtonAction(item, $event)"
               />

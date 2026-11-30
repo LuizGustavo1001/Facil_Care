@@ -3,21 +3,21 @@
     <!-- System Services View -->
     <AppHeader
         :title="utils.getPageTitle(PAGES['SERVICES'])"
-        :leftIcon="pages[PAGES.SERVICES].iconFill"
+        :leftIcon="pages[PAGES.SERVICES].iconLine"
         :hasNotifications="false"
         :type="HEADER_TYPES['NO_BUTTON']"
     />
 
-    <main class="main regular gap-1">
+    <main class="main regular gap-2">
       <!-- Categories List -->
-      <section class="main-section regular gap-1">
+      <section class="main-section regular gap-15">
         <div
           v-for="category in servicesView"
           :key="category.id"
           class="flex flex-column gap-05"
         >
           <!-- Category -->
-          <h3 class="category-title text-uppercase text-muted"> {{ getCategoryTitle(category.id) }} </h3>
+          <p class="category-title text-uppercase"> {{ getCategoryTitle(category.id) }} </p>
 
           <div class="buttons-wrapper">
             <template

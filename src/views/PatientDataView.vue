@@ -11,14 +11,14 @@
 
     <AppHeader
         :title="utils.getPageTitle(PAGES['PATIENT_DATA'])"
-        :leftIcon="pages[PAGES.PATIENT_DATA].iconFill"
+        :leftIcon="pages[PAGES.PATIENT_DATA].iconLine"
         :hasNotifications="false"
         :type="HEADER_TYPES['NO_BUTTON']"
     />
 
     <main class="main flex flex-column gap-15">
       <!-- Patient Data Resume -->
-      <section class="main-section regular gap-1">
+      <section class="main-section regular gap-15">
         <div
             v-if="patient"
             class="patient-info flex gap-05 align-center"
@@ -33,13 +33,13 @@
       </section>
 
       <!-- Actions List -->
-      <section class="main-section regular gap-1">
+      <section class="main-section regular gap-15">
         <div
             v-for="category in patientDataView.categories"
             :key="category.id"
             class="flex flex-column gap-05"
         >
-          <h3 class="category-title text-uppercase text-muted"> {{ getCategoryTitle(category.id) }} </h3>
+          <p class="category-title text-uppercase">{{ getCategoryTitle(category.id) }}</p>
 
           <menu class="lined-menu">
             <router-link
@@ -49,8 +49,8 @@
                 :to="button.href"
             >
               <span class="flex align-center flex-grow-1 gap-05">
-                <Icon :icon="button.iconLine" class="left-icon" size="25px" />
-                <span>{{ getButtonTitle(button.id) }}</span>
+                <Icon :icon="button.iconLine" class="left-icon" size="20px" />
+                <span class="medium-weight">{{ getButtonTitle(button.id) }}</span>
               </span>
 
               <Icon :icon="icons['chevron-right']" size="15px" />
