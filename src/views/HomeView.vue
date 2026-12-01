@@ -33,7 +33,7 @@
               :text="date.getFullDate()"
               :icon="icons['time-fill']"
               :spacing="BUTTON_PADDING.SMALL"
-              style="box-shadow: 0 0 4px 0 var(--color-shadow-default)"
+              style="box-shadow: var(--shadow-elevation-sm)"
           />
         </div>
       </section>
@@ -115,7 +115,7 @@
 
     background: var(--color-bg-primary);
     border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
-    box-shadow: 0 0 10px 2px var(--color-shadow-subtle);
+    box-shadow: var(--shadow-surrouding);
   }
 
   .add-new-medicine-button {
@@ -123,7 +123,7 @@
     right: 2em;
 
     align-self: flex-end;
-    box-shadow: 0 3px 5px 5px var(--color-shadow-subtle);
+    box-shadow: var(--shadow-elevation-sm);
 
     z-index: 8;
   }

@@ -66,7 +66,7 @@
     background: var(--color-bg-primary);
     border-radius: var(--radius-lg);
 
-    box-shadow: 0 0 4px 5px var(--color-shadow-subtle);
+    box-shadow: var(--shadow-elevation-md);
     z-index: 10;
   }
 

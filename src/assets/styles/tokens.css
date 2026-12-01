@@ -7,7 +7,7 @@
     --gray-600: #4c566a;
     --gray-500: #646f85;
     --gray-400: #a8b2c5;
-    --gray-300: #d9dde8;
+    --gray-300: #e3e6ef;
     --gray-200: #eceff4;
     --gray-100: #f0f3fd;
 
@@ -74,12 +74,4 @@
     --spacing-md: 16px;
     --spacing-lg: 20px;
     --spacing-xl: 24px;
-}
-
-/* =-=-=-=- SEMANTIC TOKENS -=-=-=--= */
-:root {
-    /* Shadow */
-    --color-shadow-subtle: var(--alpha-black-05);
-    --color-shadow-default: var(--alpha-black-10);
-    --color-shadow-strong: var(--alpha-black-20);
 }

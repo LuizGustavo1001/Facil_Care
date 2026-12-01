@@ -48,6 +48,25 @@ body {
     --color-border-default-subtle: var(--gray-300);
     --color-border-brand: var(--blue-200);
     --color-border-brand-alt: var(--blue-400);
+
+    /* Others */
+    --color-overlay: var(--alpha-black-20);
+
+    /* Shadow */
+    /* Surrouding */
+    --shadow-surrouding: 0 0 8px 2px var(--alpha-black-05);
+
+    /* Elevation */
+    --shadow-elevation-sm: 0 2px 4px 2px var(--alpha-black-05);
+    --shadow-elevation-md: 0 2px 8px 2px var(--alpha-black-10);
+    --shadow-elevation-lg: 0 4px 16px 2px var(--alpha-black-20);
+    --shadow-elevation-xl: 0 8px 24px 2px var(--alpha-black-20);
+
+    /* Focus */
+    --shadow-focus: 0 0 4px 2px var(--alpha-black-05);
+
+    /* Directional */
+    --shadow-up: 0 -2px 4px 0 var(--alpha-black-05);
 }
 
 
@@ -101,11 +120,6 @@ body.dark {
     --color-border-default-subtle: var(--gray-900);
     --color-border-brand: var(--blue-500);
     --color-border-brand-alt: var(--blue-400);
-
-    /* Shadow */
-    --color-shadow-subtle: var(--alpha-black-10);
-    --color-shadow-default: var(--alpha-black-20);
-    --color-shadow-strong: var(--alpha-black-30);
 }
 
 /* 3. HIGH CONTRAST */
@@ -143,8 +157,19 @@ body.highContrast {
     --color-border-default-subtle: var(--yellow-500);
     --color-border-brand: var(--yellow-500);
 
-    /* Shadow (Removed) */
-    --color-shadow-subtle: none;
-    --color-shadow-default: none;
-    --color-shadow-strong: none;
+    /* Shadow */
+    /* Surrouding */
+    --shadow-surrouding: none;
+
+    /* Elevation */
+    --shadow-elevation-sm: none;
+    --shadow-elevation-md: none;
+    --shadow-elevation-lg: none;
+    --shadow-elevation-xl: none;
+
+    /* Focus */
+    --shadow-focus: none;
+
+    /* Directional */
+    --shadow-up: none;
 }

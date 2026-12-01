@@ -69,8 +69,9 @@
             :variant="ACTION_BUTTON_VARIANTS.DESTRUCTIVE"
             :title="utils.getTranslate(`utils.deleteAccount`)"
             :padding="BUTTON_PADDING.MEDIUM"
+            :shadowFocus="true"
             class="width-fit"
-            style="align-self: flex-end;"
+            style="align-self: flex-end"
         />
       </section>
     </main>

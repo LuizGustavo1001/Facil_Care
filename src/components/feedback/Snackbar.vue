@@ -40,6 +40,8 @@
     border-radius: var(--radius-md);
     font-size: var(--font-error);
 
+    box-shadow: var(--shadow-elevation-sm);
+
     z-index: 12;
   }
 

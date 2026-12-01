@@ -25,7 +25,7 @@
 
     padding: var(--spacing-sm);
     background: var(--color-bg-primary);
-    box-shadow: 0 0 3px 3px var(--color-shadow-subtle);
+    box-shadow: var(--shadow-up);
 
     border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
   }

@@ -9,7 +9,8 @@
     :class="[variantClass]"
     :style="[
         props.padding,
-        utils.getBorderRadius(props.borderRadius)
+        utils.getBorderRadius(props.borderRadius),
+        shadowFocus ? 'box-shadow: var(--shadow-focus)' : ''
     ]"
     class="action-btn flex justify-between align-center gap-03 active-border cursor-pointer"
   >
@@ -167,6 +168,7 @@
     padding?: ButtonPadding
     borderRadius?: BorderSize
     alignCenter?: boolean
+    shadowFocus?: boolean
 
     title?: string | null
     description?: string | null
@@ -189,6 +191,7 @@
     padding: () => BUTTON_PADDING.MEDIUM,
     borderRadius: BORDER_RADIUS.FULL,
     alignCenter: false,
+    shadowFocus: false,
 
     title: null,
     description: null

@@ -40,8 +40,8 @@ export const weekDaysFormat = {
 export const pages = {
     [PAGES.HOME]: {
         id: PAGES.HOME,
-        iconFill: icons['hospital-fill'],
-        iconLine: icons['hospital-line'],
+        iconFill: icons['logo-fill'],
+        iconLine: icons['logo-line'],
         href: "/"
     },
     [PAGES.SERVICES]: {

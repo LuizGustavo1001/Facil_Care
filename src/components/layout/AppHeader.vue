@@ -78,7 +78,7 @@
   /* 2. Subtle */
   .app-header.subtle {
     background: var(--color-bg-primary);
-    box-shadow: 0 0 3px 3px var(--color-shadow-subtle);
+    box-shadow: var(--shadow-elevation-sm);
   }
 </style>
 
