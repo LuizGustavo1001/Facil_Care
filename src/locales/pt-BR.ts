@@ -7,7 +7,7 @@ import { FORM_TYPES } from "../constants/components/appForms"
 export default {
     pageTitle: {
         [PAGES.HOME]: "Página Inicial",
-        [PAGES.SERVICES]: "Gerenciar Dados Médicos",
+        [PAGES.REGISTRIES]: "Gerenciar Dados Médicos",
         [PAGES.PATIENT_DATA]: "Dados do Paciente",
         [PAGES.WEEK_SCHEDULE]: "Medicamentos da Semana",
 
@@ -54,14 +54,13 @@ export default {
 
         [PAGES.NOTIFICATIONS]: "Notificações",
         [PAGES.ERASE]: "Apagar Dados",
-        registries: "Registros",
         [PAGES.PREFERENCES]: "Preferências",
         [PAGES.ABOUT]: "Sobre o FacilCare"
     },
 
     meta: {
         [PAGES.HOME]: "Início",
-        [PAGES.SERVICES]: "Serviços",
+        [PAGES.REGISTRIES]: "Registros",
         [PAGES.PATIENT_DATA]: "Dados do Paciente",
         [PAGES.WEEK_SCHEDULE]: "Medicamentos da Semana",
 
@@ -193,7 +192,7 @@ export default {
             }
         },
 
-        [PAGES.SERVICES]: {
+        [PAGES.REGISTRIES]: {
             registers: { title: "Registros" },
             patient: { title: "Paciente" },
             others: { title: "Outros" }
@@ -1580,9 +1579,9 @@ export default {
 
     mainNavigationBar: {
         [PAGES.HOME]: { title: "Início" },
-        [PAGES.SERVICES]: { title: "Serviços" },
+        [PAGES.REGISTRIES]: { title: "Registros" },
         [PAGES.PATIENT_DATA]: { title: "Paciente" },
-        [PAGES.WEEK_SCHEDULE]: { title: "Semana" }
+        [PAGES.WEEK_SCHEDULE]: { title: "Calendário" }
     },
 
     pwaUpdate: {

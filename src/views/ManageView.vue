@@ -47,8 +47,11 @@
             <h2 class="section-title text-muted">{{ getCategoryTitle(currentCategory as string) }}</h2>
           </div>
 
-          <ul class="list buttons-wrapper overflow-hidden">
-            <li v-for="item in formattedData" :key="item.id" class="flex align-center gap-05">
+          <GroupedContainer class="">
+            <div
+                v-for="item in formattedData" :key="item.id"
+                class="flex align-center gap-05"
+            >
               <ActionButton
                   :tag="BUTTON_TAGS.BUTTON"
                   :rightIcon="icons['pencil-line']"
@@ -57,7 +60,7 @@
                   :description="item.description"
                   :variant="ACTION_BUTTON_VARIANTS.SUBTLE"
                   :borderRadius="BORDER_RADIUS.EXTRA_SMALL_2"
-                  class="width-full"
+                  class="flex-grow-1"
                   @click.stop="handleButtonAction(item, $event)"
               />
 
@@ -68,8 +71,8 @@
                   :variant="ICON_BTN_VARIANTS.DESTRUCTIVE"
                   @click.stop="handleDelete(item)"
               />
-            </li>
-          </ul>
+            </div>
+          </GroupedContainer>
         </section>
 
         <NotFoundCard v-else class="main-section center"/>
@@ -138,6 +141,7 @@
   import IconButton from "../components/buttons/IconButton.vue"
   import FormPopup from "../components/layout/popup/FormPopup.vue"
   import ConfirmPopup from "../components/layout/popup/ConfirmPopup.vue"
+  import GroupedContainer from "../components/features/GroupedContainer.vue"
 
   // TYPES & INTERFACES
   interface FormattedItem {

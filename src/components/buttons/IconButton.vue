@@ -90,7 +90,7 @@
 <script setup lang="ts">
   import { computed } from "vue"
 
-  import type { PaddingSize } from "../../types/spacing"
+  import type { ComponentSize, PaddingSize } from "../../types/spacing"
   import type { ButtonTag } from "../../types/components/buttons"
   import type { IconBtnVariant } from "../../types/components/buttons"
 
@@ -115,7 +115,7 @@
     to?: string
     target?: string
 
-    size?: string
+    size?: ComponentSize
     padding?: PaddingSize
   }
 

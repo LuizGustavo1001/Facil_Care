@@ -154,6 +154,7 @@
   import { ACTION_BUTTON_COLORFUL_VARIANTS, BUTTON_COLORS, BUTTON_TAGS } from "../../constants/components/buttons"
 
   import type { ActionBtnColorfulVariant, ButtonColor, ButtonTag } from "../../types/components/buttons"
+  import type { ComponentSize } from "../../types/spacing"
 
   import { useButtons } from "../../composables/components/useButtons"
 
@@ -169,10 +170,10 @@
     color?: ButtonColor
 
     leftIcon?: string | null
-    leftIconSize?: string
+    leftIconSize?: ComponentSize
 
     rightIcon?: string | null
-    rightIconSize?: string
+    rightIconSize?: ComponentSize
 
     to?: string
     target?: string

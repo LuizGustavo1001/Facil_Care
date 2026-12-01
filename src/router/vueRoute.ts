@@ -14,11 +14,11 @@ const routes: RouteRecordRaw[] = [
       }
     },
     {
-        path: `/${PAGES.SERVICES}`,
-        name: "services",
-        component: () => import('../views/ServiceView.vue'),
+        path: `/${PAGES.REGISTRIES}`,
+        name: "registries",
+        component: () => import('../views/RegistriesView.vue'),
         meta: {
-            title : PAGES.SERVICES
+            title : PAGES.REGISTRIES
         }
     },
     {

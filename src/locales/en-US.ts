@@ -7,7 +7,7 @@ import { FORM_TYPES } from "../constants/components/appForms"
 export default {
     pageTitle: {
         [PAGES.HOME]: "Home Page",
-        [PAGES.SERVICES]: "Manage Medical Data",
+        [PAGES.REGISTRIES]: "Manage Medical Data",
         [PAGES.PATIENT_DATA]: "Patient Data",
         [PAGES.WEEK_SCHEDULE]: "Week Medication Schedule",
 
@@ -52,17 +52,15 @@ export default {
         [PAGES.WEIGHT]: "Weight",
         [PAGES.NECESSITIES]: "Monitoring of Bowel and Urine",
 
+        [PAGES.NOTIFICATIONS]: "Notifications",
         [PAGES.ERASE]: "Erase Data",
         [PAGES.PREFERENCES]: "Preferences",
-        [PAGES.ABOUT]: "About FacilCare",
-
-        [PAGES.NOTIFICATIONS]: "Notifications",
-        registries: "Registries"
+        [PAGES.ABOUT]: "About FacilCare"
     },
 
     meta: {
         [PAGES.HOME]: "Home",
-        [PAGES.SERVICES]: "Services",
+        [PAGES.REGISTRIES]: "Registries",
         [PAGES.PATIENT_DATA]: "Patient Data",
         [PAGES.WEEK_SCHEDULE]: "Week Medication Schedule",
 
@@ -194,7 +192,7 @@ export default {
             }
         },
 
-        [PAGES.SERVICES]: {
+        [PAGES.REGISTRIES]: {
             registers: { title: "Registers" },
             patient: { title: "Patient" },
             others: { title: "Others" }
@@ -1581,9 +1579,9 @@ export default {
 
     mainNavigationBar: {
         [PAGES.HOME]: { title: "Home" },
-        [PAGES.SERVICES]: { title: "Services" },
+        [PAGES.REGISTRIES]: { title: "Registries" },
         [PAGES.PATIENT_DATA]: { title: "Patient" },
-        [PAGES.WEEK_SCHEDULE]: { title: "Week" }
+        [PAGES.WEEK_SCHEDULE]: { title: "Calendar" }
     },
 
     pwaUpdate: {

@@ -1,9 +1,9 @@
 <template>
   <div class="view regular">
-    <!-- System Services View -->
+    <!-- System Registries View -->
     <AppHeader
-        :title="utils.getPageTitle(PAGES['SERVICES'])"
-        :leftIcon="pages[PAGES.SERVICES].iconLine"
+        :title="utils.getPageTitle(PAGES['REGISTRIES'])"
+        :leftIcon="pages[PAGES.REGISTRIES].iconLine"
         :hasNotifications="false"
         :type="HEADER_TYPES['NO_BUTTON']"
     />
@@ -12,34 +12,31 @@
       <!-- Categories List -->
       <section class="main-section regular gap-15">
         <div
-          v-for="category in servicesView"
+          v-for="category in registriesView"
           :key="category.id"
           class="flex flex-column gap-05"
         >
           <!-- Category -->
           <p class="category-title text-uppercase"> {{ getCategoryTitle(category.id) }} </p>
 
-          <div class="buttons-wrapper">
-            <template
+          <GroupedContainer>
+            <ActionButtonColorful
                 v-for="button in category.buttons"
                 :key="button.id"
-            >
-              <!-- Category Router Item -->
-              <ActionButtonColorful
+
                 :tag="BUTTON_TAGS.ROUTER"
                 :to="button.href"
                 :title="getButtonTitle(button.id)"
                 :leftIcon="button.iconFill"
                 :rightIcon="icons['chevron-right']"
                 :color="button?.color ?? null"
-              />
-            </template>
-          </div>
+            />
+          </GroupedContainer>
         </div>
       </section>
     </main>
 
-    <AppNavBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.SERVICES)?.id" />
+    <AppNavBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.REGISTRIES)?.id" />
   </div>
 </template>
 
@@ -51,13 +48,14 @@
   import { HEADER_TYPES } from "../constants/components/appHeader"
 
   import { icons } from "../assets/icons/icons"
-  import { mainNavigationBar, pages, servicesView } from "../locales/projectConfig"
+  import { mainNavigationBar, pages, registriesView } from "../locales/projectConfig"
 
   import { useUtils } from "../composables/useUtils"
 
   import AppNavBar from "../components/layout/AppNavBar.vue"
   import AppHeader from "../components/layout/AppHeader.vue"
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
+  import GroupedContainer from "../components/features/GroupedContainer.vue"
 
   // COMPOSABLES
   const utils = useUtils()
@@ -69,7 +67,7 @@
   }
 
   const getCategoryTitle = (categoryId: string): string => {
-    const key = `views.${PAGES.SERVICES}.${categoryId}.title`
+    const key = `views.${PAGES.REGISTRIES}.${categoryId}.title`
     return utils.getTranslate(key)
   }
 </script>

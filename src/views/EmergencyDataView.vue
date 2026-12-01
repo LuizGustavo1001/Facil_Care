@@ -50,16 +50,16 @@
         </div>
 
         <!-- Category Item List -->
-        <div class="item-list buttons-wrapper">
-            <component
-                :is="buttonComponent(category)"
-                v-for="btn in category.buttons"
-                :key="btn.id"
-                v-bind="getButtonProps(category, btn)"
-                class="width-full"
-                @click="handleButtonAction(category, btn, $event)"
-            />
-        </div>
+        <GroupedContainer>
+          <component
+              :is="buttonComponent(category)"
+              v-for="btn in category.buttons"
+              :key="btn.id"
+              v-bind="getButtonProps(category, btn)"
+              class="width-full"
+              @click="handleButtonAction(category, btn, $event)"
+          />
+        </GroupedContainer>
       </section>
     </main>
 
@@ -121,6 +121,7 @@
   import FormPopup from "../components/layout/popup/FormPopup.vue"
   import Icon from "../components/icons/Icon.vue"
   import ItemCard from "../components/elements/ItemCard.vue"
+  import GroupedContainer from "../components/features/GroupedContainer.vue"
 
   // TYPES & INTERFACES
   // Emegergency data button template

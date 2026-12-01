@@ -13,7 +13,7 @@
     <header class="home-hero flex-shrink">
       <AppHeader
           :title="utils.getPageTitle(PAGES['HOME'])"
-          :leftIcon="pages[PAGES.HOME].iconLine"
+          :leftIcon="pages[PAGES.HOME].iconFill"
           :hasNotifications="false"
           :type="HEADER_TYPES['NO_BUTTON']"
           :variant="HEADER_VARIANTS.TRANSPARENT"
@@ -33,7 +33,6 @@
               :text="date.getFullDate()"
               :icon="icons['time-fill']"
               :spacing="BUTTON_PADDING.SMALL"
-              style="box-shadow: var(--shadow-elevation-sm)"
           />
         </div>
       </section>
@@ -85,13 +84,11 @@
 <style scoped>
   .home-view {
     background: var(--color-bg-primary);
-    border-radius:  0 0 14px 14px;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   }
 
   .home-hero {
-    background:
-        var(--blue-100)
-        url("../assets/images/lm-doodles.svg") center / cover;
+    background: url("../assets/images/lm-home-bg.svg") top / cover;
   }
 
   .home-patient-card {
@@ -108,10 +105,7 @@
 
     width: 100%;
 
-    padding:
-        var(--spacing-xl)
-        var(--spacing-md)
-        200px;
+    padding: var(--spacing-xl) var(--spacing-md) 200px;
 
     background: var(--color-bg-primary);
     border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
@@ -120,7 +114,7 @@
 
   .add-new-medicine-button {
     bottom: 5em;
-    right: 2em;
+    right: 1em;
 
     align-self: flex-end;
     box-shadow: var(--shadow-elevation-sm);
@@ -130,9 +124,7 @@
 
   /* DARK MODE */
   .dark .home-hero {
-    background:
-        var(--blue-700)
-        url("../assets/images/dm-doodles.svg") center / cover;
+    background: url("../assets/images/dm-home-bg.svg") top / cover;
   }
 
   /* HIGH CONTRAST */

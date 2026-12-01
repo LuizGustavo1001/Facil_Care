@@ -4,8 +4,8 @@
 
 <style scoped>
   .spinner {
-    width: 40px;
-    height: 40px;
+    width: v-bind(size);
+    height: v-bind(size);
     border: 4px solid var(--color-bg-subtle);
     border-top: 4px solid var(--color-border-brand);
     border-radius: var(--radius-full);
@@ -21,5 +21,13 @@
 </style>
 
 <script setup lang="ts">
+  import type { ComponentSize } from "../../types/spacing"
 
+  interface SpinnerProps {
+    size?: ComponentSize
+  }
+
+  const props = withDefaults(defineProps<SpinnerProps>(), {
+    size: "40px"
+  })
 </script>

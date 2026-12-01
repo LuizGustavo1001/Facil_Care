@@ -41,21 +41,27 @@
         >
           <p class="category-title text-uppercase">{{ getCategoryTitle(category.id) }}</p>
 
-          <menu class="lined-menu">
-            <router-link
-                class="menu-item"
+          <GroupedContainer>
+            <ActionButton
                 v-for="button in category.buttons"
                 :key="button.id"
-                :to="button.href"
-            >
-              <span class="flex align-center flex-grow-1 gap-05">
-                <Icon :icon="button.iconLine" class="left-icon" size="20px" />
-                <span class="medium-weight">{{ getButtonTitle(button.id) }}</span>
-              </span>
 
-              <Icon :icon="icons['chevron-right']" size="15px" />
-            </router-link>
-          </menu>
+                :leftIcon="button.iconLine"
+                leftIconSize="20px"
+
+                :rightIcon="icons['chevron-right']"
+                rightIconSize="15px"
+
+                :title="getButtonTitle(button.id)"
+
+                :tag="BUTTON_TAGS.ROUTER"
+                :to="button.href"
+
+                :variant="ACTION_BUTTON_VARIANTS.SUBTLE"
+                :borderRadius="BORDER_RADIUS.NONE"
+                :padding="BUTTON_PADDING.LARGE"
+            />
+          </GroupedContainer>
         </div>
       </section>
 
@@ -84,7 +90,7 @@
   .patient-info {
     padding: var(--spacing-md);
     border-radius: var(--radius-sm);
-    background: var(--color-bg-brand);
+    background: var(--color-bg-brand) url("../assets/images/lm-doodles.svg") center / cover;
 
     color: var(--color-text-brand);
   }
@@ -94,6 +100,12 @@
     font-weight: var(--medium-weight);
     color: var(--color-text-brand);
   }
+
+  /* DARK MODE */
+  .dark .patient-info {
+    background: var(--color-bg-brand) url("../assets/images/dm-doodles.svg") center / cover;
+  }
+
 
   /* HIGH CONTRAST */
   .highContrast .patient-info,
@@ -110,6 +122,7 @@
   import { PAGES } from "../constants/sysPages"
   import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
   import { HEADER_TYPES } from "../constants/components/appHeader"
+  import { BORDER_RADIUS } from "../constants/spacing"
 
   import { useUtils } from "../composables/useUtils"
   import { useSnackbar } from "../composables/components/useSnackbar"
@@ -125,6 +138,7 @@
   import ActionButton from "../components/buttons/ActionButton.vue"
   import Icon from "../components/icons/Icon.vue"
   import Snackbar from "../components/feedback/Snackbar.vue"
+  import GroupedContainer from "../components/features/GroupedContainer.vue"
 
   // COMPOSABLES
   const utils = useUtils()

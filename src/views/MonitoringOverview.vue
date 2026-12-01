@@ -50,8 +50,10 @@
 
           <!-- Monitoring Item List Section -->
           <section class="main-section regular gap-1">
-            <ul class="buttons-wrapper overflow-hidden">
-              <li v-for="item in formattedData" :key="item.id" class="flex align-center gap-05">
+            <GroupedContainer class="overflow-hidden">
+              <div
+                  v-for="item in formattedData" :key="item.id" class="flex align-center gap-05"
+              >
                 <ItemCard
                     :title="item.value"
                     :description="item.description as string"
@@ -66,8 +68,8 @@
                     size="25px"
                     @click.stop="handleDelete(item)"
                 />
-              </li>
-            </ul>
+              </div>
+            </GroupedContainer>
           </section>
         </template>
 
@@ -124,6 +126,7 @@
   import Chips from "../components/elements/Chips.vue"
   import ItemCard from "../components/elements/ItemCard.vue"
   import ChipsList from "../components/features/ChipsList.vue"
+  import GroupedContainer from "../components/features/GroupedContainer.vue"
 
   // TYPES & INTERFACES
   interface FormattedMonitoringItem {

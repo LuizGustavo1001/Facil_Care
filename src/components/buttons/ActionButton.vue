@@ -137,7 +137,7 @@
   import { computed } from "vue"
 
   import type { ActionBtnVariant, ButtonPadding, ButtonTag } from "../../types/components/buttons"
-  import type { BorderSize } from "../../types/spacing"
+  import type { BorderSize, ComponentSize } from "../../types/spacing"
 
   import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/buttons"
   import { BORDER_RADIUS } from "../../constants/spacing"
@@ -157,10 +157,10 @@
     variant?: ActionBtnVariant
 
     leftIcon?: string | null
-    leftIconSize?: string
+    leftIconSize?: ComponentSize
 
     rightIcon?: string | null
-    rightIconSize?: string
+    rightIconSize?: ComponentSize
 
     to?: string
     target?: string

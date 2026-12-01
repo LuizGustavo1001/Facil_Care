@@ -58,7 +58,7 @@
 
         <ActionButton
             :tag="BUTTON_TAGS.BUTTON"
-            :title="utils.getTranslate(`utils.homePage`)"
+            :title="utils.getTranslate(`utils.understood`)"
             :padding="BUTTON_PADDING.LARGE"
             @click="navigation.handleReturn"
         />

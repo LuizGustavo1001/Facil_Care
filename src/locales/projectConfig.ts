@@ -44,11 +44,11 @@ export const pages = {
         iconLine: icons['logo-line'],
         href: "/"
     },
-    [PAGES.SERVICES]: {
-        id: PAGES.SERVICES,
+    [PAGES.REGISTRIES]: {
+        id: PAGES.REGISTRIES,
         iconFill: icons['service-fill'],
         iconLine: icons['service-line'],
-        href: `/${PAGES.SERVICES}`
+        href: `/${PAGES.REGISTRIES}`
     },
     [PAGES.PATIENT_DATA]: {
         id: PAGES.PATIENT_DATA,
@@ -301,7 +301,7 @@ export const homeView = {
     ]
 }
 
-export const servicesView = [
+export const registriesView = [
     {
       id: "registers",
       buttons: [
@@ -1875,7 +1875,7 @@ export const popupTypes = {
 
 export const mainNavigationBar = [
     pages[PAGES.HOME],
-    pages[PAGES.SERVICES],
+    pages[PAGES.REGISTRIES],
     pages[PAGES.WEEK_SCHEDULE],
     pages[PAGES.PATIENT_DATA]
 ]

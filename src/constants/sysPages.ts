@@ -1,6 +1,6 @@
 export const PAGES = {
     HOME: "home",
-    SERVICES: "services",
+    REGISTRIES: "registries",
     PATIENT_DATA: "patientData",
     WEEK_SCHEDULE: "weekSchedule",
 
