@@ -1,7 +1,7 @@
 <template>
   <component
     is="button"
-    class="chips flex gap-03 align-center cursor-pointer active-border normal-weight"
+    class="chips flex gap-03 align-center cursor-pointer active-border normal-weight flex-shrink"
     :class="[
         variantClass,
         { active: props.isActive }
