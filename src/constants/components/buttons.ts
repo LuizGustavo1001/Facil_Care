@@ -20,14 +20,6 @@ export const ACTION_BUTTON_COLORFUL_VARIANTS = {
     PRIMARY: "primary"
 } as const
 
-export const CHIPS_VARIANTS = {
-    BRAND: "brand",
-    PRIMARY: "primary",
-    TRANSPARENT: "transparent",
-    SUBTLE: "subtle",
-    W_BORDER: "wBorder"
-} as const
-
 export const BUTTON_COLORS = {
     RED: "red",
     YELLOW: "yellow",
@@ -36,13 +28,6 @@ export const BUTTON_COLORS = {
     ORANGE: "orange",
     BLUE: "blue"
 } as const
-
-export const SHAPED_BG_ICON_VARIANTS = {
-    ...BUTTON_COLORS,
-    PRIMARY: "primary",
-    SUBTLE: "subtle"
-} as const
-
 
 export const BUTTON_TAGS = {
     ROUTER: "router",
@@ -55,4 +40,9 @@ export const BUTTON_PADDING = {
     SMALL: { paddingInline: `var(--spacing-sm)`, paddingBlock: `var(--spacing-xs)` },
     MEDIUM: { paddingInline: `var(--spacing-md)`, paddingBlock: `var(--spacing-sm)` },
     LARGE: { paddingInline: `var(--spacing-lg)`, paddingBlock: `var(--spacing-md)` },
+} as const
+
+export const ACTION_BUTTON_COMPONENTS = {
+    REGULAR: "action-button",
+    COLORFUL: "colorful"
 } as const

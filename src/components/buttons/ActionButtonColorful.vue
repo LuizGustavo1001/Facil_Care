@@ -16,7 +16,7 @@
       ]"
       class="action-btn-colorful flex justify-between gap-1 active-border cursor-pointer"
   >
-    <span class="flex gap-05 align-center">
+    <span class="flex gap-1 align-center">
         <span v-if="leftIcon" class="left-icon-wrapper">
           <Icon
               v-if="leftIcon"
@@ -51,9 +51,9 @@
 
 <style scoped>
   .action-btn-colorful {
-    padding: var(--spacing-xs);
+    padding: var(--spacing-sm) var(--spacing-sm);
 
-    border: 3px solid transparent;
+    border: 2px solid transparent;
 
     text-align: start;
     transition: 0.2s ease-out;
@@ -64,7 +64,7 @@
   }
 
   .action-btn-colorful .left-icon-wrapper {
-    padding: var(--spacing-sm);
+    padding: var(--spacing-xs);
     border-radius: var(--radius-full);
 
     display: inline-flex;
@@ -74,13 +74,13 @@
 
   .btn-content .btn-content-title {
     font-size: var(--font-button-title);
-    font-weight: var(--semi-bold-weight);
+    font-weight: var(--medium-weight);
     color: var(--color-text-btn-primary);
   }
 
   .btn-content .btn-content-description {
     font-size: var(--font-button-description);
-    font-weight: var(--medium-weight);
+    font-weight: var(--normal-weight);
   }
 
   /* VARIANTS */
@@ -151,9 +151,10 @@
 
 <script setup lang="ts">
   import { computed } from "vue"
-  import { ACTION_BUTTON_COLORFUL_VARIANTS, BUTTON_COLORS, BUTTON_TAGS } from "../../constants/components/appButtons"
+  import { ACTION_BUTTON_COLORFUL_VARIANTS, BUTTON_COLORS, BUTTON_TAGS } from "../../constants/components/buttons"
 
-  import type { ActionBtnColorfulVariant, ButtonColor, ButtonTag } from "../../types/components/appButtons"
+  import type { ActionBtnColorfulVariant, ButtonColor, ButtonTag } from "../../types/components/buttons"
+  import type { ComponentSize } from "../../types/spacing"
 
   import { useButtons } from "../../composables/components/useButtons"
 
@@ -169,10 +170,10 @@
     color?: ButtonColor
 
     leftIcon?: string | null
-    leftIconSize?: string
+    leftIconSize?: ComponentSize
 
     rightIcon?: string | null
-    rightIconSize?: string
+    rightIconSize?: ComponentSize
 
     to?: string
     target?: string
@@ -188,7 +189,7 @@
     color: BUTTON_COLORS.BLUE,
 
     leftIcon: null,
-    leftIconSize: "23px",
+    leftIconSize: "20px",
 
     rightIcon: null,
     rightIconSize: "20px",

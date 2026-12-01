@@ -38,9 +38,7 @@
           @confirm="confirmPopup.handleConfirm"
       />
 
-      <AppHeader
-          :title="utils.getPageTitle(currentCategory as string)"
-      />
+      <AppHeader :title="utils.getPageTitle(currentCategory as string)" />
 
       <main class="main regular gap-2">
         <!-- Registries List -->
@@ -49,29 +47,32 @@
             <h2 class="section-title text-muted">{{ getCategoryTitle(currentCategory as string) }}</h2>
           </div>
 
-          <ul class="list buttons-wrapper">
-            <li v-for="item in formattedData" :key="item.id" class="flex align-center gap-05">
+          <GroupedContainer class="">
+            <div
+                v-for="item in formattedData" :key="item.id"
+                class="flex align-center gap-05"
+            >
               <ActionButton
                   :tag="BUTTON_TAGS.BUTTON"
                   :rightIcon="icons['pencil-line']"
-                  rightIconSize="23px"
+                  rightIconSize="20px"
                   :title="item.title"
                   :description="item.description"
                   :variant="ACTION_BUTTON_VARIANTS.SUBTLE"
-                  :borderRadius="BORDER_RADIUS.MEDIUM"
-                  class="width-full"
+                  :borderRadius="BORDER_RADIUS.EXTRA_SMALL_2"
+                  class="flex-grow-1"
                   @click.stop="handleButtonAction(item, $event)"
               />
 
               <!-- Delete Registry Icon -->
-              <IconBtn
+              <IconButton
                   :icon="icons['delete-bin-line']"
                   size="25px"
                   :variant="ICON_BTN_VARIANTS.DESTRUCTIVE"
                   @click.stop="handleDelete(item)"
               />
-            </li>
-          </ul>
+            </div>
+          </GroupedContainer>
         </section>
 
         <NotFoundCard v-else class="main-section center"/>
@@ -98,13 +99,13 @@
     ACTION_BUTTON_VARIANTS,
     BUTTON_TAGS,
     ICON_BTN_VARIANTS
-  } from "../constants/components/appButtons"
+  } from "../constants/components/buttons"
   import { BORDER_RADIUS } from "../constants/spacing"
 
-  import type { WarningCode } from "../types/components/snackbar"
+  import type { WarningCode } from "../types/components/feedback"
   import type { FormValues } from "../types/components/appForm"
   import type { ManagePageType } from "../types/sysPages"
-  import type { ConfirmPopupTitle, ConfirmPopupMessage, FormContext } from "../types/components/appPopup"
+  import type { ConfirmPopupTitle, ConfirmPopupMessage, FormContext } from "../types/components/popup"
 
   import { useRoute } from "vue-router"
   import { useUtils } from "../composables/useUtils"
@@ -137,9 +138,10 @@
   import Snackbar from "../components/feedback/Snackbar.vue"
   import AppOverlay from "../components/layout/AppOverlay.vue"
   import NotFoundCard from "../components/feedback/NotFoundCard.vue"
-  import IconBtn from "../components/buttons/IconBtn.vue"
+  import IconButton from "../components/buttons/IconButton.vue"
   import FormPopup from "../components/layout/popup/FormPopup.vue"
   import ConfirmPopup from "../components/layout/popup/ConfirmPopup.vue"
+  import GroupedContainer from "../components/features/GroupedContainer.vue"
 
   // TYPES & INTERFACES
   interface FormattedItem {

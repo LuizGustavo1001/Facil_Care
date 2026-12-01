@@ -2,7 +2,7 @@ import { reactive, ref } from "vue"
 import { useI18n } from "vue-i18n"
 
 import { warningMessages } from "../../locales/projectConfig"
-import type { WarningCode } from "../../types/components/snackbar"
+import type { WarningCode } from "../../types/components/feedback"
 
 export function useSnackbar() {
     const isActive = ref<boolean>(false)

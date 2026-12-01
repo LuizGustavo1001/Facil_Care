@@ -7,7 +7,7 @@ import { FORM_TYPES } from "../constants/components/appForms"
 export default {
     pageTitle: {
         [PAGES.HOME]: "Página Inicial",
-        [PAGES.SERVICES]: "Gerenciar Dados Médicos",
+        [PAGES.REGISTRIES]: "Gerenciar Dados Médicos",
         [PAGES.PATIENT_DATA]: "Dados do Paciente",
         [PAGES.WEEK_SCHEDULE]: "Medicamentos da Semana",
 
@@ -54,14 +54,13 @@ export default {
 
         [PAGES.NOTIFICATIONS]: "Notificações",
         [PAGES.ERASE]: "Apagar Dados",
-        registries: "Registros",
         [PAGES.PREFERENCES]: "Preferências",
         [PAGES.ABOUT]: "Sobre o FacilCare"
     },
 
     meta: {
         [PAGES.HOME]: "Início",
-        [PAGES.SERVICES]: "Serviços",
+        [PAGES.REGISTRIES]: "Registros",
         [PAGES.PATIENT_DATA]: "Dados do Paciente",
         [PAGES.WEEK_SCHEDULE]: "Medicamentos da Semana",
 
@@ -89,8 +88,13 @@ export default {
         updateNow: "Atualizar Agora",
         developedBy: "Desenvolvido por",
         addSchedule: "Adicionar Horário",
+
         confirm: "Confirmar",
         cancel: "Cancelar",
+
+        yes: "Sim",
+        no: "Não",
+
         deleteAccount: "Apagar Dados",
         homePage: "Voltar à página inicial",
         years: "anos",
@@ -143,7 +147,7 @@ export default {
             wife: "Esposa",
             cousin: "Primo(a)",
             friend: "Amigo(a)",
-            other: "Outro",
+            other: "Outro"
         },
         routeAdmin: {
             oral: "Oral",
@@ -170,8 +174,7 @@ export default {
             [THEMES.SYSTEM]: "Seguir Sistema"
         },
         languages: {
-            [LANGUAGES.PT_BR]: "Português Brasil"
-            ,
+            [LANGUAGES.PT_BR]: "Português Brasil",
             [LANGUAGES.EN_US]: "Inglês"
         },
     },
@@ -181,111 +184,53 @@ export default {
             todaysMedicines: "Medicamentos do Dia",
             newMedicine: "Novo Medicamento",
             quickAccess: {
-                [PAGES.VITAL_SIGNS]: {
-                    title: "Sinais Vitais"
-                },
-                [PAGES.EMERGENCY_DATA]: {
-                    title: "Emergência"
-                },
-                [PAGES.IMPORT]: {
-                    title: "Importar"
-                },
-                [PAGES.EXPORT]: {
-                    title: "Exportar"
-                },
-                [PAGES.PREFERENCES]: {
-                    title: "Preferências"
-                }
+                [PAGES.VITAL_SIGNS]: { title: "Sinais Vitais" },
+                [PAGES.EMERGENCY_DATA]: { title: "Emergência" },
+                [PAGES.IMPORT]: { title: "Importar" },
+                [PAGES.EXPORT]: { title: "Exportar" },
+                [PAGES.PREFERENCES]: { title: "Preferências" }
             }
         },
 
-        [PAGES.SERVICES]: {
-            registers: {
-              title: "Registros"
-            },
-            patient: {
-              title: "Paciente"
-            },
-            others: {
-              title: "Outros"
-            }
+        [PAGES.REGISTRIES]: {
+            registers: { title: "Registros" },
+            patient: { title: "Paciente" },
+            others: { title: "Outros" }
         },
 
         [PAGES.PATIENT_DATA]: {
-            general: {
-                title: "Geral"
-            },
-            manageData: {
-                title: "Gerenciar Dados"
-            },
-            others: {
-                title: "Outros"
-            }
+            general: { title: "Geral" },
+            manageData: { title: "Gerenciar Dados" },
+            others: { title: "Outros" }
         },
 
         [PAGES.WEEK_SCHEDULE]: {
-          subtitle: "Visualize aqui os Medicamentos que o paciente deve tomar em cada dia da semana"
+          subtitle: "Visualize aqui os medicamentos que o paciente deve tomar em cada dia da semana"
         },
 
         [PAGES.REGISTER]: {
             categories: {
-                [PAGES.MEDICINES]: {
-                    title: "Medicamento"
-                },
+                [PAGES.MEDICINES]: { title: "Medicamento" },
 
-                [PAGES.BODY_TEMPERATURE]: {
-                    title: "Temperatura Corporal"
-                },
-                [PAGES.BLOOD_PRESSURE]: {
-                    title: "Pressão Sanguínea"
-                },
-                [PAGES.OXYGEN_SATURATION]: {
-                    title: "Saturação"
-                },
-                [PAGES.BLOOD_GLUCOSE]: {
-                    title: "Glicemia"
-                },
-                [PAGES.HEART_RATE]: {
-                    title: "Frequência Cardíaca"
-                },
+                [PAGES.BODY_TEMPERATURE]: { title: "Temperatura Corporal" },
+                [PAGES.BLOOD_PRESSURE]: { title: "Pressão Sanguínea" },
+                [PAGES.OXYGEN_SATURATION]: { title: "Saturação" },
+                [PAGES.BLOOD_GLUCOSE]: { title: "Glicemia" },
+                [PAGES.HEART_RATE]: { title: "Frequência Cardíaca" },
 
-                [PAGES.MOOD]: {
-                    title: "Humor"
-                },
-                [PAGES.PAIN_LEVEL]: {
-                    title: "Nível de Dor"
-                },
-                [PAGES.SLEEP]: {
-                    title: "Qualidade de Sono"
-                },
-                [PAGES.WATER_INTAKE]: {
-                    title: "Ingestão de Água"
-                },
-                [PAGES.MEAL_ACCEPTANCE]: {
-                    title: "Aceitação de Refeições"
-                },
-                [PAGES.WEIGHT]: {
-                    title: "Peso"
-                },
-                [PAGES.NECESSITIES]: {
-                    title: "Necessidades"
-                },
+                [PAGES.MOOD]: { title: "Humor" },
+                [PAGES.PAIN_LEVEL]: { title: "Nível de Dor" },
+                [PAGES.SLEEP]: { title: "Qualidade de Sono" },
+                [PAGES.WATER_INTAKE]: { title: "Ingestão de Água" },
+                [PAGES.MEAL_ACCEPTANCE]: { title: "Aceitação de Refeições" },
+                [PAGES.WEIGHT]: { title: "Peso" },
+                [PAGES.NECESSITIES]: { title: "Necessidades" },
 
-                [PAGES.ALLERGIES]: {
-                    title: "Alergia"
-                },
-                [PAGES.DOCTORS]: {
-                    title: "Médico"
-                },
-                [PAGES.CAREGIVERS]: {
-                    title: "Cuidador"
-                },
-                [PAGES.HEALTH_PLANS]: {
-                    title: "Plano de Saúde"
-                },
-                [PAGES.EMERGENCY_CONTACTS]: {
-                    title: "Contato de Emergência"
-                }
+                [PAGES.ALLERGIES]: { title: "Alergia" },
+                [PAGES.DOCTORS]: { title: "Médico" },
+                [PAGES.CAREGIVERS]: { title: "Cuidador" },
+                [PAGES.HEALTH_PLANS]: { title: "Plano de Saúde" },
+                [PAGES.EMERGENCY_CONTACTS]: { title: "Contato de Emergência"}
             }
         },
 
@@ -294,21 +239,11 @@ export default {
                 subtitle: "Selecione uma das opções abaixo para visualizar cada tópico individualmente",
 
                 items: {
-                    [PAGES.BODY_TEMPERATURE]: {
-                        title: "Temperatura Corporal"
-                    },
-                    [PAGES.BLOOD_PRESSURE]: {
-                        title: "Pressão Arterial"
-                    },
-                    [PAGES.OXYGEN_SATURATION]: {
-                        title: "Saturação de Oxigênio"
-                    },
-                    [PAGES.BLOOD_GLUCOSE]: {
-                        title: "Glicemia"
-                    },
-                    [PAGES.HEART_RATE]: {
-                        title: "Frequência Cardíaca"
-                    }
+                    [PAGES.BODY_TEMPERATURE]: { title: "Temperatura Corporal" },
+                    [PAGES.BLOOD_PRESSURE]: { title: "Pressão Arterial" },
+                    [PAGES.OXYGEN_SATURATION]: { title: "Saturação de Oxigênio" },
+                    [PAGES.BLOOD_GLUCOSE]: { title: "Glicemia" },
+                    [PAGES.HEART_RATE]: { title: "Frequência Cardíaca" }
                 }
             },
 
@@ -316,27 +251,13 @@ export default {
                 subtitle: "Selecione uma das opções abaixo para visualizar cada tópico individualmente",
 
                 items: {
-                    [PAGES.MOOD]: {
-                        title: "Humor"
-                    },
-                    [PAGES.PAIN_LEVEL]: {
-                        title: "Nível de dor"
-                    },
-                    [PAGES.SLEEP]: {
-                        title: "Qualidade do Sono"
-                    },
-                    [PAGES.WATER_INTAKE]: {
-                        title: "Ingestão de Água"
-                    },
-                    [PAGES.MEAL_ACCEPTANCE]: {
-                        title: "Aceitação de Refeições"
-                    },
-                    [PAGES.WEIGHT]: {
-                        title: "Peso"
-                    },
-                    [PAGES.NECESSITIES]: {
-                        title: "Controle de Evacuação e Diurese"
-                    }
+                    [PAGES.MOOD]: { title: "Humor" },
+                    [PAGES.PAIN_LEVEL]: { title: "Nível de dor" },
+                    [PAGES.SLEEP]: { title: "Qualidade do Sono" },
+                    [PAGES.WATER_INTAKE]: { title: "Ingestão de Água" },
+                    [PAGES.MEAL_ACCEPTANCE]: { title: "Aceitação de Refeições" },
+                    [PAGES.WEIGHT]: { title: "Peso" },
+                    [PAGES.NECESSITIES]: { title: "Controle de Evacuação e Diurese" }
                 }
             }
         },
@@ -347,45 +268,25 @@ export default {
                     title: "Informações do Paciente",
                     subtitle: "Clique em um das opções abaixo para editar seus dados",
                     buttons: {
-                        name: {
-                            title: "Nome Completo"
-                        },
-                        birthDate: {
-                            title: "Data de Nascimento",
-                        },
-                        bloodType: {
-                            title: "Tipo Sanguíneo",
-                        },
-                        address: {
-                            title: "Endereço"
-                        }
+                        name: { title: "Nome Completo" },
+                        birthDate: { title: "Data de Nascimento", },
+                        bloodType: { title: "Tipo Sanguíneo", },
+                        address: { title: "Endereço" }
                     }
                 },
 
-                [PAGES.EMERGENCY_CONTACTS]: {
-                    title: "Contatos de Emergência"
-                },
+                [PAGES.EMERGENCY_CONTACTS]: { title: "Contatos de Emergência" },
 
-                [PAGES.ALLERGIES]: {
-                    title: "Alergias Conhecidas"
-                },
+                [PAGES.ALLERGIES]: { title: "Alergias Conhecidas" },
 
-                [PAGES.HEALTH_PLANS]: {
-                    title: "Planos de Saúde"
-                },
+                [PAGES.HEALTH_PLANS]: { title: "Planos de Saúde" },
 
                 others: {
                     title: "Outros",
                     buttons: {
-                        [PAGES.DOCTORS]: {
-                            title: "Médicos Cadastrados"
-                        },
-                        [PAGES.MEDICINES]: {
-                            title: "Medicamentos Cadastrados"
-                        },
-                        [PAGES.CAREGIVERS]: {
-                            title: "Cuidadores Cadastrados"
-                        }
+                        [PAGES.DOCTORS]: { title: "Médicos Cadastrados" },
+                        [PAGES.MEDICINES]: { title: "Medicamentos Cadastrados" },
+                        [PAGES.CAREGIVERS]: { title: "Cuidadores Cadastrados" }
                     }
                 }
             },
@@ -395,49 +296,37 @@ export default {
 
         [PAGES.MEDICINES]: {
             categories: {
-                registers: {
-                    title: "Medicamentos Cadastrados"
-                }
+                registers: { title: "Medicamentos Cadastrados" }
             }
         },
 
         [PAGES.ALLERGIES]: {
             categories: {
-                registers: {
-                    title: "Alergias Cadastradas"
-                }
+                registers: { title: "Alergias Cadastradas" }
             }
         },
 
         [PAGES.DOCTORS]: {
             categories: {
-                registers: {
-                    title: "Médicos Cadastrados"
-                }
+                registers: { title: "Médicos Cadastrados" }
             }
         },
 
         [PAGES.CAREGIVERS]: {
             categories: {
-                registers: {
-                    title: "Cuidadores Cadastrados"
-                }
+                registers: { title: "Cuidadores Cadastrados" }
             }
         },
 
         [PAGES.HEALTH_PLANS]: {
             categories: {
-                registers: {
-                    title: "Planos de Saúde Cadastrados"
-                }
+                registers: { title: "Planos de Saúde Cadastrados" }
             }
         },
 
         [PAGES.EMERGENCY_CONTACTS]: {
             categories: {
-                registers: {
-                    title: "Contatos de Emergência Cadastrados"
-                }
+                registers: { title: "Contatos de Emergência Cadastrados" }
             }
         },
 
@@ -446,47 +335,42 @@ export default {
                 general: {
                     title: "Geral",
                     items: {
-                        themes: {
-                            title: "Tema do Sistema"
-                        },
-                        languages: {
-                            title: "Idioma do Sistema"
-                        },
-                        units: {
-                            title: "Unidade de Medida"
-                        }
+                        themes: { title: "Tema do Sistema" },
+                        languages: { title: "Idioma do Sistema" },
+                        units: { title: "Unidade de Medida" }
                     }
                 }
             }
         },
 
         [PAGES.DATA_MANAGEMENT]: {
-          categories: {
-              [PAGES.EXPORT]: {
-                  buttons: {
+            categories: {
+                [PAGES.EXPORT]: {
+                    buttons: {
                       [PAGES.EXPORT_QR_CODE]: {
                           title: "Via QR Code",
                           description: "Leitura de QR Code para conexão P2P entre 2 dispositivos"
                       },
                       [PAGES.EXPORT_JSON]: {
                           title: "Gerar Arquivo de Recuperação",
-                          description: "Faça o download de um arquivo no formato JSON para realizar o backup de forma manual posteriormente"
+                          description: "Faça o download de um arquivo no formato JSON para realizar a recuperação de forma manual posteriormente"
                       }
-                  }
-              },
-              [PAGES.IMPORT]: {
-                  buttons: {
-                      [PAGES.IMPORT_QR_CODE]: {
+                    }
+                },
+
+                [PAGES.IMPORT]: {
+                    buttons: {
+                        [PAGES.IMPORT_QR_CODE]: {
                           title: "Leitura do Código QR",
                           description: "Leia o código QR com a câmera do seu dipositivo para obter os dados",
-                      },
-                      [PAGES.IMPORT_FILE]: {
+                        },
+                        [PAGES.IMPORT_FILE]: {
                           title: "Via Arquivo de Recuperaçao",
                           description: "Selecione um arquivo de recuperação válido para importar os dados de um paciente"
-                      }
-                  }
-              }
-          }
+                        }
+                    }
+                }
+            }
         },
 
         [PAGES.IMPORT]: {
@@ -502,7 +386,15 @@ export default {
 
                 [PAGES.IMPORT_QR_CODE]: {
                     title: "Escanear código QR",
-                    subtitle: "Posicione o código QR dentro da área de leitura",
+
+                    regularSubtitles: [
+                        "Posicione o código QR dentro da área de leitura",
+                        "O processo de transferência começará imediatamente após o reconhecimento do código"
+                    ],
+                    destructiveSubtitles: [
+                        "Observação: É necessário conexão com a internet para processar a transferência"
+                    ],
+
                     badges: {
                         UnavailableDevideCamera: "Câmera indisponível",
                         InvalidQrCode: "Código QR inválido",
@@ -512,7 +404,11 @@ export default {
 
                 [PAGES.IMPORT_FILE]: {
                     title: "Importar Dados via Arquivo Local",
-                    subtitle: "Selecione um arquivo de backup previamente exportado para restaurar as informações do paciente",
+
+                    regularSubtitles: [
+                        "Selecione um arquivo de recuperação previamente exportado para restaurar as informações do paciente",
+                    ],
+
                     badges: {
                         restoring: "Restaurando dados",
                         selectFile: "Selecionar Arquivo de Recuperação"
@@ -526,7 +422,7 @@ export default {
             categories: {
                 [PAGES.EXPORT_QR_CODE]: {
                     title: "Via QR Code",
-                    description: "Leitura de QR Code para conexão P2P entre 2 dispositivos",
+
                     regularSubtitles: [
                         "Leia o QR Code abaixo para transferir os dados do paciente do seu dispositivo para outro",
                         "Os dispositivos não precisam estar conectados na mesma internet para o processo funcionar"
@@ -534,6 +430,7 @@ export default {
                     destructiveSubtitles: [
                         "Observação: É necessário conexão com a internet para gerar o QR Code"
                     ],
+
                     badges: {
                         generate: "Gerar QR Code de Transferência",
                         generating: "Craindo QR Code",
@@ -544,14 +441,16 @@ export default {
                     },
                 },
                 [PAGES.EXPORT_JSON]: {
-                    title: "Via Arquivo de Backup",
-                    description: "Faça download de um arquivo no formato JSON para fazer backup de forma manual",
+                    title: "Via Arquivo de Recuperação",
+
                     regularSubtitles: [
-                        "Baixe uma cópia bruta (arquivo) dos dados do paciente"
+                        "Baixe uma cópia bruta (arquivo) dos dados do paciente",
+                        "Para fazer a recuperação manual, basta acessar a página de 'import'"
                     ],
+
                     badges: {
                         exporting: "Exportando",
-                        download: "Baixar arquivo de Backup"
+                        download: "Baixar arquivo de Recuperação"
                     }
                 }
             }
@@ -568,6 +467,7 @@ export default {
                     destructiveSubtitles: [
                         "Tenha certeza de exportar os dados do paciente caso queira salvá-los"
                     ],
+
                     buttons: [
                         "Redefinir dados do Paciente"
                     ],
@@ -577,9 +477,7 @@ export default {
             }
         },
 
-        [PAGES.USER_MANUAL]: {
-
-        },
+        [PAGES.USER_MANUAL]: {},
 
         [PAGES.TERMS]: {
             categories: {
@@ -669,7 +567,7 @@ export default {
                             title: "Backup Manual (JSON)",
                             regularSubtitles: [
                                 `A responsabilidade pela prevenção contra perda física do dispositivo é do próprio usuário, que pode gerar e baixar a qualquer momento
-                                um arquivo de backup em formato .'JSON'`
+                                um arquivo de recuperação em formato .'JSON'`
                             ]
                         },
                         {
@@ -696,7 +594,7 @@ export default {
                     ]
                 }
             }
-        },
+        }
     },
 
     footer: {
@@ -849,30 +747,18 @@ export default {
     },
 
     charts: {
-        filters: {
-            today: {
-                title: "Hoje"
-            },
-            week: {
-                title: "7 dias"
-            },
-            twoWeeks: {
-                title: "14 dias"
-            },
-            threeWeeks: {
-                title: "21 dias"
-            },
-            month: {
-                title: "30 dias"
-            },
-            twoMonths: {
-                title: "60 dias"
-            },
-            all: {
-                title: "Todos"
-            }
-        },
         fallback: "Não há um gráfico configurado para o elemento selecionado",
+
+        filters: {
+            today: { title: "Hoje" },
+            week: { title: "7 dias" },
+            twoWeeks: { title: "14 dias" },
+            threeWeeks: { title: "21 dias" },
+            month: { title: "30 dias" },
+            twoMonths: { title: "60 dias" },
+            all: { title: "Todos" }
+        },
+
         [PAGES.VITAL_SIGNS]: {
             fallback: "Não há medições válidas para exibir",
 
@@ -917,12 +803,8 @@ export default {
     },
 
     formPopupTypes: {
-        [FORM_TYPES.CREATE]: {
-          title: "Adicionar"
-        },
-        [FORM_TYPES.EDIT]: {
-            title: "Atualizar"
-        }
+        [FORM_TYPES.CREATE]: { title: "Adicionar" },
+        [FORM_TYPES.EDIT]: { title: "Atualizar" }
     },
 
     formTemplates: {
@@ -930,6 +812,7 @@ export default {
             header: {
                 title: "Nome do Paciente"
             },
+
             main: {
                 inputs: {
                     name: {
@@ -943,6 +826,7 @@ export default {
             header: {
                 title: "Data de Nascimento"
             },
+
             main: {
                 inputs: {
                     birthDate: {
@@ -955,6 +839,7 @@ export default {
             header: {
                 title: "Tipo Sanguíneo"
             },
+
             main: {
                 inputs: {
                     bloodType: {
@@ -967,6 +852,7 @@ export default {
             header: {
                 title: "Endereço do Paciente"
             },
+
             main: {
                 inputs: {
                     address: {
@@ -981,6 +867,7 @@ export default {
             header: {
                 title: "Registro de Temperatura Corporal"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1005,6 +892,7 @@ export default {
             header: {
                 title: "Registro de Pressão Sanguínea"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1029,6 +917,7 @@ export default {
             header: {
                 title: "Registro de Saturação"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1053,6 +942,7 @@ export default {
             header: {
                 title: "Registro de Glicemia"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1077,6 +967,7 @@ export default {
             header: {
                 title: "Registro de Frequência Cardíaca"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1101,6 +992,7 @@ export default {
             header: {
                 title: "Registro de Humor"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1125,6 +1017,7 @@ export default {
             header: {
                 title: "Registro de Nível de Dor"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1149,6 +1042,7 @@ export default {
             header: {
                 title: "Registro de Qualidade do Sono"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1173,6 +1067,7 @@ export default {
             header: {
                 title: "Registro de Ingestão de Água"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1197,6 +1092,7 @@ export default {
             header: {
                 title: "Registro de Aceitação de Refeições"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1221,6 +1117,7 @@ export default {
             header: {
                 title: "Registro de Peso"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1245,6 +1142,7 @@ export default {
             header: {
                 title: "Registro de Controle de Evacuação e Diurese"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1269,6 +1167,7 @@ export default {
             header: {
                 title: "Dados de Medicamento"
             },
+
             main: {
                 inputs: {
                     administrationWeekDays: {
@@ -1295,6 +1194,7 @@ export default {
             header: {
                 title: "Dados de Cuidador"
             },
+
             main: {
                 inputs: {
                     name: {
@@ -1315,6 +1215,7 @@ export default {
             header: {
                 title: "Dados de Médico"
             },
+
             main: {
                 inputs: {
                     name: {
@@ -1361,6 +1262,7 @@ export default {
             header: {
                 title: "Contato de Emergência"
             },
+
             main: {
                 inputs: {
                     name: {
@@ -1368,15 +1270,15 @@ export default {
                         placeholder: "Augusto Morais Lemos"
                     },
                     kinship: {
-                        label: "Parentesco",
+                        label: "Parentesco"
                     },
                     phone: {
                         label: "Telefone de Contato",
                         placeholder: "(XX) X XXXX-XXXX"
                     }
-                },
+                }
             }
-        },
+        }
     },
 
     confirmPopupTemplates: {
@@ -1651,6 +1553,9 @@ export default {
         P2PReceiveFailed: {
             title: "Erro ao receber dados do paciente via QR Code"
         },
+        HostConnectionFailed: {
+            title: "Erro ao tentar se conectar ao outro dispositivo"
+        },
         HostNotFound: {
             title: "O emissor de dados não foi encontrado. Tente novamente mais tarde"
         },
@@ -1673,18 +1578,10 @@ export default {
     },
 
     mainNavigationBar: {
-        [PAGES.HOME]: {
-            title: "Início"
-        },
-        [PAGES.SERVICES]: {
-            title: "Serviços"
-        },
-        [PAGES.PATIENT_DATA]: {
-            title: "Paciente"
-        },
-        [PAGES.WEEK_SCHEDULE]: {
-            title: "Semana"
-        }
+        [PAGES.HOME]: { title: "Início" },
+        [PAGES.REGISTRIES]: { title: "Registros" },
+        [PAGES.PATIENT_DATA]: { title: "Paciente" },
+        [PAGES.WEEK_SCHEDULE]: { title: "Calendário" }
     },
 
     pwaUpdate: {

@@ -12,21 +12,19 @@
           </div>
 
           <!-- Monitorings List -->
-          <div class="flex flex-column gap-1 buttons-wrapper">
-            <template
+          <GroupedContainer>
+            <ActionButtonColorful
                 v-for="item in currentTemplate.items"
                 :key="item.id"
-            >
-              <ActionButtonColorful
-                  :tag="BUTTON_TAGS.ROUTER"
-                  :to="item.href"
-                  :title="getItemTitle(item.id)"
-                  :leftIcon="item.iconLine"
-                  :rightIcon="icons['chevron-right']"
-                  :color="item.color"
-              />
-            </template>
-          </div>
+
+                :tag="BUTTON_TAGS.ROUTER"
+                :to="item.href"
+                :title="getItemTitle(item.id)"
+                :leftIcon="item.iconLine"
+                :rightIcon="icons['chevron-right']"
+                :color="item.color"
+            />
+          </GroupedContainer>
         </section>
       </main>
 
@@ -47,7 +45,7 @@
   import { monitoringViews } from "../locales/projectConfig"
 
   import { MONITORING_PAGES } from "../constants/sysPages"
-  import { BUTTON_TAGS } from "../constants/components/appButtons"
+  import { BUTTON_TAGS } from "../constants/components/buttons"
 
   import type { MonitoringPageType } from "../types/sysPages"
 
@@ -58,6 +56,7 @@
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
   import AppFallback from "./AppFallback.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
+  import GroupedContainer from "../components/features/GroupedContainer.vue"
 
   // COMPOSABLES
   const route = useRoute()

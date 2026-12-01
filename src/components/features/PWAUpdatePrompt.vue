@@ -13,19 +13,23 @@
         <h2 id="update-title" class="truncate-single">{{ getTranslate("newVersion", "title") }}</h2>
         <p class="truncate-multi text-muted subtitle">{{ getTranslate("newVersion", "description") }}</p>
       </div>
-        <div class="actions">
+        <div class="actions flex align-center">
           <ActionButton
             :tag="BUTTON_TAGS.BUTTON"
             :title="utils.getTranslate('utils.later')"
             :variant="ACTION_BUTTON_VARIANTS.SUBTLE"
+            :disabled="isUpdating"
             @click="delayUpdate"
           />
 
           <ActionButton
               :tag="BUTTON_TAGS.BUTTON"
               :title="utils.getTranslate('utils.updateNow')"
+              :disabled="isUpdating"
               @click="updateApplication"
           />
+
+          <Spinner v-if="isUpdating" />
         </div>
       </template>
 
@@ -62,7 +66,7 @@
     background: var(--color-bg-primary);
     border-radius: var(--radius-lg);
 
-    box-shadow: 0 0 4px 5px var(--color-shadow-subtle);
+    box-shadow: var(--shadow-elevation-md);
     z-index: 10;
   }
 
@@ -89,12 +93,14 @@
 </style>
 
 <script setup lang="ts">
-  import { computed, ref } from "vue"
+  import { computed, nextTick, ref } from "vue"
   import { useRegisterSW } from 'virtual:pwa-register/vue'
-  import { useUtils } from "../../composables/useUtils"
 
-  import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../../constants/components/appButtons"
+  import { useUtils } from "../../composables/useUtils"
+  import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../../constants/components/buttons"
+
   import ActionButton from "../buttons/ActionButton.vue"
+  import Spinner from "../elements/Spinner.vue"
 
   // INTERFACES & TYPES
   type TranslateTag = "title" | "description"
@@ -105,6 +111,7 @@
 
   // STATES
   const isUpdateDelayed = ref<boolean>(sessionStorage.getItem("delayUpdate") === "true")
+  const isUpdating = ref<boolean>(false)
 
   // PWA REGISTRATION
   const {
@@ -140,7 +147,6 @@
     return utils.getTranslate(key)
   }
 
-  // Fecha a mensagem sem atualizar
   const closePrompt = (): void => {
     offlineReady.value = false
   }
@@ -150,8 +156,22 @@
     sessionStorage.setItem("delayUpdate", "true")
   }
 
-  // Atualiza a aplicação
   const updateApplication = async (): Promise<void> => {
-    await updateServiceWorker(true)
+    if(isUpdating.value) return
+
+    isUpdating.value = true
+
+    await nextTick()
+
+    await new Promise<void>(resolve => {
+      requestAnimationFrame(() => resolve())
+    })
+
+    try {
+      await updateServiceWorker(true)
+    } catch(error) {
+      console.error('Failed to update application:', error)
+      isUpdating.value = false
+    }
   }
 </script>

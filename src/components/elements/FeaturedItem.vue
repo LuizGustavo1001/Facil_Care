@@ -8,9 +8,9 @@
       :rel="!isButton && parsedTarget === '_blank' ? 'noopener noreferrer' : undefined"
       class="featured-item flex flex-column gap-03 align-center cursor-pointer active-border width-fit"
   >
-    <ShapedBgIcon :icon="props.icon" :size="props.iconSize" />
+    <IconWithBackground :icon="props.icon" :size="props.iconSize" />
 
-    <span class="semi-bold-weight text-center text">{{ label }}</span>
+    <span class="medium-weight text-center text">{{ label }}</span>
   </component>
 </template>
 
@@ -31,14 +31,14 @@
   import { computed } from "vue"
 
   import { icons } from "../../assets/icons/icons"
-  import { BUTTON_TAGS } from "../../constants/components/appButtons"
+  import { BUTTON_TAGS } from "../../constants/components/buttons"
 
-  import type { ButtonTag } from "../../types/components/appButtons"
+  import type { ButtonTag } from "../../types/components/buttons"
   import type { ComponentSize } from "../../types/spacing"
 
   import { useButtons } from "../../composables/components/useButtons"
 
-  import ShapedBgIcon from "../icons/ShapedBgIcon.vue"
+  import IconWithBackground from "../icons/IconWithBackground.vue"
 
   // COMPOSABLES
   const buttonServices = useButtons()

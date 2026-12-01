@@ -62,7 +62,7 @@
 
   // COMPUTED PROPERTIES
 
-  // Make sure that input ID matches label Id
+  // Make sure that input ID matches label id
   const computedId = computed<string | undefined>(() => {
     return props.for || (props.name ? `input-${props.name}` : undefined)
   })

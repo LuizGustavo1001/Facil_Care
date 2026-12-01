@@ -1,7 +1,7 @@
 <template>
   <component
     is="button"
-    class="chips flex gap-03 align-center cursor-pointer active-border semi-bold-weight"
+    class="chips flex gap-03 align-center cursor-pointer active-border normal-weight flex-shrink"
     :class="[
         variantClass,
         { active: props.isActive }
@@ -18,10 +18,10 @@
     text-wrap: nowrap;
 
     font-size: var(--font-body-sm);
-    border-radius: var(--radius-full);
+    border-radius: var(--radius-xs);
     border: none;
 
-    color: var(--color-text-primary-muted);
+    color: var(--color-text-primary);
 
     transition: all 0.2s ease;
   }
@@ -30,7 +30,7 @@
   /* 1. wBorder */
   .chips.wBorder {
     background: transparent;
-    border: 2px solid var(--color-border-default);
+    border: 1px solid var(--color-border-default);
   }
   .chips.wBorder:hover,
   .chips.wBorder:focus {
@@ -95,8 +95,10 @@
 
 <script setup lang="ts">
   import { computed } from "vue"
-  import type { ButtonPadding, ChipsVariant } from "../../types/components/appButtons"
-  import { BUTTON_PADDING, CHIPS_VARIANTS } from "../../constants/components/appButtons"
+  import type { ButtonPadding } from "../../types/components/buttons"
+  import type { ChipsVariant } from "../../types/components/elements"
+  import { CHIPS_VARIANTS } from "../../constants/components/elements"
+  import { BUTTON_PADDING } from "../../constants/components/buttons"
   import Icon from "../icons/Icon.vue"
 
   // TYPES & INTERFACES

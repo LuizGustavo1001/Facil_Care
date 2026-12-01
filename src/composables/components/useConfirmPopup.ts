@@ -1,6 +1,6 @@
 import { usePopup } from "./usePopup"
 import { ref } from "vue"
-import type { ConfirmPopupAction, ConfirmPopupMessage, ConfirmPopupTitle } from "../../types/components/appPopup"
+import type { ConfirmPopupAction, ConfirmPopupMessage, ConfirmPopupTitle } from "../../types/components/popup"
 
 export function useConfirmPopup(){
     const popup = usePopup()

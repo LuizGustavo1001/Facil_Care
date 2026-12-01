@@ -9,7 +9,8 @@
     :class="[variantClass]"
     :style="[
         props.padding,
-        utils.getBorderRadius(props.borderRadius)
+        utils.getBorderRadius(props.borderRadius),
+        shadowFocus ? 'box-shadow: var(--shadow-focus)' : ''
     ]"
     class="action-btn flex justify-between align-center gap-03 active-border cursor-pointer"
   >
@@ -57,12 +58,12 @@
 
   .btn-content .btn-content-title {
     font-size: var(--font-button-title);
-    font-weight: var(--semi-bold-weight);
+    font-weight: var(--medium-weight);
   }
 
   .btn-content .btn-content-description {
     font-size: var(--font-button-description);
-    font-weight: var(--medium-weight);
+    font-weight: var(--normal-weight);
   }
 
   /* VARIANTS */
@@ -135,10 +136,10 @@
 <script setup lang="ts">
   import { computed } from "vue"
 
-  import type { ActionBtnVariant, ButtonPadding, ButtonTag } from "../../types/components/appButtons"
-  import type { BorderType } from "../../types/spacing"
+  import type { ActionBtnVariant, ButtonPadding, ButtonTag } from "../../types/components/buttons"
+  import type { BorderSize, ComponentSize } from "../../types/spacing"
 
-  import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/appButtons"
+  import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/buttons"
   import { BORDER_RADIUS } from "../../constants/spacing"
 
   import { useButtons } from "../../composables/components/useButtons"
@@ -156,17 +157,18 @@
     variant?: ActionBtnVariant
 
     leftIcon?: string | null
-    leftIconSize?: string
+    leftIconSize?: ComponentSize
 
     rightIcon?: string | null
-    rightIconSize?: string
+    rightIconSize?: ComponentSize
 
     to?: string
     target?: string
 
     padding?: ButtonPadding
-    borderRadius?: BorderType
+    borderRadius?: BorderSize
     alignCenter?: boolean
+    shadowFocus?: boolean
 
     title?: string | null
     description?: string | null
@@ -189,6 +191,7 @@
     padding: () => BUTTON_PADDING.MEDIUM,
     borderRadius: BORDER_RADIUS.FULL,
     alignCenter: false,
+    shadowFocus: false,
 
     title: null,
     description: null

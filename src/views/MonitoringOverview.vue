@@ -25,22 +25,19 @@
 
       <main class="main regular gap-2">
         <!-- Days Interval Filter -->
-        <ul class="filter-list flex align-center gap-05 overflow-scroll">
-          <li
+        <ChipsList>
+          <Chips
               v-for="filter in charts.filters"
               :key="filter.id"
-          >
-            <Chips
-                :label="utils.getTranslate(`charts.filters.${filter.id}.title`)"
-                class="capitalize-words"
-                :isActive="activeFilterDays === filter.days"
-                style="min-width: 50px; "
-                @click="activeFilterDays = filter.days"
-            />
-          </li>
+              :label="utils.getTranslate(`charts.filters.${filter.id}.title`)"
+              class="capitalize-words"
+              :isActive="activeFilterDays === filter.days"
+              style="min-width: 50px;"
+              @click="activeFilterDays = filter.days"
+          />
 
-          <li class="flex-shrink">({{ filteredMonitoringData.length }} {{ utils.getTranslate(`utils.measurements`) }})</li>
-        </ul>
+          <p class="flex-shrink text-muted">({{ filteredMonitoringData.length }} {{ utils.getTranslate(`utils.measurements`) }})</p>
+        </ChipsList>
 
         <template v-if="formattedData.length > 0">
           <!-- Chart Section -->
@@ -53,24 +50,26 @@
 
           <!-- Monitoring Item List Section -->
           <section class="main-section regular gap-1">
-            <ul class="buttons-wrapper overflow-hidden">
-              <li v-for="item in formattedData" :key="item.id" class="flex align-center gap-05">
-                <div class="item-info flex flex-column gap-03 flex-grow-1">
-                  <h3>{{ item.value }}</h3>
+            <GroupedContainer class="overflow-hidden">
+              <div
+                  v-for="item in formattedData" :key="item.id" class="flex align-center gap-05"
+              >
+                <ItemCard
+                    :title="item.value"
+                    :description="item.description as string"
+                    :padding="BUTTON_PADDING.MEDIUM"
+                    :borderRadius="BORDER_RADIUS.EXTRA_SMALL_2"
+                    class="width-full"
+                />
 
-                  <template v-for="(text, index) in item.description" :key="index">
-                    <p v-if="text" class="text-muted">{{ text }}</p>
-                  </template>
-                </div>
-
-                <IconBtn
+                <IconButton
                     :icon="icons['delete-bin-line']"
                     :variant="ICON_BTN_VARIANTS.DESTRUCTIVE"
                     size="25px"
                     @click.stop="handleDelete(item)"
                 />
-              </li>
-            </ul>
+              </div>
+            </GroupedContainer>
           </section>
         </template>
 
@@ -87,17 +86,7 @@
   </div>
 </template>
 
-<style scoped>
-  .item-info {
-    padding: var(--spacing-md);
-    background: var(--color-bg-subtle);
-    border-radius: var(--radius-xs);
-  }
-
-  .item-info p {
-    font-size: var(--font-body-sm);
-  }
-</style>
+<style scoped></style>
 
 <script setup lang="ts">
   import { computed, ref, watch } from "vue"
@@ -117,29 +106,33 @@
   import CaregiverController from "../controllers/CaregiverController"
 
   import { PAGES, VITAL_SIGNS_PAGES, FOLLOW_UPS_PAGES } from "../constants/sysPages"
-  import { ICON_BTN_VARIANTS } from "../constants/components/appButtons"
+  import { BUTTON_PADDING, ICON_BTN_VARIANTS } from "../constants/components/buttons"
+  import { BORDER_RADIUS } from "../constants/spacing"
 
-  import type { WarningCode } from "../types/components/snackbar"
+  import type { WarningCode } from "../types/components/feedback"
   import type { TranslatableUnitItem }  from "../types/sysUnits"
   import type { FollowUpType, MonitoringRecord, VitalSignType } from "../types/sysPages"
-  import type { ConfirmPopupMessage, ConfirmPopupTitle } from "../types/components/appPopup"
+  import type { ConfirmPopupMessage, ConfirmPopupTitle } from "../types/components/popup"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFallback from "./AppFallback.vue"
   import Snackbar from "../components/feedback/Snackbar.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
   import NotFoundCard from "../components/feedback/NotFoundCard.vue"
-  import IconBtn from "../components/buttons/IconBtn.vue"
+  import IconButton from "../components/buttons/IconButton.vue"
   import ConfirmPopup from "../components/layout/popup/ConfirmPopup.vue"
   import AppOverlay from "../components/layout/AppOverlay.vue"
   import VitalSignsChart from "../components/dashboard/charts/VitalSignsChart.vue"
-  import Chips from "../components/common/Chips.vue"
+  import Chips from "../components/elements/Chips.vue"
+  import ItemCard from "../components/elements/ItemCard.vue"
+  import ChipsList from "../components/features/ChipsList.vue"
+  import GroupedContainer from "../components/features/GroupedContainer.vue"
 
   // TYPES & INTERFACES
   interface FormattedMonitoringItem {
     id: number | undefined
     value: string
-    description: (string | null | undefined)[]
+    description: string
     type: string
     originalRecord: MonitoringRecord
   }
@@ -275,19 +268,36 @@
 
   // DATA FORMATTING
   const formatMonitoringRecord = async (item: MonitoringRecord): Promise<FormattedMonitoringItem> => {
+    // formatting the item value and the value measurement unit
+    const { value, unit: translatedUnit } = unit.getTranslatedUnit(
+        item.record as TranslatableUnitItem,
+        item.value
+    )
+
+    return {
+      id: item._id,
+      value: [
+        value,
+        translatedUnit
+      ].filter(Boolean).join(" "),
+      description: await formatItemDescription(item),
+      type: item.record,
+      originalRecord: { ...item }
+    }
+  }
+
+  const formatItemDescription = async (item: MonitoringRecord) => {
+    let description: string[] = []
+
     const formattedDate = item.dateTime
         ? date.getNumericDateTime(new Date(item.dateTime))
         : ""
 
-    const parsedValue = unit.getTranslatedUnit(item.record as TranslatableUnitItem, item.value)
-
-    const description = []
-
     if(item.caregiverId) {
-      const caregiver = await caregiverController.getById(Number(item.caregiverId))
+      const { data: caregiver } = await caregiverController.getById(Number(item.caregiverId))
 
-      if(caregiver?.data?.name) {
-        description.push(caregiver.data.name)
+      if(caregiver?.name) {
+        description.push(caregiver.name)
       }
     }
 
@@ -295,19 +305,7 @@
       description.push(formattedDate)
     }
 
-    return {
-      id: item._id,
-      value: [
-        parsedValue.value,
-        parsedValue.unit
-      ].filter(Boolean).join(" "),
-      description: [
-        description.join(" • "),
-        "observations" in item && item?.observations || null
-      ],
-      type: item.record,
-      originalRecord: { ...item }
-    }
+    return description.join("\n")
   }
 
   const setFormattedData = async (records: MonitoringRecord[]): Promise<void> => {

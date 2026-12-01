@@ -13,7 +13,7 @@ body {
     background: var(--color-bg-primary);
 
     font-family: var(--font-default), system-ui;
-    font-weight: var(--medium-weight);
+    font-weight: var(--normal-weight);
 }
 
 a {

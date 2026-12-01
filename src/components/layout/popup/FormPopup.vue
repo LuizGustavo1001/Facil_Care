@@ -65,7 +65,7 @@
 
   import { FORM_TYPES } from "../../../constants/components/appForms"
 
-  import type { DOMReference } from "../../../types/components/appPopup"
+  import type { DOMReference } from "../../../types/components/popup"
   import type { FormType } from "../../../types/components/appForm"
 
   import AppPopup from "./AppPopup.vue"

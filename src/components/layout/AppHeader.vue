@@ -4,14 +4,14 @@
       :class="[
           computedType,
           computedVariant
-        ]"
+      ]"
   >
     <!-- App Header -->
     <div class="flex align-center gap-05 flex-grow-1">
       <!-- Left Icon -->
       <!-- 1. Return Button -->
       <template v-if="computedType === HEADER_TYPES.DEFAULT">
-        <IconBtn
+        <IconButton
             :icon="icons['chevron-left']"
             size="25px"
             :variant="ICON_BTN_VARIANTS.SUBTLE"
@@ -37,7 +37,7 @@
 
     <!-- Notifications Menu -->
     <div class="relative">
-      <IconBtn
+      <IconButton
           v-if="hasNotifications"
           :tag="BUTTON_TAGS.BUTTON"
           :icon="icons['notification-line']"
@@ -78,7 +78,7 @@
   /* 2. Subtle */
   .app-header.subtle {
     background: var(--color-bg-primary);
-    box-shadow: 0 0 3px 3px var(--color-shadow-subtle);
+    box-shadow: var(--shadow-elevation-sm);
   }
 </style>
 
@@ -91,11 +91,11 @@
   import type { AppHeaderType, AppHeaderVariant } from "../../types/components/appHeader"
 
   import { HEADER_TYPES, HEADER_VARIANTS } from "../../constants/components/appHeader"
-  import { BUTTON_TAGS } from "../../constants/components/appButtons"
-  import { ICON_BTN_VARIANTS } from "../../constants/components/appButtons"
+  import { BUTTON_TAGS } from "../../constants/components/buttons"
+  import { ICON_BTN_VARIANTS } from "../../constants/components/buttons"
 
-  import IconBtn from "../buttons/IconBtn.vue"
-  import NotificationsMenu from "./NotificationsMenu.vue"
+  import IconButton from "../buttons/IconButton.vue"
+  import NotificationsMenu from "../features/NotificationsMenu.vue"
   import Icon from "../icons/Icon.vue"
 
   // TYPES & INTERFACES

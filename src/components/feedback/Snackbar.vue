@@ -40,6 +40,8 @@
     border-radius: var(--radius-md);
     font-size: var(--font-error);
 
+    box-shadow: var(--shadow-elevation-sm);
+
     z-index: 12;
   }
 
@@ -82,8 +84,8 @@
 
 <script setup lang="ts">
   import { icons } from "../../assets/icons/icons"
-  import { SNACKBAR_TYPES } from "../../constants/components/appSnackbar"
-  import type { SnackbarType } from "../../types/components/snackbar"
+  import { SNACKBAR_TYPES } from "../../constants/components/feedback"
+  import type { SnackbarType } from "../../types/components/feedback"
 
   import Icon from "../icons/Icon.vue"
 

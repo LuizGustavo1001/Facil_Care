@@ -33,18 +33,17 @@
               :text="date.getFullDate()"
               :icon="icons['time-fill']"
               :spacing="BUTTON_PADDING.SMALL"
-              style="box-shadow: 0 0 4px 0px var(--color-shadow-default)"
           />
         </div>
       </section>
     </header>
 
     <!-- Main Content -->
-    <main class="home-content flex flex-column flex-grow-1">
+    <main class="home-content flex flex-column flex-grow-1" style="gap: 2em;">
       <!-- Quick Access -->
       <section class="quick-access flex flex-column gap-05">
         <div class="section-title-container">
-          <h2 class="section-title text-uppercase text-muted">{{ utils.getTranslate(`utils.quickAccess`) }}</h2>
+          <p class="category-title text-uppercase">{{ utils.getTranslate(`utils.quickAccess`) }}</p>
         </div>
 
         <div class="quick-access-list flex gap-15 overflow-scroll">
@@ -52,7 +51,7 @@
               v-for="item in homeView.quickAccess"
               :key="item?.id"
               class="list-item"
-              :icon="item.iconFill"
+              :icon="item.iconLine"
               :label="getQuickAccessItemTitle(item.id)"
               :to="item.href"
           />
@@ -62,7 +61,7 @@
       <!-- Today's Medicine -->
       <section class="home-medicines flex flex-column gap-05 flex-grow-1">
         <div class="section-title-container">
-          <h2 class="section-title text-uppercase text-muted">{{ utils.getTranslate(`views.${PAGES.HOME}.todaysMedicines`) }}</h2>
+          <p class="category-title text-uppercase">{{ utils.getTranslate(`views.${PAGES.HOME}.todaysMedicines`) }}</p>
         </div>
 
         <MedicineList :medicineList="medicines" />
@@ -70,30 +69,26 @@
     </main>
 
     <!-- Add New Medicine Button -->
-    <ActionButton
+    <IconButton
         :tag="BUTTON_TAGS.ROUTER"
-        :to="pages[PAGES.MEDICINES].href"
-        :rightIcon="icons['add']"
-        :title="utils.getTranslate(`views.${PAGES.HOME}.newMedicine`)"
-        :padding="BUTTON_PADDING.MEDIUM"
-        class="fixed add-new-medicine-button width-fit"
-        style="align-self: flex-end"
+        :padding="PADDING_SIZE.SMALL"
+        to="/register/medicines"
+        :icon="icons['pill-add-fill']"
+        class="width-fit fixed add-new-medicine-button"
     />
 
-    <NavigationBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.HOME)?.id" />
+    <AppNavBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.HOME)?.id" />
   </div>
 </template>
 
 <style scoped>
   .home-view {
     background: var(--color-bg-primary);
-    border-radius:  0 0 14px 14px;
+    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   }
 
   .home-hero {
-    background:
-        var(--blue-100)
-        url("../assets/images/lm-doodles.svg") center / cover;
+    background: url("../assets/images/lm-home-bg.svg") top / cover;
   }
 
   .home-patient-card {
@@ -110,28 +105,26 @@
 
     width: 100%;
 
-    padding:
-        var(--spacing-xl)
-        var(--spacing-md)
-        200px;
+    padding: var(--spacing-xl) var(--spacing-md) 200px;
 
     background: var(--color-bg-primary);
     border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
-    box-shadow: 0 0 10px 2px var(--color-shadow-subtle);
+    box-shadow: var(--shadow-surrouding);
   }
 
   .add-new-medicine-button {
     bottom: 5em;
     right: 1em;
 
+    align-self: flex-end;
+    box-shadow: var(--shadow-elevation-sm);
+
     z-index: 8;
   }
 
   /* DARK MODE */
   .dark .home-hero {
-    background:
-        var(--blue-700)
-        url("../assets/images/dm-doodles.svg") center / cover;
+    background: url("../assets/images/dm-home-bg.svg") top / cover;
   }
 
   /* HIGH CONTRAST */
@@ -161,20 +154,21 @@
 
   import { PAGES } from "../constants/sysPages"
   import { HEADER_TYPES, HEADER_VARIANTS } from "../constants/components/appHeader"
-  import { BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/appButtons"
+  import { BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
+  import { PADDING_SIZE } from "../constants/spacing"
 
   import type { IFormattedMedicine } from "../interfaces/IMedicine"
   import type { IPatient } from "../interfaces/IPatient"
 
-  import type { WarningCode } from "../types/components/snackbar"
+  import type { WarningCode } from "../types/components/feedback"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import Snackbar from "../components/feedback/Snackbar.vue"
-  import NavigationBar from "../components/layout/NavigationBar.vue"
-  import Badge from "../components/common/Badge.vue"
-  import FeaturedItem from "../components/common/FeaturedItem.vue"
-  import MedicineList from "../components/layout/MedicineList.vue"
-  import ActionButton from "../components/buttons/ActionButton.vue"
+  import AppNavBar from "../components/layout/AppNavBar.vue"
+  import Badge from "../components/elements/Badge.vue"
+  import FeaturedItem from "../components/elements/FeaturedItem.vue"
+  import MedicineList from "../components/features/MedicineList.vue"
+  import IconButton from "../components/buttons/IconButton.vue"
 
   // COMPOSABLES
   const snackbar = useSnackbar()

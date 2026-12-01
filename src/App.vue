@@ -32,7 +32,7 @@
 
   import NotificationController from "./controllers/NotificationController"
   import WeeklyMedicineAdministrationController from "./controllers/WeeklyMedicineAdministrationController.ts"
-  import PwaUpdatePrompt from "./components/feedback/PwaUpdatePrompt.vue"
+  import PwaUpdatePrompt from "./components/features/PWAUpdatePrompt.vue"
 
   // CONTROLLERS
   const notificationsController = new NotificationController()

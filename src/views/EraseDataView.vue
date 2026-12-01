@@ -25,7 +25,7 @@
       <!-- Reset Confirmation Section -->
       <section v-if="!dataGotReset" class="main-section center text-center align-center gap-15">
 
-        <ShapedBgIcon :icon="pages[PAGES.ERASE].iconFill" size="40px" :color="BUTTON_COLORS.RED" />
+        <IconWithBackground :icon="pages[PAGES.ERASE].iconFill" size="40px" :color="BUTTON_COLORS.RED" />
 
         <div class="section-title-container flex flex-column gap-05">
           <h1>{{ utils.getTranslate(`views.eraseData.categories.erase.title`) }}</h1>
@@ -52,13 +52,13 @@
 
       <!-- Reset Successfully Section -->
       <section v-else class="success-reset main-section center text-center align-center gap-15">
-        <ShapedBgIcon :icon="icons['user-smile-line']" size="50px" :color="BUTTON_COLORS.GREEN" />
+        <IconWithBackground :icon="icons['user-smile-line']" size="50px" :color="BUTTON_COLORS.GREEN" />
 
         <p>{{ utils.getTranslate(`views.eraseData.categories.erase.successDelete`) }}!</p>
 
         <ActionButton
             :tag="BUTTON_TAGS.BUTTON"
-            :title="utils.getTranslate(`utils.homePage`)"
+            :title="utils.getTranslate(`utils.understood`)"
             :padding="BUTTON_PADDING.LARGE"
             @click="navigation.handleReturn"
         />
@@ -84,8 +84,8 @@
 
   import DatabaseController from "../controllers/DatabaseController"
 
-  import type { WarningCode } from "../types/components/snackbar"
-  import { ACTION_BUTTON_VARIANTS, BUTTON_COLORS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/appButtons"
+  import type { WarningCode } from "../types/components/feedback"
+  import { ACTION_BUTTON_VARIANTS, BUTTON_COLORS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
   import { PAGES } from "../constants/sysPages"
 
   import AppHeader from "../components/layout/AppHeader.vue"
@@ -94,7 +94,7 @@
   import Snackbar from "../components/feedback/Snackbar.vue"
   import ConfirmPopup from "../components/layout/popup/ConfirmPopup.vue"
   import AppOverlay from "../components/layout/AppOverlay.vue"
-  import ShapedBgIcon from "../components/icons/ShapedBgIcon.vue"
+  import IconWithBackground from "../components/icons/IconWithBackground.vue"
 
   // COMPOSABLES
   const { tm } = useI18n()

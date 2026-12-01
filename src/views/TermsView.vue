@@ -62,6 +62,10 @@
     padding: var(--spacing-md);
     text-align: justify;
   }
+
+  h2, h3 {
+    font-weight: var(--medium-weight);
+  }
 </style>
 
 <script setup lang="ts">

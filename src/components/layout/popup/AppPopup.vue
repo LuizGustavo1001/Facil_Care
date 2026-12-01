@@ -45,7 +45,7 @@
     border-radius: var(--radius-xl);
     background: var(--color-bg-primary);
 
-    box-shadow: 0 0 10px 2px var(--color-shadow-subtle);
+    box-shadow: var(--shadow-focus);
   }
 
   .popup-fade-enter-active,
@@ -62,7 +62,7 @@
 
 <script setup lang="ts">
   import type { Ref } from "vue"
-  import type { DOMReference } from "../../../types/components/appPopup"
+  import type { DOMReference } from "../../../types/components/popup"
 
   interface Props {
     isOpen: boolean

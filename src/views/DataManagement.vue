@@ -11,24 +11,24 @@
         </div>
 
         <!-- Export Options -->
-        <div class="buttons-wrapper" v-if="backupButtons.length">
-            <ActionButtonColorful
-                v-for="button in backupButtons"
-                :key="button.id"
+        <GroupedContainer  v-if="backupButtons.length">
+          <ActionButtonColorful
+              v-for="button in backupButtons"
+              :key="button.id"
 
-                :tag="BUTTON_TAGS.ROUTER"
-                :to="button.href"
-                :color="button.color"
+              :tag="BUTTON_TAGS.ROUTER"
+              :to="button.href"
+              :color="button.color"
 
-                :title="getButtonTranslation(button.id, 'title')"
-                :description="getButtonTranslation(button.id, 'description')"
+              :title="getButtonTranslation(button.id, 'title')"
+              :description="getButtonTranslation(button.id, 'description')"
 
-                :leftIcon="button.iconLine"
-                leftIconSize="25px"
+              :leftIcon="button.iconLine"
+              leftIconSize="25px"
 
-                :rightIcon="icons['chevron-right']"
-            />
-        </div>
+              :rightIcon="icons['chevron-right']"
+          />
+        </GroupedContainer>
       </section>
     </main>
 
@@ -43,7 +43,7 @@
 
   import { icons } from "../assets/icons/icons"
   import { PAGES } from "../constants/sysPages"
-  import { BUTTON_TAGS } from "../constants/components/appButtons"
+  import { BUTTON_TAGS } from "../constants/components/buttons"
   import { dataManagementView } from "../locales/projectConfig"
 
   import { useUtils } from "../composables/useUtils"
@@ -52,6 +52,7 @@
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
+  import GroupedContainer from "../components/features/GroupedContainer.vue"
 
   // COMPOSABLES
   const utils = useUtils()

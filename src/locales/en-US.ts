@@ -7,9 +7,9 @@ import { FORM_TYPES } from "../constants/components/appForms"
 export default {
     pageTitle: {
         [PAGES.HOME]: "Home Page",
-        [PAGES.SERVICES]: "Manage Medical Data",
+        [PAGES.REGISTRIES]: "Manage Medical Data",
         [PAGES.PATIENT_DATA]: "Patient Data",
-        [PAGES.WEEK_SCHEDULE]: "Week Medicine Schedule",
+        [PAGES.WEEK_SCHEDULE]: "Week Medication Schedule",
 
         [PAGES.VITAL_SIGNS]: "Vital Signs",
         [PAGES.FOLLOW_UPS]: "Physiological and Behavioral Monitoring",
@@ -17,7 +17,7 @@ export default {
 
         [PAGES.EMERGENCY_DATA]: "Emergency Data",
 
-        [PAGES.MEDICINES]: "Medicines",
+        [PAGES.MEDICINES]: "Medications",
         [PAGES.ALLERGIES]: "Allergies",
         [PAGES.DOCTORS]: "Doctors",
         [PAGES.CAREGIVERS]: "Caregivers",
@@ -52,19 +52,17 @@ export default {
         [PAGES.WEIGHT]: "Weight",
         [PAGES.NECESSITIES]: "Monitoring of Bowel and Urine",
 
+        [PAGES.NOTIFICATIONS]: "Notifications",
         [PAGES.ERASE]: "Erase Data",
         [PAGES.PREFERENCES]: "Preferences",
-        [PAGES.ABOUT]: "About FacilCare",
-
-        [PAGES.NOTIFICATIONS]: "Notifications",
-        registries: "Registries",
+        [PAGES.ABOUT]: "About FacilCare"
     },
 
     meta: {
         [PAGES.HOME]: "Home",
-        [PAGES.SERVICES]: "Services",
+        [PAGES.REGISTRIES]: "Registries",
         [PAGES.PATIENT_DATA]: "Patient Data",
-        [PAGES.WEEK_SCHEDULE]: "Week Medicine Schedule",
+        [PAGES.WEEK_SCHEDULE]: "Week Medication Schedule",
 
         [PAGES.MONITORING]: "Monitoring",
         [PAGES.MANAGE]: "Manage",
@@ -90,8 +88,13 @@ export default {
         updateNow: "Update Now",
         developedBy: "Developed by",
         addSchedule: "Add Schedule",
+
         confirm: "Confirm",
         cancel: "Cancel",
+
+        yes: "Yes",
+        no: "No",
+
         deleteAccount: "Erase Data",
         homePage: "Back to home page",
         years: "years",
@@ -104,7 +107,7 @@ export default {
         notFoundCard: {
             item: "No item found..",
             notification: "No new notification found...",
-            noMedicinesToday: "There are no medicines to be administered today!"
+            noMedicinesToday: "There are no medications to be administered today!"
         },
         vitalSign: "Vital Sign",
         followUp: "Follow Up",
@@ -144,7 +147,7 @@ export default {
             cousin: "Cousin",
             wife: "Wife",
             friend: "Friend",
-            other: "Other",
+            other: "Other"
         },
         routeAdmin: {
             oral: "Oral",
@@ -178,114 +181,56 @@ export default {
 
     views: {
         [PAGES.HOME]: {
-            todaysMedicines: "Daily Medicines",
-            newMedicine: "New Medicine",
+            todaysMedicines: "Daily Medications",
+            newMedicine: "New Medication",
             quickAccess: {
-                [PAGES.VITAL_SIGNS]: {
-                    title: "Vital Signs"
-                },
-                [PAGES.EMERGENCY_DATA]: {
-                    title: "Emergency"
-                },
-                [PAGES.IMPORT]: {
-                    title: "Import"
-                },
-                [PAGES.EXPORT]: {
-                    title: "Export"
-                },
-                [PAGES.PREFERENCES]: {
-                    title: "Preferences"
-                }
+                [PAGES.VITAL_SIGNS]: { title: "Vital Signs" },
+                [PAGES.EMERGENCY_DATA]: { title: "Emergency" },
+                [PAGES.IMPORT]: { title: "Import" },
+                [PAGES.EXPORT]: { title: "Export" },
+                [PAGES.PREFERENCES]: { title: "Preferences" }
             }
         },
 
-        [PAGES.SERVICES]: {
-            registers: {
-                title: "Registers"
-            },
-            patient: {
-                title: "Patient"
-            },
-            others: {
-                title: "Others"
-            }
+        [PAGES.REGISTRIES]: {
+            registers: { title: "Registers" },
+            patient: { title: "Patient" },
+            others: { title: "Others" }
         },
 
         [PAGES.PATIENT_DATA]: {
-            general: {
-                title: "General"
-            },
-            manageData: {
-                title: "Manage Data"
-            },
-            others: {
-                title: "Others"
-            }
+            general: { title: "General" },
+            manageData: { title: "Manage Data" },
+            others: { title: "Others" }
         },
 
         [PAGES.WEEK_SCHEDULE]: {
-            subtitle: "View here the medicaions the patient should take each day of the week"
+            subtitle: "View here the medications the patient should take each day of the week"
         },
 
         [PAGES.REGISTER]: {
             categories: {
-                [PAGES.MEDICINES]: {
-                    title: "Medicine"
-                },
+                [PAGES.MEDICINES]: { title: "Medication" },
 
-                [PAGES.BODY_TEMPERATURE]: {
-                    title: "Body Temperature"
-                },
-                [PAGES.BLOOD_PRESSURE]: {
-                    title: "Blood Pressure"
-                },
-                [PAGES.OXYGEN_SATURATION]: {
-                    title: "Oxygen Saturation"
-                },
-                [PAGES.BLOOD_GLUCOSE]: {
-                    title: "Blood Glucose"
-                },
-                [PAGES.HEART_RATE]: {
-                    title: "Heart Rate"
-                },
+                [PAGES.BODY_TEMPERATURE]: { title: "Body Temperature" },
+                [PAGES.BLOOD_PRESSURE]: { title: "Blood Pressure" },
+                [PAGES.OXYGEN_SATURATION]: { title: "Oxygen Saturation" },
+                [PAGES.BLOOD_GLUCOSE]: { title: "Blood Glucose" },
+                [PAGES.HEART_RATE]: { title: "Heart Rate" },
 
-                [PAGES.MOOD]: {
-                    title: "Mood"
-                },
-                [PAGES.PAIN_LEVEL]: {
-                    title: "Pain Level"
-                },
-                [PAGES.SLEEP]: {
-                    title: "Sleep Quality"
-                },
-                [PAGES.WATER_INTAKE]: {
-                    title: "Water Intake"
-                },
-                [PAGES.MEAL_ACCEPTANCE]: {
-                    title: "Meal Acceptance",
-                },
-                [PAGES.WEIGHT]: {
-                    title: "Weight"
-                },
-                [PAGES.NECESSITIES]: {
-                    title: "Necessities"
-                },
+                [PAGES.MOOD]: { title: "Mood" },
+                [PAGES.PAIN_LEVEL]: { title: "Pain Level" },
+                [PAGES.SLEEP]: { title: "Sleep Quality" },
+                [PAGES.WATER_INTAKE]: { title: "Water Intake" },
+                [PAGES.MEAL_ACCEPTANCE]: { title: "Meal Acceptance" },
+                [PAGES.WEIGHT]: { title: "Weight" },
+                [PAGES.NECESSITIES]: { title: "Necessities" },
 
-                [PAGES.ALLERGIES]: {
-                    title: "Allergy"
-                },
-                [PAGES.DOCTORS]: {
-                    title: "Doctor"
-                },
-                [PAGES.CAREGIVERS]: {
-                    title: "Caregiver"
-                },
-                [PAGES.HEALTH_PLANS]: {
-                    title: "Health Plan"
-                },
-                [PAGES.EMERGENCY_CONTACTS]: {
-                    title: "Emergency Contact"
-                }
+                [PAGES.ALLERGIES]: { title: "Allergy" },
+                [PAGES.DOCTORS]: { title: "Doctor" },
+                [PAGES.CAREGIVERS]: { title: "Caregiver" },
+                [PAGES.HEALTH_PLANS]: { title: "Health Plan" },
+                [PAGES.EMERGENCY_CONTACTS]: { title: "Emergency Contact" }
             }
         },
 
@@ -294,21 +239,11 @@ export default {
                 subtitle: "Select one of the options bellow to view the desired information individualy",
 
                 items: {
-                    [PAGES.BODY_TEMPERATURE]: {
-                        title: "Body Temperature",
-                    },
-                    [PAGES.BLOOD_PRESSURE]: {
-                        title: "Blood Pressure"
-                    },
-                    [PAGES.OXYGEN_SATURATION]: {
-                        title: "Oxygen Saturation"
-                    },
-                    [PAGES.BLOOD_GLUCOSE]: {
-                        title: "Glucose"
-                    },
-                    [PAGES.HEART_RATE]: {
-                        title: "Heartbeat"
-                    }
+                    [PAGES.BODY_TEMPERATURE]: { title: "Body Temperature" },
+                    [PAGES.BLOOD_PRESSURE]: { title: "Blood Pressure" },
+                    [PAGES.OXYGEN_SATURATION]: { title: "Oxygen Saturation" },
+                    [PAGES.BLOOD_GLUCOSE]: { title: "Glucose" },
+                    [PAGES.HEART_RATE]: { title: "Heartbeat" }
                 }
             },
 
@@ -316,27 +251,13 @@ export default {
                 subtitle: "Select one of the options bellow to view the desired information individualy",
 
                 items: {
-                    [PAGES.MOOD]: {
-                        title: "Mood"
-                    },
-                    [PAGES.PAIN_LEVEL]: {
-                        title: "Pain Level"
-                    },
-                    [PAGES.SLEEP]: {
-                        title: "Sleep Quality"
-                    },
-                    [PAGES.WATER_INTAKE]: {
-                        title: "Water Intake"
-                    },
-                    [PAGES.MEAL_ACCEPTANCE]: {
-                        title: "Meal Acceptance"
-                    },
-                    [PAGES.WEIGHT]: {
-                        title: "Weight"
-                    },
-                    [PAGES.NECESSITIES]: {
-                        title: "Bowel and Urine"
-                    }
+                    [PAGES.MOOD]: { title: "Mood" },
+                    [PAGES.PAIN_LEVEL]: { title: "Pain Level" },
+                    [PAGES.SLEEP]: { title: "Sleep Quality" },
+                    [PAGES.WATER_INTAKE]: { title: "Water Intake" },
+                    [PAGES.MEAL_ACCEPTANCE]: { title: "Meal Acceptance" },
+                    [PAGES.WEIGHT]: { title: "Weight" },
+                    [PAGES.NECESSITIES]: { title: "Bowel and Urine" }
                 }
             }
         },
@@ -347,45 +268,25 @@ export default {
                     title: "Patient Information",
                     subtitle: "Click in a option to edit its information",
                     buttons: {
-                        name: {
-                            title: "Full Name"
-                        },
-                        birthDate: {
-                            title: "Birth Date",
-                        },
-                        bloodType: {
-                            title: "Blood Type",
-                        },
-                        address: {
-                            title: "Address"
-                        }
+                        name: {  title: "Full Name" },
+                        birthDate: { title: "Birth Date", },
+                        bloodType: { title: "Blood Type", },
+                        address: { title: "Address" }
                     }
                 },
 
-                [PAGES.EMERGENCY_CONTACTS]: {
-                    title: "Emergency Contacts"
-                },
+                [PAGES.EMERGENCY_CONTACTS]: { title: "Emergency Contacts" },
 
-                [PAGES.ALLERGIES]: {
-                    title: "Known Allergies"
-                },
+                [PAGES.ALLERGIES]: { title: "Known Allergies" },
 
-                [PAGES.HEALTH_PLANS]: {
-                    title: "Health Ensure Plans"
-                },
+                [PAGES.HEALTH_PLANS]: { title: "Health Ensure Plans" },
 
                 others: {
                     title: "Others",
                     buttons: {
-                        [PAGES.DOCTORS]: {
-                            title: "Registered Doctors"
-                        },
-                        [PAGES.MEDICINES]: {
-                            title: "Registered Medicines"
-                        },
-                        [PAGES.CAREGIVERS]: {
-                            title: "Registered Caregivers"
-                        }
+                        [PAGES.DOCTORS]: { title: "Registered Doctors" },
+                        [PAGES.MEDICINES]: { title: "Registered Medications" },
+                        [PAGES.CAREGIVERS]: { title: "Registered Caregivers" }
                     }
                 }
             },
@@ -395,9 +296,7 @@ export default {
 
         [PAGES.MEDICINES]: {
             categories: {
-                registers: {
-                    title: "Registered Medicines"
-                }
+                registers: { title: "Registered Medication" }
             }
         },
 
@@ -411,33 +310,25 @@ export default {
 
         [PAGES.DOCTORS]: {
             categories: {
-                registers: {
-                    title: "Registered Doctors"
-                }
+                registers: { title: "Registered Doctors" }
             }
         },
 
         [PAGES.CAREGIVERS]: {
             categories: {
-                registers: {
-                    title: "Registered Caregivers"
-                }
+                registers: { title: "Registered Caregivers" }
             }
         },
 
         [PAGES.HEALTH_PLANS]: {
             categories: {
-                registers: {
-                    title: "Registered Health Plans"
-                }
+                registers: { title: "Registered Health Plans" }
             }
         },
 
         [PAGES.EMERGENCY_CONTACTS]: {
             categories: {
-                registers: {
-                    title: "Registered Emergency Contacts"
-                }
+                registers: { title: "Registered Emergency Contacts" }
             }
         },
 
@@ -446,15 +337,9 @@ export default {
                 general: {
                     title: "General",
                     items: {
-                        themes: {
-                            title: "System Theme"
-                        },
-                        languages: {
-                            title: "System Language"
-                        },
-                        units: {
-                            title: "Unit of Measurement"
-                        }
+                        themes: { title: "System Theme" },
+                        languages: { title: "System Language" },
+                        units: { title: "Unit of Measurement" }
                     }
                 }
             }
@@ -478,7 +363,7 @@ export default {
                     buttons: {
                         [PAGES.IMPORT_QR_CODE]: {
                             title: "QR Code Scanning",
-                            description: "Scan the QR Code with your device câmera to retrieve the patient data",
+                            description: "Scan the QR Code with your device câmera to retrieve the patient data"
                         },
                         [PAGES.IMPORT_FILE]: {
                             title: "Backup File",
@@ -497,12 +382,20 @@ export default {
                         finding: "Locating emitter device",
                         receiving: "Receiving and applying patient data on database",
                         done: "Patient data imported with success"
-                    },
+                    }
                 },
 
                 [PAGES.IMPORT_QR_CODE]: {
                     title: "Scan QR Code",
-                    subtitle: "Position the QR Code within the reading area",
+
+                    regularSubtitles: [
+                        "Position the QR Code within the reading area",
+                        "The transferring process will start right after the code scanning"
+                    ],
+                    destructiveSubtitles: [
+                        "Obs: You needs a network connection to process the transferring"
+                    ],
+
                     badges: {
                         UnavailableDevideCamera: "Unavailable Device Camera",
                         InvalidQrCode: "Invalid QR Code",
@@ -512,21 +405,26 @@ export default {
 
                 [PAGES.IMPORT_FILE]: {
                     title: "Import Data via Local File",
-                    subtitle: "Select a previously exported backup file to restore patient information",
+
+                    regularSubtitles: [
+                        "Select a previously exported backup file to restore patient information\"",
+                    ],
+
                     badges: {
                         restoring: "Importing Data",
                         selectFile:  "Select Backup File"
-                    },
+                    }
                 }
             }
         },
 
         [PAGES.EXPORT]: {
             subtitle: "Select one of the options down bellow to export patient data",
+
             categories: {
                 [PAGES.EXPORT_QR_CODE]: {
                     title: "Via QR Code",
-                    description: "QR code scanning for P2P connection between 2 devices",
+
                     regularSubtitles: [
                         "Scan the QR code below to transfer patient data from your device to another",
                         "The devices do not need to be connected to the same internet for the process to work"
@@ -534,10 +432,11 @@ export default {
                     destructiveSubtitles: [
                         "Obs: You needs a network connection to generate QR Code"
                     ],
+
                     badges: {
                         generate: "Generate Tranfer QR Code",
                         generating: "Creating QR Code",
-                        awaiting: "Awaiting read by other device",
+                        awaiting: "Waiting another device scan",
                         cancel: "Cancel QR Code",
                         conectionEstablished: "Connection Established! Sending data",
                         done: "Transferring concluded succesfully"
@@ -545,16 +444,17 @@ export default {
                 },
                 [PAGES.EXPORT_JSON]: {
                     title: "Via Backup File",
-                    description: "Download a file in JSON format to perform a manual backup",
+
                     regularSubtitles: [
                         "Download a raw copy of the patient data"
                     ],
+
                     badges: {
                         exporting: "Exporting",
                         download: "Download Backup File"
                     }
                 }
-            },
+            }
         },
 
         [PAGES.ERASE]: {
@@ -568,18 +468,18 @@ export default {
                     destructiveSubtitles: [
                         "Make sure to export the patient data if you want to save them"
                     ],
+
                     buttons: [
                         "Reset Patient Data"
                     ],
+
                     confirmDelete: "Are you sure you want to reset patient data to the default",
                     successDelete: "Patient data reset to the default with success"
                 }
             }
         },
 
-        [PAGES.USER_MANUAL]: {
-
-        },
+        [PAGES.USER_MANUAL]: {},
 
         [PAGES.TERMS]: {
             categories: {
@@ -590,7 +490,7 @@ export default {
                             title: "Registered Data Responsiblity",
                             regularSubtitles: [
                                 `FacilCare acts strictly as a tool to assist with and organize the caregiver's routine`,
-                                `We are not responsible for incorrect dosage, schedules, or the medicine name registered, as it 
+                                `We are not responsible for incorrect dosage, schedules, or the medication name registered, as it 
                                 is the sole responsibility of the user to register and verify the data correctly`
                             ]
                         },
@@ -793,7 +693,7 @@ export default {
         [PAGES.MEDICINES]: {
             buttons: {
                 primary: {
-                    title: "Record New Medicine"
+                    title: "Record New Medication"
                 }
             }
         },
@@ -846,27 +746,13 @@ export default {
 
     charts: {
         filters: {
-            today: {
-                title: "Today"
-            },
-            week: {
-                title: "7 days"
-            },
-            twoWeeks: {
-                title: "14 days"
-            },
-            threeWeeks: {
-                title: "21 days"
-            },
-            month: {
-                title: "30 days"
-            },
-            twoMonths: {
-                title: "60 days"
-            },
-            all: {
-                title: "All"
-            }
+            today: { title: "Today" },
+            week: { title: "7 days" },
+            twoWeeks: { title: "14 days" },
+            threeWeeks: { title: "21 days" },
+            month: { title: "30 days" },
+            twoMonths: { title: "60 days" },
+            all: { title: "All" }
         },
 
         fallback: "No chart to the selected element",
@@ -914,12 +800,8 @@ export default {
     },
 
     formPopupTypes: {
-        [FORM_TYPES.CREATE]: {
-            title: "Create"
-        },
-        [FORM_TYPES.EDIT]: {
-            title: "Update"
-        }
+        [FORM_TYPES.CREATE]: { title: "Create" },
+        [FORM_TYPES.EDIT]: { title: "Update" }
     },
 
     formTemplates: {
@@ -927,6 +809,7 @@ export default {
             header: {
                 title: "Patient Name"
             },
+
             main: {
                 inputs: {
                     name: {
@@ -940,6 +823,7 @@ export default {
             header: {
                 title: "Birth Date"
             },
+
             main: {
                 inputs: {
                     birthDate: {
@@ -950,8 +834,9 @@ export default {
         },
         bloodType: {
             header: {
-                title: "Blood Type",
+                title: "Blood Type"
             },
+
             main: {
                 inputs: {
                     bloodType: {
@@ -964,6 +849,7 @@ export default {
             header: {
                 title: "Patient Address"
             },
+
             main: {
                 inputs: {
                     address: {
@@ -976,8 +862,9 @@ export default {
 
         [PAGES.BODY_TEMPERATURE]: {
             header: {
-                title: "Body Temperature Registry",
+                title: "Body Temperature Registry"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1000,8 +887,9 @@ export default {
 
         [PAGES.BLOOD_PRESSURE]: {
             header: {
-                title: "Blood Pressure Registry",
+                title: "Blood Pressure Registry"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1024,8 +912,9 @@ export default {
 
         [PAGES.OXYGEN_SATURATION]: {
             header: {
-                title: "Oxygen Saturation Registry",
+                title: "Oxygen Saturation Registry"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1050,6 +939,7 @@ export default {
             header: {
                 title: "Blood Glucose Registry"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1074,6 +964,7 @@ export default {
             header: {
                 title: "Heart Rate Registry"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1098,6 +989,7 @@ export default {
             header: {
                 title: "Mood Registry"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1122,6 +1014,7 @@ export default {
             header: {
                 title: "Pain Level Registry"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1146,6 +1039,7 @@ export default {
             header: {
                 title: "Sleep Quality Registry"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1170,6 +1064,7 @@ export default {
             header: {
                 title: "Water Intake Registry"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1194,6 +1089,7 @@ export default {
             header: {
                 title: "Meal Acceptance Registry"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1218,6 +1114,7 @@ export default {
             header: {
                 title: "Weight Registry"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1242,6 +1139,7 @@ export default {
             header: {
                 title: "Necessities Registry"
             },
+
             main: {
                 inputs: {
                     value: {
@@ -1264,15 +1162,16 @@ export default {
 
         [PAGES.MEDICINES]: {
             header: {
-                title: "Medicine Data"
+                title: "Medication Data"
             },
+
             main: {
                 inputs: {
                     administrationWeekDays: {
                         label: "Administration Days"
                     },
                     name: {
-                        label: "Medicine's Name",
+                        label: "Medication Name",
                         placeholder: "Tylenol - 500mg"
                     },
                     routeAdmin: {
@@ -1293,6 +1192,7 @@ export default {
             header: {
                 title: "Caregiver Data"
             },
+
             main: {
                 inputs: {
                     name: {
@@ -1313,6 +1213,7 @@ export default {
             header: {
                 title: "Doctor Data"
             },
+
             main: {
                 inputs: {
                     name: {
@@ -1333,6 +1234,7 @@ export default {
             header: {
                 title: "Allergy Data"
             },
+
             main: {
                 inputs: {
                     name: {
@@ -1346,6 +1248,7 @@ export default {
             header: {
                 title: "Health Plan Data"
             },
+
             main: {
                 inputs: {
                     name: {
@@ -1359,6 +1262,7 @@ export default {
             header: {
                 title: "Emergency Contact Data"
             },
+
             main: {
                 inputs: {
                     name: {
@@ -1366,7 +1270,7 @@ export default {
                         placeholder: "ex: William Larkin"
                     },
                     kinship: {
-                        label: "Kinship",
+                        label: "Kinship"
                     },
                     phone: {
                         label: "Contact Number",
@@ -1580,28 +1484,28 @@ export default {
         },
 
         NoMedicineFound: {
-            title: "No medicine was found"
+            title: "No medcation was found"
         },
         MedicineNotFound: {
-            title: "The selected medicine was not found"
+            title: "The selected medication was not found"
         },
         MedicineUpdated: {
-            title: "The selected medicine was updated successfully"
+            title: "The selected medication was updated successfully"
         },
         MedicineDeleted: {
-            title: "The selected medicine was deleted successfully"
+            title: "The selected medication was deleted successfully"
         },
         MedicineCreated: {
-            title: "The medicine was added successfully"
+            title: "The medication was added successfully"
         },
         MedicineCreationFailed: {
-            title: "Error trying to add new medicine, try again later"
+            title: "Error trying to add new medication, try again later"
         },
         MedicineUpdateFailed: {
-            title: "Error trying to update medicine data, try again later"
+            title: "Error trying to update medication data, try again later"
         },
         MedicineDeleteFailed: {
-            title: "Error trying to remove medicine, try again later"
+            title: "Error trying to remove medication, try again later"
         },
 
         MedicineScheduleEmpty: {
@@ -1624,7 +1528,7 @@ export default {
         },
 
         NoMedicineForToday: {
-            title: "There are no medicines to be administered today!"
+            title: "There are no medication to be administered today!"
         },
 
         InvalidDateInterval: {
@@ -1649,6 +1553,9 @@ export default {
         P2PReceiveFailed: {
             title: "Error receiving patient data via QR Code"
         },
+        HostConnectionFailed: {
+            title: "Error trying to connect to the other device"
+        },
         HostNotFound: {
             title: "Data emitter not found. Try again later "
         },
@@ -1671,18 +1578,10 @@ export default {
     },
 
     mainNavigationBar: {
-        [PAGES.HOME]: {
-            title: "Home"
-        },
-        [PAGES.SERVICES]: {
-            title: "Services"
-        },
-        [PAGES.PATIENT_DATA]: {
-            title: "Patient"
-        },
-        [PAGES.WEEK_SCHEDULE]: {
-            title: "Week"
-        }
+        [PAGES.HOME]: { title: "Home" },
+        [PAGES.REGISTRIES]: { title: "Registries" },
+        [PAGES.PATIENT_DATA]: { title: "Patient" },
+        [PAGES.WEEK_SCHEDULE]: { title: "Calendar" }
     },
 
     pwaUpdate: {

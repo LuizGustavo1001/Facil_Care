@@ -14,15 +14,15 @@ const routes: RouteRecordRaw[] = [
       }
     },
     {
-        path: "/services",
-        name: "services",
-        component: () => import('../views/ServiceView.vue'),
+        path: `/${PAGES.REGISTRIES}`,
+        name: "registries",
+        component: () => import('../views/RegistriesView.vue'),
         meta: {
-            title : PAGES.SERVICES
+            title : PAGES.REGISTRIES
         }
     },
     {
-        path: "/patientData",
+        path: `/${PAGES.PATIENT_DATA}`,
         name: "patientData",
         component: () => import('../views/PatientDataView.vue'),
         meta: {
@@ -38,7 +38,7 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-        path: '/monitoring/:category',
+        path: `/${PAGES.MONITORING}/:category`,
         name: 'monitoring',
         component: () => import('../views/MonitoringView.vue'),
         meta: {
@@ -46,7 +46,7 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-        path: '/monitoring/:category/:monitoring',
+        path: `/${PAGES.MONITORING}/:category/:monitoring`,
         name: 'monitoring-overview',
         component: () => import('../views/MonitoringOverview.vue'),
         meta: {
@@ -54,7 +54,7 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-        path: '/manage/:category',
+        path: `/${PAGES.MANAGE}/:category`,
         name: 'manage-overview',
         component: () => import('../views/ManageView.vue'),
         meta: {
@@ -62,7 +62,7 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-        path: "/emergencyData",
+        path: `/${PAGES.EMERGENCY_DATA}`,
         name: "emergency-data",
         component: () => import('../views/EmergencyDataView.vue'),
         meta: {
@@ -70,7 +70,7 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-        path: '/preferences',
+        path: `/${PAGES.PREFERENCES}`,
         name: 'preferences',
         component: () => import('../views/PreferencesView.vue'),
         meta: {
@@ -78,7 +78,7 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-      path: '/register/:category',
+      path: `/${PAGES.REGISTER}/:category`,
       name: 'register-form',
       component: () => import('../views/RegisterView.vue'),
       meta: {
@@ -86,7 +86,7 @@ const routes: RouteRecordRaw[] = [
       }
     },
     {
-        path: "/backup/:category",
+        path: `/${PAGES.DATA_MANAGEMENT}/:category`,
         name: "data-management",
         component: () => import("../views/DataManagement.vue"),
         meta: {
@@ -94,7 +94,7 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-        path: "/backup/import/:type",
+        path: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}/:type`,
         name: 'import-data',
         component: () => import('../views/ImportView.vue'),
         meta: {
@@ -102,7 +102,7 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-      path: "/backup/export/:type",
+      path: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}/:type`,
       name: "export-data",
       component: () => import('../views/ExportView.vue'),
       meta: {
@@ -110,7 +110,7 @@ const routes: RouteRecordRaw[] = [
       }
     },
     {
-        path: '/userManual',
+        path: `/${PAGES.USER_MANUAL}`,
         name: 'manual',
         component: () => import('../views/ManualView.vue'),
         meta: {
@@ -118,7 +118,7 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-        path: '/terms',
+        path: `/${PAGES.TERMS}`,
         name: 'terms',
         component: () => import('../views/TermsView.vue'),
         meta: {
@@ -126,7 +126,7 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-        path: '/eraseData',
+        path: `/${PAGES.ERASE}`,
         name: 'erase',
         component: () => import('../views/EraseDataView.vue'),
         meta: {
@@ -134,7 +134,7 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-        path: '/about',
+        path: `/${PAGES.ABOUT}`,
         name: 'aboutSystem',
         component: () => import('../views/AboutView.vue'),
         meta: {
@@ -158,21 +158,17 @@ const routes: RouteRecordRaw[] = [
 
 const router = createRouter({
     history: createWebHistory(import.meta.env.BASE_URL),
-    routes,
-    scrollBehavior(to, from, savedPosition) {
-        if (savedPosition) {
-            return savedPosition
-        }
-        return { top: 0 }
-    }
+    routes
 })
 
 // Update document title
 router.afterEach((to) => {
     const title = to.meta.title as string | undefined
-    if (title) {
+
+    if(title) {
         const translated = i18n.global.t(`meta.${title}`)
         document.title = `${translated} | FacilCare`
     }
 })
+
 export default router

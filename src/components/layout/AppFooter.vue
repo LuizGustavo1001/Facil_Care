@@ -25,7 +25,7 @@
 
     padding: var(--spacing-sm);
     background: var(--color-bg-primary);
-    box-shadow: 0 0 3px 3px var(--color-shadow-subtle);
+    box-shadow: var(--shadow-up);
 
     border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
   }
@@ -42,7 +42,7 @@
 
   import { PAGES } from "../../constants/sysPages"
   import { BORDER_RADIUS } from "../../constants/spacing"
-  import { BUTTON_PADDING } from "../../constants/components/appButtons"
+  import { BUTTON_PADDING } from "../../constants/components/buttons"
 
   import { useUtils } from "../../composables/useUtils"
 

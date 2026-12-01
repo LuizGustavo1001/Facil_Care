@@ -28,7 +28,7 @@
           @input="updateTime(index, ($event.target as HTMLInputElement).value)"
         >
 
-        <IconBtn
+        <IconButton
             v-if="timeValues.length > 1 && !readonly"
             tag="button"
             :icon="icons['delete-bin-fill']"
@@ -62,13 +62,13 @@
   import { computed } from "vue"
   import { icons } from "../../assets/icons/icons.js"
 
-  import { BUTTON_PADDING, ICON_BTN_VARIANTS } from "../../constants/components/appButtons"
+  import { BUTTON_PADDING, ICON_BTN_VARIANTS } from "../../constants/components/buttons"
   import { BORDER_RADIUS } from "../../constants/spacing"
 
   import { useI18n } from "vue-i18n"
   import { useDate } from "../../composables/useDate"
 
-  import IconBtn from "../buttons/IconBtn.vue"
+  import IconButton from "../buttons/IconButton.vue"
   import ActionButton from "../buttons/ActionButton.vue"
 
   // OPTIONS

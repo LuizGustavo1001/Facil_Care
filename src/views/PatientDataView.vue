@@ -11,14 +11,14 @@
 
     <AppHeader
         :title="utils.getPageTitle(PAGES['PATIENT_DATA'])"
-        :leftIcon="pages[PAGES.PATIENT_DATA].iconFill"
+        :leftIcon="pages[PAGES.PATIENT_DATA].iconLine"
         :hasNotifications="false"
         :type="HEADER_TYPES['NO_BUTTON']"
     />
 
     <main class="main flex flex-column gap-15">
       <!-- Patient Data Resume -->
-      <section class="main-section regular gap-1">
+      <section class="main-section regular gap-15">
         <div
             v-if="patient"
             class="patient-info flex gap-05 align-center"
@@ -33,29 +33,35 @@
       </section>
 
       <!-- Actions List -->
-      <section class="main-section regular gap-1">
+      <section class="main-section regular gap-15">
         <div
             v-for="category in patientDataView.categories"
             :key="category.id"
             class="flex flex-column gap-05"
         >
-          <h3 class="category-title text-uppercase text-muted"> {{ getCategoryTitle(category.id) }} </h3>
+          <p class="category-title text-uppercase">{{ getCategoryTitle(category.id) }}</p>
 
-          <menu class="lined-menu">
-            <router-link
-                class="menu-item"
+          <GroupedContainer>
+            <ActionButton
                 v-for="button in category.buttons"
                 :key="button.id"
-                :to="button.href"
-            >
-              <span class="flex align-center flex-grow-1 gap-05">
-                <Icon :icon="button.iconLine" class="left-icon" size="25px" />
-                <span>{{ getButtonTitle(button.id) }}</span>
-              </span>
 
-              <Icon :icon="icons['chevron-right']" size="15px" />
-            </router-link>
-          </menu>
+                :leftIcon="button.iconLine"
+                leftIconSize="20px"
+
+                :rightIcon="icons['chevron-right']"
+                rightIconSize="15px"
+
+                :title="getButtonTitle(button.id)"
+
+                :tag="BUTTON_TAGS.ROUTER"
+                :to="button.href"
+
+                :variant="ACTION_BUTTON_VARIANTS.SUBTLE"
+                :borderRadius="BORDER_RADIUS.NONE"
+                :padding="BUTTON_PADDING.LARGE"
+            />
+          </GroupedContainer>
         </div>
       </section>
 
@@ -69,13 +75,14 @@
             :variant="ACTION_BUTTON_VARIANTS.DESTRUCTIVE"
             :title="utils.getTranslate(`utils.deleteAccount`)"
             :padding="BUTTON_PADDING.MEDIUM"
+            :shadowFocus="true"
             class="width-fit"
-            style="align-self: flex-end;"
+            style="align-self: flex-end"
         />
       </section>
     </main>
 
-    <NavigationBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.PATIENT_DATA)?.id" />
+    <AppNavBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.PATIENT_DATA)?.id" />
   </div>
 </template>
 
@@ -83,7 +90,7 @@
   .patient-info {
     padding: var(--spacing-md);
     border-radius: var(--radius-sm);
-    background: var(--color-bg-brand);
+    background: var(--color-bg-brand) url("../assets/images/lm-doodles.svg") center / cover;
 
     color: var(--color-text-brand);
   }
@@ -93,6 +100,12 @@
     font-weight: var(--medium-weight);
     color: var(--color-text-brand);
   }
+
+  /* DARK MODE */
+  .dark .patient-info {
+    background: var(--color-bg-brand) url("../assets/images/dm-doodles.svg") center / cover;
+  }
+
 
   /* HIGH CONTRAST */
   .highContrast .patient-info,
@@ -107,8 +120,9 @@
   import { mainNavigationBar, pages, patientDataView } from "../locales/projectConfig"
 
   import { PAGES } from "../constants/sysPages"
-  import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/appButtons"
+  import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
   import { HEADER_TYPES } from "../constants/components/appHeader"
+  import { BORDER_RADIUS } from "../constants/spacing"
 
   import { useUtils } from "../composables/useUtils"
   import { useSnackbar } from "../composables/components/useSnackbar"
@@ -117,13 +131,14 @@
   import PatientController from "../controllers/PatientController"
 
   import type { IPatient } from "../interfaces/IPatient"
-  import type { WarningCode } from "../types/components/snackbar"
+  import type { WarningCode } from "../types/components/feedback"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import NavigationBar from "../components/layout/NavigationBar.vue"
+  import AppNavBar from "../components/layout/AppNavBar.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import Icon from "../components/icons/Icon.vue"
   import Snackbar from "../components/feedback/Snackbar.vue"
+  import GroupedContainer from "../components/features/GroupedContainer.vue"
 
   // COMPOSABLES
   const utils = useUtils()

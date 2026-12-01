@@ -39,7 +39,7 @@
 
     background: var(--color-bg-subtle);
 
-    box-shadow: 0 0 5px 3px var(--color-shadow-subtle);
+    box-shadow: var(--shadow-up);
     border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
 
     z-index: 4;
@@ -109,7 +109,7 @@
       flex-direction: row;
       gap: 0.5em;
 
-      border-radius: var(--radius-full);
+      border-radius: var(--radius-sm);
     }
 
     .nav-item.active,
@@ -129,12 +129,12 @@
       bottom: 1.5em;
       transform: translateX(-50%);
 
-      padding: var(--spacing-xs);
+      padding: 0.4em;
       width: fit-content;
       gap: 0.3em;
 
-      border-radius: var(--radius-full);
-      box-shadow: none;
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-elevation-md);
     }
   }
 </style>
