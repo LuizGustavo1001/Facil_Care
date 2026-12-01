@@ -151,9 +151,9 @@
 
 <script setup lang="ts">
   import { computed } from "vue"
-  import { ACTION_BUTTON_COLORFUL_VARIANTS, BUTTON_COLORS, BUTTON_TAGS } from "../../constants/components/appButtons"
+  import { ACTION_BUTTON_COLORFUL_VARIANTS, BUTTON_COLORS, BUTTON_TAGS } from "../../constants/components/buttons"
 
-  import type { ActionBtnColorfulVariant, ButtonColor, ButtonTag } from "../../types/components/appButtons"
+  import type { ActionBtnColorfulVariant, ButtonColor, ButtonTag } from "../../types/components/buttons"
 
   import { useButtons } from "../../composables/components/useButtons"
 

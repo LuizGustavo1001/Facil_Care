@@ -1,10 +1,10 @@
 import { useI18n } from "vue-i18n"
 import type { BorderSize, PaddingSize } from "../types/spacing"
 import type { DayPeriod } from "../types/date"
-import type { ButtonColor } from "../types/components/appButtons"
+import type { ButtonColor } from "../types/components/buttons"
 
 import { DAY_PERIODS } from "../constants/date"
-import { BUTTON_COLORS } from "../constants/components/appButtons"
+import { BUTTON_COLORS } from "../constants/components/buttons"
 import { BORDER_RADIUS } from "../constants/spacing"
 
 import { useDate } from "./useDate"

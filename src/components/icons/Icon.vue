@@ -53,10 +53,10 @@
 
 <script setup lang="ts">
   import { computed } from "vue"
-  import { BUTTON_COLORS } from "../../constants/components/appButtons"
+  import { BUTTON_COLORS } from "../../constants/components/buttons"
 
   import type { PaddingSize } from "../../types/spacing"
-  import type { ButtonColor } from "../../types/components/appButtons"
+  import type { IconBgColor } from "../../types/components/icons"
   import { useUtils } from "../../composables/useUtils"
 
   // COMPOSABLES
@@ -68,7 +68,6 @@
     TRANSPARENT: "transparent",
   }
 
-  type IconBgColor = ButtonColor | "transparent"
 
   interface Props {
     icon: string

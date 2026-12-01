@@ -47,7 +47,7 @@
   import { monitoringViews } from "../locales/projectConfig"
 
   import { MONITORING_PAGES } from "../constants/sysPages"
-  import { BUTTON_TAGS } from "../constants/components/appButtons"
+  import { BUTTON_TAGS } from "../constants/components/buttons"
 
   import type { MonitoringPageType } from "../types/sysPages"
 

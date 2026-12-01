@@ -42,7 +42,7 @@
 
   import { PAGES } from "../../constants/sysPages"
   import { BORDER_RADIUS } from "../../constants/spacing"
-  import { BUTTON_PADDING } from "../../constants/components/appButtons"
+  import { BUTTON_PADDING } from "../../constants/components/buttons"
 
   import { useUtils } from "../../composables/useUtils"
 

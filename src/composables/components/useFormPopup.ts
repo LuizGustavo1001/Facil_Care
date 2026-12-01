@@ -4,7 +4,7 @@ import { ref } from "vue"
 import { FORM_TYPES } from "../../constants/components/appForms"
 import type { FormRegularTemplate } from "../../interfaces/IForm"
 
-import type { FormContext } from "../../types/components/appPopup"
+import type { FormContext } from "../../types/components/popup"
 import type { FormType, FormValues } from "../../types/components/appForm"
 
 export function useFormPopup() {
@@ -17,7 +17,6 @@ export function useFormPopup() {
 
     /**
      * Opens Form Popup.
-     * Cleans old values and fill with the new ones: `nextTemplate`, `nextValues`, and `nextContent`.
      **/
     const open = (nextTemplate: FormRegularTemplate, nextValues?: FormValues, nextContext?: FormContext, nextType: FormType = FORM_TYPES.CREATE): void => {
         clear()
@@ -31,7 +30,7 @@ export function useFormPopup() {
     }
 
     /**
-     * Cleans the old values of the popup
+     * Cleans the old values of the popup.
      **/
     const clear = (): void => {
         template.value = null
@@ -41,7 +40,8 @@ export function useFormPopup() {
     }
 
     /**
-     * Closes Form Popup calling the `usePopup.close()` and cleans the old values from the form.
+     * Closes Form Popup calling the `usePopup.close()`
+     * and cleans the old values from the form.
      **/
     const close = (): void => {
         popup.close()

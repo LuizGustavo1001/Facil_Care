@@ -23,7 +23,7 @@ export function useTheme() {
             preference = nextPreference
         }
 
-        // 2. Try get preference from localStorage
+        // 2. Try to get preference from localStorage
         const savedPreference: string | null = localStorage.getItem("theme")
         if(!preference && savedPreference && Object.values(THEME_PREFERENCES).includes(savedPreference as SysThemePreference)) {
             preference = savedPreference

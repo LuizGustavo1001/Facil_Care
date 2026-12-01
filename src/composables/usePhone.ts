@@ -12,7 +12,7 @@ export function usePhone() {
         return new AsYouType("BR").input(digits)
     }
 
-    // Returns the only the numbers of the phone number
+    // Returns only the numbers of the phone number
     function trimPhone(value: string){
         return String(value ?? "").replace(/\D/g, "")
     }

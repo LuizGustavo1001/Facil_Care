@@ -20,21 +20,20 @@
         <p class="section-description text-muted">{{ getPageSubtitle() }}:</p>
       </div>
 
-      <ul class="flex align-center gap-05 overflow-scroll ">
-        <li v-for="weekDay in weekScheculeView.weekDaysFormat">
-          <Chips
-              :label="date.getDayLabel(weekDay.value)"
-              :isActive="weekDay.value === selectedDay"
-              @click="selectedDay = weekDay.value"
-              class="capitalize-words"
-          />
-        </li>
-      </ul>
+      <ChipsList>
+        <Chips
+            v-for="weekDay in weekScheculeView.weekDaysFormat"
+            :label="date.getDayLabel(weekDay.value)"
+            :isActive="weekDay.value === selectedDay"
+            @click="selectedDay = weekDay.value"
+            class="capitalize-words"
+        />
+      </ChipsList>
 
       <MedicineList :medicineList="dailyMedicines" />
     </main>
 
-    <NavigationBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.WEEK_SCHEDULE)?.id" />
+    <AppNavBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.WEEK_SCHEDULE)?.id" />
   </div>
 </template>
 
@@ -58,13 +57,14 @@
 
   import type { IFormattedMedicine } from "../interfaces/IMedicine"
 
-  import type { WarningCode } from "../types/components/snackbar"
+  import type { WarningCode } from "../types/components/feedback"
 
-  import NavigationBar from "../components/layout/NavigationBar.vue"
+  import AppNavBar from "../components/layout/AppNavBar.vue"
   import AppHeader from "../components/layout/AppHeader.vue"
-  import Chips from "../components/common/Chips.vue"
-  import MedicineList from "../components/layout/MedicineList.vue"
+  import Chips from "../components/elements/Chips.vue"
+  import MedicineList from "../components/features/MedicineList.vue"
   import Snackbar from "../components/feedback/Snackbar.vue"
+  import ChipsList from "../components/features/ChipsList.vue"
 
   // COMPOSABLES
   const utils = useUtils()

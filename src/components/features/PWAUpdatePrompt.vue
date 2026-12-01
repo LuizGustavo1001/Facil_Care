@@ -97,10 +97,10 @@
   import { useRegisterSW } from 'virtual:pwa-register/vue'
 
   import { useUtils } from "../../composables/useUtils"
-  import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../../constants/components/appButtons"
+  import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../../constants/components/buttons"
 
   import ActionButton from "../buttons/ActionButton.vue"
-  import Spinner from "../common/Spinner.vue"
+  import Spinner from "../elements/Spinner.vue"
 
   // INTERFACES & TYPES
   type TranslateTag = "title" | "description"

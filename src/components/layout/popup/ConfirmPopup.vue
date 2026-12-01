@@ -53,8 +53,8 @@
   import type { Ref } from "vue"
 
   import { useUtils } from "../../../composables/useUtils"
-  import type { DOMReference } from "../../../types/components/appPopup"
-  import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../../../constants/components/appButtons"
+  import type { DOMReference } from "../../../types/components/popup"
+  import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../../../constants/components/buttons"
 
   import AppPopup from "./AppPopup.vue"
   import ActionButton from "../../buttons/ActionButton.vue"

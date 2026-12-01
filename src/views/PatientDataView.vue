@@ -76,7 +76,7 @@
       </section>
     </main>
 
-    <NavigationBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.PATIENT_DATA)?.id" />
+    <AppNavBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.PATIENT_DATA)?.id" />
   </div>
 </template>
 
@@ -108,7 +108,7 @@
   import { mainNavigationBar, pages, patientDataView } from "../locales/projectConfig"
 
   import { PAGES } from "../constants/sysPages"
-  import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/appButtons"
+  import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
   import { HEADER_TYPES } from "../constants/components/appHeader"
 
   import { useUtils } from "../composables/useUtils"
@@ -118,10 +118,10 @@
   import PatientController from "../controllers/PatientController"
 
   import type { IPatient } from "../interfaces/IPatient"
-  import type { WarningCode } from "../types/components/snackbar"
+  import type { WarningCode } from "../types/components/feedback"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import NavigationBar from "../components/layout/NavigationBar.vue"
+  import AppNavBar from "../components/layout/AppNavBar.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import Icon from "../components/icons/Icon.vue"
   import Snackbar from "../components/feedback/Snackbar.vue"

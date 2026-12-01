@@ -4,7 +4,7 @@ import { THEME_PREFERENCES } from "../constants/sysThemes"
 import { LANGUAGES } from "../constants/sysLanguages"
 import { PAGES } from "../constants/sysPages"
 import { UNITS } from "../constants/sysUnits"
-import { ACTION_BUTTON_COMPONENTS, BUTTON_COLORS } from "../constants/components/appButtons"
+import { ACTION_BUTTON_COMPONENTS, BUTTON_COLORS } from "../constants/components/buttons"
 import { WEEK_DAYS } from "../constants/date"
 
 import type { FormRegularTemplate } from "../interfaces/IForm"

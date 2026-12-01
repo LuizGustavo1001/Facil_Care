@@ -1,4 +1,4 @@
-import { SNACKBAR_TYPES } from "../../constants/components/appSnackbar"
+import { SNACKBAR_TYPES } from "../../constants/components/feedback"
 import { warningMessages } from "../../locales/projectConfig"
 
 export type SnackbarType = typeof SNACKBAR_TYPES[keyof typeof SNACKBAR_TYPES]

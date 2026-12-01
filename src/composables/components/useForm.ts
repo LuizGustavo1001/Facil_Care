@@ -8,7 +8,7 @@ import Input from "../../components/inputs/Input.vue"
 import TextArea from "../../components/inputs/TextArea.vue"
 import SelectInput from "../../components/inputs/SelectInput.vue"
 import MultipleTimeInput from "../../components/inputs/MultipleTimeInput.vue"
-import WeekDaysInput from "../../components/inputs/WeekDaysInput.vue"
+import WeekdaysInput from "../../components/inputs/WeekdaysInput.vue"
 import type { ActionButtonProps } from "../../components/buttons/ActionButton.vue"
 
 import type {
@@ -20,9 +20,9 @@ import type {
     SelectOption
 } from "../../interfaces/IForm"
 import type { DynamicData, FormRecord, Converter, FormValues } from "../../types/components/appForm"
-import type { ButtonTag } from "../../types/components/appButtons"
+import type { ButtonTag } from "../../types/components/buttons"
 
-import { BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/appButtons"
+import { BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/buttons"
 import { BORDER_RADIUS } from "../../constants/spacing"
 
 export function useForm(){
@@ -61,7 +61,7 @@ export function useForm(){
     const getInputValue = (
         dataSource: FormRecord | FormRecord[] | null | undefined,
         template: FormRegularTemplate,
-        idKey = "_id"
+        idKey:string = "_id"
     ): FormValues | FormValues[] | null => {
         if(!dataSource || !template.main?.inputs) {
             return Array.isArray(dataSource) ? [] : {}
@@ -87,7 +87,7 @@ export function useForm(){
     }
 
     /**
-     * Normalizes form values to metric units before persistence.
+     * Normalizes form values to metric units (if needed) before persistence.
      */
     const normalizeFormValues = (data: FormValues, template: FormRegularTemplate): FormValues => {
         return convertFormValues(
@@ -98,12 +98,13 @@ export function useForm(){
     }
 
     /**
-     * Extracts data from a submit event.
+     * Extracts data from a submit event (form).
      */
     const extractData = (
         event: SubmitEvent,
         template: FormRegularTemplate
     ): FormValues => {
+        // Event does not come from a HTML Form Element
         if(!(event.currentTarget instanceof HTMLFormElement)) {
             return {}
         }
@@ -117,7 +118,7 @@ export function useForm(){
                 .map(input => input.name)
         )
 
-        // Initialize weekday fields as arrays.
+        // Initialize weekday fields as arrays
         for(const name of weekDayFields) {
             data[name] = []
         }
@@ -147,7 +148,11 @@ export function useForm(){
         return data
     }
 
-    // Returns the component associated with an input tag
+
+    /**
+     * Returns the Vue component associated to an input tag.
+     * By default, returns `null` (Element Tag not found).
+     **/
     const getInputComponent = (tag: string): Component | null => {
         switch (tag) {
             case "input":
@@ -163,7 +168,7 @@ export function useForm(){
                 return MultipleTimeInput
 
             case "mpDays":
-                return WeekDaysInput
+                return WeekdaysInput
 
             default:
                 return null
@@ -171,7 +176,8 @@ export function useForm(){
     }
 
     /**
-     * Returns the translated input label.
+     * Returns the translated input label (i18n).
+     * If the input value got measurement unit, returns it too.
      **/
     const getInputLabel = (templateId: string | null | undefined, input: FormInput | null | undefined): string => {
         if (!input || !templateId) return ""
@@ -194,7 +200,7 @@ export function useForm(){
     }
 
     /**
-     * Returns the translated input placeholder.
+     * Returns the translated input placeholder (i18n).
      */
     const getInputPlaceholder = (templateId: string | null | undefined, input: FormInput | null | undefined) => {
         if(!input || !templateId) return
@@ -203,7 +209,10 @@ export function useForm(){
         return utils.getTranslate(placeholderKey)
     }
 
-    // Returns the props required by an input component
+    /**
+     * Returns the properties required by an input component.
+     * If no currentValue found -> fill with default value.
+     **/
     const getInputProps = (input: FormInput, popupConfig: MaybeRef<PopupSettings | null | undefined>, templateId: string | null | undefined, inputValue: FormValues | null = null, dynamicData = {}): Record<string, unknown> | undefined => {
         if(!templateId) return
 
@@ -211,6 +220,7 @@ export function useForm(){
 
         const isEmpty = currentValue === null || currentValue === undefined || currentValue === ""
 
+        // Default values
         if(isEmpty) {
             if(input.inputType === 'datetime-local' && input.isDefaultNow) {
                 currentValue = date.getCurrentDateTimeLocal()
@@ -256,7 +266,8 @@ export function useForm(){
                         : (input.max ?? null),
                     modelValue: currentValue ?? "",
                     translate: "no",
-                    required: input.required ?? false
+                    required: input.required ?? false,
+                    autoComplete: false
                 }
 
             case "select":
@@ -267,7 +278,8 @@ export function useForm(){
                     options: getSelectOptions(input, dynamicData),
                     modelValue: currentValue ?? "",
                     translate: "no",
-                    disabled: readOnly
+                    disabled: readOnly,
+                    autoComplete: false
                 }
 
             case "textarea":
@@ -278,7 +290,8 @@ export function useForm(){
                     name: input.name,
                     modelValue: currentValue ?? "",
                     translate: "no",
-                    readonly: readOnly
+                    readonly: readOnly,
+                    autoComplete: false
                 }
 
             case "mpTime":
@@ -289,13 +302,14 @@ export function useForm(){
                     name: input.name,
                     modelValue: currentValue,
                     translate: "no",
-                    readonly: readOnly
+                    readonly: readOnly,
+                    autoComplete: false
                 }
             case "mpDays":
                 return {
                     label: title ?? "",
                     name: input.name,
-                    modelValue: currentValue ?? [],
+                    modelValue: currentValue ?? []
                 }
 
             default:
@@ -304,7 +318,9 @@ export function useForm(){
     }
 
     /**
-     * Generates options for Select input supporting both fixed options and dynamic database records.
+     * Generates options for Select input supporting:
+     * - Fixed options (Static)
+     * - Dynamic database records.
      *
      * @param { Object } input - Input configuration object
      * @param { Object } dynamicData - Object containing dynamic datasets (ex: { caregivers: [...] })
@@ -352,7 +368,7 @@ export function useForm(){
     }
 
     /**
-     * Returns form button props.
+     * Returns form button properties (submit button).
      */
     const getBtnProps = (btn: FormButton, type: string): ActionButtonProps => {
         const key = `formPopupTypes.${type}.title`

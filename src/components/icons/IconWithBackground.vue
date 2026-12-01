@@ -93,10 +93,10 @@
   import { computed } from "vue"
 
   import { icons } from "../../assets/icons/icons"
-  import { SHAPED_BG_ICON_VARIANTS } from "../../constants/components/appButtons"
+  import { ICON_WITH_BG_VARIANTS } from "../../constants/components/icons"
 
   import type { ComponentSize } from "../../types/spacing"
-  import type { ShapedBgIconVariant } from "../../types/components/appButtons"
+  import type { IconWithBgVariant } from "../../types/components/icons"
 
   import Icon from "./Icon.vue"
 
@@ -104,13 +104,13 @@
   interface Props {
     icon: string,
     size?: ComponentSize
-    color?: ShapedBgIconVariant
+    color?: IconWithBgVariant
   }
 
   // PROPS DEFAULT VALUES
   const props = withDefaults(defineProps<Props>(), {
     size: "45px",
-    color: SHAPED_BG_ICON_VARIANTS.SUBTLE
+    color: ICON_WITH_BG_VARIANTS.SUBTLE
   })
 
   // COMPUTED
@@ -132,9 +132,9 @@
     return Number(Number(formattedSize.value) + 24) + sizeUnit.value
   })
 
-  const computedColor = computed<ShapedBgIconVariant>(() => {
-    return Object.values(SHAPED_BG_ICON_VARIANTS).includes(props.color)
+  const computedColor = computed<IconWithBgVariant>(() => {
+    return Object.values(ICON_WITH_BG_VARIANTS).includes(props.color)
         ? props.color
-        : SHAPED_BG_ICON_VARIANTS.SUBTLE
+        : ICON_WITH_BG_VARIANTS.SUBTLE
   })
 </script>

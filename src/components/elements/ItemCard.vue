@@ -75,15 +75,15 @@
 <script setup lang="ts">
   import { computed } from "vue"
 
-  import type { ItemCardVariant } from "../../types/components/appCards"
+  import type { ItemCardVariant } from "../../types/components/elements"
   import type { BorderSize } from "../../types/spacing"
-  import type { ButtonPadding } from "../../types/components/appButtons"
+  import type { ButtonPadding } from "../../types/components/buttons"
 
   import { useUtils } from "../../composables/useUtils"
 
-  import { BUTTON_PADDING } from "../../constants/components/appButtons"
+  import { BUTTON_PADDING } from "../../constants/components/buttons"
   import { BORDER_RADIUS } from "../../constants/spacing"
-  import { ITEM_CARD_VARIANTS } from "../../constants/components/appCards"
+  import { ITEM_CARD_VARIANTS } from "../../constants/components/elements"
 
   // INTEFACES & TYPES
   export interface ItemCardProps {

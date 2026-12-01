@@ -70,7 +70,7 @@
     </main>
 
     <!-- Add New Medicine Button -->
-    <IconBtn
+    <IconButton
         :tag="BUTTON_TAGS.ROUTER"
         :padding="PADDING_SIZE.SMALL"
         to="/register/medicines"
@@ -78,7 +78,7 @@
         class="width-fit fixed add-new-medicine-button"
     />
 
-    <NavigationBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.HOME)?.id" />
+    <AppNavBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.HOME)?.id" />
   </div>
 </template>
 
@@ -162,21 +162,21 @@
 
   import { PAGES } from "../constants/sysPages"
   import { HEADER_TYPES, HEADER_VARIANTS } from "../constants/components/appHeader"
-  import { BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/appButtons"
+  import { BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
   import { PADDING_SIZE } from "../constants/spacing"
 
   import type { IFormattedMedicine } from "../interfaces/IMedicine"
   import type { IPatient } from "../interfaces/IPatient"
 
-  import type { WarningCode } from "../types/components/snackbar"
+  import type { WarningCode } from "../types/components/feedback"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import Snackbar from "../components/feedback/Snackbar.vue"
-  import NavigationBar from "../components/layout/NavigationBar.vue"
-  import Badge from "../components/common/Badge.vue"
-  import FeaturedItem from "../components/common/FeaturedItem.vue"
-  import MedicineList from "../components/layout/MedicineList.vue"
-  import IconBtn from "../components/buttons/IconBtn.vue"
+  import AppNavBar from "../components/layout/AppNavBar.vue"
+  import Badge from "../components/elements/Badge.vue"
+  import FeaturedItem from "../components/elements/FeaturedItem.vue"
+  import MedicineList from "../components/features/MedicineList.vue"
+  import IconButton from "../components/buttons/IconButton.vue"
 
   // COMPOSABLES
   const snackbar = useSnackbar()

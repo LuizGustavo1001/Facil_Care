@@ -59,7 +59,7 @@
 
   import WeeklyMedicineAdministrationController from "../../controllers/WeeklyMedicineAdministrationController"
 
-  import Badge from "../common/Badge.vue"
+  import Badge from "../elements/Badge.vue"
   import NotFoundCard from "../feedback/NotFoundCard.vue"
   import CheckBox from "../inputs/CheckBox.vue"
 

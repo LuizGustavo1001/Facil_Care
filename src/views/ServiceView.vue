@@ -39,7 +39,7 @@
       </section>
     </main>
 
-    <NavigationBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.SERVICES)?.id" />
+    <AppNavBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.SERVICES)?.id" />
   </div>
 </template>
 
@@ -47,7 +47,7 @@
 
 <script setup lang="ts">
   import { PAGES } from "../constants/sysPages"
-  import { BUTTON_TAGS } from "../constants/components/appButtons"
+  import { BUTTON_TAGS } from "../constants/components/buttons"
   import { HEADER_TYPES } from "../constants/components/appHeader"
 
   import { icons } from "../assets/icons/icons"
@@ -55,7 +55,7 @@
 
   import { useUtils } from "../composables/useUtils"
 
-  import NavigationBar from "../components/layout/NavigationBar.vue"
+  import AppNavBar from "../components/layout/AppNavBar.vue"
   import AppHeader from "../components/layout/AppHeader.vue"
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
 

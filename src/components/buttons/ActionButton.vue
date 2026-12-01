@@ -136,10 +136,10 @@
 <script setup lang="ts">
   import { computed } from "vue"
 
-  import type { ActionBtnVariant, ButtonPadding, ButtonTag } from "../../types/components/appButtons"
+  import type { ActionBtnVariant, ButtonPadding, ButtonTag } from "../../types/components/buttons"
   import type { BorderSize } from "../../types/spacing"
 
-  import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/appButtons"
+  import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/buttons"
   import { BORDER_RADIUS } from "../../constants/spacing"
 
   import { useButtons } from "../../composables/components/useButtons"

@@ -62,7 +62,7 @@
               />
 
               <!-- Delete Registry Icon -->
-              <IconBtn
+              <IconButton
                   :icon="icons['delete-bin-line']"
                   size="25px"
                   :variant="ICON_BTN_VARIANTS.DESTRUCTIVE"
@@ -96,13 +96,13 @@
     ACTION_BUTTON_VARIANTS,
     BUTTON_TAGS,
     ICON_BTN_VARIANTS
-  } from "../constants/components/appButtons"
+  } from "../constants/components/buttons"
   import { BORDER_RADIUS } from "../constants/spacing"
 
-  import type { WarningCode } from "../types/components/snackbar"
+  import type { WarningCode } from "../types/components/feedback"
   import type { FormValues } from "../types/components/appForm"
   import type { ManagePageType } from "../types/sysPages"
-  import type { ConfirmPopupTitle, ConfirmPopupMessage, FormContext } from "../types/components/appPopup"
+  import type { ConfirmPopupTitle, ConfirmPopupMessage, FormContext } from "../types/components/popup"
 
   import { useRoute } from "vue-router"
   import { useUtils } from "../composables/useUtils"
@@ -135,7 +135,7 @@
   import Snackbar from "../components/feedback/Snackbar.vue"
   import AppOverlay from "../components/layout/AppOverlay.vue"
   import NotFoundCard from "../components/feedback/NotFoundCard.vue"
-  import IconBtn from "../components/buttons/IconBtn.vue"
+  import IconButton from "../components/buttons/IconButton.vue"
   import FormPopup from "../components/layout/popup/FormPopup.vue"
   import ConfirmPopup from "../components/layout/popup/ConfirmPopup.vue"
 

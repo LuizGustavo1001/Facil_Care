@@ -56,12 +56,16 @@ export function useDate() {
     const pad = (value: number): string =>
         String(value).padStart(2, "0")
 
-    // Validates a Date instance.
+    /**
+     * Validates a Date instance.
+     **/
     const isValidDate = (date: unknown): date is Date => {
         return date instanceof Date && !Number.isNaN(date.getTime())
     }
 
-    // Checks whether a string represents a standalone time (HH:mm).
+    /**
+     * Checks whether a string represents a standalone time (HH:mm).
+     **/
     const isTimeString = (value: string) => {
         return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)
     }
@@ -116,7 +120,9 @@ export function useDate() {
         return isValidDate(date) ? date : null
     }
 
-    // Creates an Intl.DateTimeFormat using the current language.
+    /**
+     * Creates an Intl.DateTimeFormat using the current language.
+     **/
     const createFormatter = (options: DateFormatOptions): Intl.DateTimeFormat => {
         return new Intl.DateTimeFormat(formatedLanguage.value, options)
     }
@@ -129,7 +135,9 @@ export function useDate() {
         return createFormatter(options).format(date)
     }
 
-    // Sorts a standalone times vector ([HH:mm]) (ascending or descending)
+    /**
+     * Sorts a standalone times vector ([HH:mm]) (ascending or descending).
+     **/
     const sortTimes = (times: string[], ascending: boolean = true): string[] => {
         if(ascending) {
             return times.filter(Boolean)
@@ -257,7 +265,7 @@ export function useDate() {
     }
 
     /**
-     * Returns age based on an `ISO` or `String` birth date.
+     * Returns age based on an `ISO` or `String` birthdate.
      **/
     const getAge = (birthDate: DateInput): number | null => {
         const date = parseDate(birthDate)
@@ -316,7 +324,7 @@ export function useDate() {
      * General-purpose formatter.
      *
      * By default, returns `date and time`.
-     * Set includeTime to false to return only the `date`.
+     * Set includeTime as false to return only the `date`.
      *
      * Supports standalone times (HH:mm).
      */

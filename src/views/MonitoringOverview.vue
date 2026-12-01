@@ -25,22 +25,19 @@
 
       <main class="main regular gap-2">
         <!-- Days Interval Filter -->
-        <ul class="filter-list flex align-center gap-05 overflow-scroll">
-          <li
+        <ChipsList>
+          <Chips
               v-for="filter in charts.filters"
               :key="filter.id"
-          >
-            <Chips
-                :label="utils.getTranslate(`charts.filters.${filter.id}.title`)"
-                class="capitalize-words"
-                :isActive="activeFilterDays === filter.days"
-                style="min-width: 50px;"
-                @click="activeFilterDays = filter.days"
-            />
-          </li>
+              :label="utils.getTranslate(`charts.filters.${filter.id}.title`)"
+              class="capitalize-words"
+              :isActive="activeFilterDays === filter.days"
+              style="min-width: 50px;"
+              @click="activeFilterDays = filter.days"
+          />
 
-          <li class="flex-shrink medium-weight text-muted">({{ filteredMonitoringData.length }} {{ utils.getTranslate(`utils.measurements`) }})</li>
-        </ul>
+          <p class="flex-shrink text-muted">({{ filteredMonitoringData.length }} {{ utils.getTranslate(`utils.measurements`) }})</p>
+        </ChipsList>
 
         <template v-if="formattedData.length > 0">
           <!-- Chart Section -->
@@ -63,7 +60,7 @@
                     class="width-full"
                 />
 
-                <IconBtn
+                <IconButton
                     :icon="icons['delete-bin-line']"
                     :variant="ICON_BTN_VARIANTS.DESTRUCTIVE"
                     size="25px"
@@ -107,25 +104,26 @@
   import CaregiverController from "../controllers/CaregiverController"
 
   import { PAGES, VITAL_SIGNS_PAGES, FOLLOW_UPS_PAGES } from "../constants/sysPages"
-  import { BUTTON_PADDING, ICON_BTN_VARIANTS } from "../constants/components/appButtons"
+  import { BUTTON_PADDING, ICON_BTN_VARIANTS } from "../constants/components/buttons"
   import { BORDER_RADIUS } from "../constants/spacing"
 
-  import type { WarningCode } from "../types/components/snackbar"
+  import type { WarningCode } from "../types/components/feedback"
   import type { TranslatableUnitItem }  from "../types/sysUnits"
   import type { FollowUpType, MonitoringRecord, VitalSignType } from "../types/sysPages"
-  import type { ConfirmPopupMessage, ConfirmPopupTitle } from "../types/components/appPopup"
+  import type { ConfirmPopupMessage, ConfirmPopupTitle } from "../types/components/popup"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFallback from "./AppFallback.vue"
   import Snackbar from "../components/feedback/Snackbar.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
   import NotFoundCard from "../components/feedback/NotFoundCard.vue"
-  import IconBtn from "../components/buttons/IconBtn.vue"
+  import IconButton from "../components/buttons/IconButton.vue"
   import ConfirmPopup from "../components/layout/popup/ConfirmPopup.vue"
   import AppOverlay from "../components/layout/AppOverlay.vue"
   import VitalSignsChart from "../components/dashboard/charts/VitalSignsChart.vue"
-  import Chips from "../components/common/Chips.vue"
-  import ItemCard from "../components/common/ItemCard.vue"
+  import Chips from "../components/elements/Chips.vue"
+  import ItemCard from "../components/elements/ItemCard.vue"
+  import ChipsList from "../components/features/ChipsList.vue"
 
   // TYPES & INTERFACES
   interface FormattedMonitoringItem {

@@ -51,8 +51,8 @@
 
 <script setup lang="ts">
   import { computed } from "vue"
-  import { BUTTON_COLORS, BUTTON_PADDING } from "../../constants/components/appButtons"
-  import type { ButtonColor, ButtonPadding } from "../../types/components/appButtons"
+  import { BUTTON_COLORS, BUTTON_PADDING } from "../../constants/components/buttons"
+  import type { ButtonColor, ButtonPadding } from "../../types/components/buttons"
   import Icon from "../icons/Icon.vue"
 
   // TYPES & INTERFACES

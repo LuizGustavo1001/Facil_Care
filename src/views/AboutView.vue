@@ -65,7 +65,7 @@
 
 <script setup lang="ts">
   import { PAGES } from "../constants/sysPages"
-  import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../constants/components/appButtons"
+  import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../constants/components/buttons"
   import { BORDER_RADIUS } from "../constants/spacing"
 
   import { icons } from "../assets/icons/icons"
@@ -75,7 +75,7 @@
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import Icon from "../components/icons/Icon.vue"
-  import Badge from "../components/common/Badge.vue"
+  import Badge from "../components/elements/Badge.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
 
   // COMPOSABLES

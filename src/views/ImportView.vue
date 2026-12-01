@@ -37,7 +37,7 @@
 
         <!-- Status: Done -->
         <div v-if="peerStatus === PEER_STATUS.DONE" class="status-box">
-          <ShapedBgIcon
+          <IconWithBackground
               :icon="icons['user-smile-fill']"
               :color="BUTTON_COLORS.GREEN"
               size="50px"
@@ -74,7 +74,7 @@
           class="main-section center text-center align-center gap-1"
       >
         <!-- QR Code Scanner -->
-        <ShapedBgIcon
+        <IconWithBackground
             :icon="pages[PAGES.IMPORT_QR_CODE].iconLine"
             :color="pages[PAGES.IMPORT].color"
             size="50px"
@@ -135,7 +135,7 @@
 
       <!-- 3. IMPORT VIA LOCAL FILE (Fallback too) -->
       <section v-if="currentBackupType === PAGES.IMPORT_FILE" class="main-section center text-center align-center gap-1">
-        <ShapedBgIcon
+        <IconWithBackground
             :icon="pages[PAGES.IMPORT_FILE].iconLine"
             :color="pages[PAGES.IMPORT_FILE].color"
             size="50px"
@@ -229,11 +229,11 @@
   import { useBackup } from "../composables/components/useBackup"
 
   import { PAGES } from "../constants/sysPages"
-  import { BUTTON_COLORS, BUTTON_PADDING } from "../constants/components/appButtons"
-  import { BUTTON_TAGS } from "../constants/components/appButtons"
+  import { BUTTON_COLORS, BUTTON_PADDING } from "../constants/components/buttons"
+  import { BUTTON_TAGS } from "../constants/components/buttons"
   import { PEER_STATUS } from "../constants/peerSync"
 
-  import type { WarningCode } from "../types/components/snackbar"
+  import type { WarningCode } from "../types/components/feedback"
   import type { PeerSyncError } from "../types/peerSync"
   import type { DexieError } from "../types/dexie"
   import { BrowserQRCodeReader, type IScannerControls } from "@zxing/browser"
@@ -242,9 +242,9 @@
   import Snackbar from "../components/feedback/Snackbar.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
-  import Badge from "../components/common/Badge.vue"
-  import ShapedBgIcon from "../components/icons/ShapedBgIcon.vue"
-  import Spinner from "../components/common/Spinner.vue"
+  import Badge from "../components/elements/Badge.vue"
+  import IconWithBackground from "../components/icons/IconWithBackground.vue"
+  import Spinner from "../components/elements/Spinner.vue"
 
   // COMPOSABLES
   const utils = useUtils()

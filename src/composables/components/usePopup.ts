@@ -4,7 +4,7 @@ import { onMounted, onUnmounted, ref } from "vue"
 import { useOverlay } from "./useOverlay"
 import { useClickOutside } from "../useClickOutside"
 
-import type { DOMReference } from "../../types/components/appPopup"
+import type { DOMReference } from "../../types/components/popup"
 
 export function usePopup() {
     const isOpen = ref<boolean>(false)
@@ -16,17 +16,24 @@ export function usePopup() {
     // Handle browser/device back button
     let hasHistoryEntry = false
 
+    /**
+     * Opens Popup and add a history entry to
+     * intercept the back button.
+     **/
     const open = (): void => {
         if(isOpen.value) return
 
         isOpen.value = true
         overlay.show()
 
-        // Add a history entry to intercept the back button
+        // Add a history entry
         window.history.pushState({ popup: true }, "")
         hasHistoryEntry = true
     }
 
+    /**
+     * Closes Popup.
+     **/
     const close = (): void => {
         if(!isOpen.value) return
 

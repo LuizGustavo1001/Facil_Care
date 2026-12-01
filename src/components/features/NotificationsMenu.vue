@@ -6,7 +6,7 @@
         <h3>{{ utils.getTranslate("notifications.title") }}</h3>
 
         <!-- Mark Every INotification as Read Button -->
-        <IconBtn
+        <IconButton
             v-if="hasNotifications"
             :icon="icons['double-check']"
             @click="handleMarkAllAsRead"
@@ -26,7 +26,7 @@
               @click="handleNotificationStatus(notification)"
           >
 
-            <VerticalLine v-if="!notification.read" />
+            <VerticalDivider v-if="!notification.read" />
 
           <span class="notification-text flex flex-column">
             <span class="title truncate-single bold-weight">{{ notification.title }}</span>
@@ -108,11 +108,11 @@
 
   import type { INotification } from "../../interfaces/INotification"
 
-  import { ICON_BTN_VARIANTS } from "../../constants/components/appButtons"
+  import { ICON_BTN_VARIANTS } from "../../constants/components/buttons"
 
   import NotFoundCard from "../feedback/NotFoundCard.vue"
-  import VerticalLine from "../common/VerticalLine.vue"
-  import IconBtn from "../buttons/IconBtn.vue"
+  import VerticalDivider from "../elements/VerticalDivider.vue"
+  import IconButton from "../buttons/IconButton.vue"
 
   // TYPES & INTERFACES
   interface Props {

@@ -99,9 +99,9 @@
   import type { IMedicine } from "../interfaces/IMedicine"
   import type { FormPopupTemplate } from "../interfaces/IForm"
 
-  import type { WarningCode } from "../types/components/snackbar"
+  import type { WarningCode } from "../types/components/feedback"
   import type { FormValues } from "../types/components/appForm"
-  import type { FormContext } from "../types/components/appPopup"
+  import type { FormContext } from "../types/components/popup"
 
   import { PAGES } from "../constants/sysPages"
   import {
@@ -109,7 +109,7 @@
     ACTION_BUTTON_COMPONENTS,
     BUTTON_PADDING,
     BUTTON_TAGS
-  } from "../constants/components/appButtons"
+  } from "../constants/components/buttons"
   import { BORDER_RADIUS } from "../constants/spacing"
 
   import AppHeader from "../components/layout/AppHeader.vue"
@@ -120,7 +120,7 @@
   import AppOverlay from "../components/layout/AppOverlay.vue"
   import FormPopup from "../components/layout/popup/FormPopup.vue"
   import Icon from "../components/icons/Icon.vue"
-  import ItemCard from "../components/common/ItemCard.vue"
+  import ItemCard from "../components/elements/ItemCard.vue"
 
   // TYPES & INTERFACES
   // Emegergency data button template

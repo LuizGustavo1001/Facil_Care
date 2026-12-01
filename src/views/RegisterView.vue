@@ -44,7 +44,7 @@
 
       <!-- Item Registred Successfully Section -->
       <section v-else class="main-section center text-center align-center gap-15" >
-        <ShapedBgIcon :icon="icons['user-smile-line']" size="50px" :color="BUTTON_COLORS.GREEN" />
+        <IconWithBackground :icon="icons['user-smile-line']" size="50px" :color="BUTTON_COLORS.GREEN" />
         <p>{{ successMessage }}!</p>
 
         <ActionButton
@@ -76,9 +76,9 @@
   import { PAGES } from "../constants/sysPages"
   import { FORM_TYPES } from "../constants/components/appForms"
   import { VITAL_SIGNS_PAGES, FOLLOW_UPS_PAGES } from "../constants/sysPages"
-  import { BUTTON_COLORS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/appButtons"
+  import { BUTTON_COLORS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
 
-  import type { WarningCode } from "../types/components/snackbar"
+  import type { WarningCode } from "../types/components/feedback"
   import type { FollowUpType, VitalSignType } from "../types/sysPages"
   import type { FormRecord } from "../types/components/appForm"
 
@@ -104,7 +104,7 @@
   import AppFooter from "../components/layout/AppFooter.vue"
   import Snackbar from "../components/feedback/Snackbar.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
-  import ShapedBgIcon from "../components/icons/ShapedBgIcon.vue"
+  import IconWithBackground from "../components/icons/IconWithBackground.vue"
 
   // TYPES & INTERFACES
   type RegisterResult =

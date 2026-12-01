@@ -43,7 +43,7 @@
 
   import { icons } from "../assets/icons/icons"
   import { PAGES } from "../constants/sysPages"
-  import { BUTTON_TAGS } from "../constants/components/appButtons"
+  import { BUTTON_TAGS } from "../constants/components/buttons"
   import { dataManagementView } from "../locales/projectConfig"
 
   import { useUtils } from "../composables/useUtils"
