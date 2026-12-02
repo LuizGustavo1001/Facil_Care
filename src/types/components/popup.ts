@@ -1,4 +1,4 @@
-import type { ComponentPublicInstance } from "vue"
+import type { ComponentPublicInstance, Ref } from "vue"
 
 export type ConfirmPopupTitle = string | undefined
 export type ConfirmPopupMessage = string | null
@@ -11,3 +11,7 @@ export type DOMReference =
     | null
 
 export type FormContext = Record<string, unknown>
+
+export interface PopupRefHolder {
+    ref: Ref<DOMReference>
+}

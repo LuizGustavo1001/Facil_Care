@@ -89,6 +89,8 @@ export default {
         developedBy: "Developed by",
         addSchedule: "Add Schedule",
 
+        dropHere: "Drop the file here",
+
         confirm: "Confirm",
         cancel: "Cancel",
 
@@ -266,7 +268,7 @@ export default {
             categories: {
                 patient: {
                     title: "Patient Information",
-                    subtitle: "Click in a option to edit its information",
+                    subtitle: "Click in a option to edit patient data",
                     buttons: {
                         name: {  title: "Full Name" },
                         birthDate: { title: "Birth Date", },
@@ -375,6 +377,9 @@ export default {
         },
 
         [PAGES.IMPORT]: {
+            subtitle: "Select one of the options down bellow to import patient data",
+            successImport: "Patient Data was imported successfully",
+
             categories: {
                 [PAGES.IMPORT_P2P]: {
                     title: "Connecting to Emitter",
@@ -397,9 +402,10 @@ export default {
                     ],
 
                     badges: {
-                        UnavailableDevideCamera: "Unavailable Device Camera",
+                        UnavailableDeviceCamera: "Unavailable Device Camera",
                         InvalidQrCode: "Invalid QR Code",
-                        readQRCode: "Read QR Code"
+                        readQRCode: "Read QR Code",
+                        scanning: "Align the QR code at the center of the camera"
                     }
                 },
 
@@ -407,7 +413,7 @@ export default {
                     title: "Import Data via Local File",
 
                     regularSubtitles: [
-                        "Select a previously exported backup file to restore patient information\"",
+                        "Select a previously exported backup file to restore patient information",
                     ],
 
                     badges: {
@@ -446,7 +452,8 @@ export default {
                     title: "Via Backup File",
 
                     regularSubtitles: [
-                        "Download a raw copy of the patient data"
+                        "Download a raw copy of the patient data",
+                        "To backup manually, access the 'import' page at patient options"
                     ],
 
                     badges: {
@@ -474,7 +481,7 @@ export default {
                     ],
 
                     confirmDelete: "Are you sure you want to reset patient data to the default",
-                    successDelete: "Patient data reset to the default with success"
+                    successDelete: "Patient data has been reset to the default with success"
                 }
             }
         },
@@ -1570,6 +1577,10 @@ export default {
         },
         exportJSONSuccess: {
             title: "Data exported with success"
+        },
+
+        InvalidBackupFile: {
+            title: "Invalid backup file. Try again with another file"
         },
 
         generic: {

@@ -17,9 +17,12 @@
     z-index: 9;
   }
 
-  .overlay-fade-enter-active,
-  .overlay-fade-leave-active {
+  .overlay-fade-enter-active {
     transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .overlay-fade-leave-active {
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .overlay-fade-enter-from,
@@ -29,9 +32,7 @@
 </style>
 
 <script setup lang="ts">
-  import { computed } from "vue"
   import { useOverlay } from "../../composables/components/useOverlay"
 
-  const overlay = useOverlay()
-  const isOverlayActive = computed<boolean>(() => overlay.isActive.value)
+  const { isActive: isOverlayActive } = useOverlay()
 </script>

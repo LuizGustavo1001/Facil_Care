@@ -1,5 +1,5 @@
 <template>
-  <fieldset class="default-input-wrapper">
+  <fieldset class="default-input-wrapper tap-highlight animated">
     <!-- Select Input -->
     <legend
         v-if="label"

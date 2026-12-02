@@ -2,13 +2,6 @@
   <div class="view regular home-view relative overflow-hidden">
     <!-- Home View -->
 
-    <Snackbar
-        :isActive="isSnackbarOpen"
-        :message="snackbar.data.message"
-        :type="snackbar.data.type || undefined"
-        @click="snackbar.clear"
-    />
-
     <!-- Header / Hero -->
     <header class="home-hero flex-shrink">
       <AppHeader
@@ -113,8 +106,8 @@
   }
 
   .add-new-medicine-button {
-    bottom: 5em;
-    right: 1em;
+    bottom: 6em;
+    right:  calc(1rem + env(safe-area-inset-right));
 
     align-self: flex-end;
     box-shadow: var(--shadow-elevation-sm);
@@ -141,7 +134,7 @@
 </style>
 
 <script setup lang="ts">
-  import { computed, onMounted, ref } from "vue"
+  import { onMounted, ref } from "vue"
   import { mainNavigationBar, pages, homeView } from "../locales/projectConfig"
   import { icons } from "../assets/icons/icons"
 
@@ -163,7 +156,6 @@
   import type { WarningCode } from "../types/components/feedback"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import Snackbar from "../components/feedback/Snackbar.vue"
   import AppNavBar from "../components/layout/AppNavBar.vue"
   import Badge from "../components/elements/Badge.vue"
   import FeaturedItem from "../components/elements/FeaturedItem.vue"
@@ -176,7 +168,6 @@
   const date = useDate()
 
   // COMPUTED PROPERTIES
-  const isSnackbarOpen = computed<boolean>(() => snackbar.isActive.value)
 
   // CONTROLLERS
   const patientController = new PatientController()

@@ -11,15 +11,6 @@
         - Emergency Contacts
     -->
     <template v-if="pageExists">
-      <AppOverlay />
-
-      <Snackbar
-          :isActive="isSnackbarOpen"
-          :message="snackbar.data.message"
-          :type="snackbar.data.type || undefined"
-          @click="snackbar.clear"
-      />
-
       <FormPopup
           :isOpen="isFormOpen"
           :popupRef="formPopup.popupRef"
@@ -27,15 +18,6 @@
           :inputValue="formValues"
           :dynamicData="dynamicData"
           @submitForm="handleSubmit"
-      />
-
-      <ConfirmPopup
-          :isOpen="isConfirmOpen"
-          :popupRef="confirmPopup.popupRef"
-          :title="confirmTitle"
-          :message="confirmMessage"
-          @cancel="confirmPopup.close"
-          @confirm="confirmPopup.handleConfirm"
       />
 
       <AppHeader :title="utils.getPageTitle(currentCategory as string)" />
@@ -135,8 +117,6 @@
   import ActionButton from "../components/buttons/ActionButton.vue"
   import AppFallback from "./AppFallback.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
-  import Snackbar from "../components/feedback/Snackbar.vue"
-  import AppOverlay from "../components/layout/AppOverlay.vue"
   import NotFoundCard from "../components/feedback/NotFoundCard.vue"
   import IconButton from "../components/buttons/IconButton.vue"
   import FormPopup from "../components/layout/popup/FormPopup.vue"
@@ -161,15 +141,9 @@
   const formPopup = useFormPopup()
 
   // COMPUTED PROPERTIES
-  const isSnackbarOpen = computed<boolean>(() => snackbar.isActive.value)
-
   const isFormOpen = computed<boolean>(() => formPopup.isOpen.value)
   const formTemplate = computed(() => formPopup.template.value as FormPopupTemplate)
   const formValues = computed(() => formPopup.values.value as FormValues)
-
-  const isConfirmOpen = computed<boolean>(() => confirmPopup.isOpen.value)
-  const confirmTitle = computed<ConfirmPopupTitle>(() => confirmPopup.title.value)
-  const confirmMessage = computed<ConfirmPopupMessage>(() => confirmPopup.message.value)
 
   const currentCategory = computed<string | null>(() => {
     const category = route.params.category
@@ -354,7 +328,7 @@
   // Opens the confirmation popup to delete an item
   const handleDelete = (item: FormattedItem): void => {
     const title = t(`confirmPopupTemplates.deleteConfirm.title`, { item: item.title }) + "?"
-    confirmPopup.open(title, null, () => handleDeleteConfirmed(item))
+    confirmPopup.confirmOpen(title, null, () => handleDeleteConfirmed(item))
   }
 
   // Executes the database query to delete an item

@@ -8,9 +8,9 @@ import { computed, ref } from "vue"
  */
 const activeCount = ref<number>(0)
 
-export function useOverlay() {
-    const isActive = computed((): boolean => activeCount.value > 0)
+const isActive = computed((): boolean => activeCount.value > 0)
 
+export function useOverlay() {
     const show = (): void => {
         activeCount.value++
     }

@@ -6,13 +6,13 @@
       :size="currentSize"
     />
 
-    <h3 class="text-center">{{ currentText }}</h3>
+    <h3 class="text-center text-muted">{{ currentText }}</h3>
   </div>
 </template>
 
 <style scoped>
-  .icon, p {
-    color: var(--color-text-primary-muted);
+  .icon {
+    color: var(--color-bg-subtle);
   }
 </style>
 

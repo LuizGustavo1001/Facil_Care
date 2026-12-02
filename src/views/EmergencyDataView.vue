@@ -1,14 +1,6 @@
 <template>
   <div class="view regular">
     <!-- Emergency Data View -->
-    <AppOverlay />
-
-    <Snackbar
-        :isActive="isSnackbarOpen"
-        :message="snackbar.data.message"
-        :type="snackbar.data.type || undefined"
-        @click="snackbar.clear"
-    />
 
     <FormPopup
         :isOpen="isFormOpen"
@@ -116,8 +108,6 @@
   import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
-  import Snackbar from "../components/feedback/Snackbar.vue"
-  import AppOverlay from "../components/layout/AppOverlay.vue"
   import FormPopup from "../components/layout/popup/FormPopup.vue"
   import Icon from "../components/icons/Icon.vue"
   import ItemCard from "../components/elements/ItemCard.vue"
@@ -153,7 +143,6 @@
   const formPopup = useFormPopup()
 
   // COMPUTED PROPERTIES
-  const isSnackbarOpen = computed<boolean>(() => snackbar.isActive.value)
   const isFormOpen = computed<boolean>(() => formPopup.isOpen.value)
   const formTemplate = computed(() => formPopup.template.value as FormPopupTemplate)
   const formValues = computed(() => formPopup.values.value as FormValues)

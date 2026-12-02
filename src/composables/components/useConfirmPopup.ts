@@ -1,13 +1,15 @@
-import { usePopup } from "./usePopup"
+import { createPopupState, usePopup } from "./usePopup"
 import { ref } from "vue"
 import type { ConfirmPopupAction, ConfirmPopupMessage, ConfirmPopupTitle } from "../../types/components/popup"
 
-export function useConfirmPopup(){
-    const popup = usePopup()
+const popupState = createPopupState()
 
-    const title = ref<ConfirmPopupTitle>(undefined)
-    const message = ref<ConfirmPopupMessage>(null)
-    const action = ref<ConfirmPopupAction>(null) // "delete", "reset", ...
+const title = ref<ConfirmPopupTitle>(undefined)
+const message = ref<ConfirmPopupMessage>(null)
+const action = ref<ConfirmPopupAction>(null)
+
+export function useConfirmPopup(){
+    const popup = usePopup(popupState)
 
     /**
      * Opens the confirmation popup.
@@ -44,6 +46,7 @@ export function useConfirmPopup(){
      */
     const handleConfirm = async (): Promise<void> => {
         const confirmAction = action.value
+
         if(!confirmAction) {
             close()
             return
@@ -57,14 +60,14 @@ export function useConfirmPopup(){
     }
 
     return {
-        isOpen: popup.isOpen,
-        popupRef: popup.popupRef,
-        triggerRef: popup.triggerRef,
-        title,
-        message,
-        open,
-        close,
-        clear,
+        isConfirmOpen: popup.isOpen,
+        confirmPopupRef: popup.popupRef,
+        confirmPopupTriggerRef: popup.triggerRef,
+        confirmTitle: title,
+        confirmMessage: message,
+        confirmOpen: open,
+        confirmClose: close,
+        confirmClear: clear,
         handleConfirm
     }
 }

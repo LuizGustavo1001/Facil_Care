@@ -171,7 +171,7 @@ export function usePeerSync(){
      *
      * @param hostPeerId Emitter ID from URL *(?peerId=<xxx>)*
      **/
-    const connectToHostAndImport = (hostPeerId: string): Promise<void> => {
+    const connectToHostAndImport = async (hostPeerId: string): Promise<void> => {
         closeSession()
         peerStatus.value = PEER_STATUS.CONNECTING
         peerError.value = PEER_SYNC_ERROR.NULL

@@ -46,14 +46,14 @@ export const pages = {
     },
     [PAGES.REGISTRIES]: {
         id: PAGES.REGISTRIES,
-        iconFill: icons['service-fill'],
-        iconLine: icons['service-line'],
+        iconFill: icons['hospital-fill'],
+        iconLine: icons['hospital-line'],
         href: `/${PAGES.REGISTRIES}`
     },
     [PAGES.PATIENT_DATA]: {
         id: PAGES.PATIENT_DATA,
-        iconFill: icons['user-fill'],
-        iconLine: icons['user-line'],
+        iconFill: icons['user-circle-gear-fill'],
+        iconLine: icons['user-circle-gear-line'],
         href: `/${PAGES.PATIENT_DATA}`
     },
     [PAGES.WEEK_SCHEDULE]: {
@@ -71,8 +71,8 @@ export const pages = {
     },
     [PAGES.FOLLOW_UPS]: {
         id: PAGES.FOLLOW_UPS,
-        iconFill: icons['mental-health-fill'],
-        iconLine: icons['mental-health-line'],
+        iconFill: icons['brain-fill'],
+        iconLine: icons['brain-line'],
         href: `/${PAGES.MONITORING}/${PAGES.FOLLOW_UPS}`,
         color: BUTTON_COLORS.BLUE
     },
@@ -183,8 +183,8 @@ export const pages = {
     },
     [PAGES.MEAL_ACCEPTANCE]: {
         id:PAGES['MEAL_ACCEPTANCE'],
-        iconFill: icons["restaurant"],
-        iconLine: icons["restaurant"],
+        iconFill: icons["fork-knife-fill"],
+        iconLine: icons["fork-knife-line"],
         href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['MEAL_ACCEPTANCE']}`,
         color: BUTTON_COLORS.ORANGE
     },
@@ -197,8 +197,8 @@ export const pages = {
     },
     [PAGES.NECESSITIES]: {
         id: PAGES['NECESSITIES'],
-        iconFill: icons["drop-line"],
-        iconLine: icons["drop-fill"],
+        iconFill: icons["toilet-fill"],
+        iconLine: icons["toilet-line"],
         href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['NECESSITIES']}`,
         color: BUTTON_COLORS.ORANGE
     },
@@ -219,8 +219,8 @@ export const pages = {
 
     [PAGES.EXPORT]: {
         id: PAGES['EXPORT'],
-        iconFill: icons["upload"],
-        iconLine: icons["upload"],
+        iconFill: icons["export"],
+        iconLine: icons["export"],
         href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}`,
         color: BUTTON_COLORS.GREEN
     },
@@ -233,16 +233,16 @@ export const pages = {
     },
     [PAGES.EXPORT_JSON]: {
         id: PAGES.EXPORT_JSON,
-        iconFill: icons["folder-open-fill"],
-        iconLine: icons["folder-open-line"],
+        iconFill: icons["file-add-fill"],
+        iconLine: icons["file-add-line"],
         href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}/${PAGES.EXPORT_JSON}`,
         color: BUTTON_COLORS.YELLOW
     },
 
     [PAGES.IMPORT]: {
         id: PAGES['IMPORT'],
-        iconFill: icons["import-fill"],
-        iconLine: icons["import-line"],
+        iconFill: icons["import"],
+        iconLine: icons["import"],
         href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}`,
         color: BUTTON_COLORS.YELLOW
     },
@@ -255,23 +255,23 @@ export const pages = {
     },
     [PAGES.IMPORT_FILE]: {
         id: PAGES.IMPORT_FILE,
-        iconFill: icons["file-download-fill"],
-        iconLine: icons["file-download-line"],
+        iconFill: icons["folder-open-fill"],
+        iconLine: icons["folder-open-line"],
         href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}/${PAGES.IMPORT_FILE}`,
         color: BUTTON_COLORS.BLUE
     },
 
     [PAGES.USER_MANUAL]: {
         id: PAGES['USER_MANUAL'],
-        iconFill: icons['health-book-fill'],
-        iconLine: icons["health-book-line"],
+        iconFill: icons['book-open-text-fill'],
+        iconLine: icons["book-open-text-line"],
         href: `/${PAGES.USER_MANUAL}`,
         color: BUTTON_COLORS.BLUE
     },
     [PAGES.TERMS]: {
         id: PAGES['TERMS'],
-        iconFill: icons["shield-user-fill"],
-        iconLine: icons["shield-user-line"],
+        iconFill: icons["shield-star-fill"],
+        iconLine: icons["shield-star-line"],
         href: `/${PAGES.TERMS}`,
         color: BUTTON_COLORS.PURPLE
     },
@@ -667,6 +667,8 @@ export const warningMessages = {
     JSONImportSuccess: "success",
     exportJSONSuccess: "success",
     QRCodeGenFailed: "error",
+
+    InvalidBackupFile: "error",
 
     HostNotFound: "error",
     OfflineDevice: "warning"

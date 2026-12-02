@@ -3,23 +3,6 @@
     <!-- Monitoring Overview -->
     <!-- Here you can manage a specific Follow Ups and Vital Signs monitoring, like body temperature, or sleep quality -->
     <template v-if="pageExists()">
-      <AppOverlay />
-
-      <ConfirmPopup
-          :isOpen="isConfirmOpen"
-          :popupRef="confirmPopup.popupRef"
-          :title="confirmTitle"
-          :message="confirmMessage"
-          @cancel="confirmPopup.close"
-          @confirm="confirmPopup.handleConfirm"
-      />
-
-      <Snackbar
-          :isActive="isSnackbarOpen"
-          :message="snackbar.data.message"
-          :type="snackbar.data.type || undefined"
-          @click="snackbar.clear"
-      />
 
       <AppHeader :title="utils.getPageTitle(currentMonitoring as string)" />
 
@@ -112,16 +95,12 @@
   import type { WarningCode } from "../types/components/feedback"
   import type { TranslatableUnitItem }  from "../types/sysUnits"
   import type { FollowUpType, MonitoringRecord, VitalSignType } from "../types/sysPages"
-  import type { ConfirmPopupMessage, ConfirmPopupTitle } from "../types/components/popup"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFallback from "./AppFallback.vue"
-  import Snackbar from "../components/feedback/Snackbar.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
   import NotFoundCard from "../components/feedback/NotFoundCard.vue"
   import IconButton from "../components/buttons/IconButton.vue"
-  import ConfirmPopup from "../components/layout/popup/ConfirmPopup.vue"
-  import AppOverlay from "../components/layout/AppOverlay.vue"
   import VitalSignsChart from "../components/dashboard/charts/VitalSignsChart.vue"
   import Chips from "../components/elements/Chips.vue"
   import ItemCard from "../components/elements/ItemCard.vue"
@@ -177,12 +156,6 @@
 
     return category !== "string" ? category : null
   })
-
-  const isSnackbarOpen = computed<boolean>(() => snackbar.isActive.value)
-
-  const isConfirmOpen = computed<boolean>(() => confirmPopup.isOpen.value)
-  const confirmTitle = computed<ConfirmPopupTitle>(() => confirmPopup.title.value)
-  const confirmMessage = computed<ConfirmPopupMessage>(() => confirmPopup.message.value)
 
   // VALIDATION
   const pageExists = (): boolean => {
@@ -330,7 +303,7 @@
 
     const title = t("confirmPopupTemplates.deleteConfirm.title", { item: itemCategory.toLocaleLowerCase() }) + "?"
 
-    confirmPopup.open(title, null, () => handleDeleteConfirmed(item))
+    confirmPopup.confirmOpen(title, null, () => handleDeleteConfirmed(item))
   }
 
   // Executes the database query to delete an item

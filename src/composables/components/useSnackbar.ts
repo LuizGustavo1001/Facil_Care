@@ -4,16 +4,17 @@ import { useI18n } from "vue-i18n"
 import { warningMessages } from "../../locales/projectConfig"
 import type { WarningCode } from "../../types/components/feedback"
 
+const isActive = ref<boolean>(false)
+
+const data = reactive({
+    message: "",
+    type: ""
+})
+
+let timeout: ReturnType<typeof setTimeout> | null = null
+
 export function useSnackbar() {
-    const isActive = ref<boolean>(false)
     const { t, te } = useI18n()
-
-    let timeout: ReturnType<typeof setTimeout> | null = null
-
-    const data = reactive({
-        message: "",
-        type: ""
-    })
 
     /**
      * Defines the snackbar content based in:
@@ -30,13 +31,10 @@ export function useSnackbar() {
         const warningTemplate = warningMessages[code]
 
         data.message = getWarningTitle(code)
-
         data.type = warningTemplate || ""
         isActive.value = true
 
-        timeout = setTimeout(() => {
-            clear()
-        }, 5000)
+        timeout = setTimeout(clear, 5000)
     }
 
     /**

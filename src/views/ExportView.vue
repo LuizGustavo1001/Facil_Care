@@ -1,12 +1,6 @@
 <template>
   <div class="view regular">
     <!-- Export Data Options View -->
-    <Snackbar
-        :isActive="isSnackbarOpen"
-        :message="snackbar.data.message"
-        :type="snackbar.data.type || undefined"
-        @click="snackbar.clear"
-    />
 
     <AppHeader :title="utils.getPageTitle(PAGES['EXPORT'])" />
 
@@ -62,12 +56,12 @@
               <div v-if="isQRCodeGenerating" class="loading">{{ backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'generating') }}...</div>
 
               <template v-else-if="qrCodeURL">
-                <img :src="qrCodeURL" alt="QR Code" class="qr-image">
                 <Badge
                     :text="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'awaiting')"
                     :color="BUTTON_COLORS.YELLOW"
                     :spacing="BUTTON_PADDING.SMALL"
                 />
+                <img :src="qrCodeURL" alt="QR Code" class="qr-image">
               </template>
 
               <ActionButton
@@ -91,23 +85,7 @@
             </div>
 
             <!-- Status: Done -->
-            <div v-if="peerStatus === PEER_STATUS.DONE" class="status-wrapper">
-              <IconWithBackground
-                  :icon="icons['user-smile-fill']"
-                  :color="BUTTON_COLORS.GREEN"
-                  size="50px"
-              />
-
-              <p>{{ backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'done') }}!</p>
-
-              <ActionButton
-                  :tag="BUTTON_TAGS.BUTTON"
-                  :variant="ACTION_BUTTON_VARIANTS.SUBTLE"
-                  :padding="BUTTON_PADDING.LARGE"
-                  :title="utils.getTranslate('utils.back')"
-                  @click="navigation.handleReturn"
-              />
-            </div>
+            <UpdateCard v-if="peerStatus === PEER_STATUS.DONE" :text="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'done')" />
 
             <!-- P2P Errors -->
             <Badge
@@ -182,7 +160,7 @@
       </section>
     </main>
 
-    <AppFooter page="export" />
+    <AppFooter :page="PAGES.EXPORT" />
   </div>
 </template>
 
@@ -206,13 +184,13 @@
   import { useQRCode } from "../composables/useQRCode"
   import { usePeerSync } from "../composables/usePeerSync"
   import { useUtils } from "../composables/useUtils"
-  import { useNavigation } from "../composables/useNavigation"
   import { useBackup } from "../composables/components/useBackup"
 
   import { PAGES } from "../constants/sysPages"
   import { BUTTON_COLORS, BUTTON_PADDING } from "../constants/components/buttons"
   import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../constants/components/buttons"
   import { PEER_STATUS } from "../constants/peerSync"
+  import { QR_CODE_LINK_START } from "../constants/qrCode"
 
   import type { WarningCode } from "../types/components/feedback"
   import type { QRCodeError, QRCodeURL } from "../types/qrCode"
@@ -220,12 +198,12 @@
   import type { DexieError } from "../types/dexie"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import Snackbar from "../components/feedback/Snackbar.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import Badge from "../components/elements/Badge.vue"
   import IconWithBackground from "../components/icons/IconWithBackground.vue"
   import Spinner from "../components/elements/Spinner.vue"
+  import UpdateCard from "../components/feedback/UpdateCard.vue"
 
   // COMPOSABLES
   const utils = useUtils()
@@ -234,11 +212,9 @@
   const p2p = usePeerSync()
   const route = useRoute()
   const dexieBackup = useDexieBackup()
-  const navigation = useNavigation()
   const backup = useBackup()
 
-  // COMPUTED PROPERTIES
-  const isSnackbarOpen = computed<boolean>(() => snackbar.isActive.value)
+  // COMPUTED
 
   const isQRCodeGenerating = computed<boolean>(() => qrCode.isGenerating.value)
   const qrCodeError = computed<QRCodeError>(() => qrCode.error.value)
@@ -250,7 +226,6 @@
   const isDexieExporting = computed<boolean>(() => dexieBackup.isExporting.value)
   const dexieError = computed<DexieError>(() => dexieBackup.error.value)
 
-  // COMPUTED PROPERTIES
   const currentBackupType = computed<string | null>(() => {
     return backup.getCurrentBackupType(route.params.type)
   })
@@ -262,7 +237,7 @@
     try {
       qrCode.clear()
       const id = await p2p.startHostSession()
-      const importURL = `${window.location.origin}/backup/import?peerId=${id}`
+      const importURL = `${window.location.origin}${QR_CODE_LINK_START}?peerId=${id}`
 
       await qrCode.generate(importURL)
     } catch(err) {

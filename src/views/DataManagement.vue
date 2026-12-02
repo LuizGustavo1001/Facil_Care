@@ -7,7 +7,7 @@
       <section class="main-section regular gap-1">
         <!-- View Main Title -->
         <div class="section-title-container">
-          <p class="section-description text-muted">{{ utils.getTranslate(`views.${PAGES.EXPORT}.subtitle`) }}:</p>
+          <p class="section-description text-muted">{{ utils.getTranslate(`views.${currentBackupCategory}.subtitle`) }}:</p>
         </div>
 
         <!-- Export Options -->

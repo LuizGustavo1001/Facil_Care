@@ -1,6 +1,6 @@
 <template>
   <input
-      class="check-box flex-shrink active-border tap-highlight"
+      class="check-box flex-shrink active-border tap-highlight animated"
       type="checkbox"
       :checked="props.modelValue"
       @change="handleChange"

@@ -255,3 +255,10 @@
 
     background: var(--color-border-default);
 }
+
+/* THEMES */
+
+/* High Contrast */
+.highContrast .category-title {
+    color: var(--color-text-brand);
+}

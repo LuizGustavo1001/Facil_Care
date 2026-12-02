@@ -2,12 +2,6 @@
   <div class="view regular">
     <!-- Patient Data View -->
     <!-- Here you can manage patient's data and execute some system actions -->
-    <Snackbar
-        :isActive="isSnackbarOpen"
-        :message="snackbar.data.message"
-        :type="snackbar.data.type || undefined"
-        @click="snackbar.clear"
-    />
 
     <AppHeader
         :title="utils.getPageTitle(PAGES['PATIENT_DATA'])"
@@ -23,7 +17,7 @@
             v-if="patient"
             class="patient-info flex gap-05 align-center"
         >
-          <Icon :icon="icons['emphatize-fill']" size="30px" />
+          <Icon :icon="icons['id-badge-fill']" size="30px" />
 
           <div class="flex flex-column">
             <h3>{{ patient.name }}</h3>
@@ -137,7 +131,6 @@
   import AppNavBar from "../components/layout/AppNavBar.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import Icon from "../components/icons/Icon.vue"
-  import Snackbar from "../components/feedback/Snackbar.vue"
   import GroupedContainer from "../components/features/GroupedContainer.vue"
 
   // COMPOSABLES
@@ -150,7 +143,6 @@
   const patient = ref<IPatient | null>(null)
 
   // COMPUTED PROPERTIES
-  const isSnackbarOpen = computed<boolean>(() => snackbar.isActive.value)
 
   const age = computed<number | null>(() => { // Patient age
     return date.getAge(new Date((patient.value as IPatient).birthDate))
