@@ -42,11 +42,7 @@
     border-radius: var(--radius-full);
     box-shadow: var(--shadow-elevation-sm);
 
-    background: color-mix(
-        in srgb,
-        var(--color-bg-subtle) 90%,
-        transparent
-    );
+    background: var(--color-bg-primary-alpha-90);
 
     z-index: 4;
   }

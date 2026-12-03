@@ -35,6 +35,8 @@
   .mood-input-list {
     background: var(--color-bg-subtle);
 
+    box-shadow: var(--shadow-surrouding);
+
     padding-block: var(--spacing-md);
     padding-inline: var(--spacing-lg);
     border-radius: var(--radius-md);

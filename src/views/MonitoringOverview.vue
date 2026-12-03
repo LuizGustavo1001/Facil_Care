@@ -2,36 +2,50 @@
   <div class="view regular">
     <!-- Monitoring Overview -->
     <!-- Here you can manage a specific Follow Ups and Vital Signs monitoring, like body temperature, or sleep quality -->
-    <template v-if="pageExists()">
 
+    <template v-if="pageExists()">
       <AppHeader :title="utils.getPageTitle(currentMonitoring as string)" />
 
-      <main class="main regular gap-2">
-        <!-- Days Interval Filter -->
-        <ChipsList>
-          <Chips
-              v-for="filter in charts.filters"
-              :key="filter.id"
-              :label="utils.getTranslate(`charts.filters.${filter.id}.title`)"
-              class="capitalize-words"
-              :isActive="activeFilterDays === filter.days"
-              style="min-width: 50px;"
-              @click="activeFilterDays = filter.days"
+      <main class="main regular gap-1">
+
+        <!-- Period Navigation -->
+        <div class="chart-navigation flex align-center justify-between gap-1">
+          <IconButton
+              :icon="icons['chevron-left']"
+              :variant="ICON_BTN_VARIANTS.SUBTLE"
+              size="25px"
+              @click="navigatePeriod(-1)"
           />
 
-          <p class="flex-shrink text-muted">({{ filteredMonitoringData.length }} {{ utils.getTranslate(`utils.measurements`) }})</p>
-        </ChipsList>
+          <div class="chart-navigation-title flex flex-column align-center gap-05">
+            <h2 class="section-title text-center">
+              {{ periodLabel }}
+            </h2>
 
-        <div class="section-title-container">
-          <h2 class="section-title"> {{ getInterval() }}</h2>
+            <Badge
+                :text="`${weeklyFormattedData.length} ${utils.getTranslate(`utils.measurements`)}`"
+            />
+          </div>
+
+          <IconButton
+              :icon="icons['chevron-right']"
+              :variant="ICON_BTN_VARIANTS.SUBTLE"
+              size="25px"
+              :disabled="selectedWeek === 0"
+              @click="navigatePeriod(1)"
+          />
         </div>
 
-        <template v-if="formattedData.length > 0">
+        <template v-if="weeklyFormattedData.length > 0">
+
           <!-- Chart Section -->
-          <section v-if="currentCategory === PAGES.VITAL_SIGNS" class="chart-section flex flex-column gap-1">
+          <section
+              v-if="currentCategory === PAGES.VITAL_SIGNS"
+              class="chart-section flex flex-column gap-1"
+          >
             <VitalSignsChart
                 :type="currentMonitoring as string"
-                :records="filteredMonitoringData as MonitoringRecord[]"
+                :records="weeklyMonitoringData"
             />
           </section>
 
@@ -42,7 +56,7 @@
                 style="flex-wrap: wrap"
             >
               <MoodCard
-                  v-for="item in formattedData"
+                  v-for="item in weeklyFormattedData"
                   :key="item.id"
                   :moodIcon="USER_MOOD_ICON[item.value.toUpperCase() as UserMood]"
                   :moodLabel="getItemTitle(item)"
@@ -53,7 +67,7 @@
 
             <GroupedContainer v-else class="overflow-hidden">
               <div
-                  v-for="item in formattedData" :key="item.id" class="flex align-center gap-05"
+                  v-for="item in weeklyFormattedData" :key="item.id" class="flex align-center gap-05"
               >
                 <ItemCard
                     :title="getItemTitle(item)"
@@ -87,12 +101,24 @@
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+  .chart-navigation-title {
+    background: var(--color-bg-subtle);
+    width: fit-content;
+
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-surrouding);
+
+    border: 1px solid var(--color-border-default-subtle);
+  }
+
+</style>
 
 <script setup lang="ts">
   import { computed, ref, watch } from "vue"
   import { icons } from "../assets/icons/icons"
-  import { charts } from "../locales/projectConfig"
 
   import { useRoute } from "vue-router"
   import { useI18n } from "vue-i18n"
@@ -109,10 +135,12 @@
   import { PAGES, VITAL_SIGNS_PAGES, FOLLOW_UPS_PAGES } from "../constants/sysPages"
   import { BUTTON_PADDING, ICON_BTN_VARIANTS } from "../constants/components/buttons"
   import { BORDER_RADIUS } from "../constants/spacing"
+  import { USER_MOOD_ICON } from "../constants/general"
 
   import type { WarningCode } from "../types/components/feedback"
   import type { TranslatableUnitItem }  from "../types/sysUnits"
   import type { FollowUpType, MonitoringRecord, VitalSignType } from "../types/sysPages"
+  import type { UserMood } from "../types/general"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFallback from "./AppFallback.vue"
@@ -120,14 +148,11 @@
   import NotFoundCard from "../components/feedback/NotFoundCard.vue"
   import IconButton from "../components/buttons/IconButton.vue"
   import VitalSignsChart from "../components/dashboard/charts/VitalSignsChart.vue"
-  import Chips from "../components/elements/Chips.vue"
   import ItemCard from "../components/elements/Card/ItemCard.vue"
-  import ChipsList from "../components/features/ChipsList.vue"
   import GroupedContainer from "../components/features/GroupedContainer.vue"
-  import MoodCard from "../components/elements/Card/MoodCard.vue";
-  import {USER_MOOD, USER_MOOD_ICON} from "../constants/general";
-  import MoodList from "../components/features/MoodList.vue";
-  import type {MoodIcon, UserMood} from "../types/general";
+  import MoodCard from "../components/elements/Card/MoodCard.vue"
+  import MoodList from "../components/features/MoodList.vue"
+  import Badge from "../components/elements/Badge.vue"
 
   // TYPES & INTERFACES
   interface FormattedMonitoringItem {
@@ -153,8 +178,8 @@
   const followUpsController = new FollowUpController()
 
   // STATES
-  const activeFilterDays = ref<number | null>(charts.filters.twoWeeks.days)
-  const filteredMonitoringData = ref<MonitoringRecord[]>([])
+  const selectedWeek = ref<number>(0) // 0 represents the current week, 1 the last, ...
+  const monitoringData = ref<MonitoringRecord[]>([])
   const formattedData = ref<FormattedMonitoringItem[]>([])
 
   const refreshKey = ref<number>(0)
@@ -166,17 +191,62 @@
   const currentCategory = computed<string | null>(() => {
     const category = route.params.category
 
-    if(typeof category !== "string") return null
-
-    return category !== "string" ? category : null
+    return typeof category === "string" ? category : null
   })
 
   const currentMonitoring = computed<string | null>(() => {
-    const category = route.params.monitoring
+    const monitoring = route.params.monitoring
 
-    if(typeof category !== "string") return null
+    return typeof monitoring === "string" ? monitoring : null
+  })
 
-    return category !== "string" ? category : null
+  // Returns the current week period to be displayed
+  const currentPeriod = computed(() => {
+    const end = new Date()
+
+    end.setDate(end.getDate() - selectedWeek.value * 7)
+    end.setHours(23, 59, 59, 999)
+
+    const start = new Date(end)
+
+    start.setDate(start.getDate() - 6)
+    start.setHours(0, 0, 0, 0)
+
+    return { start, end }
+  })
+
+  const weeklyMonitoringData = computed(() => {
+    const { start, end } = currentPeriod.value
+
+    return monitoringData.value
+        // filters & sort the monitoring data by the dateTime
+        .filter(item => {
+          const itemDate = new Date(item.dateTime)
+
+          return itemDate >= start && itemDate <= end
+        })
+        .sort((a, b) =>
+            new Date(a.dateTime).getTime() -
+            new Date(b.dateTime).getTime()
+        )
+  })
+
+  const weeklyFormattedData = computed(() => {
+    const { start, end } = currentPeriod.value
+
+    return formattedData.value.filter(item => {
+      const timestamp = new Date(
+          item.originalRecord.dateTime
+      ).getTime()
+
+      return timestamp >= start.getTime() && timestamp <= end.getTime()
+    })
+  })
+
+  const periodLabel = computed(() => {
+    const { start, end } = currentPeriod.value
+
+    return `${date.getFormatted(start, false)} - ${date.getFormatted(end, false)}`
   })
 
   // VALIDATION
@@ -194,60 +264,20 @@
 
   // DATA FETCHING
   const getMonitoringRecords = async () => {
-    const days = activeFilterDays.value as number
-
     switch(currentCategory.value) {
       case PAGES.FOLLOW_UPS:
-        return days === null
-            ? followUpsController.getByField(currentMonitoring.value as FollowUpType)
-            : followUpsController.getByFieldAndDate(
-                currentMonitoring.value as FollowUpType,
-                getLimitDate()
-            )
+        return followUpsController.getByField(
+            currentMonitoring.value as FollowUpType
+        )
 
       case PAGES.VITAL_SIGNS:
-        return days === null
-            ? vitalSignsController.getByField(currentMonitoring.value as VitalSignType)
-            : vitalSignsController.getByFieldAndDate(
-                currentMonitoring.value as VitalSignType,
-                getLimitDate()
-            )
+        return vitalSignsController.getByField(
+            currentMonitoring.value as VitalSignType
+        )
 
       default:
         return null
     }
-  }
-
-  /*
-   * Returns the mininum date base in the active day filter.
-   * ex: new Date(today - 7 days).
-   **/
-  const getLimitDate = () => {
-    const limitDate = new Date()
-
-    const days = activeFilterDays.value as number
-
-    limitDate.setDate(limitDate.getDate() - (days ?? 0))
-    limitDate.setHours(0, 0, 0, 0)
-
-    return limitDate
-  }
-
-  // Returns the string that represents the days filter interval
-  const getInterval = () => {
-    if(activeFilterDays.value === charts.filters.today.days) {
-      return utils.getTranslate(`utils.today`)
-    }
-
-    if(activeFilterDays.value === charts.filters.all.days) {
-      return utils.getTranslate(`utils.all`)
-    }
-
-    // Date Interval
-    const today = new Date()
-    const filterDay = new Date().setDate(today.getDate() - activeFilterDays.value)
-
-    return `${date.getFormatted(filterDay, false)} - ${date.getFormatted(today, false)}`
   }
 
   // Returns the translated item card title
@@ -263,7 +293,7 @@
     const requestId = ++fetchRequestId
 
     if(!pageExists()) {
-      filteredMonitoringData.value = []
+      monitoringData.value = []
       return
     }
 
@@ -274,15 +304,15 @@
       if(requestId !== fetchRequestId) return
 
       if(result?.success && Array.isArray(result.data)) {
-        filteredMonitoringData.value = result.data as MonitoringRecord[]
+        monitoringData.value = result.data as MonitoringRecord[]
       } else {
-        filteredMonitoringData.value = []
+        monitoringData.value = []
         snackbar.open(result?.code as WarningCode)
       }
     } catch (err) {
       if (requestId !== fetchRequestId) return
 
-      filteredMonitoringData.value = []
+      monitoringData.value = []
       console.error("Error loading monitoring records:", err)
     }
   }
@@ -380,16 +410,20 @@
     }
   }
 
-  // WATCHERS
-  watch(
-      [currentCategory, currentMonitoring, activeFilterDays, refreshKey],
-      loadMonitoringData,
-      { immediate: true }
-  )
+  // Navigate through the visible interval
+  // -1: returns a week
+  // 1: advances a week
+  const navigatePeriod = (direction: -1 | 1) => {
+    selectedWeek.value = Math.max(
+        0,
+        selectedWeek.value - direction
+    )
+  }
 
-  watch(
-      filteredMonitoringData,
-      setFormattedData,
-      { immediate: true }
-  )
+  // WATCHERS
+  watch([currentCategory, currentMonitoring], () => { selectedWeek.value = 0 })
+
+  watch([currentCategory, currentMonitoring, refreshKey], loadMonitoringData, { immediate: true })
+
+  watch(monitoringData, setFormattedData, { immediate: true })
 </script>

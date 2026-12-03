@@ -30,6 +30,11 @@ a {
     text-decoration: none;
 }
 
+*:disabled {
+    opacity: 0.5;
+    cursor: not-allowed !important;
+}
+
 button, a, .tap-highlight {
     -webkit-tap-highlight-color: transparent;
     transition: transform 0.1s ease, background-color 0.1s ease;

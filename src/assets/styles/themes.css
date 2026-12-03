@@ -3,7 +3,7 @@ body {
     color-scheme: light;
 
     /* Text Color */
-    --color-text-primary: var(--gray-900);
+    --color-text-primary: var(--gray-800);
     --color-text-primary-muted: var(--gray-500);
     --color-text-primary-subtle: var(--gray-600);
 
@@ -32,6 +32,12 @@ body {
     --color-bg-subtle: var(--white);
     --color-bg-hover: var(--gray-300);
 
+    --color-bg-primary-alpha-90: color-mix(
+            in srgb,
+            var(--color-bg-subtle) 90%,
+            transparent
+    );
+
     --color-bg-brand: var(--blue-700);
     --color-bg-brand-hover: var(--blue-600);
 
@@ -58,7 +64,7 @@ body {
     --bold-shadow: var(--alpha-black-20);
 
     /* Surrouding */
-    --shadow-surrouding: 0 0 8px 2px var(--light-shadow);
+    --shadow-surrouding: 0 0 4px 2px var(--light-shadow);
 
     /* Elevation */
     --shadow-elevation-sm: 0 2px 4px 2px var(--light-shadow);
@@ -121,7 +127,7 @@ body.dark {
 
     /* Border Color */
     --color-border-default: var(--gray-700);
-    --color-border-default-subtle: var(--gray-900);
+    --color-border-default-subtle: var(--gray-800);
     --color-border-brand: var(--blue-500);
     --color-border-brand-alt: var(--blue-400);
 

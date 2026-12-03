@@ -40,7 +40,7 @@
                 v-for="button in category.buttons"
                 :key="button.id"
 
-                :leftIcon="button.iconLine"
+                :leftIcon="button.iconFill"
                 leftIconSize="20px"
 
                 :rightIcon="icons['chevron-right']"

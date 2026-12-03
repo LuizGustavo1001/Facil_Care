@@ -104,5 +104,16 @@ export function useUtils() {
         }
     }
 
-    return { getPageTitle, pageExists, getOptionTranslate, getTranslate, getBadgeColor, getRouteAdminLabel, getBorderRadius, getPaddingStyle, copyClipboard }
+    // Returns the CSS Variable that represents the selected varName
+    const getCssVar = (varName: string, element: HTMLElement = document.documentElement, fallback = "#FFFFFF"): string => {
+        if(typeof window === "undefined") return fallback
+
+        const value = getComputedStyle(element)
+            .getPropertyValue(varName)
+            .trim()
+
+        return value || fallback
+    }
+
+    return { getPageTitle, pageExists, getOptionTranslate, getTranslate, getBadgeColor, getRouteAdminLabel, getBorderRadius, getPaddingStyle, copyClipboard, getCssVar }
 }

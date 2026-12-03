@@ -144,10 +144,8 @@
 /* Inputs */
 .default-input-wrapper {
     border-radius: var(--radius-sm);
-    border: 1px solid var(--color-border-default);
+    border: 2px solid var(--color-border-default);
     outline: none;
-
-    background: var(--color-bg-subtle);
 
     transition: all 0.2s ease;
 }
@@ -155,6 +153,8 @@
 .default-input-wrapper:focus-within {
     border-color: var(--color-border-brand);
     background: var(--color-bg-hover);
+
+    box-shadow: var(--shadow-focus);
 }
 
 .default-input-attr {
