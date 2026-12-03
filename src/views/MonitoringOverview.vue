@@ -22,6 +22,10 @@
           <p class="flex-shrink text-muted">({{ filteredMonitoringData.length }} {{ utils.getTranslate(`utils.measurements`) }})</p>
         </ChipsList>
 
+        <div class="section-title-container">
+          <h2 class="section-title"> {{ getInterval() }}</h2>
+        </div>
+
         <template v-if="formattedData.length > 0">
           <!-- Chart Section -->
           <section v-if="currentCategory === PAGES.VITAL_SIGNS" class="chart-section flex flex-column gap-1">
@@ -33,12 +37,26 @@
 
           <!-- Monitoring Item List Section -->
           <section class="main-section regular gap-1">
-            <GroupedContainer class="overflow-hidden">
+            <MoodList
+                v-if="currentMonitoring === PAGES.MOOD"
+                style="flex-wrap: wrap"
+            >
+              <MoodCard
+                  v-for="item in formattedData"
+                  :key="item.id"
+                  :moodIcon="USER_MOOD_ICON[item.value.toUpperCase() as UserMood]"
+                  :moodLabel="getItemTitle(item)"
+                  :moodDate="item.description as string"
+                  @delete="handleDelete(item)"
+              />
+            </MoodList>
+
+            <GroupedContainer v-else class="overflow-hidden">
               <div
                   v-for="item in formattedData" :key="item.id" class="flex align-center gap-05"
               >
                 <ItemCard
-                    :title="item.value"
+                    :title="getItemTitle(item)"
                     :description="item.description as string"
                     :padding="BUTTON_PADDING.MEDIUM"
                     :borderRadius="BORDER_RADIUS.EXTRA_SMALL_2"
@@ -103,9 +121,13 @@
   import IconButton from "../components/buttons/IconButton.vue"
   import VitalSignsChart from "../components/dashboard/charts/VitalSignsChart.vue"
   import Chips from "../components/elements/Chips.vue"
-  import ItemCard from "../components/elements/ItemCard.vue"
+  import ItemCard from "../components/elements/Card/ItemCard.vue"
   import ChipsList from "../components/features/ChipsList.vue"
   import GroupedContainer from "../components/features/GroupedContainer.vue"
+  import MoodCard from "../components/elements/Card/MoodCard.vue";
+  import {USER_MOOD, USER_MOOD_ICON} from "../constants/general";
+  import MoodList from "../components/features/MoodList.vue";
+  import type {MoodIcon, UserMood} from "../types/general";
 
   // TYPES & INTERFACES
   interface FormattedMonitoringItem {
@@ -131,7 +153,7 @@
   const followUpsController = new FollowUpController()
 
   // STATES
-  const activeFilterDays = ref<number | null>(charts.filters[2].days)
+  const activeFilterDays = ref<number | null>(charts.filters.twoWeeks.days)
   const filteredMonitoringData = ref<MonitoringRecord[]>([])
   const formattedData = ref<FormattedMonitoringItem[]>([])
 
@@ -209,6 +231,32 @@
     limitDate.setHours(0, 0, 0, 0)
 
     return limitDate
+  }
+
+  // Returns the string that represents the days filter interval
+  const getInterval = () => {
+    if(activeFilterDays.value === charts.filters.today.days) {
+      return utils.getTranslate(`utils.today`)
+    }
+
+    if(activeFilterDays.value === charts.filters.all.days) {
+      return utils.getTranslate(`utils.all`)
+    }
+
+    // Date Interval
+    const today = new Date()
+    const filterDay = new Date().setDate(today.getDate() - activeFilterDays.value)
+
+    return `${date.getFormatted(filterDay, false)} - ${date.getFormatted(today, false)}`
+  }
+
+  // Returns the translated item card title
+  const getItemTitle = (item: FormattedMonitoringItem): string => {
+    if(item.type === "mood") {
+      return utils.getTranslate(`userMoods.${item.value}.label`)
+    }
+
+    return item.value
   }
 
   const loadMonitoringData = async (): Promise<void> => {

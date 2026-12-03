@@ -110,7 +110,7 @@
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
   import FormPopup from "../components/layout/popup/FormPopup.vue"
   import Icon from "../components/icons/Icon.vue"
-  import ItemCard from "../components/elements/ItemCard.vue"
+  import ItemCard from "../components/elements/Card/ItemCard.vue"
   import GroupedContainer from "../components/features/GroupedContainer.vue"
 
   // TYPES & INTERFACES

@@ -76,7 +76,6 @@
 
 <style scoped>
   .home-view {
-    background: var(--color-bg-primary);
     border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   }
 

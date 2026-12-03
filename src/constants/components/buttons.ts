@@ -36,6 +36,7 @@ export const BUTTON_TAGS = {
 } as const
 
 export const BUTTON_PADDING = {
+    EXTRA_SMALL_2: { paddingInline: `var(--spacing-2xs)`, paddingBloack: `var(--spacing-2xs)` },
     EXTRA_SMALL: { paddingInline: `var(--spacing-xs)`, paddingBlock: `var(--spacing-2xs)` },
     SMALL: { paddingInline: `var(--spacing-sm)`, paddingBlock: `var(--spacing-xs)` },
     MEDIUM: { paddingInline: `var(--spacing-md)`, paddingBlock: `var(--spacing-sm)` },

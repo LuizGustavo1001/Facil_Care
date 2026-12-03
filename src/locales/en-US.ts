@@ -3,6 +3,7 @@ import { THEME_PREFERENCES as THEMES } from "../constants/sysThemes"
 import { LANGUAGES } from "../constants/sysLanguages"
 import { UNITS } from "../constants/sysUnits"
 import { FORM_TYPES } from "../constants/components/appForms"
+import { USER_MOOD } from "../constants/general"
 
 export default {
     pageTitle: {
@@ -88,6 +89,9 @@ export default {
         updateNow: "Update Now",
         developedBy: "Developed by",
         addSchedule: "Add Schedule",
+
+        all: "All",
+        today: "Today",
 
         dropHere: "Drop the file here",
 
@@ -1000,7 +1004,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Mood Description",
+                        label: "How are you feeling?",
                         placeholder: "ex: The patient appears anxious about the tests that will be performed today...."
                     },
                     dateTime: {
@@ -1582,6 +1586,9 @@ export default {
         InvalidBackupFile: {
             title: "Invalid backup file. Try again with another file"
         },
+        linkCopied: {
+            title: "Link copied to the clipboard!"
+        },
 
         generic: {
             title: "An unexpected error occurred. Try again later"
@@ -1603,6 +1610,30 @@ export default {
         upToDate: {
             title: "FacilCare ready to be used offline",
             description: "System updated successfully"
+        }
+    },
+
+    userMoods: {
+        [USER_MOOD.AWESOME]: {
+            label: "Awesome"
+        },
+        [USER_MOOD.ANGRY]: {
+            label: "Angry"
+        },
+        [USER_MOOD.FRUSTRATED]: {
+            label: "Frustrated"
+        },
+        [USER_MOOD.HAPPY]: {
+            label: "Happy"
+        },
+        [USER_MOOD.SAD]: {
+            label: "Sad"
+        },
+        [USER_MOOD.SCARED]: {
+            label: "Scared"
+        },
+        [USER_MOOD.STRESSED]: {
+            label: "Stressed"
         }
     }
 }

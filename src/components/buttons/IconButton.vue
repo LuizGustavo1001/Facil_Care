@@ -8,7 +8,10 @@
       :rel="!isButton && parsedTarget === '_blank' ? 'noopener noreferrer' : undefined"
       class="icon-btn active-border"
       :class="variantClass"
-      :style="utils.getPaddingStyle(props.padding)"
+      :style="[
+          utils.getPaddingStyle(props.padding),
+          utils.getBorderRadius(props.borderRadius)
+      ]"
   >
     <Icon :icon="icon" :size="size" />
   </component>
@@ -18,7 +21,6 @@
   .icon-btn {
     display: inline-flex;
 
-    border-radius: var(--radius-md);
     border: none;
 
     cursor: pointer;
@@ -90,12 +92,12 @@
 <script setup lang="ts">
   import { computed } from "vue"
 
-  import type { ComponentSize, PaddingSize } from "../../types/spacing"
+  import type { BorderSize, ComponentSize, PaddingSize } from "../../types/spacing"
   import type { ButtonTag } from "../../types/components/buttons"
   import type { IconBtnVariant } from "../../types/components/buttons"
 
   import { BUTTON_TAGS, ICON_BTN_VARIANTS } from "../../constants/components/buttons"
-  import { PADDING_SIZE } from "../../constants/spacing"
+  import { BORDER_RADIUS, PADDING_SIZE } from "../../constants/spacing"
 
   import { useUtils } from "../../composables/useUtils"
   import { useButtons } from "../../composables/components/useButtons"
@@ -117,6 +119,7 @@
 
     size?: ComponentSize
     padding?: PaddingSize
+    borderRadius?: BorderSize
   }
 
   // PROPS DEFAULT VALUES
@@ -128,7 +131,8 @@
     target: "",
 
     size: "30px",
-    padding: PADDING_SIZE.EXTRA_SMALL_1
+    padding: PADDING_SIZE.EXTRA_SMALL_1,
+    borderRadius: BORDER_RADIUS.MEDIUM
   })
 
   // COMPUTED PROPERTIES

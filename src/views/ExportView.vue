@@ -56,13 +56,26 @@
               <div v-if="isQRCodeGenerating" class="loading">{{ backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'generating') }}...</div>
 
               <template v-else-if="qrCodeURL">
-                <Badge
-                    :text="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'awaiting')"
-                    :color="BUTTON_COLORS.YELLOW"
-                    :spacing="BUTTON_PADDING.SMALL"
-                />
-                <img :src="qrCodeURL" alt="QR Code" class="qr-image">
+                <!-- Copy QR Code URL Container -->
+                <div class="qr-code-link-container flex overflow-auto">
+                  <IconButton
+                      :icon="icons['copy-fill']"
+                      size="30px"
+                      :borderRadius="BORDER_RADIUS.NONE"
+                      @click="utils.copyClipboard(qrCodeImportURL)"
+                  />
+
+                  <p class="qr-code-link"> {{ qrCodeImportURL }}</p>
+                </div>
+
+                <img :src="qrCodeURL" alt="QR Code" class="qr-code-image">
               </template>
+
+              <Badge
+                  :text="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'awaiting')"
+                  :color="BUTTON_COLORS.YELLOW"
+                  :spacing="BUTTON_PADDING.SMALL"
+              />
 
               <ActionButton
                   :tag="BUTTON_TAGS.BUTTON"
@@ -171,10 +184,37 @@
     align-items: center;
     gap: 0.5em;
   }
+
+  .qr-code-link-container {
+    max-width: 500px;
+
+    width: calc(100dvw - 1em);
+    border-radius: var(--radius-sm);
+
+    box-shadow: var(--shadow-surrouding);
+  }
+
+  .qr-code-link {
+    display: block;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    word-break: normal;
+
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+
+    padding: var(--spacing-sm);
+    background: var(--color-bg-subtle);
+  }
+
+  .qr-code-image {
+    border-radius: var(--radius-md);
+  }
 </style>
 
 <script setup lang="ts">
-  import { computed, watch } from "vue"
+  import { computed, ref, watch } from "vue"
   import { icons } from "../assets/icons/icons"
   import { pages } from "../locales/projectConfig"
 
@@ -191,6 +231,7 @@
   import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../constants/components/buttons"
   import { PEER_STATUS } from "../constants/peerSync"
   import { QR_CODE_LINK_START } from "../constants/qrCode"
+  import { BORDER_RADIUS } from "../constants/spacing"
 
   import type { WarningCode } from "../types/components/feedback"
   import type { QRCodeError, QRCodeURL } from "../types/qrCode"
@@ -204,6 +245,7 @@
   import IconWithBackground from "../components/icons/IconWithBackground.vue"
   import Spinner from "../components/elements/Spinner.vue"
   import UpdateCard from "../components/feedback/UpdateCard.vue"
+  import IconButton from "../components/buttons/IconButton.vue"
 
   // COMPOSABLES
   const utils = useUtils()
@@ -214,8 +256,10 @@
   const dexieBackup = useDexieBackup()
   const backup = useBackup()
 
-  // COMPUTED
+  // STATES
+  const qrCodeImportURL = ref<string>("")
 
+  // COMPUTED
   const isQRCodeGenerating = computed<boolean>(() => qrCode.isGenerating.value)
   const qrCodeError = computed<QRCodeError>(() => qrCode.error.value)
   const qrCodeURL = computed<QRCodeURL>(() => qrCode.URL.value)
@@ -237,9 +281,10 @@
     try {
       qrCode.clear()
       const id = await p2p.startHostSession()
-      const importURL = `${window.location.origin}${QR_CODE_LINK_START}?peerId=${id}`
 
-      await qrCode.generate(importURL)
+      qrCodeImportURL.value = `${window.location.origin}${QR_CODE_LINK_START}?peerId=${id}`
+
+      await qrCode.generate(qrCodeImportURL.value)
     } catch(err) {
       console.error('Error starting P2P:', err);
     }

@@ -19,11 +19,13 @@ import type {
     PopupSettings,
     SelectOption
 } from "../../interfaces/IForm"
-import type { DynamicData, FormRecord, Converter, FormValues } from "../../types/components/appForm"
+import type {DynamicData, FormRecord, Converter, FormValues, FormInputTag} from "../../types/components/appForm"
 import type { ButtonTag } from "../../types/components/buttons"
 
 import { BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/buttons"
 import { BORDER_RADIUS } from "../../constants/spacing"
+import MoodListInput from "../../components/inputs/MoodListInput.vue";
+import {INPUT_TYPE} from "../../constants/components/appForms";
 
 export function useForm(){
     const isSubmitting = ref<boolean>(false)
@@ -153,22 +155,25 @@ export function useForm(){
      * Returns the Vue component associated to an input tag.
      * By default, returns `null` (Element Tag not found).
      **/
-    const getInputComponent = (tag: string): Component | null => {
+    const getInputComponent = (tag: FormInputTag): Component | null => {
         switch (tag) {
-            case "input":
+            case INPUT_TYPE.INPUT:
                 return Input
 
-            case "textarea":
+            case INPUT_TYPE.TEXT_AREA:
                 return TextArea
 
-            case "select":
+            case INPUT_TYPE.SELECT:
                 return SelectInput
 
-            case "mpTime":
+            case INPUT_TYPE.MULT_TIME:
                 return MultipleTimeInput
 
-            case "mpDays":
+            case INPUT_TYPE.MULT_DAY:
                 return WeekdaysInput
+
+            case INPUT_TYPE.MOOD:
+                return MoodListInput
 
             default:
                 return null
@@ -312,6 +317,12 @@ export function useForm(){
                     modelValue: currentValue ?? []
                 }
 
+            case "mood":
+                return {
+                    label: title ?? "",
+                    name: input.name,
+                    modelValue: currentValue ?? "",
+                }
             default:
                 return {}
         }

@@ -149,7 +149,7 @@ db.on("populate", async (transaction) => {
     transaction.table('followUps').bulkAdd([
         {
             record: 'mood',
-            value: 'Paciente calmo e colaborativo',
+            value: 'awesome',
             dateTime: new Date(),
             patientId: patientId,
             caregiverId: caregivers[0]

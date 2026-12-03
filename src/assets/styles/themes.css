@@ -53,20 +53,24 @@ body {
     --color-overlay: var(--alpha-black-20);
 
     /* Shadow */
+    --light-shadow: var(--alpha-black-05);
+    --normal-shadow: var(--alpha-black-10);
+    --bold-shadow: var(--alpha-black-20);
+
     /* Surrouding */
-    --shadow-surrouding: 0 0 8px 2px var(--alpha-black-05);
+    --shadow-surrouding: 0 0 8px 2px var(--light-shadow);
 
     /* Elevation */
-    --shadow-elevation-sm: 0 2px 4px 2px var(--alpha-black-05);
-    --shadow-elevation-md: 0 2px 8px 2px var(--alpha-black-10);
-    --shadow-elevation-lg: 0 4px 16px 2px var(--alpha-black-20);
-    --shadow-elevation-xl: 0 8px 24px 2px var(--alpha-black-20);
+    --shadow-elevation-sm: 0 2px 4px 2px var(--light-shadow);
+    --shadow-elevation-md: 0 2px 8px 2px var(--normal-shadow);
+    --shadow-elevation-lg: 0 4px 16px 2px var(--bold-shadow);
+    --shadow-elevation-xl: 0 8px 24px 2px var(--bold-shadow);
 
     /* Focus */
-    --shadow-focus: 0 0 4px 2px var(--alpha-black-05);
+    --shadow-focus: 0 0 4px 2px var(--light-shadow);
 
     /* Directional */
-    --shadow-up: 0 -2px 4px 0 var(--alpha-black-05);
+    --shadow-up: 0 -2px 4px 0 var(--light-shadow);
 }
 
 
@@ -120,6 +124,11 @@ body.dark {
     --color-border-default-subtle: var(--gray-900);
     --color-border-brand: var(--blue-500);
     --color-border-brand-alt: var(--blue-400);
+
+    /* Shadow */
+    --light-shadow: var(--alpha-black-10);
+    --normal-shadow: var(--alpha-black-20);
+    --bold-shadow: var(--alpha-black-30);
 }
 
 /* 3. HIGH CONTRAST */

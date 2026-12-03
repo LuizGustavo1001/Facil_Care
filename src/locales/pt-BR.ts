@@ -3,6 +3,7 @@ import { THEME_PREFERENCES as THEMES } from "../constants/sysThemes"
 import { LANGUAGES } from "../constants/sysLanguages"
 import { UNITS } from "../constants/sysUnits"
 import { FORM_TYPES } from "../constants/components/appForms"
+import { USER_MOOD } from "../constants/general"
 
 export default {
     pageTitle: {
@@ -88,6 +89,9 @@ export default {
         updateNow: "Atualizar Agora",
         developedBy: "Desenvolvido por",
         addSchedule: "Adicionar Horário",
+
+        all: "Tudo",
+        today: "Hoje",
 
         dropHere: "Solte o arquivo aqui",
 
@@ -1002,7 +1006,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Descrição do Humor",
+                        label: "Como está se sentindo?",
                         placeholder: "ex: Paciente demonstra-se ansioso diante dos exames que serão realizados hoje..."
                     },
                     dateTime: {
@@ -1580,6 +1584,9 @@ export default {
         InvalidBackupFile: {
             title: "Arquivo de recuperação inválido. Tente novamente com outro arquivo"
         },
+        linkCopied: {
+            title: "Link copia para a área de transferência!"
+        },
 
         generic: {
             title: "Um erro inesperado aconteceu. Tente novamente mais tarde"
@@ -1601,6 +1608,30 @@ export default {
         upToDate: {
             title: "FacilCare pronto para uso offline",
             description: "Sistema atualizado com sucesso"
+        }
+    },
+
+    userMoods: {
+        [USER_MOOD.AWESOME]: {
+            label: "Muito Feliz"
+        },
+        [USER_MOOD.ANGRY]: {
+            label: "Irritado"
+        },
+        [USER_MOOD.FRUSTRATED]: {
+            label: "Frustrado"
+        },
+        [USER_MOOD.HAPPY]: {
+            label: "Feliz"
+        },
+        [USER_MOOD.SAD]: {
+            label: "Triste"
+        },
+        [USER_MOOD.SCARED]: {
+            label: "Medo"
+        },
+        [USER_MOOD.STRESSED]: {
+            label: "Estressado"
         }
     }
 }

@@ -64,7 +64,7 @@
     background: var(--color-bg-primary);
   }
   .chips.subtle.active {
-    background: var(--color-bg-hover);
+    background: var(--color-bg-blue);
   }
 
   /* 4. Primary */
@@ -82,7 +82,7 @@
   /* 5. Brand */
   .chips.brand {
     background: var(--color-bg-brand);
-    color: var(--color-text-inverse);
+    color: var(--color-text-brand);
   }
   .chips.brand:hover,
   .chips.brand:focus {
@@ -115,7 +115,7 @@
   // PROPS DEFAULT VALUES
   const props = withDefaults(defineProps<Props>(), {
     padding: () => BUTTON_PADDING.SMALL,
-    variant: CHIPS_VARIANTS.W_BORDER,
+    variant: CHIPS_VARIANTS.SUBTLE,
     isActive: false
   })
 
@@ -123,6 +123,6 @@
   const variantClass = computed<ChipsVariant>(() => {
     return Object.values(CHIPS_VARIANTS).includes(props.variant)
         ? props.variant
-        : CHIPS_VARIANTS.W_BORDER
+        : CHIPS_VARIANTS.SUBTLE
   })
 </script>
