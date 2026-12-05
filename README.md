@@ -26,19 +26,19 @@ System Pictures
 <table>
   <tr style="display: grid; grid-template-columns: repeat(5, 1fr)">
     <td>
-      <img src="/docs/preview/home-page.jpg" alt="Home Page">
+      <img src="/docs/preview/home.webp" alt="Home Page">
     </td>
     <td>
-      <img src="/docs/preview/registries-page.jpg" alt="Manage Example Page">
+      <img src="/docs/preview/data.webp" alt="Manage Example Page">
     </td>
     <td>
-      <img src="/docs/preview/registry-page.jpg" alt="Registry Example Page">
+      <img src="/docs/preview/register.webp" alt="Registry Example Page">
     </td>
     <td>
-      <img src="/docs/preview/statistics-page.jpg" alt="Statistics Example Page">
+      <img src="/docs/preview/statistics.webp" alt="Statistics Example Page">
     </td>
     <td>
-      <img src="/docs/preview/export-qr-code-page.jpg" alt="Export Data Example Page">
+      <img src="/docs/preview/qr-code.webp" alt="Export Data Example Page">
     </td>
   </tr>
 </table>
