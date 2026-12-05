@@ -1,12 +1,12 @@
 <template>
-  <nav class="main-navigation-bar flex gap-15 align-center justify-center fixed overflow-scroll">
+  <nav class="main-navigation-bar fixed width-fit flex gap-03 align-center justify-center">
     <!-- Main Navigation Bar -->
     <RouterLink
         v-for="item in mainNavigationBar"
         :key="item.id"
         :to="item.href"
         :class="[{ active: isItemActive(item.id) }]"
-        class="nav-item flex align-center active-border tap-highlight"
+        class="nav-item relative flex flex-column gap-03 align-center active-border tap-highlight animated overflow-hidden medium-weight"
     >
       <div class="wrapper flex align-center justify-center">
         <Icon
@@ -15,13 +15,13 @@
                 ? item.iconFill
                 : item.iconLine
           "
-          size="20px"
+          size="23px"
         />
       </div>
 
       <p
           v-if="getItemTitle(item.id)"
-          class="label medium-weight"
+          class="label"
       >
         {{ getItemTitle(item.id) }}
       </p>
@@ -31,112 +31,56 @@
 
 <style scoped>
   .main-navigation-bar {
-    bottom: 0.5em;
-    left: 0.25em;
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+    left: 50%;
 
-    padding: var(--spacing-md);
-    width: 100%;
+    transform: translateX(-50%);
 
-    background: var(--color-bg-subtle);
+    max-width: calc(100dvw - 2rem);
 
-    box-shadow: var(--shadow-up);
-    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
+    padding: var(--spacing-2xs);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-elevation-sm);
+
+    border: 1px solid var(--color-border-default);
+    background: var(--color-bg-primary-alpha-90);
 
     z-index: 4;
   }
 
   .nav-item {
-    color: var(--color-text-primary-muted);
-    transition: all 0.2s ease;
-  }
-  .nav-item .wrapper {
-    transition: all 0.2s ease;
-  }
+    isolation: isolate;
 
-  .nav-item.active,
-  .nav-item:hover,
-  .nav-item:focus,
-  .nav-item:active {
+    padding: var(--spacing-xs) var(--spacing-xl);
+    border-radius: var(--radius-full);
+
+    font-size: var(--font-caption);
+    color: var(--color-text-primary-muted);
+
+    white-space: nowrap;
+
+    transition: all 0.2s ease
+  }
+  .nav-item.active {
+    background: var(--color-bg-primary);
     color: var(--color-text-blue);
   }
-
-  .highContrast .nav-item.active,
-  .highContrast .nav-item:hover,
-  .highContrast .nav-item:focus,
-  .highContrast .nav-item:active {
-    color: var(--white);
+  .nav-item:hover {
+    background: var(--color-bg-hover);
+  }
+  .nav-item:focus-visible {
+    outline: 2px solid var(--color-text-blue);
+    outline-offset: 2px;
   }
 
-  /* MOBILE */
-  @media(max-width: 768px) {
-    .main-navigation-bar {
-      padding: var(--spacing-xs) var(--spacing-xl);
-      justify-content: space-between;
-      font-size: var(--font-caption);
-    }
-
-    .nav-item {
-      flex-direction: column;
-      min-width: 60px;
-      text-align: center;
-
-      gap: 0.2em;
-    }
-    .nav-item .wrapper {
-      padding: var(--spacing-xs) var(--spacing-lg);
-      border-radius: var(--radius-full);
-    }
-
-    .nav-item.active .wrapper,
-    .nav-item:active .wrapper {
-      background: var(--color-bg-primary);
-    }
-
-    .nav-item:hover .wrapper,
-    .nav-item:focus .wrapper {
-      background: var(--color-bg-hover);
-    }
+  /* HIGH CONTRAST */
+  .highContrast .nav-item.active {
+    color: var(--color-text-brand);
+  }
+  .highContrast .nav-item:focus-visible {
+    outline-color: var(--color-text-brand);
   }
 
-  /* TABLET & DESKTOP */
-  @media(min-width: 768px) {
-    .main-navigation-bar {
-      font-size: var(--font-button-description);
-    }
-
-    .nav-item {
-      padding: var(--spacing-sm) var(--spacing-md);
-      flex-direction: row;
-      gap: 0.5em;
-
-      border-radius: var(--radius-sm);
-    }
-
-    .nav-item.active,
-    .nav-item:active  {
-      background: var(--color-bg-primary);
-    }
-
-    .nav-item:hover,
-    .nav-item:focus {
-      background: var(--color-bg-hover);
-    }
-  }
-
-  @media(min-width: 1024px) {
-    .main-navigation-bar {
-      left: 50%;
-      bottom: 1.5em;
-      transform: translateX(-50%);
-
-      padding: 0.4em;
-      width: fit-content;
-      gap: 0.3em;
-
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-elevation-md);
-    }
-  }
 </style>
 
 <script setup lang="ts">

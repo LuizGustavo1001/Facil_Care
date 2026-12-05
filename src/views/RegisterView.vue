@@ -1,12 +1,6 @@
 <template>
   <div class="view regular">
     <!-- Register View -->
-    <Snackbar
-        :isActive="isSnakcbarOpen"
-        :message="snackbar.data.message"
-        :type="snackbar.data.type || undefined"
-        @click="snackbar.open"
-    />
 
     <AppHeader :title="getPageTitle()"/>
 
@@ -28,7 +22,7 @@
           </div>
 
           <div
-              class="popup-bts flex flex-column gap-05"
+              class="popup-bts fixed flex flex-column gap-05"
           >
             <ActionButton
                 v-for="btn in getButtons()"
@@ -36,25 +30,13 @@
                 v-bind="form.getBtnProps(btn, FORM_TYPES.CREATE)"
                 type="submit"
                 :aria-disabled="form.isSubmitting"
-                style=" min-width: 200px; max-width: 80dvw; align-self: flex-end"
             />
           </div>
         </form>
       </section>
 
       <!-- Item Registred Successfully Section -->
-      <section v-else class="main-section center text-center align-center gap-15" >
-        <IconWithBackground :icon="icons['user-smile-line']" size="50px" :color="BUTTON_COLORS.GREEN" />
-        <p>{{ successMessage }}!</p>
-
-        <ActionButton
-            :tag="BUTTON_TAGS.BUTTON"
-            @click="navigation.handleReturn"
-            :padding="BUTTON_PADDING.LARGE"
-            :title="utils.getTranslate(`utils.back`)"
-        />
-      </section>
-
+      <UpdateCard v-else :text="successMessage" />
     </main>
 
     <AppFooter page="register" />
@@ -66,24 +48,33 @@
     background: var(--green-400);
     border-radius: var(--radius-xl);
   }
+
+  .popup-bts {
+    bottom: 4em;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .popup-bts > * {
+    box-shadow: var(--shadow-elevation-lg);
+    min-width: 300px;
+    max-width: 80dvw;
+  }
 </style>
 
 <script setup lang="ts">
   import { computed, onMounted, ref } from "vue"
-  import { icons } from "../assets/icons/icons"
   import { formTemplates } from "../locales/projectConfig"
 
   import { PAGES } from "../constants/sysPages"
   import { FORM_TYPES } from "../constants/components/appForms"
   import { VITAL_SIGNS_PAGES, FOLLOW_UPS_PAGES } from "../constants/sysPages"
-  import { BUTTON_COLORS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
 
   import type { WarningCode } from "../types/components/feedback"
   import type { FollowUpType, VitalSignType } from "../types/sysPages"
   import type { FormRecord } from "../types/components/appForm"
 
   import { useRoute } from "vue-router"
-  import { useNavigation } from "../composables/useNavigation"
   import { useSnackbar } from "../composables/components/useSnackbar"
   import { useForm } from "../composables/components/useForm"
   import { useUtils } from "../composables/useUtils"
@@ -102,9 +93,8 @@
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
-  import Snackbar from "../components/feedback/Snackbar.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
-  import IconWithBackground from "../components/icons/IconWithBackground.vue"
+  import UpdateCard from "../components/feedback/UpdateCard.vue"
 
   // TYPES & INTERFACES
   type RegisterResult =
@@ -118,7 +108,6 @@
       | Awaited<ReturnType<typeof followUpController.create>>
 
   // COMPOSABLES
-  const navigation = useNavigation()
   const snackbar = useSnackbar()
   const route = useRoute()
   const form = useForm()
@@ -135,7 +124,6 @@
   const vitalSignController = new VitalSignController()
 
   // COMPUTED PROPERTIES
-  const isSnakcbarOpen = computed<boolean>(() => snackbar.isActive.value)
 
   // STATES
   const caregiversList = ref<ICaregiver[]>([])

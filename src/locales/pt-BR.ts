@@ -3,6 +3,7 @@ import { THEME_PREFERENCES as THEMES } from "../constants/sysThemes"
 import { LANGUAGES } from "../constants/sysLanguages"
 import { UNITS } from "../constants/sysUnits"
 import { FORM_TYPES } from "../constants/components/appForms"
+import { USER_MOOD } from "../constants/general"
 
 export default {
     pageTitle: {
@@ -88,6 +89,11 @@ export default {
         updateNow: "Atualizar Agora",
         developedBy: "Desenvolvido por",
         addSchedule: "Adicionar Horário",
+
+        all: "Tudo",
+        today: "Hoje",
+
+        dropHere: "Solte o arquivo aqui",
 
         confirm: "Confirmar",
         cancel: "Cancelar",
@@ -266,7 +272,7 @@ export default {
             categories: {
                 patient: {
                     title: "Informações do Paciente",
-                    subtitle: "Clique em um das opções abaixo para editar seus dados",
+                    subtitle: "Clique em um das opções abaixo para editar os dados do paciente",
                     buttons: {
                         name: { title: "Nome Completo" },
                         birthDate: { title: "Data de Nascimento", },
@@ -365,7 +371,7 @@ export default {
                           description: "Leia o código QR com a câmera do seu dipositivo para obter os dados",
                         },
                         [PAGES.IMPORT_FILE]: {
-                          title: "Via Arquivo de Recuperaçao",
+                          title: "Via Arquivo de Recuperação",
                           description: "Selecione um arquivo de recuperação válido para importar os dados de um paciente"
                         }
                     }
@@ -374,6 +380,9 @@ export default {
         },
 
         [PAGES.IMPORT]: {
+            subtitle: "Selecione um dos métodos abaixo para importar os dados do paciente",
+            successImport: "Dados do paciente foram importados com sucesso",
+
             categories: {
                 [PAGES.IMPORT_P2P]: {
                     title: "Conectando ao Emissor",
@@ -385,7 +394,7 @@ export default {
                 },
 
                 [PAGES.IMPORT_QR_CODE]: {
-                    title: "Escanear código QR",
+                    title: "Leitura de código QR",
 
                     regularSubtitles: [
                         "Posicione o código QR dentro da área de leitura",
@@ -396,14 +405,15 @@ export default {
                     ],
 
                     badges: {
-                        UnavailableDevideCamera: "Câmera indisponível",
+                        UnavailableDeviceCamera: "Câmera indisponível",
                         InvalidQrCode: "Código QR inválido",
-                        readQRCode: "Ler Código QR"
+                        readQRCode: "Ler Código QR",
+                        scanning: "Centralize o código QR na câmera"
                     }
                 },
 
                 [PAGES.IMPORT_FILE]: {
-                    title: "Importar Dados via Arquivo Local",
+                    title: "Importar Dados via Arquivo de Recuperação",
 
                     regularSubtitles: [
                         "Selecione um arquivo de recuperação previamente exportado para restaurar as informações do paciente",
@@ -445,7 +455,7 @@ export default {
 
                     regularSubtitles: [
                         "Baixe uma cópia bruta (arquivo) dos dados do paciente",
-                        "Para fazer a recuperação manual, basta acessar a página de 'import'"
+                        "Para fazer a recuperação manual, basta acessar a página 'importar' nas opções do paciente"
                     ],
 
                     badges: {
@@ -996,7 +1006,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Descrição do Humor",
+                        label: "Como está se sentindo?",
                         placeholder: "ex: Paciente demonstra-se ansioso diante dos exames que serão realizados hoje..."
                     },
                     dateTime: {
@@ -1571,6 +1581,12 @@ export default {
         exportJSONSuccess: {
             title: "Os dados exportados com sucesso"
         },
+        InvalidBackupFile: {
+            title: "Arquivo de recuperação inválido. Tente novamente com outro arquivo"
+        },
+        linkCopied: {
+            title: "Link copia para a área de transferência!"
+        },
 
         generic: {
             title: "Um erro inesperado aconteceu. Tente novamente mais tarde"
@@ -1592,6 +1608,30 @@ export default {
         upToDate: {
             title: "FacilCare pronto para uso offline",
             description: "Sistema atualizado com sucesso"
+        }
+    },
+
+    userMoods: {
+        [USER_MOOD.AWESOME]: {
+            label: "Muito Feliz"
+        },
+        [USER_MOOD.ANGRY]: {
+            label: "Irritado"
+        },
+        [USER_MOOD.FRUSTRATED]: {
+            label: "Frustrado"
+        },
+        [USER_MOOD.HAPPY]: {
+            label: "Feliz"
+        },
+        [USER_MOOD.SAD]: {
+            label: "Triste"
+        },
+        [USER_MOOD.SCARED]: {
+            label: "Medo"
+        },
+        [USER_MOOD.STRESSED]: {
+            label: "Estressado"
         }
     }
 }

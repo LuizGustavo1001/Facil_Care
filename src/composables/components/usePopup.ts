@@ -1,76 +1,87 @@
+import { onMounted, onUnmounted } from "vue"
+import { ref } from "vue"
+
 import type { Ref } from "vue"
-import { onMounted, onUnmounted, ref } from "vue"
 
 import { useOverlay } from "./useOverlay"
 import { useClickOutside } from "../useClickOutside"
 
 import type { DOMReference } from "../../types/components/popup"
 
-export function usePopup() {
-    const isOpen = ref<boolean>(false)
-    const popupRef: Ref<DOMReference> = ref(null) //  Document reference for the popup component
-    const triggerRef: Ref<HTMLElement | null> = ref(null) // Document reference (HTML element) for the popup event trigger (ex: button to trigger popup event)
+export interface PopupState {
+    isOpen: Ref<boolean>
+    popupRef: Ref<DOMReference>
+    triggerRef: Ref<HTMLElement | null>
+    hasHistoryEntry: boolean
+}
 
+export function createPopupState(): PopupState {
+    return {
+        isOpen: ref(false),
+        popupRef: ref(null),
+        triggerRef: ref(null),
+        hasHistoryEntry: false
+    }
+}
+
+export function usePopup(state: PopupState) {
     const overlay = useOverlay()
 
-    // Handle browser/device back button
-    let hasHistoryEntry = false
+    const popupRefHolder = { ref: state.popupRef }
 
     /**
      * Opens Popup and add a history entry to
      * intercept the back button.
      **/
     const open = (): void => {
-        if(isOpen.value) return
+        if(state.isOpen.value) return
 
-        isOpen.value = true
+        state.isOpen.value = true
         overlay.show()
 
-        // Add a history entry
         window.history.pushState({ popup: true }, "")
-        hasHistoryEntry = true
+        state.hasHistoryEntry = true
     }
 
     /**
      * Closes Popup.
      **/
     const close = (): void => {
-        if(!isOpen.value) return
+        if(!state.isOpen.value) return
 
-        isOpen.value = false
+        state.isOpen.value = false
         overlay.hide()
 
-        if(hasHistoryEntry) {
-            hasHistoryEntry = false
+        if(state.hasHistoryEntry) {
+            state.hasHistoryEntry = false
             window.history.back()
         }
     }
 
     const toggle = (): void => {
-        isOpen.value ? close() : open()
+        state.isOpen.value ? close() : open()
     }
 
-    // Handle ESC key
     const handleKeydown = (event: KeyboardEvent): void => {
-        if(event.key === "Escape" && isOpen.value) {
+        if(event.key === "Escape" && state.isOpen.value) {
             close()
         }
     }
 
-    // Handle browser/device back button
     const handlePopstate = (): void => {
-        if(isOpen.value) {
-            hasHistoryEntry = false
+        if(state.isOpen.value) {
+            state.hasHistoryEntry = false
             close()
         }
     }
 
-    // Handle click outside sidebar
-    useClickOutside(popupRef, (): void => {
-        if(isOpen.value) {
-            close()
-        }
-    }, triggerRef)
+    useClickOutside(
+        state.popupRef,
+        () => {
+            if(state.isOpen.value) close()
+        },
+        state.triggerRef
+    )
 
     onMounted(() => {
         window.addEventListener("keydown", handleKeydown)
@@ -82,5 +93,12 @@ export function usePopup() {
         window.removeEventListener("popstate", handlePopstate)
     })
 
-    return { isOpen, popupRef, triggerRef, toggle, open, close }
+    return {
+        isOpen: state.isOpen,
+        popupRef: popupRefHolder,
+        triggerRef: state.triggerRef,
+        open,
+        close,
+        toggle
+    }
 }

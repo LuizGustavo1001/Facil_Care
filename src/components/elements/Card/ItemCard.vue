@@ -9,7 +9,8 @@
   >
   <span
       v-if="title || $slots.title"
-      class="title truncate-multi width-full"
+      class="title truncate-multi width-full medium-weight"
+      :style="props.titleFontsize"
   >
     <slot name="title">{{ title }}</slot>
   </span>
@@ -17,6 +18,7 @@
   <span
       v-if="description || $slots.description"
       class="description flex flex-column text-muted"
+      :style="props.descriptionFontsize"
   >
     <slot name="description">{{ description }}</slot>
   </span>
@@ -25,14 +27,7 @@
 </template>
 
 <style scoped>
-  .item-card .title {
-    font-size: var(--font-button-title);
-    font-weight: var(--medium-weight);
-  }
-
   .item-card .description {
-    font-size: var(--font-button-description);
-    font-weight: var(--normal-weight);
     white-space: pre-line;
     line-height: 1.5em;
   }
@@ -43,7 +38,6 @@
     background: transparent;
     color: var(--color-text-btn-primary);
   }
-
 
   /* 2. Subtle */
   .item-card.subtle {
@@ -75,15 +69,15 @@
 <script setup lang="ts">
   import { computed } from "vue"
 
-  import type { ItemCardVariant } from "../../types/components/elements"
-  import type { BorderSize } from "../../types/spacing"
-  import type { ButtonPadding } from "../../types/components/buttons"
+  import type { ItemCardVariant } from "../../../types/components/elements"
+  import type { BorderSize } from "../../../types/spacing"
+  import type { ButtonFontSize, ButtonPadding } from "../../../types/components/buttons"
 
-  import { useUtils } from "../../composables/useUtils"
+  import { useUtils } from "../../../composables/useUtils"
 
-  import { BUTTON_PADDING } from "../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../constants/spacing"
-  import { ITEM_CARD_VARIANTS } from "../../constants/components/elements"
+  import { BUTTON_FONT_SIZE, BUTTON_PADDING } from "../../../constants/components/buttons"
+  import { BORDER_RADIUS } from "../../../constants/spacing"
+  import { ITEM_CARD_VARIANTS } from "../../../constants/components/elements"
 
   // INTEFACES & TYPES
   export interface ItemCardProps {
@@ -94,6 +88,9 @@
 
     title: string
     description?: string
+
+    titleFontsize?: ButtonFontSize
+    descriptionFontsize?: ButtonFontSize
 
     alignCenter?: boolean
   }
@@ -106,6 +103,9 @@
     borderRadius: BORDER_RADIUS.FULL,
 
     description: "",
+
+    titleFontsize: () => BUTTON_FONT_SIZE.MEDIUM,
+    descriptionFontsize: () => BUTTON_FONT_SIZE.SMALL,
 
     alignCenter: false
   })

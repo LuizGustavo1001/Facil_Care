@@ -20,7 +20,7 @@
           :description=" medicine.observations"
           class="flex-grow-1"
           :borderRadius="BORDER_RADIUS.NONE"
-          :padding="BUTTON_PADDING.EXTRA_SMALL"
+          :padding="BUTTON_PADDING.EXTRA_SMALL_2"
           :variant="'transparent'"
       />
 
@@ -33,7 +33,12 @@
   </GroupedContainer>
 
   <!-- Fallback -->
-  <NotFoundCard v-else key="no-medicines" type="noMedicinesToday" size="medium" />
+  <NotFoundCard
+      v-else
+      key="no-medicines"
+      type="noMedicinesToday"
+      size="medium"
+  />
 </template>
 
 <style scoped>
@@ -60,7 +65,7 @@
   import NotFoundCard from "../feedback/NotFoundCard.vue"
   import CheckBox from "../inputs/CheckBox.vue"
   import GroupedContainer from "./GroupedContainer.vue"
-  import ItemCard from "../elements/ItemCard.vue"
+  import ItemCard from "../elements/Card/ItemCard.vue"
 
   // COMPOSABLES
   const utils = useUtils()

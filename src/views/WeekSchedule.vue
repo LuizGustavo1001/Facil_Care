@@ -1,12 +1,6 @@
 <template>
   <div class="view regular">
     <!-- Week Schedule (Medicines) -->
-    <Snackbar
-        :isActive="isSnackbarOpen"
-        :message="snackbar.data.message"
-        :type="snackbar.data.type || undefined"
-        @click="snackbar.clear"
-    />
 
     <AppHeader
         :title="utils.getPageTitle(PAGES['WEEK_SCHEDULE'])"
@@ -42,7 +36,7 @@
 </style>
 
 <script setup lang="ts">
-  import { computed, ref, watch } from "vue"
+  import { ref, watch } from "vue"
 
   import { PAGES } from "../constants/sysPages"
   import { HEADER_TYPES } from "../constants/components/appHeader"
@@ -63,7 +57,6 @@
   import AppHeader from "../components/layout/AppHeader.vue"
   import Chips from "../components/elements/Chips.vue"
   import MedicineList from "../components/features/MedicineList.vue"
-  import Snackbar from "../components/feedback/Snackbar.vue"
   import ChipsList from "../components/features/ChipsList.vue"
 
   // COMPOSABLES
@@ -73,9 +66,6 @@
 
   // CONSTANTS
   const selectedDay = ref<number>(date.getDayNumber())
-
-  // COMPUTED PROPERTIES
-  const isSnackbarOpen = computed<boolean>(() => snackbar.isActive.value)
 
   // CONTROLLERS
   const weeklyAdministrationController = new WeeklyMedicineAdministrationController()

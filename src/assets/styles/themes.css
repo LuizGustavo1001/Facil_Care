@@ -3,7 +3,7 @@ body {
     color-scheme: light;
 
     /* Text Color */
-    --color-text-primary: var(--gray-700);
+    --color-text-primary: var(--gray-800);
     --color-text-primary-muted: var(--gray-500);
     --color-text-primary-subtle: var(--gray-600);
 
@@ -32,6 +32,12 @@ body {
     --color-bg-subtle: var(--white);
     --color-bg-hover: var(--gray-300);
 
+    --color-bg-primary-alpha-90: color-mix(
+            in srgb,
+            var(--color-bg-subtle) 90%,
+            transparent
+    );
+
     --color-bg-brand: var(--blue-700);
     --color-bg-brand-hover: var(--blue-600);
 
@@ -44,7 +50,7 @@ body {
     --color-bg-purple: var(--purple-100);
 
     /* Border Color */
-    --color-border-default: var(--gray-400);
+    --color-border-default: var(--gray-300);
     --color-border-default-subtle: var(--gray-300);
     --color-border-brand: var(--blue-200);
     --color-border-brand-alt: var(--blue-400);
@@ -53,22 +59,25 @@ body {
     --color-overlay: var(--alpha-black-20);
 
     /* Shadow */
+    --light-shadow: var(--alpha-black-05);
+    --normal-shadow: var(--alpha-black-10);
+    --bold-shadow: var(--alpha-black-20);
+
     /* Surrouding */
-    --shadow-surrouding: 0 0 8px 2px var(--alpha-black-05);
+    --shadow-surrouding: 0 0 4px 2px var(--light-shadow);
 
     /* Elevation */
-    --shadow-elevation-sm: 0 2px 4px 2px var(--alpha-black-05);
-    --shadow-elevation-md: 0 2px 8px 2px var(--alpha-black-10);
-    --shadow-elevation-lg: 0 4px 16px 2px var(--alpha-black-20);
-    --shadow-elevation-xl: 0 8px 24px 2px var(--alpha-black-20);
+    --shadow-elevation-sm: 0 2px 4px 2px var(--light-shadow);
+    --shadow-elevation-md: 0 2px 4px 2px var(--normal-shadow);
+    --shadow-elevation-lg: 0 4px 8px 2px var(--bold-shadow);
+    --shadow-elevation-xl: 0 2px 8px 2px var(--bold-shadow);
 
     /* Focus */
-    --shadow-focus: 0 0 4px 2px var(--alpha-black-05);
+    --shadow-focus: 0 0 4px 2px var(--light-shadow);
 
     /* Directional */
-    --shadow-up: 0 -2px 4px 0 var(--alpha-black-05);
+    --shadow-up: 0 -2px 4px 0 var(--light-shadow);
 }
-
 
 /* 2. DARK MODE */
 body.dark {
@@ -76,7 +85,7 @@ body.dark {
 
     /* Text Color */
     --color-text-primary: var(--gray-100);
-    --color-text-primary-muted: var(--gray-400);
+    --color-text-primary-muted: var(--gray-350);
     --color-text-primary-subtle: var(--gray-200);
 
     --color-text-inverse: var(--gray-900);
@@ -117,9 +126,17 @@ body.dark {
 
     /* Border Color */
     --color-border-default: var(--gray-700);
-    --color-border-default-subtle: var(--gray-900);
+    --color-border-default-subtle: var(--gray-800);
     --color-border-brand: var(--blue-500);
     --color-border-brand-alt: var(--blue-400);
+
+    /* Others */
+    --color-overlay: var(--alpha-black-30);
+
+    /* Shadow */
+    --light-shadow: var(--alpha-black-10);
+    --normal-shadow: var(--alpha-black-10);
+    --bold-shadow: var(--alpha-black-20);
 }
 
 /* 3. HIGH CONTRAST */
@@ -156,6 +173,9 @@ body.highContrast {
     --color-border-default: var(--yellow-500);
     --color-border-default-subtle: var(--yellow-500);
     --color-border-brand: var(--yellow-500);
+
+    /* Others */
+    --color-overlay: var(--alpha-black-40);
 
     /* Shadow */
     /* Surrouding */

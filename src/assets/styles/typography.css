@@ -47,9 +47,9 @@
 
     --font-caption: var(--font-size-100);
 
-    --font-button-title: var(--font-size-400);
-    --font-button-description: var(--font-size-300);
-    --font-input: var(--font-size-400);
+    --font-button-lg: var(--font-size-500);
+    --font-button-md: var(--font-size-400);
+    --font-button-sm: var(--font-size-300);
 
     --font-error: var(--font-size-300);
 
@@ -68,9 +68,9 @@
 
         --font-caption: var(--font-size-200);
 
-        --font-button-title: var(--font-size-500);
-        --font-button-description: var(--font-size-400);
-        --font-input: var(--font-size-500);
+        --font-button-lg: var(--font-size-600);
+        --font-button-md: var(--font-size-500);
+        --font-button-sm: var(--font-size-400);
 
         --font-error: var(--font-size-400);
     }

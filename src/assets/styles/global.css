@@ -2,6 +2,16 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+
+    scrollbar-width: none;
+}
+
+html {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+html::-webkit-scrollbar {
+    display: none;
 }
 
 body {
@@ -20,13 +30,21 @@ a {
     text-decoration: none;
 }
 
+*:disabled {
+    opacity: 0.5;
+    cursor: not-allowed !important;
+}
+
 button, a, .tap-highlight {
     -webkit-tap-highlight-color: transparent;
+    transition: transform 0.1s ease, background-color 0.1s ease;
 }
 button:active, a:active, .tap-highlight:active {
-    transform: scale(0.97);
     background: var(--alpha-black-10);
-    transition: transform 0.1s ease, background-color 0.1s ease;
+}
+
+.tap-highlight.animated:active {
+    transform: scale(0.97);
 }
 
 main {
@@ -67,3 +85,4 @@ button, input, select, textarea {
         padding: var(--spacing-lg) var(--spacing-xs);
     }
 }
+

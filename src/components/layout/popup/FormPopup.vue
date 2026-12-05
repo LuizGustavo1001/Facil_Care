@@ -53,8 +53,6 @@
 
 <script setup lang="ts">
   import { computed } from "vue"
-  import type { Ref } from "vue"
-
   import { popupTypes } from "../../../locales/projectConfig"
 
   import { useForm } from "../../../composables/components/useForm"
@@ -65,7 +63,7 @@
 
   import { FORM_TYPES } from "../../../constants/components/appForms"
 
-  import type { DOMReference } from "../../../types/components/popup"
+  import type { PopupRefHolder } from "../../../types/components/popup"
   import type { FormType } from "../../../types/components/appForm"
 
   import AppPopup from "./AppPopup.vue"
@@ -76,7 +74,7 @@
     template: FormRegularTemplate & { main?: { buttons?: FormButton[], inputs?: any[] } }
     inputValue?: Record<string, unknown> | null
     isOpen: boolean
-    popupRef: Ref<DOMReference>
+    popupRef: PopupRefHolder
     type?: FormType
     dynamicData?: Record<string, unknown>
   }
@@ -85,8 +83,7 @@
   const props = withDefaults(defineProps<Props>(), {
     inputValue: null,
     type: FORM_TYPES.EDIT,
-    dynamicData: () => ({}),
-    popupRef: undefined
+    dynamicData: () => ({})
   })
 
   // EMITS

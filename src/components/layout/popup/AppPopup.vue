@@ -2,9 +2,9 @@
   <transition name="popup-fade" mode="out-in">
     <!-- App Popup Template -->
     <div
-      v-if="isOpen"
-      :ref="popupRef"
-      class="popup fixed flex flex-column gap-1 overflow-auto"
+        v-if="isOpen"
+        :ref="setPopupRef"
+        class="popup fixed flex flex-column gap-1 overflow-auto"
     >
       <!-- Header -->
       <header
@@ -61,13 +61,17 @@
 </style>
 
 <script setup lang="ts">
-  import type { Ref } from "vue"
-  import type { DOMReference } from "../../../types/components/popup"
+  import type { ComponentPublicInstance } from "vue"
+  import type { PopupRefHolder } from "../../../types/components/popup"
 
   interface Props {
     isOpen: boolean
-    popupRef: Ref<DOMReference>
+    popupRef: PopupRefHolder
   }
 
-  defineProps<Props>()
+  const props = defineProps<Props>()
+
+  const setPopupRef = (el: Element | ComponentPublicInstance | null): void => {
+    props.popupRef.ref.value = el instanceof HTMLElement ? el : null
+  }
 </script>

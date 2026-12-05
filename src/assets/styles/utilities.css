@@ -142,57 +142,61 @@
 }
 
 /* Inputs */
-.default-input-wrapper {
+.app-input-field {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.5em;
+
+    padding: var(--spacing-md);
+    padding-bottom: 0;
+
+    background: var(--color-bg-subtle);
     border-radius: var(--radius-sm);
-    border: 2px solid var(--color-border-default);
-    outline: none;
+    border: 1px solid var(--color-border-default-subtle);
+
+    cursor: text;
 
     transition: all 0.2s ease;
 }
-.default-input-wrapper:hover,
-.default-input-wrapper:focus-within {
+
+.app-input-field:hover,
+.app-input-field:focus-within {
     border-color: var(--color-border-brand);
+    box-shadow: var(--shadow-focus);
 }
 
-.default-input-attr {
-    border: none;
-    font-weight: var(--medium-weight);
-    font-size: var(--font-label-md);
-    background: transparent;
+.input-label {
+    font-size: var(--font-caption);
+    transition: all 0.3s ease;
+    cursor: text;
+}
 
+.app-input-field:focus-within .input-label {
+    color: var(--color-text-primary);
+}
+
+.app-input {
+    width: 100%;
+
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: var(--font-body-md);
     color: var(--color-text-primary);
 
-    padding: var(--spacing-md);
-    padding-top: var(--spacing-sm);
-
-    width: 100%;
+    padding-bottom: var(--spacing-md);
 }
-.default-input-attr::placeholder {
+.app-input::placeholder {
     color: var(--color-text-primary-muted);
 }
-.default-input-attr:focus {
-    outline: none;
-    border: none;
-}
 
-.alt-input-attr {
-    border-radius: var(--radius-xs);
-    border: 2px solid var(--color-border-default);
-
-    padding: var(--spacing-md);
+.input-label {
     font-weight: var(--medium-weight);
-    font-size: var(--font-label-md);
     color: var(--color-text-primary-muted);
-
-    background: transparent;
-
-    transition: all 0.2s ease;
-}
-.alt-input-attr:focus {
-    color: var(--color-text-blue);
-    border-color: var(--color-border-brand);
 }
 
+/* Border Settings */
 .active-border {
     outline-offset: 3px;
     outline: transparent solid 2px;
@@ -254,4 +258,11 @@
     height: 2px;
 
     background: var(--color-border-default);
+}
+
+/* THEMES */
+
+/* High Contrast */
+.highContrast .category-title {
+    color: var(--color-text-brand);
 }

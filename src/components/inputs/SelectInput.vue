@@ -1,18 +1,22 @@
 <template>
-  <fieldset class="default-input-wrapper">
+  <div class="app-input-field tap-highlight">
     <!-- Select Input -->
-    <legend
+
+    <!-- Label -->
+    <label
         v-if="label"
-        class="input-label text-muted"
+        class="input-label"
+        :for="computedId"
     >
       {{ label }}
-    </legend>
+    </label>
+
     <select
         :id="computedId"
         v-model="model"
         :name="name"
         v-bind="$attrs"
-        class="cursor-pointer default-input-attr medium-weight"
+        class="cursor-pointer app-input"
     >
       <!-- 1. Default Option -->
       <option value="" disabled hidden>
@@ -33,18 +37,10 @@
         </template>
       </slot>
     </select>
-  </fieldset>
-
+  </div>
 </template>
 
-<style scoped>
-  .input-label {
-    font-size: var(--font-label-md);
-    font-weight: var(--medium-weight);
-    padding-inline: var(--spacing-sm);
-    margin-left: var(--spacing-sm);
-  }
-</style>
+<style scoped></style>
 
 <script setup lang="ts">
   import { computed } from "vue"

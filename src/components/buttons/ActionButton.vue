@@ -25,14 +25,16 @@
       <span class="btn-content flex flex-column flex-grow-1 gap-03">
         <span
             v-if="title || $slots.title"
-            class="btn-content-title truncate-multi width-full"
+            class="btn-content-title truncate-multi width-full medium-weight"
+            :style="titleFontsize"
         >
           <slot name="title">{{ title }}</slot>
         </span>
 
         <span
             v-if="description || $slots.description"
-            class="btn-content-description flex flex-column text-muted"
+            class="btn-content-description flex flex-column text-muted normal-weight"
+            :style="descriptionFontsize"
         >
           <slot name="description">{{ description }}</slot>
         </span>
@@ -54,16 +56,6 @@
 
     border: none;
     transition: 0.2s ease-out;
-  }
-
-  .btn-content .btn-content-title {
-    font-size: var(--font-button-title);
-    font-weight: var(--medium-weight);
-  }
-
-  .btn-content .btn-content-description {
-    font-size: var(--font-button-description);
-    font-weight: var(--normal-weight);
   }
 
   /* VARIANTS */
@@ -136,10 +128,15 @@
 <script setup lang="ts">
   import { computed } from "vue"
 
-  import type { ActionBtnVariant, ButtonPadding, ButtonTag } from "../../types/components/buttons"
+  import type { ActionBtnVariant, ButtonFontSize, ButtonPadding, ButtonTag } from "../../types/components/buttons"
   import type { BorderSize, ComponentSize } from "../../types/spacing"
 
-  import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/buttons"
+  import {
+    ACTION_BUTTON_VARIANTS,
+    BUTTON_FONT_SIZE,
+    BUTTON_PADDING,
+    BUTTON_TAGS
+  } from "../../constants/components/buttons"
   import { BORDER_RADIUS } from "../../constants/spacing"
 
   import { useButtons } from "../../composables/components/useButtons"
@@ -170,6 +167,9 @@
     alignCenter?: boolean
     shadowFocus?: boolean
 
+    titleFontsize?: ButtonFontSize
+    descriptionFontsize?: ButtonFontSize
+
     title?: string | null
     description?: string | null
   }
@@ -192,6 +192,9 @@
     borderRadius: BORDER_RADIUS.FULL,
     alignCenter: false,
     shadowFocus: false,
+
+    titleFontsize: () => BUTTON_FONT_SIZE.MEDIUM,
+    descriptionFontsize: () => BUTTON_FONT_SIZE.SMALL,
 
     title: null,
     description: null

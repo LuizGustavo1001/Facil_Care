@@ -1,53 +1,71 @@
 <template>
-  <div class="chart-container width-full">
-    <Line
-        v-if="parsedRecords.length"
-        :key="chartKey"
-        :data="chartData"
-        :options="chartOptions"
-    />
+  <div class="chart-container width-full overflow-hidden flex flex-column">
+    <template v-if="parsedRecords.length">
+      <VChart
+        class="chart width-full"
+        :option="chartOptions"
+        :autoresize="true"
+      />
+    </template>
 
-    <p v-else>{{ utils.getTranslate(`charts.${PAGES.VITAL_SIGNS}.fallback`) }}</p>
+    <p v-else>
+      {{ utils.getTranslate(`charts.${PAGES.VITAL_SIGNS}.fallback`) }}
+    </p>
   </div>
 </template>
 
 <style scoped>
   .chart-container {
-    height: 320px;
+    min-width: 0;
+    max-width: 100%;
+
+    height: 300px;
+  }
+
+  .chart {
+    flex: 1;
+
+    min-width: 0;
+    min-height: 0;
   }
 </style>
 
 <script setup lang="ts">
   import { computed, ref, watch } from "vue"
+
+  import VChart from "vue-echarts"
+
+  import { use } from "echarts/core"
+  import { LineChart } from "echarts/charts"
   import {
-    Chart as ChartJS, LineController, LineElement, PointElement, CategoryScale, LinearScale, Tooltip, Legend, Title,
-    type ChartData,
-    type ChartOptions
-  } from "chart.js"
-  import { Line } from "vue-chartjs"
+    GridComponent,
+    TooltipComponent,
+    LegendComponent,
+  } from "echarts/components"
+  import { CanvasRenderer } from "echarts/renderers"
+
+  import type { EChartsOption } from "echarts"
 
   import { PAGES } from "../../../constants/sysPages"
   import { charts } from "../../../locales/projectConfig"
   import { TRANSLATABLE_ITEMS } from "../../../constants/sysUnits"
-  import type { TranslatableUnitItem } from "../../../types/sysUnits"
 
+  import type { TranslatableUnitItem } from "../../../types/sysUnits"
+  import type { MonitoringRecord } from "../../../types/sysPages"
+
+  import { currentLanguage } from "../../../composables/useLanguage"
   import { useUtils } from "../../../composables/useUtils"
   import { useDate } from "../../../composables/useDate"
   import { useUnitSystem } from "../../../composables/useUnitSystem"
-  import { currentLanguage } from "../../../composables/useLanguage"
 
-  import type { MonitoringRecord } from "../../../types/sysPages"
-
-  ChartJS.register(
-      LineController,
-      LineElement,
-      PointElement,
-      CategoryScale,
-      LinearScale,
-      Tooltip,
-      Legend,
-      Title
-  )
+  // ECHARTS REGISTRATION
+  use([
+    CanvasRenderer,
+    LineChart,
+    GridComponent,
+    TooltipComponent,
+    LegendComponent
+  ])
 
   // TYPES & INTERFACES
   export interface ParsedRecord {
@@ -70,51 +88,259 @@
     records: () => []
   }))
 
-  // VARIABLES
+  // STATES
   const parsedRecords = ref<ParsedRecord[]>([])
-  const chartData = ref<ChartData<'line'>>({ labels: [], datasets: [] })
-  const chartKey = ref<number>(0)
 
-  // COMPUTED PROPERTIES
+  // COMPUTED
   const currentUnit = computed<string>(() => unit.getUnit(props.type))
 
-  const chartOptions = computed<ChartOptions<'line'>>(() => ({
-    responsive: true,
-    maintainAspectRatio: false,
+  const seriesKeys = computed(() => [
+      ...new Set(
+          parsedRecords.value.flatMap(record =>
+            Object.keys(record.values)
+          )
+      )
+  ])
 
-    interaction: {
-      intersect: false,
-      mode: 'index'
-    },
+  const chartOptions = computed<EChartsOption>(() => {
+    const textPrimary = utils.getCssVar("--color-text-primary-muted", document.body)
+    const backgroundColor = utils.getCssVar("--color-bg-primary-alpha-90", document.body)
+    const borderColor = utils.getCssVar("--color-border-default-subtle", document.body)
 
-    plugins: {
-      legend: {
-        position: 'bottom'
-      },
+    return {
+      animation: true,
+      color: charts.colors,
+
       tooltip: {
-        callbacks: {
-          label: context => `${context.dataset.label}: ${context.parsed.y} ${currentUnit.value}`
-        }
-      }
-    },
+        confine: true,
+        trigger: "axis",
+        enterable: true,
 
-    scales: {
-      x: {
-        title: {
-          display: true,
-          text: utils.getTranslate(`charts.${PAGES.VITAL_SIGNS}.${props.type}.x_axis`)
+        borderRadius: 12,
+        backgroundColor: backgroundColor,
+
+        borderColor: borderColor,
+        borderWidth: 1,
+
+        textStyle: {
+          color: textPrimary,
+          fontSize: 12,
+          fontWeight: 500,
+        },
+
+        axisPointer: {
+          type: "cross",
+          animation: false,
+
+          lineStyle: {
+            width: 1,
+            type: "dotted"
+          },
+
+          crossStyle: {
+            width: 1,
+            type: "dashed"
+          },
+
+          label: {
+            precision: 0
+          },
+        },
+
+        extraCssText: "" +
+            "box-shadow: var(--shadow-focus); " +
+            "backdrop-filter: blur(8px);" +
+            "",
+
+        formatter: (params) => {
+          const items = Array.isArray(params) ? params : [params]
+
+          const index = items[0]?.dataIndex
+          const fullDate = parsedRecords.value[index]?.dateTime
+
+          const formattedDate = fullDate
+              ? date.getFormatted(fullDate, false)
+              : ""
+
+          return [
+            `<strong>${formattedDate}</strong>`,
+            ...items.map(item =>
+                `${item.marker} ${item.seriesName}: ${item.value ?? "-"} ${currentUnit.value}`
+            )
+          ].join("<br/>")
         }
       },
-      y: {
-        beginAtZero: false,
-        title: {
-          display: true,
-          text: `${utils.getTranslate(`charts.${PAGES.VITAL_SIGNS}.${props.type}.y_axis`)} (${currentUnit.value})`
-        }
-      }
-    }
-  }))
 
+      legend: {
+        bottom: 48,
+        type: "scroll",
+        textStyle: {
+          color: textPrimary
+        }
+      },
+
+      grid: {
+        left: 0,
+        right: 0,
+        top: 32,
+        bottom: 120,
+        show: true,
+        borderColor: borderColor,
+        borderWidth: 1
+      },
+
+      xAxis: {
+        type: "category",
+        boundaryGap: false,
+
+        name: utils.getTranslate(`charts.${PAGES.VITAL_SIGNS}.${props.type}.x_axis`),
+
+        nameLocation: "middle",
+        nameGap: 30,
+
+        nameTruncate: {
+          maxWidth: 200,
+          ellipsis: '...'
+        },
+        nameTextStyle: {
+          color: textPrimary
+        },
+
+        axisLabel: {
+          hideOverlap: true,
+          fontSize: 10,
+          color: textPrimary
+        },
+
+        axisLine: {
+          show: true,
+          lineStyle: {
+            color: borderColor,
+            width: 1
+          }
+        },
+        axisTick: {
+          show: true,
+          lineStyle: {
+            color: borderColor
+          }
+        },
+        splitLine: {
+          show: false,
+          lineStyle: {
+            color: borderColor,
+            type: "dashed"
+          }
+        }
+      },
+
+      yAxis: {
+        type: "value",
+        scale: true,
+
+        name: `${utils.getTranslate(
+            `charts.${PAGES.VITAL_SIGNS}.${props.type}.y_axis`
+        )} (${currentUnit.value})`,
+
+        nameLocation: "middle",
+        nameGap: 30,
+        nameTruncate: {
+          maxWidth: 200,
+          ellipsis: '...'
+        },
+        nameTextStyle: {
+          color: textPrimary
+        },
+
+        axisLabel: {
+          hideOverlap: true,
+          fontSize: 10,
+          color: textPrimary
+        },
+
+        axisLine: {
+          show: true,
+          lineStyle: {
+            color: borderColor,
+            width: 1
+          }
+        },
+        axisTick: {
+          show: false,
+          lineStyle: {
+            color: borderColor
+          }
+        },
+        splitLine: {
+          show: true,
+          lineStyle: {
+            color: borderColor,
+            width: 1,
+            type: "solid"
+          }
+        }
+      },
+
+      series: seriesKeys.value.map((key, index) => ({
+        name: utils.getTranslate(
+            `charts.${PAGES.VITAL_SIGNS}.${props.type}.values.${key}`
+        ),
+
+        type: "line",
+
+        data: parsedRecords.value.map(record =>
+            record.values[key] ?? null
+        ),
+
+        showSymbol: true,
+        showAllSymbol: "auto",
+        symbol: "rect",
+        symbolSize: 6,
+
+        connectNulls: false,
+
+        smooth: 0.3,
+
+        lineStyle: {
+          color: charts.colors[index % charts.colors.length],
+          width: 2,
+          type: "solid",
+          opacity: 0.8,
+          cap: "round",
+          join: "round"
+        },
+
+        itemStyle: {
+          color: charts.colors[index % charts.colors.length],
+        },
+
+        areaStyle: {
+          opacity: 0.08
+        },
+
+        emphasis: {
+          focus: "series",
+          scale: 1.3,
+          lineStyle: {
+            width: 4
+          },
+          itemStyle: {
+            borderWidth: 3
+          }
+        },
+
+        blur: {
+          lineStyle: {
+            opacity: 0.5
+          }
+        },
+
+        animationDuration: 800,
+
+        sampling: "lttb"
+      }))
+    }
+  })
 
   // FUNCTIONS
 
@@ -163,32 +389,22 @@
     return {}
   }
 
-  function getDatasets(records: ParsedRecord[]) {
-    const seriesKey = [
-        ...new Set(
-            records.flatMap(record => Object.keys(record.values))
-        )
-    ]
-
-    return seriesKey.map((key, index) => ({
-      label: utils.getTranslate(`charts.${PAGES.VITAL_SIGNS}.${props.type}.values.${key}`),
-      data: records.map(record => record.values[key] ?? null),
-      borderColor: charts.colors[index % charts.colors.length],
-      backgroundColor: charts.colors[index % charts.colors.length],
-      pointRadius: 4,
-      tension: 0.25,
-      spanGaps: false
-    }))
-  }
-
   // WATCHERS
-  watch([() => props.records, () => props.type, currentLanguage], ([records, type]) => {
-        const processed: ParsedRecord[] = records
+  // Updates the chart data
+  watch(
+      [
+        () => props.records,
+        () => props.type,
+        currentLanguage
+      ],
+      ([records, type]) => {
+        parsedRecords.value = records
             .filter(record => record.record === type)
             .map(record => ({
               dateTime: record.dateTime instanceof Date
                   ? record.dateTime.toISOString()
                   : String(record.dateTime),
+
               values: normalizeValues(record.value)
             }))
             .filter(record =>
@@ -199,17 +415,6 @@
                 (a, b) =>
                     Date.parse(a.dateTime) - Date.parse(b.dateTime)
             )
-
-        parsedRecords.value = processed
-
-        chartData.value = {
-          labels: processed.map(record =>
-              date.getFormatted(record.dateTime, true)
-          ),
-          datasets: getDatasets(processed)
-        }
-
-        chartKey.value++
       },
       {
         immediate: true,

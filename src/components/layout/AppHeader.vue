@@ -63,8 +63,6 @@
     padding-inline: var(--spacing-md);
     padding-block: var(--spacing-sm);
 
-    border-radius: 0 0 var(--radius-lg) var(--radius-lg);
-
     z-index: 1;
   }
 
@@ -78,7 +76,6 @@
   /* 2. Subtle */
   .app-header.subtle {
     background: var(--color-bg-primary);
-    box-shadow: var(--shadow-elevation-sm);
   }
 </style>
 

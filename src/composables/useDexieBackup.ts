@@ -75,5 +75,32 @@ export function useDexieBackup() {
         return true
     }
 
-    return { isExporting, isImporting, error, exportToJSON, importFromJSON }
+    /**
+     * Verifies if the file represents a FacilCare patient backup file.
+     **/
+    const isBrandBackup = async (file: File): Promise<boolean> => {
+        if (!file.name.toLowerCase().endsWith(".json")) {
+            return false
+        }
+
+        try {
+            const backup = JSON.parse(await file.text())
+
+            return (
+                backup?.formatName === "dexie" &&
+                backup?.data?.databaseName === "facilCareDB" &&
+                Array.isArray(backup?.data?.tables) &&
+                backup.data.tables.some(
+                    (table: { name: string }) => table.name === "patient"
+                ) &&
+                backup.data.tables.some(
+                    (table: { name: string }) => table.name === "medicines"
+                )
+            )
+        } catch {
+            return false
+        }
+    }
+
+    return { isExporting, isImporting, error, exportToJSON, importFromJSON, isBrandBackup }
 }

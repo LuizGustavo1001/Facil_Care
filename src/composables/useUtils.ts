@@ -1,17 +1,21 @@
 import { useI18n } from "vue-i18n"
+
 import type { BorderSize, PaddingSize } from "../types/spacing"
 import type { DayPeriod } from "../types/date"
 import type { ButtonColor } from "../types/components/buttons"
+import type { WarningCode } from "../types/components/feedback"
 
 import { DAY_PERIODS } from "../constants/date"
 import { BUTTON_COLORS } from "../constants/components/buttons"
 import { BORDER_RADIUS } from "../constants/spacing"
 
 import { useDate } from "./useDate"
+import { useSnackbar } from "./components/useSnackbar"
 
 export function useUtils() {
     const { t, te } = useI18n()
     const date = useDate()
+    const snackbar = useSnackbar()
 
     /**
      * @param page - From lang or PAGES{}.
@@ -84,9 +88,32 @@ export function useUtils() {
             : {}
     }
 
+    // Returns the padding CSS style based on the selected padding
     const getPaddingStyle = (padding: PaddingSize): string => {
         return `padding: var(--spacing-${padding})`
     }
 
-    return { getPageTitle, pageExists, getOptionTranslate, getTranslate, getBadgeColor, getRouteAdminLabel, getBorderRadius, getPaddingStyle }
+    // Copies the selected valeu to the clipboard
+    const copyClipboard = async(value: string): Promise<void> => {
+        try {
+            await navigator.clipboard.writeText(value)
+
+            snackbar.open("linkCopied" as WarningCode)
+        } catch(error) {
+            console.error("Failed to copy QR Code URL:", error)
+        }
+    }
+
+    // Returns the CSS Variable that represents the selected varName
+    const getCssVar = (varName: string, element: HTMLElement = document.documentElement, fallback = "#FFFFFF"): string => {
+        if(typeof window === "undefined") return fallback
+
+        const value = getComputedStyle(element)
+            .getPropertyValue(varName)
+            .trim()
+
+        return value || fallback
+    }
+
+    return { getPageTitle, pageExists, getOptionTranslate, getTranslate, getBadgeColor, getRouteAdminLabel, getBorderRadius, getPaddingStyle, copyClipboard, getCssVar }
 }

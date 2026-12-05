@@ -3,6 +3,7 @@ import { THEME_PREFERENCES as THEMES } from "../constants/sysThemes"
 import { LANGUAGES } from "../constants/sysLanguages"
 import { UNITS } from "../constants/sysUnits"
 import { FORM_TYPES } from "../constants/components/appForms"
+import { USER_MOOD } from "../constants/general"
 
 export default {
     pageTitle: {
@@ -88,6 +89,11 @@ export default {
         updateNow: "Update Now",
         developedBy: "Developed by",
         addSchedule: "Add Schedule",
+
+        all: "All",
+        today: "Today",
+
+        dropHere: "Drop the file here",
 
         confirm: "Confirm",
         cancel: "Cancel",
@@ -266,7 +272,7 @@ export default {
             categories: {
                 patient: {
                     title: "Patient Information",
-                    subtitle: "Click in a option to edit its information",
+                    subtitle: "Click in a option to edit patient data",
                     buttons: {
                         name: {  title: "Full Name" },
                         birthDate: { title: "Birth Date", },
@@ -375,6 +381,9 @@ export default {
         },
 
         [PAGES.IMPORT]: {
+            subtitle: "Select one of the options down bellow to import patient data",
+            successImport: "Patient Data was imported successfully",
+
             categories: {
                 [PAGES.IMPORT_P2P]: {
                     title: "Connecting to Emitter",
@@ -397,9 +406,10 @@ export default {
                     ],
 
                     badges: {
-                        UnavailableDevideCamera: "Unavailable Device Camera",
+                        UnavailableDeviceCamera: "Unavailable Device Camera",
                         InvalidQrCode: "Invalid QR Code",
-                        readQRCode: "Read QR Code"
+                        readQRCode: "Read QR Code",
+                        scanning: "Align the QR code at the center of the camera"
                     }
                 },
 
@@ -407,7 +417,7 @@ export default {
                     title: "Import Data via Local File",
 
                     regularSubtitles: [
-                        "Select a previously exported backup file to restore patient information\"",
+                        "Select a previously exported backup file to restore patient information",
                     ],
 
                     badges: {
@@ -446,7 +456,8 @@ export default {
                     title: "Via Backup File",
 
                     regularSubtitles: [
-                        "Download a raw copy of the patient data"
+                        "Download a raw copy of the patient data",
+                        "To backup manually, access the 'import' page at patient options"
                     ],
 
                     badges: {
@@ -474,7 +485,7 @@ export default {
                     ],
 
                     confirmDelete: "Are you sure you want to reset patient data to the default",
-                    successDelete: "Patient data reset to the default with success"
+                    successDelete: "Patient data has been reset to the default with success"
                 }
             }
         },
@@ -993,7 +1004,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Mood Description",
+                        label: "How are you feeling?",
                         placeholder: "ex: The patient appears anxious about the tests that will be performed today...."
                     },
                     dateTime: {
@@ -1572,6 +1583,13 @@ export default {
             title: "Data exported with success"
         },
 
+        InvalidBackupFile: {
+            title: "Invalid backup file. Try again with another file"
+        },
+        linkCopied: {
+            title: "Link copied to the clipboard!"
+        },
+
         generic: {
             title: "An unexpected error occurred. Try again later"
         }
@@ -1592,6 +1610,30 @@ export default {
         upToDate: {
             title: "FacilCare ready to be used offline",
             description: "System updated successfully"
+        }
+    },
+
+    userMoods: {
+        [USER_MOOD.AWESOME]: {
+            label: "Awesome"
+        },
+        [USER_MOOD.ANGRY]: {
+            label: "Angry"
+        },
+        [USER_MOOD.FRUSTRATED]: {
+            label: "Frustrated"
+        },
+        [USER_MOOD.HAPPY]: {
+            label: "Happy"
+        },
+        [USER_MOOD.SAD]: {
+            label: "Sad"
+        },
+        [USER_MOOD.SCARED]: {
+            label: "Scared"
+        },
+        [USER_MOOD.STRESSED]: {
+            label: "Stressed"
         }
     }
 }

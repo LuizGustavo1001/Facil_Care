@@ -6,6 +6,25 @@
       </transition>
     </routerView>
 
+    <!-- Global Components -->
+    <Snackbar
+        :isActive="isActive"
+        :message="data.message"
+        :type="data.type || undefined"
+        @click="clear"
+    />
+
+   <AppOverlay />
+
+    <ConfirmPopup
+        :isOpen="isConfirmOpen"
+        :popupRef="confirmPopupRef"
+        :title="confirmTitle"
+        :message="confirmMessage"
+        @cancel="confirmClose"
+        @confirm="handleConfirm"
+    />
+
     <PwaUpdatePrompt />
 </template>
 
@@ -29,10 +48,15 @@
   import { useLanguage } from "./composables/useLanguage"
   import { usePersistentStorage } from "./composables/usePersistentStorage"
   import { useUnitSystem } from "./composables/useUnitSystem"
+  import { useSnackbar } from "./composables/components/useSnackbar.ts"
+  import { useConfirmPopup } from "./composables/components/useConfirmPopup.ts"
 
   import NotificationController from "./controllers/NotificationController"
   import WeeklyMedicineAdministrationController from "./controllers/WeeklyMedicineAdministrationController.ts"
   import PwaUpdatePrompt from "./components/features/PWAUpdatePrompt.vue"
+  import Snackbar from "./components/feedback/Snackbar.vue"
+  import AppOverlay from "./components/layout/AppOverlay.vue"
+  import ConfirmPopup from "./components/layout/popup/ConfirmPopup.vue"
 
   // CONTROLLERS
   const notificationsController = new NotificationController()
@@ -43,6 +67,8 @@
   const { initUnitSystem } = useUnitSystem()
   const { requestPersistence } = usePersistentStorage()
   const medicineAdministrationController = new WeeklyMedicineAdministrationController()
+  const { data, isActive, clear } = useSnackbar()
+  const { isConfirmOpen, confirmPopupRef, confirmTitle,confirmMessage, confirmClose, handleConfirm } = useConfirmPopup()
 
   // MOUNTED || UNMOUNTED
   onMounted(async () => {

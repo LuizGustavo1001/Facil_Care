@@ -27,13 +27,17 @@
         </span>
 
         <span class="btn-content flex flex-column justify-between gap-05 flex-grow-1">
-          <span class="btn-content-title truncate-multi">
+          <span
+              class="btn-content-title truncate-multi medium-weight"
+              :style="props.titleFontsize"
+          >
             <slot name="title">{{ title }}</slot>
           </span>
 
           <span
               v-if="description || $slots.description"
               class="btn-content-description flex flex-column text-muted truncate-single"
+              :style="props.descriptionFontsize"
           >
             <slot name="description">{{ description }}</slot>
           </span>
@@ -73,14 +77,7 @@
   }
 
   .btn-content .btn-content-title {
-    font-size: var(--font-button-title);
-    font-weight: var(--medium-weight);
     color: var(--color-text-btn-primary);
-  }
-
-  .btn-content .btn-content-description {
-    font-size: var(--font-button-description);
-    font-weight: var(--normal-weight);
   }
 
   /* VARIANTS */
@@ -151,9 +148,14 @@
 
 <script setup lang="ts">
   import { computed } from "vue"
-  import { ACTION_BUTTON_COLORFUL_VARIANTS, BUTTON_COLORS, BUTTON_TAGS } from "../../constants/components/buttons"
+  import {
+    ACTION_BUTTON_COLORFUL_VARIANTS,
+    BUTTON_COLORS,
+    BUTTON_FONT_SIZE,
+    BUTTON_TAGS
+  } from "../../constants/components/buttons"
 
-  import type { ActionBtnColorfulVariant, ButtonColor, ButtonTag } from "../../types/components/buttons"
+  import type { ActionBtnColorfulVariant, ButtonColor, ButtonFontSize, ButtonTag } from "../../types/components/buttons"
   import type { ComponentSize } from "../../types/spacing"
 
   import { useButtons } from "../../composables/components/useButtons"
@@ -178,6 +180,9 @@
     to?: string
     target?: string
 
+    titleFontsize?: ButtonFontSize
+    descriptionFontsize?: ButtonFontSize
+
     title?: string | null
     description?: string | null
   }
@@ -196,6 +201,9 @@
 
     to: "#",
     target: "",
+
+    titleFontsize: () => BUTTON_FONT_SIZE.MEDIUM,
+    descriptionFontsize: () => BUTTON_FONT_SIZE.SMALL,
 
     title: null,
     description: null

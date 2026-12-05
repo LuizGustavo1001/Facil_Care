@@ -6,9 +6,12 @@ import { PAGES } from "../constants/sysPages"
 import { UNITS } from "../constants/sysUnits"
 import { ACTION_BUTTON_COMPONENTS, BUTTON_COLORS } from "../constants/components/buttons"
 import { WEEK_DAYS } from "../constants/date"
+import { USER_MOOD } from "../constants/general"
+import { INPUT_TYPE } from "../constants/components/appForms"
 
 import type { FormRegularTemplate } from "../interfaces/IForm"
 import type { FormType } from "../types/components/appForm"
+
 
 export const THEME_OPTIONS = [
     { id: THEME_PREFERENCES.LIGHT },
@@ -37,6 +40,37 @@ export const weekDaysFormat = {
     [WEEK_DAYS.SATURDAY]: { value: 6, label: WEEK_DAYS.SATURDAY }
 }
 
+export const userMoods = {
+    [USER_MOOD.AWESOME]: {
+        icon: icons["mood-awesome"],
+        value: USER_MOOD.AWESOME
+    },
+    [USER_MOOD.HAPPY]: {
+        icon: icons["mood-happy"],
+        value: USER_MOOD.HAPPY
+    },
+    [USER_MOOD.FRUSTRATED]: {
+        icon: icons["mood-frustrated"],
+        value: USER_MOOD.FRUSTRATED
+    },
+    [USER_MOOD.SAD]: {
+        icon: icons["mood-sad"],
+        value:  USER_MOOD.SAD
+    },
+    [USER_MOOD.SCARED]: {
+        icon: icons["mood-scared"],
+        value:  USER_MOOD.SCARED
+    },
+    [USER_MOOD.ANGRY]: {
+        icon: icons["mood-angry"],
+        value: USER_MOOD.ANGRY
+    },
+    [USER_MOOD.STRESSED]: {
+        icon: icons["mood-stressed"],
+        value:  USER_MOOD.STRESSED
+    }
+}
+
 export const pages = {
     [PAGES.HOME]: {
         id: PAGES.HOME,
@@ -46,14 +80,14 @@ export const pages = {
     },
     [PAGES.REGISTRIES]: {
         id: PAGES.REGISTRIES,
-        iconFill: icons['service-fill'],
-        iconLine: icons['service-line'],
+        iconFill: icons['hospital-fill'],
+        iconLine: icons['hospital-line'],
         href: `/${PAGES.REGISTRIES}`
     },
     [PAGES.PATIENT_DATA]: {
         id: PAGES.PATIENT_DATA,
-        iconFill: icons['user-fill'],
-        iconLine: icons['user-line'],
+        iconFill: icons['user-circle-gear-fill'],
+        iconLine: icons['user-circle-gear-line'],
         href: `/${PAGES.PATIENT_DATA}`
     },
     [PAGES.WEEK_SCHEDULE]: {
@@ -71,8 +105,8 @@ export const pages = {
     },
     [PAGES.FOLLOW_UPS]: {
         id: PAGES.FOLLOW_UPS,
-        iconFill: icons['mental-health-fill'],
-        iconLine: icons['mental-health-line'],
+        iconFill: icons['brain-fill'],
+        iconLine: icons['brain-line'],
         href: `/${PAGES.MONITORING}/${PAGES.FOLLOW_UPS}`,
         color: BUTTON_COLORS.BLUE
     },
@@ -183,8 +217,8 @@ export const pages = {
     },
     [PAGES.MEAL_ACCEPTANCE]: {
         id:PAGES['MEAL_ACCEPTANCE'],
-        iconFill: icons["restaurant"],
-        iconLine: icons["restaurant"],
+        iconFill: icons["fork-knife-fill"],
+        iconLine: icons["fork-knife-line"],
         href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['MEAL_ACCEPTANCE']}`,
         color: BUTTON_COLORS.ORANGE
     },
@@ -197,8 +231,8 @@ export const pages = {
     },
     [PAGES.NECESSITIES]: {
         id: PAGES['NECESSITIES'],
-        iconFill: icons["drop-line"],
-        iconLine: icons["drop-fill"],
+        iconFill: icons["toilet-fill"],
+        iconLine: icons["toilet-line"],
         href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['NECESSITIES']}`,
         color: BUTTON_COLORS.ORANGE
     },
@@ -219,8 +253,8 @@ export const pages = {
 
     [PAGES.EXPORT]: {
         id: PAGES['EXPORT'],
-        iconFill: icons["upload"],
-        iconLine: icons["upload"],
+        iconFill: icons["export"],
+        iconLine: icons["export"],
         href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}`,
         color: BUTTON_COLORS.GREEN
     },
@@ -233,16 +267,16 @@ export const pages = {
     },
     [PAGES.EXPORT_JSON]: {
         id: PAGES.EXPORT_JSON,
-        iconFill: icons["folder-open-fill"],
-        iconLine: icons["folder-open-line"],
+        iconFill: icons["file-add-fill"],
+        iconLine: icons["file-add-line"],
         href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}/${PAGES.EXPORT_JSON}`,
         color: BUTTON_COLORS.YELLOW
     },
 
     [PAGES.IMPORT]: {
         id: PAGES['IMPORT'],
-        iconFill: icons["import-fill"],
-        iconLine: icons["import-line"],
+        iconFill: icons["import"],
+        iconLine: icons["import"],
         href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}`,
         color: BUTTON_COLORS.YELLOW
     },
@@ -255,23 +289,23 @@ export const pages = {
     },
     [PAGES.IMPORT_FILE]: {
         id: PAGES.IMPORT_FILE,
-        iconFill: icons["file-download-fill"],
-        iconLine: icons["file-download-line"],
+        iconFill: icons["folder-open-fill"],
+        iconLine: icons["folder-open-line"],
         href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}/${PAGES.IMPORT_FILE}`,
         color: BUTTON_COLORS.BLUE
     },
 
     [PAGES.USER_MANUAL]: {
         id: PAGES['USER_MANUAL'],
-        iconFill: icons['health-book-fill'],
-        iconLine: icons["health-book-line"],
+        iconFill: icons['book-open-text-fill'],
+        iconLine: icons["book-open-text-line"],
         href: `/${PAGES.USER_MANUAL}`,
         color: BUTTON_COLORS.BLUE
     },
     [PAGES.TERMS]: {
         id: PAGES['TERMS'],
-        iconFill: icons["shield-user-fill"],
-        iconLine: icons["shield-user-line"],
+        iconFill: icons["shield-star-fill"],
+        iconLine: icons["shield-star-line"],
         href: `/${PAGES.TERMS}`,
         color: BUTTON_COLORS.PURPLE
     },
@@ -532,36 +566,36 @@ export const charts = {
         "#a3be8c",
         "#b48ead"
     ],
-    filters: [
-        {
+    filters: {
+        today: {
             id: "today",
             days: 1
         },
-        {
+        week: {
             id: "week",
             days: 7
         },
-        {
+        twoWeeks: {
             id: "twoWeeks",
             days: 14
         },
-        {
+        threeWeeks: {
             id: "threeWeeks",
             days: 21
         },
-        {
+        month: {
             id: "month",
             days: 30
         },
-        {
+        twoMonths: {
             id: "twoMonths",
             days: 60
         },
-        {
+        all: {
             id: "all",
             days: null
         }
-    ]
+    }
 }
 
 export const warningMessages = {
@@ -668,8 +702,11 @@ export const warningMessages = {
     exportJSONSuccess: "success",
     QRCodeGenFailed: "error",
 
+    InvalidBackupFile: "error",
+
     HostNotFound: "error",
-    OfflineDevice: "warning"
+    OfflineDevice: "warning",
+    linkCopied: "info"
 }
 
 export const formTemplates = [
@@ -679,7 +716,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "name",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "name",
                     for: "name",
                     inputType: "text",
@@ -700,7 +737,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "birthDate",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "birthDate",
                     for: "birthDate",
                     inputType: "date",
@@ -720,7 +757,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "bloodType",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "bloodType",
                     for: "bloodType",
                     required: true,
@@ -773,7 +810,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "address",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     inputType: "text",
                     name: "address",
                     for: "address",
@@ -794,12 +831,12 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "administrationWeekDays",
-                    tag: "mpDays",
+                    tag: INPUT_TYPE.MULT_DAY,
                     name: "administrationWeekDays"
                 },
                 {
                     id: "name",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     inputType: "text",
                     name: "name",
                     for: "name",
@@ -808,7 +845,7 @@ export const formTemplates = [
                 },
                 {
                     id: "routeAdmin",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "routeAdmin",
                     for: "routeAdmin",
                     required: true,
@@ -825,7 +862,7 @@ export const formTemplates = [
                 },
                 {
                     id: "administrationTimes",
-                    tag: "mpTime",
+                    tag: INPUT_TYPE.MULT_TIME,
                     inputType: "time",
                     name: "administrationTimes",
                     for: "administrationTimes",
@@ -833,7 +870,7 @@ export const formTemplates = [
                 },
                 {
                     id: "observations",
-                    tag: "textarea",
+                    tag: INPUT_TYPE.TEXT_AREA,
                     name: "observations",
                     for: "observations"
                 }
@@ -851,7 +888,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "name",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     inputType: "text",
                     name: "name",
                     for: "name",
@@ -860,7 +897,7 @@ export const formTemplates = [
                 },
                 {
                     id: "startDate",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "startDate",
                     for: "startDate",
                     required: true,
@@ -869,7 +906,7 @@ export const formTemplates = [
                 },
                 {
                     id: "phone",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     inputType: "tel",
                     name: "phone",
                     for: "phone",
@@ -889,7 +926,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "name",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     inputType: "text",
                     name: "name",
                     for: "name",
@@ -898,7 +935,7 @@ export const formTemplates = [
                 },
                 {
                     id: "speciality",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "speciality",
                     for: "speciality",
                     required: true,
@@ -955,7 +992,7 @@ export const formTemplates = [
                 },
                 {
                     id: "phone",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     inputType: "tel",
                     name: "phone",
                     for: "phone",
@@ -975,7 +1012,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "name",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     inputType: "text",
                     name: "name",
                     for: "name",
@@ -996,7 +1033,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "name",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     inputType: "text",
                     name: "name",
                     for: "name",
@@ -1017,7 +1054,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "name",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     inputType: "text",
                     name: "name",
                     for: "name",
@@ -1026,7 +1063,7 @@ export const formTemplates = [
                 },
                 {
                     id: "kinship",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "kinship",
                     for: "kinship",
                     required: true,
@@ -1087,7 +1124,7 @@ export const formTemplates = [
                 },
                 {
                     id: "phone",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     inputType: "tel",
                     name: "phone",
                     for: "phone",
@@ -1108,7 +1145,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "value",
                     for: "value",
                     inputType: "number",
@@ -1123,7 +1160,7 @@ export const formTemplates = [
                 },
                 {
                     id: "dateTime",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "dateTime",
                     for: "dateTime",
                     inputType: "datetime-local",
@@ -1132,7 +1169,7 @@ export const formTemplates = [
                 },
                 {
                     id: "caregiverId",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "caregiverId",
                     for: "caregiverId",
                     dynamicKey: PAGES.CAREGIVERS,
@@ -1140,7 +1177,7 @@ export const formTemplates = [
                 },
                 {
                     id: "observations",
-                    tag: "textarea",
+                    tag: INPUT_TYPE.TEXT_AREA,
                     name: "observations",
                     for: "observations"
                 }
@@ -1154,7 +1191,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "value",
                     for: "value",
                     inputType: "text",
@@ -1166,7 +1203,7 @@ export const formTemplates = [
                 },
                 {
                     id: "dateTime",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "dateTime",
                     for: "dateTime",
                     inputType: "datetime-local",
@@ -1175,7 +1212,7 @@ export const formTemplates = [
                 },
                 {
                     id: "caregiverId",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "caregiverId",
                     for: "caregiverId",
                     dynamicKey: PAGES.CAREGIVERS,
@@ -1197,7 +1234,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "value",
                     for: "value",
                     inputType: "number",
@@ -1212,7 +1249,7 @@ export const formTemplates = [
                 },
                 {
                     id: "dateTime",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "dateTime",
                     for: "dateTime",
                     inputType: "datetime-local",
@@ -1221,7 +1258,7 @@ export const formTemplates = [
                 },
                 {
                     id: "caregiverId",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "caregiverId",
                     for: "caregiverId",
                     dynamicKey: PAGES.CAREGIVERS,
@@ -1229,7 +1266,7 @@ export const formTemplates = [
                 },
                 {
                     id: "observations",
-                    tag: "textarea",
+                    tag: INPUT_TYPE.TEXT_AREA,
                     name: "observations",
                     for: "observations"
                 }
@@ -1243,7 +1280,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "value",
                     for: "value",
                     inputType: "number",
@@ -1258,7 +1295,7 @@ export const formTemplates = [
                 },
                 {
                     id: "dateTime",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "dateTime",
                     for: "dateTime",
                     inputType: "datetime-local",
@@ -1267,7 +1304,7 @@ export const formTemplates = [
                 },
                 {
                     id: "caregiverId",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "caregiverId",
                     for: "caregiverId",
                     dynamicKey: PAGES.CAREGIVERS,
@@ -1275,7 +1312,7 @@ export const formTemplates = [
                 },
                 {
                     id: "observations",
-                    tag: "textarea",
+                    tag: INPUT_TYPE.TEXT_AREA,
                     name: "observations",
                     for: "observations"
                 }
@@ -1289,7 +1326,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "value",
                     for: "value",
                     inputType: "number",
@@ -1304,7 +1341,7 @@ export const formTemplates = [
                 },
                 {
                     id: "dateTime",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "dateTime",
                     for: "dateTime",
                     inputType: "datetime-local",
@@ -1313,7 +1350,7 @@ export const formTemplates = [
                 },
                 {
                     id: "caregiverId",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "caregiverId",
                     for: "caregiverId",
                     dynamicKey: PAGES.CAREGIVERS,
@@ -1321,7 +1358,7 @@ export const formTemplates = [
                 },
                 {
                     id: "observations",
-                    tag: "textarea",
+                    tag: INPUT_TYPE.TEXT_AREA,
                     name: "observations",
                     for: "observations"
                 }
@@ -1336,16 +1373,15 @@ export const formTemplates = [
           inputs: [
               {
                   id: "value",
-                  tag: "input",
+                  tag: INPUT_TYPE.MOOD,
                   name: "value",
                   for: "value",
-                  inputType: "text",
                   autoCapitalize: "sentences",
                   required: true
               },
               {
                   id: "dateTime",
-                  tag: "input",
+                  tag: INPUT_TYPE.INPUT,
                   name: "dateTime",
                   for: "dateTime",
                   inputType: "datetime-local",
@@ -1354,7 +1390,7 @@ export const formTemplates = [
               },
               {
                   id: "caregiverId",
-                  tag: "select",
+                  tag: INPUT_TYPE.SELECT,
                   name: "caregiverId",
                   for: "caregiverId",
                   dynamicKey: PAGES.CAREGIVERS,
@@ -1362,7 +1398,7 @@ export const formTemplates = [
               },
               {
                   id: "observations",
-                  tag: "textarea",
+                  tag: INPUT_TYPE.TEXT_AREA,
                   name: "observations",
                   for: "observations"
               }
@@ -1376,7 +1412,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "value",
                     for: "value",
                     inputType: "number",
@@ -1386,7 +1422,7 @@ export const formTemplates = [
                 },
                 {
                     id: "dateTime",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "dateTime",
                     for: "dateTime",
                     inputType: "datetime-local",
@@ -1395,7 +1431,7 @@ export const formTemplates = [
                 },
                 {
                     id: "caregiverId",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "caregiverId",
                     for: "caregiverId",
                     dynamicKey: PAGES.CAREGIVERS,
@@ -1403,7 +1439,7 @@ export const formTemplates = [
                 },
                 {
                     id: "observations",
-                    tag: "textarea",
+                    tag: INPUT_TYPE.TEXT_AREA,
                     name: "observations",
                     for: "observations"
                 }
@@ -1417,7 +1453,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "value",
                     for: "value",
                     required: true,
@@ -1470,7 +1506,7 @@ export const formTemplates = [
                 },
                 {
                     id: "dateTime",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "dateTime",
                     for: "dateTime",
                     inputType: "datetime-local",
@@ -1479,7 +1515,7 @@ export const formTemplates = [
                 },
                 {
                     id: "caregiverId",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "caregiverId",
                     for: "caregiverId",
                     dynamicKey: PAGES.CAREGIVERS,
@@ -1501,18 +1537,17 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: "input",
+                    tag: INPUT_TYPE.VERTICAL_NUMBER,
                     name: "value",
                     for: "value",
-                    inputType: "number",
-                    step: "0.1",
+                    step: 0.1,
                     min: 0.1,
                     max: 10,
                     required: true
                 },
                 {
                     id: "dateTime",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "dateTime",
                     for: "dateTime",
                     inputType: "datetime-local",
@@ -1521,7 +1556,7 @@ export const formTemplates = [
                 },
                 {
                     id: "caregiverId",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "caregiverId",
                     for: "caregiverId",
                     dynamicKey: PAGES.CAREGIVERS,
@@ -1529,7 +1564,7 @@ export const formTemplates = [
                 },
                 {
                     id: "observations",
-                    tag: "textarea",
+                    tag: INPUT_TYPE.TEXT_AREA,
                     name: "observations",
                     for: "observations"
                 }
@@ -1543,7 +1578,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "value",
                     for: "value",
                     inputType: "text",
@@ -1552,7 +1587,7 @@ export const formTemplates = [
                 },
                 {
                     id: "dateTime",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "dateTime",
                     for: "dateTime",
                     inputType: "datetime-local",
@@ -1561,7 +1596,7 @@ export const formTemplates = [
                 },
                 {
                     id: "caregiverId",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "caregiverId",
                     for: "caregiverId",
                     dynamicKey: PAGES.CAREGIVERS,
@@ -1569,7 +1604,7 @@ export const formTemplates = [
                 },
                 {
                     id: "observations",
-                    tag: "textarea",
+                    tag: INPUT_TYPE.TEXT_AREA,
                     name: "observations",
                     for: "observations"
                 }
@@ -1583,7 +1618,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "value",
                     for: "value",
                     inputType: "number",
@@ -1598,7 +1633,7 @@ export const formTemplates = [
                 },
                 {
                     id: "dateTime",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "dateTime",
                     for: "dateTime",
                     inputType: "datetime-local",
@@ -1607,7 +1642,7 @@ export const formTemplates = [
                 },
                 {
                     id: "caregiverId",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "caregiverId",
                     for: "caregiverId",
                     dynamicKey: PAGES.CAREGIVERS,
@@ -1615,7 +1650,7 @@ export const formTemplates = [
                 },
                 {
                     id: "observations",
-                    tag: "textarea",
+                    tag: INPUT_TYPE.TEXT_AREA,
                     name: "observations",
                     for: "observations"
                 }
@@ -1629,7 +1664,7 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "value",
                     for: "value",
                     inputType: "text",
@@ -1638,7 +1673,7 @@ export const formTemplates = [
                 },
                 {
                     id: "dateTime",
-                    tag: "input",
+                    tag: INPUT_TYPE.INPUT,
                     name: "dateTime",
                     for: "dateTime",
                     inputType: "datetime-local",
@@ -1647,7 +1682,7 @@ export const formTemplates = [
                 },
                 {
                     id: "caregiverId",
-                    tag: "select",
+                    tag: INPUT_TYPE.SELECT,
                     name: "caregiverId",
                     for: "caregiverId",
                     dynamicKey: PAGES.CAREGIVERS,
@@ -1655,7 +1690,7 @@ export const formTemplates = [
                 },
                 {
                     id: "observations",
-                    tag: "textarea",
+                    tag: INPUT_TYPE.TEXT_AREA,
                     name: "observations",
                     for: "observations"
                 }
@@ -1894,7 +1929,7 @@ export const aboutView = {
     social: [
         socialMedias['github']
     ],
-    version: "2.0.4"
+    version: "2.0.5"
 }
 
 export const weekScheculeView = {

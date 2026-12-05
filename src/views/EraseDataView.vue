@@ -1,23 +1,6 @@
 <template>
   <div class="view regular">
     <!-- Erase Data View -->
-    <Snackbar
-        :isActive="isSnackbarOpen"
-        :message="snackbar.data.message"
-        :type="snackbar.data.type || undefined"
-        @click="snackbar.clear"
-    />
-
-    <AppOverlay />
-
-    <ConfirmPopup
-        :isOpen="isConfirmOpen"
-        :popupRef="confirmPopup.popupRef"
-        :title="confirmTitle"
-        :message="confirmMessage"
-        @cancel="confirmPopup.close"
-        @confirm="confirmPopup.handleConfirm"
-    />
 
     <AppHeader :title="utils.getPageTitle(PAGES['ERASE'])" />
 
@@ -51,18 +34,7 @@
       </section>
 
       <!-- Reset Successfully Section -->
-      <section v-else class="success-reset main-section center text-center align-center gap-15">
-        <IconWithBackground :icon="icons['user-smile-line']" size="50px" :color="BUTTON_COLORS.GREEN" />
-
-        <p>{{ utils.getTranslate(`views.eraseData.categories.erase.successDelete`) }}!</p>
-
-        <ActionButton
-            :tag="BUTTON_TAGS.BUTTON"
-            :title="utils.getTranslate(`utils.understood`)"
-            :padding="BUTTON_PADDING.LARGE"
-            @click="navigation.handleReturn"
-        />
-      </section>
+      <UpdateCard v-else :text="utils.getTranslate(`views.eraseData.categories.erase.successDelete`)" />
     </main>
 
     <AppFooter page="eraseData" />
@@ -72,12 +44,11 @@
 <style scoped></style>
 
 <script setup lang="ts">
-  import { computed, ref } from "vue"
+  import { ref } from "vue"
   import { icons } from "../assets/icons/icons"
   import { pages } from "../locales/projectConfig"
 
   import { useI18n } from "vue-i18n"
-  import { useNavigation } from "../composables/useNavigation"
   import { useUtils } from "../composables/useUtils"
   import { useSnackbar } from "../composables/components/useSnackbar"
   import { useConfirmPopup } from "../composables/components/useConfirmPopup"
@@ -91,26 +62,17 @@
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
-  import Snackbar from "../components/feedback/Snackbar.vue"
-  import ConfirmPopup from "../components/layout/popup/ConfirmPopup.vue"
-  import AppOverlay from "../components/layout/AppOverlay.vue"
   import IconWithBackground from "../components/icons/IconWithBackground.vue"
+  import UpdateCard from "../components/feedback/UpdateCard.vue"
 
   // COMPOSABLES
   const { tm } = useI18n()
   const confirmPopup = useConfirmPopup()
-  const navigation = useNavigation()
   const utils = useUtils()
   const snackbar = useSnackbar()
 
   // STATES
   const dataGotReset = ref<boolean>(false)
-
-  // COMPUTED PROPERTIES
-  const isSnackbarOpen = computed<boolean>(() => snackbar.isActive.value)
-  const isConfirmOpen = computed<boolean>(() => confirmPopup.isOpen.value)
-  const confirmTitle = computed<string | undefined>(() => confirmPopup.title.value)
-  const confirmMessage = computed<string | null>(() => confirmPopup.message.value)
 
   // CONTROLLERS
   const databaseController = new DatabaseController()
@@ -121,7 +83,7 @@
 
     let title = utils.getTranslate(titleKey) + "?"
 
-    confirmPopup.open(title, null, () => resetData())
+    confirmPopup.confirmOpen(title, null, () => resetData())
   }
 
   const resetData = async (): Promise<void> => {

@@ -1,5 +1,9 @@
 <template>
-  <AppPopup class="confirm-popup" :isOpen="isOpen" :popupRef="popupRef">
+  <AppPopup
+      class="confirm-popup"
+      :isOpen="isOpen"
+      :popupRef="popupRef"
+  >
     <!-- Confirm Popup -->
 
     <!-- Header -->
@@ -50,10 +54,9 @@
 
 <script setup lang="ts">
   import { computed } from "vue"
-  import type { Ref } from "vue"
 
   import { useUtils } from "../../../composables/useUtils"
-  import type { DOMReference } from "../../../types/components/popup"
+  import type { PopupRefHolder } from "../../../types/components/popup"
   import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../../../constants/components/buttons"
 
   import AppPopup from "./AppPopup.vue"
@@ -66,7 +69,7 @@
     message?: string | null
     confirmLabel?: string
     cancelLabel?: string
-    popupRef: Ref<DOMReference>
+    popupRef: PopupRefHolder
   }
 
   // COMPOSABLES

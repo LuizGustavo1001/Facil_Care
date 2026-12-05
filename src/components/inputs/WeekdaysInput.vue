@@ -1,5 +1,5 @@
 <template>
-  <fieldset class="week-days-input flex flex-column gap-03">
+  <div class="app-input-field week-days-input flex flex-column gap-03">
     <!-- Week Days Input -->
     <p
       v-if="label"
@@ -29,16 +29,12 @@
         :name="`${name}[]`"
         :value="day"
     >
-  </fieldset>
+  </div>
 </template>
 
 <style scoped>
-  .week-days-input {
-    border: none;
-  }
-
-  .input-label {
-    font-size: var(--font-label-md);
+  .app-input-field {
+    padding-bottom: var(--spacing-md);
   }
 
   .week-day-button {
