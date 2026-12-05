@@ -86,6 +86,8 @@
     border-radius: var(--radius-sm);
     background: var(--color-bg-brand) url("../assets/images/lm-doodles.svg") center / cover;
 
+    box-shadow: var(--shadow-elevation-md);
+
     color: var(--color-text-brand);
   }
 

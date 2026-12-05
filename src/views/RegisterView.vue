@@ -22,7 +22,7 @@
           </div>
 
           <div
-              class="popup-bts flex flex-column gap-05"
+              class="popup-bts fixed flex flex-column gap-05"
           >
             <ActionButton
                 v-for="btn in getButtons()"
@@ -30,7 +30,6 @@
                 v-bind="form.getBtnProps(btn, FORM_TYPES.CREATE)"
                 type="submit"
                 :aria-disabled="form.isSubmitting"
-                style=" min-width: 200px; max-width: 80dvw; align-self: flex-end"
             />
           </div>
         </form>
@@ -48,6 +47,18 @@
   .success-section .icon-wrapper {
     background: var(--green-400);
     border-radius: var(--radius-xl);
+  }
+
+  .popup-bts {
+    bottom: 4em;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .popup-bts > * {
+    box-shadow: var(--shadow-elevation-lg);
+    min-width: 300px;
+    max-width: 80dvw;
   }
 </style>
 

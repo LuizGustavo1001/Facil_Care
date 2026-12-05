@@ -1,35 +1,31 @@
 <template>
-  <fieldset class="default-input-wrapper">
+  <div class="app-input-field">
     <!-- Text Area Input -->
-    <legend
+
+    <!-- Label -->
+    <label
         v-if="label"
-        class="input-label text-muted"
+        class="input-label"
+        :for="computedId"
     >
       {{ label }}
-    </legend>
+    </label>
 
     <textarea
         :id="computedId"
         v-model="model"
         :name="name"
         :rows="rows"
-        class="custom-textarea width-full default-input-attr active-border medium-weight"
+        class="custom-textarea app-input width-full"
         v-bind="$attrs"
     />
-  </fieldset>
+  </div>
 </template>
 
 <style scoped>
   .custom-textarea {
     resize: vertical;
     min-height: 80px;
-  }
-
-  .input-label {
-    font-size: var(--font-label-md);
-    font-weight: var(--medium-weight);
-    padding-inline: var(--spacing-sm);
-    margin-left: var(--spacing-sm);
   }
 </style>
 

@@ -1537,11 +1537,10 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: INPUT_TYPE.INPUT,
+                    tag: INPUT_TYPE.VERTICAL_NUMBER,
                     name: "value",
                     for: "value",
-                    inputType: "number",
-                    step: "0.1",
+                    step: 0.1,
                     min: 0.1,
                     max: 10,
                     required: true
@@ -1930,7 +1929,7 @@ export const aboutView = {
     social: [
         socialMedias['github']
     ],
-    version: "2.0.4"
+    version: "2.0.5"
 }
 
 export const weekScheculeView = {

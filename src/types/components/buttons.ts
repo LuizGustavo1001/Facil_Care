@@ -1,6 +1,7 @@
 import {
     ACTION_BUTTON_COLORFUL_VARIANTS,
     ACTION_BUTTON_VARIANTS,
+    BUTTON_FONT_SIZE,
     BUTTON_PADDING,
     ICON_BTN_VARIANTS
 } from "../../constants/components/buttons"
@@ -13,3 +14,4 @@ export type ActionBtnColorfulVariant = typeof ACTION_BUTTON_COLORFUL_VARIANTS[ke
 export type ButtonColor = typeof BUTTON_COLORS[keyof typeof BUTTON_COLORS]
 export type ButtonTag = typeof BUTTON_TAGS[keyof typeof BUTTON_TAGS]
 export type ButtonPadding = typeof BUTTON_PADDING[keyof typeof BUTTON_PADDING]
+export type ButtonFontSize = typeof BUTTON_FONT_SIZE[keyof typeof BUTTON_FONT_SIZE]

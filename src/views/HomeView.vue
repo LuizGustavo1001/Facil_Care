@@ -167,6 +167,7 @@
   const date = useDate()
 
   // COMPUTED PROPERTIES
+  const selectedValue = ref(50)
 
   // CONTROLLERS
   const patientController = new PatientController()

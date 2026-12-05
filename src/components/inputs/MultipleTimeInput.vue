@@ -1,10 +1,10 @@
 <template>
-  <div class="input-wrapper flex flex-column gap-05">
+  <div class="app-input-field multiple-time-input">
     <!-- Multiple Time Input -->
     <label
         v-if="label"
         :for="computedId"
-        class="input-label text-muted"
+        class="input-label"
     >
       {{ label }}
     </label>
@@ -43,7 +43,7 @@
       <ActionButton
           v-if="!readonly"
           tag="button"
-          variant="subtle"
+          :variant="ACTION_BUTTON_VARIANTS.PRIMARY"
           :description="t(`utils.addSchedule`)"
           :padding="BUTTON_PADDING.MEDIUM"
           :borderRadius="BORDER_RADIUS.FULL"
@@ -56,13 +56,35 @@
   </div>
 </template>
 
-<style scoped></style>
+<style scoped>
+  .app-input-field {
+    padding-bottom: var(--spacing-md);
+  }
+
+  .alt-input-attr {
+    border-radius: var(--radius-xs);
+    border: 2px solid var(--color-border-default);
+
+    padding: var(--spacing-md);
+    font-weight: var(--medium-weight);
+    font-size: var(--font-label-md);
+    color: var(--color-text-primary-muted);
+
+    background: transparent;
+
+    transition: all 0.2s ease;
+  }
+  .alt-input-attr:focus {
+    color: var(--color-text-blue);
+    border-color: var(--color-border-brand);
+  }
+</style>
 
 <script setup lang="ts">
   import { computed } from "vue"
   import { icons } from "../../assets/icons/icons.js"
 
-  import { BUTTON_PADDING, ICON_BTN_VARIANTS } from "../../constants/components/buttons"
+  import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, ICON_BTN_VARIANTS } from "../../constants/components/buttons"
   import { BORDER_RADIUS } from "../../constants/spacing"
 
   import { useI18n } from "vue-i18n"

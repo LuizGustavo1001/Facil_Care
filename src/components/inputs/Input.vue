@@ -1,32 +1,27 @@
 <template>
-  <fieldset class="default-input-wrapper">
-    <!-- Regular Input -->
-    <legend
+  <div class="app-input-field regular-input">
+    <!-- Label -->
+    <label
         v-if="label"
-        class="input-label text-muted medium-weight"
+        class="input-label text-muted"
+        :for="computedId"
     >
       {{ label }}
-    </legend>
+    </label>
 
+    <!-- Input -->
     <input
-      :id="computedId"
-      v-model="formattedModel"
-      :type="inputType"
-      :name="name"
-      v-bind="$attrs"
-      class="default-input-attr medium-weight"
-    >
-  </fieldset>
-
+        :id="computedId"
+        v-model="formattedModel"
+        :type="inputType"
+        :name="name"
+        v-bind="$attrs"
+        class="app-input"
+    />
+  </div>
 </template>
 
-<style scoped>
-  .input-label {
-    font-size: var(--font-label-md);
-    padding-inline: var(--spacing-sm);
-    margin-left: var(--spacing-sm);
-  }
-</style>
+<style scoped></style>
 
 <script setup lang="ts">
   import { computed } from "vue"

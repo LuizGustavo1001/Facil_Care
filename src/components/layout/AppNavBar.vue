@@ -6,7 +6,7 @@
         :key="item.id"
         :to="item.href"
         :class="[{ active: isItemActive(item.id) }]"
-        class="nav-item relative flex flex-column gap-03 align-center active-border tap-highlight animated overflow-hidden"
+        class="nav-item relative flex flex-column gap-03 align-center active-border tap-highlight animated overflow-hidden medium-weight"
     >
       <div class="wrapper flex align-center justify-center">
         <Icon
@@ -42,6 +42,7 @@
     border-radius: var(--radius-full);
     box-shadow: var(--shadow-elevation-sm);
 
+    border: 1px solid var(--color-border-default);
     background: var(--color-bg-primary-alpha-90);
 
     z-index: 4;

@@ -9,5 +9,6 @@ export const INPUT_TYPE = {
     SELECT: "select",
     MULT_TIME: "mpTime",
     MULT_DAY: "mpDays",
-    MOOD: "mood"
+    MOOD: "mood",
+    VERTICAL_NUMBER: "verticalNumber"
 } as const
