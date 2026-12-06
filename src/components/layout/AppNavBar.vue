@@ -42,7 +42,7 @@
     border-radius: var(--radius-full);
     box-shadow: var(--shadow-elevation-sm);
 
-    border: 1px solid var(--color-border-default);
+    border: 1px solid var(--color-border-default-subtle);
     background: var(--color-bg-primary-alpha-90);
 
     z-index: 4;

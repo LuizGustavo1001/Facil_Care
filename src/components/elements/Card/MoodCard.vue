@@ -6,14 +6,15 @@
     />
 
     <span class="text-center flex flex-column gap-03">
-      <span class="label truncate-single medium-weight"> {{ moodLabel }}</span>
-      <span v-if="props.moodDate" class="date text-muted"> {{ moodDate }}</span>
+      <span class="label truncate-single medium-weight">{{ moodLabel }}</span>
+      <span v-if="props.moodDate" class="date text-muted">{{ moodDate }}</span>
     </span>
 
     <IconButton
         v-if="hasDeleteIcon"
         :icon="icons['delete-bin-line']"
         :variant="ICON_BTN_VARIANTS.DESTRUCTIVE"
+        :borderRadius="BORDER_RADIUS.SMALL"
         size="20px"
         class="delete-icon absolute"
         @click.stop="$emit('delete')"
@@ -43,21 +44,22 @@
   }
 
   .mood-card .delete-icon {
-    top: 0.5em;
-    right: 0.5em;
+    top: 0.75em;
+    right: 0.75em;
   }
 </style>
 
 <script setup lang="ts">
   import type { MoodIcon } from "../../../types/general"
 
-  import {USER_MOOD, USER_MOOD_ICON} from "../../../constants/general"
+  import { USER_MOOD, USER_MOOD_ICON } from "../../../constants/general"
   import { ICON_BTN_VARIANTS } from "../../../constants/components/buttons"
 
   import { icons } from "../../../assets/icons/icons"
 
   import IconButton from "../../buttons/IconButton.vue"
   import Icon from "../../icons/Icon.vue"
+  import {BORDER_RADIUS} from "../../../constants/spacing";
 
   // TYPES & INTERFACES
   interface MoodCardProps {
@@ -73,5 +75,4 @@
     moodLabel: USER_MOOD.HAPPY,
     hasDeleteIcon: true
   })
-
 </script>

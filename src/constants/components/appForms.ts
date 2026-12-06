@@ -10,5 +10,5 @@ export const INPUT_TYPE = {
     MULT_TIME: "mpTime",
     MULT_DAY: "mpDays",
     MOOD: "mood",
-    VERTICAL_NUMBER: "verticalNumber"
+    NUMBER_PICKER: "numberPicker"
 } as const

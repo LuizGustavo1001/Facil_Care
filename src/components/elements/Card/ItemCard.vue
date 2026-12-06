@@ -22,7 +22,6 @@
   >
     <slot name="description">{{ description }}</slot>
   </span>
-
   </article>
 </template>
 

@@ -10,7 +10,7 @@
           <div class="card flex flex-column align-center justify-center gap-05">
             <Icon :icon="icons['logo-colorful-bg']" size="125px" />
 
-            <div class="text-center brand-text flex flex-column gap-05">
+            <div class="text-center brand-text flex flex-column align-center gap-05">
               <h1>FacilCare</h1>
               <Badge :text="`v${aboutView.version}`" />
             </div>

@@ -1,4 +1,4 @@
-import {FORM_TYPES, INPUT_TYPE} from "../../constants/components/appForms"
+import { FORM_TYPES, INPUT_TYPE } from "../../constants/components/appForms"
 import type { DynamicOption } from "../../interfaces/IForm"
 
 export type Converter = (type: string, value: unknown) => unknown

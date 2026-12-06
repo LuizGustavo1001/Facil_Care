@@ -33,6 +33,7 @@ export interface FormInput {
         hasMeasurementUnit?: boolean
         measurementUnitType?: string
     }
+    modelValue?: string | number | null
 }
 
 export interface FormButton {

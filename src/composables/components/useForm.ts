@@ -9,7 +9,7 @@ import TextArea from "../../components/inputs/TextArea.vue"
 import SelectInput from "../../components/inputs/SelectInput.vue"
 import MultipleTimeInput from "../../components/inputs/MultipleTimeInput.vue"
 import WeekdaysInput from "../../components/inputs/WeekdaysInput.vue"
-import VerticalNumberInput from "../../components/inputs/VerticalNumberInput.vue"
+import NumberPicker from "../../components/inputs/NumberPicker.vue"
 import MoodListInput from "../../components/inputs/MoodListInput.vue"
 import type { ActionButtonProps } from "../../components/buttons/ActionButton.vue"
 
@@ -21,7 +21,7 @@ import type {
     PopupSettings,
     SelectOption
 } from "../../interfaces/IForm"
-import type {DynamicData, FormRecord, Converter, FormValues, FormInputTag} from "../../types/components/appForm"
+import type { DynamicData, FormRecord, Converter, FormValues, FormInputTag } from "../../types/components/appForm"
 import type { ButtonTag } from "../../types/components/buttons"
 
 import { BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/buttons"
@@ -57,7 +57,7 @@ export function useForm(){
     /**
      * Prepares database values for form inputs.
      *
-     * @param dataSource - Database data source (ex: patient.value, patient.value.emergencyContacts)
+     * @param dataSource - Database data source (ex: `patient.value`, `patient.value.emergencyContacts`)
      * @param idKey - Specifies the id format (ex: _id, id or doctorId)
      * @param template - Selected popup template
      **/
@@ -107,7 +107,7 @@ export function useForm(){
         event: SubmitEvent,
         template: FormRegularTemplate
     ): FormValues => {
-        // Event does not come from a HTML Form Element
+        // Event does not come from an HTML Form Element
         if(!(event.currentTarget instanceof HTMLFormElement)) {
             return {}
         }
@@ -176,8 +176,8 @@ export function useForm(){
             case INPUT_TYPE.MOOD:
                 return MoodListInput
 
-            case INPUT_TYPE.VERTICAL_NUMBER:
-                return VerticalNumberInput
+            case INPUT_TYPE.NUMBER_PICKER:
+                return NumberPicker
 
             default:
                 return null
@@ -328,20 +328,28 @@ export function useForm(){
                     modelValue: currentValue ?? "",
                 }
 
-            case INPUT_TYPE.VERTICAL_NUMBER: {
+            case INPUT_TYPE.NUMBER_PICKER: {
                 const min = Number(input.min ?? 0)
-                const hasValue = currentValue !== "" && currentValue != null && !Number.isNaN(Number(currentValue))
+
+                const getModelValue = () => {
+                    if(!isEmpty) return Number(currentValue)
+
+                    if(input.modelValue) {
+                        return input.modelValue
+                    }
+
+                    return min
+                }
 
                 return {
                     label: title ?? "",
                     name: input.name,
-                    modelValue: hasValue
-                        ? Number(currentValue)
-                        : min,
+                    modelValue: getModelValue(),
                     min: min,
                     max: Number(input.max ?? 100),
                     step: Number(input.step ?? 1),
-                    required: input.required
+                    required: input.required,
+                    style: "margin: 0 auto"
                 }
             }
             default:

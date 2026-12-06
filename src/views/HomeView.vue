@@ -1,9 +1,9 @@
 <template>
-  <div class="view regular home-view relative overflow-hidden">
+  <div class="view regular home-view overflow-hidden">
     <!-- Home View -->
 
     <!-- Header / Hero -->
-    <header class="home-hero flex-shrink">
+    <header class="home-hero flex-shrink relative">
       <AppHeader
           :title="utils.getPageTitle(PAGES['HOME'])"
           :leftIcon="pages[PAGES.HOME].iconFill"
@@ -79,8 +79,13 @@
     border-radius: 0 0 var(--radius-sm) var(--radius-sm);
   }
 
-  .home-hero {
-    background: url("../assets/images/lm-home-bg.svg") top / cover;
+  .home-hero:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: url("../assets/images/Mount-Talbot-Morning.jpg") top / cover no-repeat;
+
+    z-index: -1;
   }
 
   .home-patient-card {
@@ -115,8 +120,10 @@
   }
 
   /* DARK MODE */
-  .dark .home-hero {
-    background: url("../assets/images/dm-home-bg.svg") top / cover;
+  .dark .home-hero:before {
+    background:
+        linear-gradient(var(--alpha-black-40), var(--alpha-black-40)),
+        url("../assets/images/Mount-Talbot-Morning.jpg") top / cover no-repeat;
   }
 
   /* HIGH CONTRAST */
@@ -167,7 +174,6 @@
   const date = useDate()
 
   // COMPUTED PROPERTIES
-  const selectedValue = ref(50)
 
   // CONTROLLERS
   const patientController = new PatientController()

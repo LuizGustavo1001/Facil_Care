@@ -1,5 +1,8 @@
 <template>
-  <div class="vertical-number-input flex flex-column gap-05">
+  <div class="number-picker-container flex flex-column align-center gap-05">
+    <!-- Number Picker Component -->
+
+    <!-- Label -->
     <p
         v-if="label"
         class="input-label text-muted"
@@ -7,7 +10,8 @@
       {{ label }}
     </p>
 
-    <div class="vertical-number-picker relative width-fit">
+    <!-- Number Picker Container -->
+    <div class="number-picker relative width-fit">
       <div
           class="number-input relative overflow-hidden"
           :class="{ dragging }"
@@ -31,16 +35,17 @@
             :key="item.offset"
             class="picker-item medium-weight flex align-center justify-center absolute flex-grow-1 width-full"
             :class="{
-          selected: item.offset === 0 && Math.abs(remainder) < ITEM_STEP / 2,
-          hidden: !item.visible
-        }"
+              selected: item.offset === 0 && Math.abs(remainder) < ITEM_STEP / 2,
+              hidden: !item.visible
+            }"
             :style="{
-          transform: `translateY(${item.offset * ITEM_STEP + remainder}px)`
-        }"
+              transform: `translate${componentAxisConfig.axisLabel}(${item.offset * ITEM_STEP + remainder}px)`
+            }"
         >
           {{ item.value }}
         </div>
 
+        <!-- Hidden Input -->
         <input
             type="number"
             tabindex="-1"
@@ -59,14 +64,14 @@
 </template>
 
 <style scoped>
-  .vertical-number-picker {
+  .number-picker  {
     padding: var(--spacing-sm) var(--spacing-md);
 
     background: var(--color-bg-subtle);
     border: 1px solid var(--color-border-default-subtle);
     box-shadow: var(--shadow-surrouding);
   }
-  .vertical-number-picker:after {
+  .number-picker:after {
     content: "";
     position: absolute;
     inset: 0;
@@ -83,8 +88,8 @@
     user-select: none;
   }
 
-  .vertical-number-picker,
-  .vertical-number-picker:after {
+  .number-picker,
+  .number-picker:after {
     border-radius: var(--radius-md);
   }
 
@@ -136,6 +141,17 @@
 <script setup lang="ts">
   import { computed, ref, watch } from "vue"
 
+  // CONSTANTS
+  const ITEM_HEIGHT = 48
+  const ITEM_STEP = 38
+  const PICKER_ORIENTATION = {
+    HORIZONTAL: "horizontal",
+    VERTICAL: "vertical"
+  }
+
+  // TYPES
+  type NumberPickerOrientation = typeof PICKER_ORIENTATION[keyof typeof PICKER_ORIENTATION]
+
   // INTERFACES
   interface VerticalNumberInputProps {
     modelValue: number | string | null
@@ -145,13 +161,9 @@
     label?: string
     name?: string
     required?: boolean
-  }
 
-  // CONSTANTS
-  const ITEM_HEIGHT = 48
-  const ITEM_STEP = 32
-  const VIEWPORT_HEIGHT = 96
-  const VIEWPORT_WIDTH = 56
+    orientation?: NumberPickerOrientation
+  }
 
   // PROPS DEFAULTS
   const props = withDefaults(defineProps<VerticalNumberInputProps>(), {
@@ -160,7 +172,26 @@
     max: 100,
     step: 1,
     name: "",
-    required: false
+    required: false,
+
+    orientation: "vertical"
+  })
+
+  const componentAxisConfig = computed(() => {
+    if(props.orientation === PICKER_ORIENTATION.HORIZONTAL) {
+      return {
+        axisLabel: "X",
+        viewportHeight: ITEM_HEIGHT * 1.5,
+        viewportWidth: ITEM_HEIGHT * 2
+      }
+    }
+
+    // VERTICAL
+    return {
+      axisLabel: "Y",
+      viewportHeight: ITEM_HEIGHT * 2,
+      viewportWidth: ITEM_HEIGHT * 1.5
+    }
   })
 
   // EMITS
@@ -185,14 +216,13 @@
   // STATES
   const dragging = ref(false)
   const dragOffset = ref(0)
-  const startY = ref(0)
-  const inputRef = ref<HTMLInputElement | null>(null)
+  const startAxis = ref(0)
   const internalValue = ref(numericMin.value)
 
   // COMPUTED
   const itemHeightStyle = computed(() => `${ITEM_HEIGHT}px`)
-  const viewportHeightStyle = computed(() => `${VIEWPORT_HEIGHT}px`)
-  const viewportWidthStyle = computed(() => `${VIEWPORT_WIDTH}px`)
+  const viewportHeightStyle = computed(() => `${componentAxisConfig.value.viewportHeight}px`)
+  const viewportWidthStyle = computed(() => `${componentAxisConfig.value.viewportWidth}px`)
 
   const maxIndex = computed(() =>
       Math.max(0, Math.floor((numericMax.value - numericMin.value) / numericStep.value))
@@ -214,7 +244,9 @@
     const isAtMin = displayIndex.value === 0 && dragOffset.value > 0
     const isAtMax = displayIndex.value === maxIndex.value && dragOffset.value < 0
 
-    return isAtMin || isAtMax ? 0 : offset
+    return isAtMin || isAtMax
+        ? 0
+        : offset
   })
 
   const visibleItems = computed(() =>
@@ -230,6 +262,18 @@
   )
 
   // FUNCTIONS
+  const getClientAxis = (event: PointerEvent): number => {
+    return props.orientation === PICKER_ORIENTATION.HORIZONTAL
+        ? event.clientX
+        : event.clientY
+  }
+
+  const getDeltaAxis = (event: WheelEvent): number => {
+    return props.orientation === PICKER_ORIENTATION.HORIZONTAL
+        ? event.deltaX
+        : event.deltaY
+  }
+
   function updateValue(value: number) {
     const safeValue = Math.max(
         numericMin.value,
@@ -252,23 +296,24 @@
     updateValue(numericMin.value + safeIndex * numericStep.value)
   }
 
+  // EVENTS FUNCTIONS
   function onPointerDown(event: PointerEvent) {
     if(event.button !== 0) return
 
     dragging.value = true
-    startY.value = event.clientY
+    startAxis.value = getClientAxis(event)
     dragOffset.value = 0
 
     ;(event.currentTarget as HTMLElement).setPointerCapture(event.pointerId)
   }
 
   function onPointerMove(event: PointerEvent) {
-    if (!dragging.value) return
-    dragOffset.value = event.clientY - startY.value
+    if(!dragging.value) return
+    dragOffset.value = getClientAxis(event) - startAxis.value
   }
 
   function onPointerUp() {
-    if (!dragging.value) return
+    if(!dragging.value) return
 
     const steps = Math.round(dragOffset.value / ITEM_STEP)
     selectIndex(currentIndex.value - steps)
@@ -283,16 +328,16 @@
   }
 
   function onWheel(event: WheelEvent) {
-    selectIndex(currentIndex.value + (event.deltaY > 0 ? 1 : -1))
+    selectIndex(currentIndex.value + (getDeltaAxis(event) > 0 ? 1 : -1))
   }
 
   function onKeyDown(event: KeyboardEvent) {
-    if (event.key === "ArrowUp") {
+    if(event.key === "ArrowUp") {
       event.preventDefault()
       selectIndex(currentIndex.value - 1)
     }
 
-    if (event.key === "ArrowDown") {
+    if(event.key === "ArrowDown") {
       event.preventDefault()
       selectIndex(currentIndex.value + 1)
     }

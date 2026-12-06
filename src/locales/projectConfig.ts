@@ -12,7 +12,6 @@ import { INPUT_TYPE } from "../constants/components/appForms"
 import type { FormRegularTemplate } from "../interfaces/IForm"
 import type { FormType } from "../types/components/appForm"
 
-
 export const THEME_OPTIONS = [
     { id: THEME_PREFERENCES.LIGHT },
     { id: THEME_PREFERENCES.DARK },
@@ -327,11 +326,11 @@ export const pages = {
 
 export const homeView = {
     quickAccess: [
-        { ...pages[PAGES.VITAL_SIGNS] },
-        { ...pages[PAGES.EMERGENCY_DATA] },
-        { ...pages[PAGES.IMPORT] },
-        { ...pages[PAGES.EXPORT] },
-        { ...pages[PAGES.PREFERENCES] }
+        pages[PAGES.VITAL_SIGNS],
+        pages[PAGES.EMERGENCY_DATA],
+        pages[PAGES.IMPORT],
+        pages[PAGES.EXPORT],
+        pages[PAGES.PREFERENCES]
     ]
 }
 
@@ -709,6 +708,40 @@ export const warningMessages = {
     linkCopied: "info"
 }
 
+export const formCommonFields = {
+    observation: {
+        id: "observations",
+        tag: "textarea",
+        name: "observations",
+        for: "observations"
+    },
+    caregiverWithDynamicData: {
+        id: "caregiverId",
+        tag: INPUT_TYPE.SELECT,
+        name: "caregiverId",
+        for: "caregiverId",
+        dynamicKey: PAGES.CAREGIVERS,
+        required: true
+    },
+    dateTimeInput: {
+        id: "dateTime",
+        tag: INPUT_TYPE.INPUT,
+        name: "dateTime",
+        for: "dateTime",
+        inputType: "datetime-local",
+        isDefaultNow: true,
+        required: true
+    },
+    phoneInput: {
+        id: "phone",
+        tag: INPUT_TYPE.INPUT,
+        inputType: "tel",
+        name: "phone",
+        for: "phone",
+        required: true
+    }
+} as const
+
 export const formTemplates = [
     {
         id: "name",
@@ -725,9 +758,7 @@ export const formTemplates = [
                 }
             ],
             buttons: [
-                {
-                    id: "submit"
-                }
+                { id: "submit" }
             ]
         }
     },
@@ -745,9 +776,7 @@ export const formTemplates = [
                 }
             ],
             buttons: [
-                {
-                    id: "submit"
-                }
+                { id: "submit" }
             ]
         }
     },
@@ -798,9 +827,7 @@ export const formTemplates = [
                 }
             ],
             buttons: [
-                {
-                    id: "submit"
-                }
+                { id: "submit" }
             ]
         }
     },
@@ -819,9 +846,7 @@ export const formTemplates = [
                 }
             ],
             buttons: [
-                {
-                    id: "submit"
-                }
+                { id: "submit" }
             ]
         }
     },
@@ -868,17 +893,10 @@ export const formTemplates = [
                     for: "administrationTimes",
                     required: true
                 },
-                {
-                    id: "observations",
-                    tag: INPUT_TYPE.TEXT_AREA,
-                    name: "observations",
-                    for: "observations"
-                }
+                { ...formCommonFields.observation },
             ],
             buttons: [
-                {
-                    id: "submit"
-                }
+                { id: "submit" }
             ]
         }
     },
@@ -904,19 +922,10 @@ export const formTemplates = [
                     inputType: "date",
                     isDefaultNow: true
                 },
-                {
-                    id: "phone",
-                    tag: INPUT_TYPE.INPUT,
-                    inputType: "tel",
-                    name: "phone",
-                    for: "phone",
-                    required: true
-                }
+                { ...formCommonFields.phoneInput }
             ],
             buttons: [
-                {
-                    id: "submit"
-                }
+                { id: "submit" }
             ]
         }
     },
@@ -990,19 +999,10 @@ export const formTemplates = [
                         }
                     ]
                 },
-                {
-                    id: "phone",
-                    tag: INPUT_TYPE.INPUT,
-                    inputType: "tel",
-                    name: "phone",
-                    for: "phone",
-                    required: true
-                }
+                { ...formCommonFields.phoneInput }
             ],
             buttons: [
-                {
-                    id: "submit"
-                }
+                { id: "submit" }
             ]
         }
     },
@@ -1021,9 +1021,7 @@ export const formTemplates = [
                 }
             ],
             buttons: [
-                {
-                    id: "submit"
-                }
+                { id: "submit" }
             ]
         }
     },
@@ -1042,9 +1040,7 @@ export const formTemplates = [
                 }
             ],
             buttons: [
-                {
-                    id: "submit"
-                }
+                { id: "submit" }
             ]
         }
     },
@@ -1122,19 +1118,10 @@ export const formTemplates = [
                         }
                     ]
                 },
-                {
-                    id: "phone",
-                    tag: INPUT_TYPE.INPUT,
-                    inputType: "tel",
-                    name: "phone",
-                    for: "phone",
-                    required: true
-                }
+                { ...formCommonFields.phoneInput }
             ],
             buttons: [
-                {
-                    id: "submit"
-                }
+                { id: "submit" }
             ]
         }
     },
@@ -1145,44 +1132,26 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: INPUT_TYPE.INPUT,
+                    tag: INPUT_TYPE.NUMBER_PICKER,
                     name: "value",
                     for: "value",
-                    inputType: "number",
-                    step: "0.1",
-                    min: 20,
-                    max: 200,
+                    step: 1,
+                    min: 25,
+                    max: 50,
+                    modelValue: 36,
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
                         measurementUnitType: PAGES.BODY_TEMPERATURE
-                    }
+                    },
                 },
-                {
-                    id: "dateTime",
-                    tag: INPUT_TYPE.INPUT,
-                    name: "dateTime",
-                    for: "dateTime",
-                    inputType: "datetime-local",
-                    isDefaultNow: true,
-                    required: true
-                },
-                {
-                    id: "caregiverId",
-                    tag: INPUT_TYPE.SELECT,
-                    name: "caregiverId",
-                    for: "caregiverId",
-                    dynamicKey: PAGES.CAREGIVERS,
-                    required: true
-                },
-                {
-                    id: "observations",
-                    tag: INPUT_TYPE.TEXT_AREA,
-                    name: "observations",
-                    for: "observations"
-                }
+                { ...formCommonFields.dateTimeInput },
+                { ...formCommonFields.caregiverWithDynamicData },
+                { ...formCommonFields.observation }
             ],
-            buttons: [{ id: "submit" }]
+            buttons: [
+                { id: "submit" }
+            ]
         }
     },
     {
@@ -1201,31 +1170,13 @@ export const formTemplates = [
                         measurementUnitType: PAGES.BLOOD_PRESSURE
                     },
                 },
-                {
-                    id: "dateTime",
-                    tag: INPUT_TYPE.INPUT,
-                    name: "dateTime",
-                    for: "dateTime",
-                    inputType: "datetime-local",
-                    isDefaultNow: true,
-                    required: true
-                },
-                {
-                    id: "caregiverId",
-                    tag: INPUT_TYPE.SELECT,
-                    name: "caregiverId",
-                    for: "caregiverId",
-                    dynamicKey: PAGES.CAREGIVERS,
-                    required: true
-                },
-                {
-                    id: "observations",
-                    tag: "textarea",
-                    name: "observations",
-                    for: "observations"
-                }
+                { ...formCommonFields.dateTimeInput },
+                { ...formCommonFields.caregiverWithDynamicData },
+                { ...formCommonFields.observation }
             ],
-            buttons: [{ id: "submit" }]
+            buttons: [
+                { id: "submit" }
+            ]
         }
     },
     {
@@ -1247,31 +1198,13 @@ export const formTemplates = [
                         measurementUnitType: PAGES.OXYGEN_SATURATION
                     },
                 },
-                {
-                    id: "dateTime",
-                    tag: INPUT_TYPE.INPUT,
-                    name: "dateTime",
-                    for: "dateTime",
-                    inputType: "datetime-local",
-                    isDefaultNow: true,
-                    required: true
-                },
-                {
-                    id: "caregiverId",
-                    tag: INPUT_TYPE.SELECT,
-                    name: "caregiverId",
-                    for: "caregiverId",
-                    dynamicKey: PAGES.CAREGIVERS,
-                    required: true
-                },
-                {
-                    id: "observations",
-                    tag: INPUT_TYPE.TEXT_AREA,
-                    name: "observations",
-                    for: "observations"
-                }
+                { ...formCommonFields.dateTimeInput },
+                { ...formCommonFields.caregiverWithDynamicData },
+                { ...formCommonFields.observation }
             ],
-            buttons: [{ id: "submit" }]
+            buttons: [
+                { id: "submit" }
+            ]
         }
     },
     {
@@ -1293,31 +1226,13 @@ export const formTemplates = [
                         measurementUnitType: PAGES.BLOOD_GLUCOSE
                     }
                 },
-                {
-                    id: "dateTime",
-                    tag: INPUT_TYPE.INPUT,
-                    name: "dateTime",
-                    for: "dateTime",
-                    inputType: "datetime-local",
-                    isDefaultNow: true,
-                    required: true
-                },
-                {
-                    id: "caregiverId",
-                    tag: INPUT_TYPE.SELECT,
-                    name: "caregiverId",
-                    for: "caregiverId",
-                    dynamicKey: PAGES.CAREGIVERS,
-                    required: true
-                },
-                {
-                    id: "observations",
-                    tag: INPUT_TYPE.TEXT_AREA,
-                    name: "observations",
-                    for: "observations"
-                }
+                { ...formCommonFields.dateTimeInput },
+                { ...formCommonFields.caregiverWithDynamicData },
+                { ...formCommonFields.observation }
             ],
-            buttons: [{ id: "submit" }]
+            buttons: [
+                { id: "submit" }
+            ]
         }
     },
     {
@@ -1339,31 +1254,13 @@ export const formTemplates = [
                         measurementUnitType: PAGES.HEART_RATE
                     }
                 },
-                {
-                    id: "dateTime",
-                    tag: INPUT_TYPE.INPUT,
-                    name: "dateTime",
-                    for: "dateTime",
-                    inputType: "datetime-local",
-                    isDefaultNow: true,
-                    required: true
-                },
-                {
-                    id: "caregiverId",
-                    tag: INPUT_TYPE.SELECT,
-                    name: "caregiverId",
-                    for: "caregiverId",
-                    dynamicKey: PAGES.CAREGIVERS,
-                    required: true
-                },
-                {
-                    id: "observations",
-                    tag: INPUT_TYPE.TEXT_AREA,
-                    name: "observations",
-                    for: "observations"
-                }
+                { ...formCommonFields.dateTimeInput },
+                { ...formCommonFields.caregiverWithDynamicData },
+                { ...formCommonFields.observation }
             ],
-            buttons: [{ id: "submit" }]
+            buttons: [
+                { id: "submit" }]
+
         }
     },
 
@@ -1379,31 +1276,13 @@ export const formTemplates = [
                   autoCapitalize: "sentences",
                   required: true
               },
-              {
-                  id: "dateTime",
-                  tag: INPUT_TYPE.INPUT,
-                  name: "dateTime",
-                  for: "dateTime",
-                  inputType: "datetime-local",
-                  isDefaultNow: true,
-                  required: true
-              },
-              {
-                  id: "caregiverId",
-                  tag: INPUT_TYPE.SELECT,
-                  name: "caregiverId",
-                  for: "caregiverId",
-                  dynamicKey: PAGES.CAREGIVERS,
-                  required: true
-              },
-              {
-                  id: "observations",
-                  tag: INPUT_TYPE.TEXT_AREA,
-                  name: "observations",
-                  for: "observations"
-              }
+              { ...formCommonFields.dateTimeInput },
+              { ...formCommonFields.caregiverWithDynamicData },
+              { ...formCommonFields.observation }
           ],
-          buttons: [{ id: "submit" }]
+          buttons: [
+              { id: "submit" }
+          ]
       }
     },
     {
@@ -1412,39 +1291,22 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: INPUT_TYPE.INPUT,
+                    tag: INPUT_TYPE.NUMBER_PICKER,
                     name: "value",
                     for: "value",
-                    inputType: "number",
-                    min: 0,
+                    step: 1,
+                    min: 1,
                     max: 10,
+                    modelValue: 3,
                     required: true
                 },
-                {
-                    id: "dateTime",
-                    tag: INPUT_TYPE.INPUT,
-                    name: "dateTime",
-                    for: "dateTime",
-                    inputType: "datetime-local",
-                    isDefaultNow: true,
-                    required: true
-                },
-                {
-                    id: "caregiverId",
-                    tag: INPUT_TYPE.SELECT,
-                    name: "caregiverId",
-                    for: "caregiverId",
-                    dynamicKey: PAGES.CAREGIVERS,
-                    required: true
-                },
-                {
-                    id: "observations",
-                    tag: INPUT_TYPE.TEXT_AREA,
-                    name: "observations",
-                    for: "observations"
-                }
+                { ...formCommonFields.dateTimeInput },
+                { ...formCommonFields.caregiverWithDynamicData },
+                { ...formCommonFields.observation }
             ],
-            buttons: [{ id: "submit" }]
+            buttons: [
+                { id: "submit" }
+            ]
         }
     },
     {
@@ -1453,82 +1315,22 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: INPUT_TYPE.SELECT,
+                    tag: INPUT_TYPE.NUMBER_PICKER,
                     name: "value",
                     for: "value",
-                    required: true,
-                    options: [
-                        {
-                            id: "0",
-                            value: 0
-                        },
-                        {
-                            id: "1",
-                            value: 1
-                        },
-                        {
-                            id: "2",
-                            value: 2
-                        },
-                        {
-                            id: "3",
-                            value: 3
-                        },
-                        {
-                            id: "4",
-                            value: 4
-                        },
-                        {
-                            id: "5",
-                            value: 5
-                        },
-                        {
-                            id: "6",
-                            value: 6
-                        },
-                        {
-                            id: "7",
-                            value: 7
-                        },
-                        {
-                            id: "8",
-                            value: 8
-                        },
-                        {
-                            id: "9",
-                            value: 9
-                        },
-                        {
-                            id: "10",
-                            value: 10
-                        }
-                    ]
-                },
-                {
-                    id: "dateTime",
-                    tag: INPUT_TYPE.INPUT,
-                    name: "dateTime",
-                    for: "dateTime",
-                    inputType: "datetime-local",
-                    isDefaultNow: true,
+                    step: 1,
+                    min: 1,
+                    max: 10,
+                    modelValue: 5,
                     required: true
                 },
-                {
-                    id: "caregiverId",
-                    tag: INPUT_TYPE.SELECT,
-                    name: "caregiverId",
-                    for: "caregiverId",
-                    dynamicKey: PAGES.CAREGIVERS,
-                    required: true
-                },
-                {
-                    id: "observations",
-                    tag: "textarea",
-                    name: "observations",
-                    for: "observations"
-                }
+                { ...formCommonFields.dateTimeInput },
+                { ...formCommonFields.caregiverWithDynamicData },
+                { ...formCommonFields.observation }
             ],
-            buttons: [{ id: "submit" }]
+            buttons: [
+                { id: "submit" }
+            ]
         }
     },
     {
@@ -1537,39 +1339,22 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: INPUT_TYPE.VERTICAL_NUMBER,
+                    tag: INPUT_TYPE.NUMBER_PICKER,
                     name: "value",
                     for: "value",
                     step: 0.1,
                     min: 0.1,
                     max: 10,
+                    modelValue: 1.0,
                     required: true
                 },
-                {
-                    id: "dateTime",
-                    tag: INPUT_TYPE.INPUT,
-                    name: "dateTime",
-                    for: "dateTime",
-                    inputType: "datetime-local",
-                    isDefaultNow: true,
-                    required: true
-                },
-                {
-                    id: "caregiverId",
-                    tag: INPUT_TYPE.SELECT,
-                    name: "caregiverId",
-                    for: "caregiverId",
-                    dynamicKey: PAGES.CAREGIVERS,
-                    required: true
-                },
-                {
-                    id: "observations",
-                    tag: INPUT_TYPE.TEXT_AREA,
-                    name: "observations",
-                    for: "observations"
-                }
+                { ...formCommonFields.dateTimeInput },
+                { ...formCommonFields.caregiverWithDynamicData },
+                { ...formCommonFields.observation }
             ],
-            buttons: [{ id: "submit" }]
+            buttons: [
+                { id: "submit" }
+            ]
         }
     },
     {
@@ -1585,31 +1370,13 @@ export const formTemplates = [
                     autoCapitalize: "sentence",
                     required: true
                 },
-                {
-                    id: "dateTime",
-                    tag: INPUT_TYPE.INPUT,
-                    name: "dateTime",
-                    for: "dateTime",
-                    inputType: "datetime-local",
-                    isDefaultNow: true,
-                    required: true
-                },
-                {
-                    id: "caregiverId",
-                    tag: INPUT_TYPE.SELECT,
-                    name: "caregiverId",
-                    for: "caregiverId",
-                    dynamicKey: PAGES.CAREGIVERS,
-                    required: true
-                },
-                {
-                    id: "observations",
-                    tag: INPUT_TYPE.TEXT_AREA,
-                    name: "observations",
-                    for: "observations"
-                }
+                { ...formCommonFields.dateTimeInput },
+                { ...formCommonFields.caregiverWithDynamicData },
+                { ...formCommonFields.observation }
             ],
-            buttons: [{ id: "submit" }]
+            buttons: [
+                { id: "submit" }
+            ]
         }
     },
     {
@@ -1631,31 +1398,13 @@ export const formTemplates = [
                         measurementUnitType: PAGES.WEIGHT
                     }
                 },
-                {
-                    id: "dateTime",
-                    tag: INPUT_TYPE.INPUT,
-                    name: "dateTime",
-                    for: "dateTime",
-                    inputType: "datetime-local",
-                    isDefaultNow: true,
-                    required: true
-                },
-                {
-                    id: "caregiverId",
-                    tag: INPUT_TYPE.SELECT,
-                    name: "caregiverId",
-                    for: "caregiverId",
-                    dynamicKey: PAGES.CAREGIVERS,
-                    required: true
-                },
-                {
-                    id: "observations",
-                    tag: INPUT_TYPE.TEXT_AREA,
-                    name: "observations",
-                    for: "observations"
-                }
+                { ...formCommonFields.dateTimeInput },
+                { ...formCommonFields.caregiverWithDynamicData },
+                { ...formCommonFields.observation }
             ],
-            buttons: [{ id: "submit" }]
+            buttons: [
+                { id: "submit" }
+            ]
         }
     },
     {
@@ -1671,31 +1420,13 @@ export const formTemplates = [
                     autoCapitalize: "sentence",
                     required: true
                 },
-                {
-                    id: "dateTime",
-                    tag: INPUT_TYPE.INPUT,
-                    name: "dateTime",
-                    for: "dateTime",
-                    inputType: "datetime-local",
-                    isDefaultNow: true,
-                    required: true
-                },
-                {
-                    id: "caregiverId",
-                    tag: INPUT_TYPE.SELECT,
-                    name: "caregiverId",
-                    for: "caregiverId",
-                    dynamicKey: PAGES.CAREGIVERS,
-                    required: true
-                },
-                {
-                    id: "observations",
-                    tag: INPUT_TYPE.TEXT_AREA,
-                    name: "observations",
-                    for: "observations"
-                }
+                { ...formCommonFields.dateTimeInput },
+                { ...formCommonFields.caregiverWithDynamicData },
+                { ...formCommonFields.observation }
             ],
-            buttons: [{ id: "submit" }]
+            buttons: [
+                { id: "submit" }
+            ]
         }
     },
 ] satisfies FormRegularTemplate[]
