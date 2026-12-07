@@ -4,4 +4,3 @@ export const SNACKBAR_TYPES = {
     WARNING: 'warning',
     INFO: 'info'
 } as const
-

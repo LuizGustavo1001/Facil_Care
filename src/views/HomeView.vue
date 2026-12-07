@@ -152,9 +152,9 @@
   import WeeklyMedicineAdministrationController from "../controllers/WeeklyMedicineAdministrationController"
 
   import { PAGES } from "../constants/sysPages"
-  import { HEADER_TYPES, HEADER_VARIANTS } from "../constants/components/appHeader"
+  import { HEADER_TYPES, HEADER_VARIANTS } from "../constants/components/layouts"
   import { BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
-  import { PADDING_SIZE } from "../constants/spacing"
+  import { PADDING_SIZE } from "../constants/sysStyling"
 
   import type { IFormattedMedicine } from "../interfaces/IMedicine"
   import type { IPatient } from "../interfaces/IPatient"

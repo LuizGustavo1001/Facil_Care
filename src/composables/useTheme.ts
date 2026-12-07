@@ -96,5 +96,9 @@ export function useTheme() {
         )
     }
 
-    return { initToggleTheme, currentTheme, currentPreference }
+    return {
+        initToggleTheme,
+        currentTheme,
+        currentPreference
+    }
 }

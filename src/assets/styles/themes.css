@@ -64,7 +64,7 @@ body {
     --bold-shadow: var(--alpha-black-20);
 
     /* Surrouding */
-    --shadow-surrouding: 0 0 8px 2px var(--light-shadow);
+    --shadow-surrouding: 0 0 4px 2px var(--light-shadow);
 
     /* Elevation */
     --shadow-elevation-sm: 0 2px 4px 2px var(--light-shadow);

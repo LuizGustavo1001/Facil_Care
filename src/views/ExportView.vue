@@ -229,13 +229,13 @@
   import { PAGES } from "../constants/sysPages"
   import { BUTTON_COLORS, BUTTON_PADDING } from "../constants/components/buttons"
   import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../constants/components/buttons"
-  import { PEER_STATUS } from "../constants/peerSync"
-  import { QR_CODE_LINK_START } from "../constants/qrCode"
-  import { BORDER_RADIUS } from "../constants/spacing"
+  import { PEER_STATUS } from "../constants/peerSyncs"
+  import { QR_CODE_LINK_START } from "../constants/qrCodes"
+  import { BORDER_RADIUS } from "../constants/sysStyling"
 
   import type { WarningCode } from "../types/components/feedback"
-  import type { QRCodeError, QRCodeURL } from "../types/qrCode"
-  import type { PeerStatus, PeerSyncError } from "../types/peerSync"
+  import type { QRCodeError, QRCodeURL } from "../types/qrCodes"
+  import type { PeerStatus, PeerSyncError } from "../types/peerSyncs"
   import type { DexieError } from "../types/dexie"
 
   import AppHeader from "../components/layout/AppHeader.vue"

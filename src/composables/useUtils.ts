@@ -1,13 +1,13 @@
 import { useI18n } from "vue-i18n"
 
-import type { BorderSize, PaddingSize } from "../types/spacing"
-import type { DayPeriod } from "../types/date"
+import type { BorderSize, PaddingSize } from "../types/sysStyling"
+import type { DayPeriod } from "../types/dates"
 import type { ButtonColor } from "../types/components/buttons"
 import type { WarningCode } from "../types/components/feedback"
 
-import { DAY_PERIODS } from "../constants/date"
+import { DAY_PERIODS } from "../constants/dates"
 import { BUTTON_COLORS } from "../constants/components/buttons"
-import { BORDER_RADIUS } from "../constants/spacing"
+import { BORDER_RADIUS } from "../constants/sysStyling"
 
 import { useDate } from "./useDate"
 import { useSnackbar } from "./components/useSnackbar"
@@ -115,5 +115,16 @@ export function useUtils() {
         return value || fallback
     }
 
-    return { getPageTitle, pageExists, getOptionTranslate, getTranslate, getBadgeColor, getRouteAdminLabel, getBorderRadius, getPaddingStyle, copyClipboard, getCssVar }
+    return {
+        getPageTitle,
+        pageExists,
+        getOptionTranslate,
+        getTranslate,
+        getBadgeColor,
+        getRouteAdminLabel,
+        getBorderRadius,
+        getPaddingStyle,
+        copyClipboard,
+        getCssVar
+    }
 }

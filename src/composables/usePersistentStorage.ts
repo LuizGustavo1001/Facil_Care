@@ -21,5 +21,8 @@ export function usePersistentStorage(){
         }
     }
 
-    return { requestPersistence, isPersisted }
+    return {
+        requestPersistence,
+        isPersisted
+    }
 }

@@ -50,16 +50,16 @@
 </style>
 
 <script setup lang="ts">
-  import type { MoodIcon } from "../../../types/general"
+  import type { MoodIcon } from "../../../types/generals"
 
-  import { USER_MOOD, USER_MOOD_ICON } from "../../../constants/general"
+  import { USER_MOOD, USER_MOOD_ICON } from "../../../constants/generals"
   import { ICON_BTN_VARIANTS } from "../../../constants/components/buttons"
+  import { BORDER_RADIUS } from "../../../constants/sysStyling"
 
   import { icons } from "../../../assets/icons/icons"
 
   import IconButton from "../../buttons/IconButton.vue"
   import Icon from "../../icons/Icon.vue"
-  import {BORDER_RADIUS} from "../../../constants/spacing";
 
   // TYPES & INTERFACES
   interface MoodCardProps {

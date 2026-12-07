@@ -8,21 +8,21 @@
 
     <!-- Global Components -->
     <Snackbar
-        :isActive="isActive"
-        :message="data.message"
-        :type="data.type || undefined"
-        @click="clear"
+        :isActive="isSnackvarActive"
+        :message="snackbarData.message"
+        :type="snackbarData.type || undefined"
+        @click="clearSnackar"
     />
 
    <AppOverlay />
 
     <ConfirmPopup
-        :isOpen="isConfirmOpen"
+        :isOpen="isConfirmPopupOpen"
         :popupRef="confirmPopupRef"
-        :title="confirmTitle"
-        :message="confirmMessage"
-        @cancel="confirmClose"
-        @confirm="handleConfirm"
+        :title="confirmPopupTitle"
+        :message="confirmPopupMessage"
+        @cancel="confirmPopupClose"
+        @confirm="confirmPopupHandleSubmit"
     />
 
     <PwaUpdatePrompt />
@@ -67,8 +67,21 @@
   const { initUnitSystem } = useUnitSystem()
   const { requestPersistence } = usePersistentStorage()
   const medicineAdministrationController = new WeeklyMedicineAdministrationController()
-  const { data, isActive, clear } = useSnackbar()
-  const { isConfirmOpen, confirmPopupRef, confirmTitle,confirmMessage, confirmClose, handleConfirm } = useConfirmPopup()
+
+  const {
+    data: snackbarData,
+    isActive: isSnackvarActive,
+    clear: clearSnackar
+  } = useSnackbar()
+
+  const {
+    isOpen: isConfirmPopupOpen,
+    popupRef: confirmPopupRef,
+    title: confirmPopupTitle,
+    message: confirmPopupMessage,
+    close: confirmPopupClose,
+    handleSubmit: confirmPopupHandleSubmit,
+  } = useConfirmPopup()
 
   // MOUNTED || UNMOUNTED
   onMounted(async () => {

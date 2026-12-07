@@ -149,8 +149,7 @@
 
         extraCssText: "" +
             "box-shadow: var(--shadow-focus); " +
-            "backdrop-filter: blur(8px);" +
-            "",
+            "backdrop-filter: blur(8px);",
 
         formatter: (params) => {
           const items = Array.isArray(params) ? params : [params]

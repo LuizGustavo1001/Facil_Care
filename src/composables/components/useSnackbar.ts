@@ -11,6 +11,7 @@ const data = reactive({
     type: ""
 })
 
+// Timeout to close the snackbar
 let timeout: ReturnType<typeof setTimeout> | null = null
 
 export function useSnackbar() {
@@ -39,7 +40,7 @@ export function useSnackbar() {
 
     /**
      * Closes the snackbar and clears its timeout.
-     **/
+     */
     const clear = () => {
         if (timeout !== null) {
             clearTimeout(timeout)
@@ -51,6 +52,10 @@ export function useSnackbar() {
         data.type = ""
     }
 
+    /**
+     * Returns the translated warning message based on the selected `warning code`.
+     * If key not found, returns the `current warning message key`
+     */
     const getWarningTitle = (code: WarningCode): string => {
         const key = `warningMessages.${code}.title`
         return te(key)
@@ -58,5 +63,11 @@ export function useSnackbar() {
             : t("warningMessages.generic.title")
     }
 
-    return { data, open, isActive, clear, getWarningTitle }
+    return {
+        data,
+        open,
+        isActive,
+        clear,
+        getWarningTitle
+    }
 }

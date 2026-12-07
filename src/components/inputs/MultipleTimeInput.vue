@@ -85,7 +85,7 @@
   import { icons } from "../../assets/icons/icons.js"
 
   import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, ICON_BTN_VARIANTS } from "../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../constants/spacing"
+  import { BORDER_RADIUS } from "../../constants/sysStyling"
 
   import { useI18n } from "vue-i18n"
   import { useDate } from "../../composables/useDate"

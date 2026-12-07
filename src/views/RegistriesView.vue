@@ -45,7 +45,7 @@
 <script setup lang="ts">
   import { PAGES } from "../constants/sysPages"
   import { BUTTON_TAGS } from "../constants/components/buttons"
-  import { HEADER_TYPES } from "../constants/components/appHeader"
+  import { HEADER_TYPES } from "../constants/components/layouts"
 
   import { icons } from "../assets/icons/icons"
   import { mainNavigationBar, pages, registriesView } from "../locales/projectConfig"

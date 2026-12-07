@@ -1,4 +1,4 @@
-import type { FormInputTag } from "../types/components/appForm"
+import type { FormInputTag } from "../types/components/forms"
 
 export interface FormPopupTemplate {
     id: string
@@ -33,7 +33,10 @@ export interface FormInput {
         hasMeasurementUnit?: boolean
         measurementUnitType?: string
     }
-    modelValue?: string | number | null
+    modelValue?: string | number | null,
+    integerDigits?: number,
+    decimalDigits?: number,
+    maxVisibleNumber?: number[]
 }
 
 export interface FormButton {

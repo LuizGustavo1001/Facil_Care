@@ -129,7 +129,7 @@
   import { computed } from "vue"
 
   import type { ActionBtnVariant, ButtonFontSize, ButtonPadding, ButtonTag } from "../../types/components/buttons"
-  import type { BorderSize, ComponentSize } from "../../types/spacing"
+  import type { BorderSize, ComponentSize } from "../../types/sysStyling"
 
   import {
     ACTION_BUTTON_VARIANTS,
@@ -137,7 +137,7 @@
     BUTTON_PADDING,
     BUTTON_TAGS
   } from "../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../constants/spacing"
+  import { BORDER_RADIUS } from "../../constants/sysStyling"
 
   import { useButtons } from "../../composables/components/useButtons"
   import { useUtils } from "../../composables/useUtils"

@@ -1,3 +1,4 @@
+// 1. Header
 export const HEADER_TYPES: Record<string, string> = {
     DEFAULT: "default",
     NO_BUTTON: "noButton"

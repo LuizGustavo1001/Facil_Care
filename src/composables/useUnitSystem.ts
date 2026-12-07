@@ -70,7 +70,7 @@ export function useUnitSystem() {
             case PAGES.HEART_RATE:
                 return "bpm"
             case PAGES.WATER_INTAKE:
-                return isImperial.value ? "fl oz" : "L"
+                return isImperial.value ? "fl oz" : "mL"
             case PAGES.WEIGHT:
                 return isImperial.value ? "lb" : "Kg"
             default:
@@ -114,7 +114,7 @@ export function useUnitSystem() {
             case PAGES.BODY_TEMPERATURE:
                 return (numericValue - 32) * 5 / 9
             case PAGES.WATER_INTAKE:
-                return numericValue / 33.8140227
+                return numericValue / 29.574
             case PAGES.WEIGHT:
                 return numericValue / 2.20462262
             default:
@@ -137,7 +137,7 @@ export function useUnitSystem() {
             case PAGES.BODY_TEMPERATURE:
                 return Number((numericValue * 9 / 5) + 32).toFixed(2)
             case PAGES.WATER_INTAKE:
-                return Number(numericValue * 33.8140227).toFixed(2)
+                return Number(numericValue * 29.574).toFixed(2)
             case PAGES.WEIGHT:
                 return Number(numericValue * 2.20462262).toFixed(2)
             default:
@@ -145,5 +145,13 @@ export function useUnitSystem() {
         }
     }
 
-    return { currentUnit, initUnitSystem, getTranslatedUnit, toImperial, getUnit, toMetric, isImperial }
+    return {
+        currentUnit,
+        initUnitSystem,
+        getTranslatedUnit,
+        toImperial,
+        getUnit,
+        toMetric,
+        isImperial
+    }
 }

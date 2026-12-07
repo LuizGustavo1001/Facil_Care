@@ -92,12 +92,12 @@
 <script setup lang="ts">
   import { computed } from "vue"
 
-  import type { BorderSize, ComponentSize, PaddingSize } from "../../types/spacing"
+  import type { BorderSize, ComponentSize, PaddingSize } from "../../types/sysStyling"
   import type { ButtonTag } from "../../types/components/buttons"
   import type { IconBtnVariant } from "../../types/components/buttons"
 
   import { BUTTON_TAGS, ICON_BTN_VARIANTS } from "../../constants/components/buttons"
-  import { BORDER_RADIUS, PADDING_SIZE } from "../../constants/spacing"
+  import { BORDER_RADIUS, PADDING_SIZE } from "../../constants/sysStyling"
 
   import { useUtils } from "../../composables/useUtils"
   import { useButtons } from "../../composables/components/useButtons"

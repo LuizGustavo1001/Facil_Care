@@ -55,7 +55,7 @@
   const date = useDate()
   const phone = usePhone()
 
-  // COMPUTED PROPERTIES
+  // COMPUTED
 
   // Make sure that input ID matches label id
   const computedId = computed<string | undefined>(() => {

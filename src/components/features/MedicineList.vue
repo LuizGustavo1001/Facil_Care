@@ -57,7 +57,7 @@
   import { useUtils } from "../../composables/useUtils"
 
   import { BUTTON_PADDING } from "../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../constants/spacing"
+  import { BORDER_RADIUS } from "../../constants/sysStyling"
 
   import WeeklyMedicineAdministrationController from "../../controllers/WeeklyMedicineAdministrationController"
 
@@ -93,5 +93,4 @@
   const getMedicineKey = (medicine: IFormattedMedicine) => {
     return `${medicine.medicineId}-${medicine.scheduledWeekDay}-${medicine.scheduledTime}`
   }
-
 </script>

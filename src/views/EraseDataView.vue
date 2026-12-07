@@ -83,7 +83,7 @@
 
     let title = utils.getTranslate(titleKey) + "?"
 
-    confirmPopup.confirmOpen(title, null, () => resetData())
+    confirmPopup.open(title, null, () => resetData())
   }
 
   const resetData = async (): Promise<void> => {

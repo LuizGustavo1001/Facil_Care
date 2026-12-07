@@ -61,10 +61,10 @@
   import type { FormRegularTemplate } from "../../../interfaces/IForm"
   import type { FormButton } from "../../../interfaces/IForm"
 
-  import { FORM_TYPES } from "../../../constants/components/appForms"
+  import { FORM_TYPES } from "../../../constants/components/forms"
 
-  import type { PopupRefHolder } from "../../../types/components/popup"
-  import type { FormType } from "../../../types/components/appForm"
+  import type { PopupRefHolder } from "../../../interfaces/IPopup"
+  import type { FormType } from "../../../types/components/forms"
 
   import AppPopup from "./AppPopup.vue"
   import ActionButton from "../../buttons/ActionButton.vue"

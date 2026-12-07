@@ -67,12 +67,12 @@
   import { formTemplates } from "../locales/projectConfig"
 
   import { PAGES } from "../constants/sysPages"
-  import { FORM_TYPES } from "../constants/components/appForms"
+  import { FORM_TYPES } from "../constants/components/forms"
   import { VITAL_SIGNS_PAGES, FOLLOW_UPS_PAGES } from "../constants/sysPages"
 
   import type { WarningCode } from "../types/components/feedback"
   import type { FollowUpType, VitalSignType } from "../types/sysPages"
-  import type { FormRecord } from "../types/components/appForm"
+  import type { FormRecord } from "../types/components/forms"
 
   import { useRoute } from "vue-router"
   import { useSnackbar } from "../composables/components/useSnackbar"

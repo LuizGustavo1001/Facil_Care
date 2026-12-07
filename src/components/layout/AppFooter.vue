@@ -41,26 +41,15 @@
   import { footers } from "../../locales/projectConfig"
 
   import { PAGES } from "../../constants/sysPages"
-  import { BORDER_RADIUS } from "../../constants/spacing"
+  import { BORDER_RADIUS } from "../../constants/sysStyling"
   import { BUTTON_PADDING } from "../../constants/components/buttons"
 
   import { useUtils } from "../../composables/useUtils"
 
   import ActionButton from "../buttons/ActionButton.vue"
+  import type { FooterPage } from "../../interfaces/ILayout"
 
   // TYPES & INTERFACES
-  interface FooterButton {
-    id: string
-    leftIcon: string
-    rightIcon?: string
-    link: string
-  }
-
-  interface FooterPage {
-    id: string
-    buttons: FooterButton[]
-  }
-
   interface Props {
     page?: string
   }

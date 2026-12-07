@@ -1,11 +1,11 @@
 import { createPopupState, usePopup } from "./usePopup"
 import { ref } from "vue"
 
-import { FORM_TYPES } from "../../constants/components/appForms"
+import { FORM_TYPES } from "../../constants/components/forms"
 import type { FormRegularTemplate } from "../../interfaces/IForm"
 
-import type { FormContext } from "../../types/components/popup"
-import type { FormType, FormValues } from "../../types/components/appForm"
+import type { FormContext } from "../../types/components/forms"
+import type { FormType, FormValues } from "../../types/components/forms"
 
 const popupState = createPopupState()
 

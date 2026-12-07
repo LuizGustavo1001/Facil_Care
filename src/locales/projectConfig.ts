@@ -5,12 +5,12 @@ import { LANGUAGES } from "../constants/sysLanguages"
 import { PAGES } from "../constants/sysPages"
 import { UNITS } from "../constants/sysUnits"
 import { ACTION_BUTTON_COMPONENTS, BUTTON_COLORS } from "../constants/components/buttons"
-import { WEEK_DAYS } from "../constants/date"
-import { USER_MOOD } from "../constants/general"
-import { INPUT_TYPE } from "../constants/components/appForms"
+import { WEEK_DAYS } from "../constants/dates"
+import { USER_MOOD } from "../constants/generals"
+import { INPUT_TYPE } from "../constants/components/forms"
 
 import type { FormRegularTemplate } from "../interfaces/IForm"
-import type { FormType } from "../types/components/appForm"
+import type { FormType } from "../types/components/forms"
 
 export const THEME_OPTIONS = [
     { id: THEME_PREFERENCES.LIGHT },
@@ -128,7 +128,7 @@ export const pages = {
         iconFill: icons['first-aid-fill'],
         iconLine: icons['first-aid-line'],
         href: `${PAGES.MANAGE}/${PAGES.HEALTH_PLANS}`,
-        color: BUTTON_COLORS.GREEN
+        color: BUTTON_COLORS.BLUE
     },
     [PAGES.EMERGENCY_CONTACTS]: {
         id: PAGES.EMERGENCY_CONTACTS,
@@ -163,7 +163,7 @@ export const pages = {
         iconFill: icons["blood-pressure-fill"],
         iconLine: icons["blood-pressure-line"],
         href: `/${PAGES['MONITORING']}/${PAGES['VITAL_SIGNS']}/${PAGES['BLOOD_PRESSURE']}`,
-        color: BUTTON_COLORS.ORANGE
+        color: BUTTON_COLORS.YELLOW
     },
     [PAGES.OXYGEN_SATURATION]: {
         id: PAGES['OXYGEN_SATURATION'],
@@ -184,14 +184,14 @@ export const pages = {
         iconFill: icons["heart-pulse-fill"],
         iconLine: icons["heart-pulse-line"],
         href: `/${PAGES['MONITORING']}/${PAGES['VITAL_SIGNS']}/${PAGES['HEART_RATE']}`,
-        color: BUTTON_COLORS.ORANGE
+        color: BUTTON_COLORS.GREEN
     },
     [PAGES.MOOD]: {
         id: PAGES['MOOD'],
         iconFill: icons["user-smile-fill"],
         iconLine: icons["user-smile-line"],
         href: `/${PAGES.MONITORING}/${PAGES['FOLLOW_UPS']}/${PAGES['MOOD']}`,
-        color: BUTTON_COLORS.BLUE
+        color: BUTTON_COLORS.YELLOW
     },
     [PAGES.PAIN_LEVEL]: {
         id: PAGES['PAIN_LEVEL'],
@@ -205,7 +205,7 @@ export const pages = {
         iconFill: icons["rest-time-fill"],
         iconLine: icons["rest-time-line"],
         href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['SLEEP']}`,
-        color: BUTTON_COLORS.PURPLE
+        color: BUTTON_COLORS.BLUE
     },
     [PAGES.WATER_INTAKE]: {
         id: PAGES['WATER_INTAKE'],
@@ -219,21 +219,21 @@ export const pages = {
         iconFill: icons["fork-knife-fill"],
         iconLine: icons["fork-knife-line"],
         href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['MEAL_ACCEPTANCE']}`,
-        color: BUTTON_COLORS.ORANGE
+        color: BUTTON_COLORS.GREEN
     },
     [PAGES.WEIGHT]: {
         id: PAGES['WEIGHT'],
         iconFill: icons["weight-fill"],
         iconLine: icons["weight-line"],
         href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['WEIGHT']}`,
-        color: BUTTON_COLORS.GREEN
+        color: BUTTON_COLORS.ORANGE
     },
     [PAGES.NECESSITIES]: {
         id: PAGES['NECESSITIES'],
         iconFill: icons["toilet-fill"],
         iconLine: icons["toilet-line"],
         href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['NECESSITIES']}`,
-        color: BUTTON_COLORS.ORANGE
+        color: BUTTON_COLORS.YELLOW
     },
     [PAGES.EMERGENCY_DATA]: {
         id: PAGES['EMERGENCY_DATA'],
@@ -1135,10 +1135,10 @@ export const formTemplates = [
                     tag: INPUT_TYPE.NUMBER_PICKER,
                     name: "value",
                     for: "value",
-                    step: 1,
-                    min: 25,
-                    max: 50,
+                    integerDigits: 3,
+                    decimalDigits: 1,
                     modelValue: 36,
+                    maxVisibleNumber: [1, 9 , 9, 9],
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
@@ -1185,18 +1185,18 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: INPUT_TYPE.INPUT,
+                    tag: INPUT_TYPE.NUMBER_PICKER,
                     name: "value",
                     for: "value",
-                    inputType: "number",
-                    step: "1",
-                    min: 0,
-                    max: 100,
+                    integerDigits: 2,
+                    decimalDigits: 0,
+                    modelValue: 98,
+                    maxVisibleNumber: [9, 9],
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
                         measurementUnitType: PAGES.OXYGEN_SATURATION
-                    },
+                    }
                 },
                 { ...formCommonFields.dateTimeInput },
                 { ...formCommonFields.caregiverWithDynamicData },
@@ -1213,13 +1213,13 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: INPUT_TYPE.INPUT,
+                    tag: INPUT_TYPE.NUMBER_PICKER,
                     name: "value",
                     for: "value",
-                    inputType: "number",
-                    step: "1",
-                    min: 50,
-                    max: 300,
+                    integerDigits: 3,
+                    decimalDigits: 0,
+                    modelValue: 120,
+                    maxVisibleNumber: [3, 9, 9],
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
@@ -1241,13 +1241,13 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: INPUT_TYPE.INPUT,
+                    tag: INPUT_TYPE.NUMBER_PICKER,
                     name: "value",
                     for: "value",
-                    inputType: "number",
-                    step: "1",
-                    min: 0,
-                    max: 200,
+                    integerDigits: 3,
+                    decimalDigits: 0,
+                    modelValue: 70,
+                    maxVisibleNumber: [1, 9, 9],
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
@@ -1294,10 +1294,10 @@ export const formTemplates = [
                     tag: INPUT_TYPE.NUMBER_PICKER,
                     name: "value",
                     for: "value",
-                    step: 1,
-                    min: 1,
-                    max: 10,
+                    integerDigits: 1,
+                    decimalDigits: 0,
                     modelValue: 3,
+                    maxVisibleNumber: [9],
                     required: true
                 },
                 { ...formCommonFields.dateTimeInput },
@@ -1318,10 +1318,10 @@ export const formTemplates = [
                     tag: INPUT_TYPE.NUMBER_PICKER,
                     name: "value",
                     for: "value",
-                    step: 1,
-                    min: 1,
-                    max: 10,
-                    modelValue: 5,
+                    integerDigits: 1,
+                    decimalDigits: 0,
+                    modelValue: 7,
+                    maxVisibleNumber: [9],
                     required: true
                 },
                 { ...formCommonFields.dateTimeInput },
@@ -1342,11 +1342,15 @@ export const formTemplates = [
                     tag: INPUT_TYPE.NUMBER_PICKER,
                     name: "value",
                     for: "value",
-                    step: 0.1,
-                    min: 0.1,
-                    max: 10,
-                    modelValue: 1.0,
-                    required: true
+                    integerDigits: 3,
+                    decimalDigits: 0,
+                    modelValue: 250,
+                    maxVisibleNumber: [9, 9, 9],
+                    required: true,
+                    mods: {
+                        hasMeasurementUnit: true,
+                        measurementUnitType: PAGES.WATER_INTAKE
+                    }
                 },
                 { ...formCommonFields.dateTimeInput },
                 { ...formCommonFields.caregiverWithDynamicData },
@@ -1385,13 +1389,13 @@ export const formTemplates = [
             inputs: [
                 {
                     id: "value",
-                    tag: INPUT_TYPE.INPUT,
+                    tag: INPUT_TYPE.NUMBER_PICKER,
                     name: "value",
                     for: "value",
-                    inputType: "number",
-                    step: "0.1",
-                    min: 0,
-                    max: 300,
+                    integerDigits: 3,
+                    decimalDigits: 1,
+                    modelValue: 90,
+                    maxVisibleNumber: [5, 9, 9],
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,

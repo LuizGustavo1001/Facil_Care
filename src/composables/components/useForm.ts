@@ -6,11 +6,11 @@ import { useUtils } from "../useUtils"
 
 import Input from "../../components/inputs/Input.vue"
 import TextArea from "../../components/inputs/TextArea.vue"
-import SelectInput from "../../components/inputs/SelectInput.vue"
+import Select from "../../components/inputs/Select.vue"
 import MultipleTimeInput from "../../components/inputs/MultipleTimeInput.vue"
 import WeekdaysInput from "../../components/inputs/WeekdaysInput.vue"
-import NumberPicker from "../../components/inputs/NumberPicker.vue"
-import MoodListInput from "../../components/inputs/MoodListInput.vue"
+import NumberPicker from "../../components/inputs/digitPicker/NumberPicker.vue"
+import MoodInput from "../../components/inputs/MoodInput.vue"
 import type { ActionButtonProps } from "../../components/buttons/ActionButton.vue"
 
 import type {
@@ -21,12 +21,12 @@ import type {
     PopupSettings,
     SelectOption
 } from "../../interfaces/IForm"
-import type { DynamicData, FormRecord, Converter, FormValues, FormInputTag } from "../../types/components/appForm"
+import type { DynamicData, FormRecord, Converter, FormValues, FormInputTag } from "../../types/components/forms"
 import type { ButtonTag } from "../../types/components/buttons"
 
 import { BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/buttons"
-import { BORDER_RADIUS } from "../../constants/spacing"
-import { INPUT_TYPE } from "../../constants/components/appForms"
+import { BORDER_RADIUS } from "../../constants/sysStyling"
+import { INPUT_TYPE } from "../../constants/components/forms"
 
 export function useForm(){
     const isSubmitting = ref<boolean>(false)
@@ -151,7 +151,6 @@ export function useForm(){
         return data
     }
 
-
     /**
      * Returns the Vue component associated to an input tag.
      * By default, returns `null` (Element Tag not found).
@@ -165,7 +164,7 @@ export function useForm(){
                 return TextArea
 
             case INPUT_TYPE.SELECT:
-                return SelectInput
+                return Select
 
             case INPUT_TYPE.MULT_TIME:
                 return MultipleTimeInput
@@ -174,7 +173,7 @@ export function useForm(){
                 return WeekdaysInput
 
             case INPUT_TYPE.MOOD:
-                return MoodListInput
+                return MoodInput
 
             case INPUT_TYPE.NUMBER_PICKER:
                 return NumberPicker
@@ -345,9 +344,9 @@ export function useForm(){
                     label: title ?? "",
                     name: input.name,
                     modelValue: getModelValue(),
-                    min: min,
-                    max: Number(input.max ?? 100),
-                    step: Number(input.step ?? 1),
+                    integerDigits: input.integerDigits ?? 1,
+                    decimalDigits: input.decimalDigits ?? 0,
+                    maxVisibleNumber: input.maxVisibleNumber ?? [9],
                     required: input.required,
                     style: "margin: 0 auto"
                 }

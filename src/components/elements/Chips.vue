@@ -95,10 +95,13 @@
 
 <script setup lang="ts">
   import { computed } from "vue"
+
   import type { ButtonPadding } from "../../types/components/buttons"
   import type { ChipsVariant } from "../../types/components/elements"
+
   import { CHIPS_VARIANTS } from "../../constants/components/elements"
   import { BUTTON_PADDING } from "../../constants/components/buttons"
+
   import Icon from "../icons/Icon.vue"
 
   // TYPES & INTERFACES

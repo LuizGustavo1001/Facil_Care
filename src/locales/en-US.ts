@@ -2,8 +2,8 @@ import { PAGES } from "../constants/sysPages"
 import { THEME_PREFERENCES as THEMES } from "../constants/sysThemes"
 import { LANGUAGES } from "../constants/sysLanguages"
 import { UNITS } from "../constants/sysUnits"
-import { FORM_TYPES } from "../constants/components/appForms"
-import { USER_MOOD } from "../constants/general"
+import { FORM_TYPES } from "../constants/components/forms"
+import { USER_MOOD } from "../constants/generals"
 
 export default {
     pageTitle: {
@@ -879,8 +879,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Temperature",
-                        placeholder: "ex: 33"
+                        label: "Temperature"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -904,8 +903,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Blood Pressure",
-                        placeholder: "ex: 120/80"
+                        label: "Blood Pressure"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -929,8 +927,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Saturation",
-                        placeholder: "ex: 99"
+                        label: "Saturation"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -954,8 +951,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Glucose",
-                        placeholder: "ex: 120"
+                        label: "Glucose"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -979,8 +975,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Heart Rate",
-                        placeholder: "ex: 75"
+                        label: "Heart Rate"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -1004,8 +999,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "How are you feeling?",
-                        placeholder: "ex: The patient appears anxious about the tests that will be performed today...."
+                        label: "How are you feeling?"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -1029,8 +1023,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Pain Level (0 a 10)",
-                        placeholder: "ex: 4"
+                        label: "Pain Level"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -1054,8 +1047,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Sleep Quality (0 throught 10)",
-                        placeholder: "ex: 4"
+                        label: "Sleep Quality"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -1079,8 +1071,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Amount (liters)",
-                        placeholder: "ex: 1.5"
+                        label: "Amount"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -1129,8 +1120,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Weight (Kg)",
-                        placeholder: "ex: 65"
+                        label: "Weight"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"

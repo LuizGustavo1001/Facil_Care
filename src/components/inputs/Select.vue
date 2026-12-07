@@ -45,32 +45,20 @@
 <script setup lang="ts">
   import { computed } from "vue"
   import { useUtils } from "../../composables/useUtils"
+  
+  import type { SelectOptionItem } from "../../types/components/inputs"
+  import type { NormalizedOption } from "../../interfaces/IInput"
 
   // OPTIONS
   defineOptions({
     inheritAttrs: false
   })
 
-  // TYPES & INTERFACES
-  export interface SelectOptionObj {
-    placeholder?: string | number
-    label?: string | number
-    value: string | number
-  }
-
-  export type SelectOptionPrimitive = string | number
-  export type SelectOptionItem = SelectOptionObj | SelectOptionPrimitive
-
   interface Props {
     label?: string
     for?: string
     name?: string
     options?: SelectOptionItem[] | Record<string, string | number>
-  }
-
-  interface NormalizedOption {
-    label: string | number
-    value: string | number
   }
 
   // MODEL

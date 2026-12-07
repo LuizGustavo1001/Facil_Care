@@ -85,9 +85,9 @@
 
   import { useNavigation } from "../../composables/useNavigation"
 
-  import type { AppHeaderType, AppHeaderVariant } from "../../types/components/appHeader"
+  import type { AppHeaderType, AppHeaderVariant } from "../../types/components/layout"
 
-  import { HEADER_TYPES, HEADER_VARIANTS } from "../../constants/components/appHeader"
+  import { HEADER_TYPES, HEADER_VARIANTS } from "../../constants/components/layouts"
   import { BUTTON_TAGS } from "../../constants/components/buttons"
   import { ICON_BTN_VARIANTS } from "../../constants/components/buttons"
 

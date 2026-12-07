@@ -117,8 +117,8 @@
 
   import { PAGES } from "../constants/sysPages"
   import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
-  import { HEADER_TYPES } from "../constants/components/appHeader"
-  import { BORDER_RADIUS } from "../constants/spacing"
+  import { HEADER_TYPES } from "../constants/components/layouts"
+  import { BORDER_RADIUS } from "../constants/sysStyling"
 
   import { useUtils } from "../composables/useUtils"
   import { useSnackbar } from "../composables/components/useSnackbar"

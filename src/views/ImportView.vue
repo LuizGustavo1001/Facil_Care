@@ -245,11 +245,11 @@
   import { PAGES } from "../constants/sysPages"
   import { BUTTON_COLORS, BUTTON_PADDING } from "../constants/components/buttons"
   import { BUTTON_TAGS } from "../constants/components/buttons"
-  import { PEER_STATUS } from "../constants/peerSync"
-  import { QR_CODE_LINK_START } from "../constants/qrCode"
+  import { PEER_STATUS } from "../constants/peerSyncs"
+  import { QR_CODE_LINK_START } from "../constants/qrCodes"
 
   import type { WarningCode } from "../types/components/feedback"
-  import type { PeerSyncError } from "../types/peerSync"
+  import type { PeerSyncError } from "../types/peerSyncs"
   import type { DexieError } from "../types/dexie"
   import { BrowserQRCodeReader, type IScannerControls } from "@zxing/browser"
 

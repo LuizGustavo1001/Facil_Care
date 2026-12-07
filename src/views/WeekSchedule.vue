@@ -39,7 +39,7 @@
   import { ref, watch } from "vue"
 
   import { PAGES } from "../constants/sysPages"
-  import { HEADER_TYPES } from "../constants/components/appHeader"
+  import { HEADER_TYPES } from "../constants/components/layouts"
 
   import { useUtils } from "../composables/useUtils"
   import { useDate } from "../composables/useDate"

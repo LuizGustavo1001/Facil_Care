@@ -92,7 +92,7 @@
   const props = defineProps<WeekDaysInputProps>()
 
   // FUNCTIONS
-  const isSelected = (dayValue: number): boolean => {
+  function isSelected (dayValue: number): boolean {
     return model.value.includes(dayValue)
   }
 

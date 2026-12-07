@@ -95,7 +95,7 @@
   import { icons } from "../../assets/icons/icons"
   import { ICON_WITH_BG_VARIANTS } from "../../constants/components/icons"
 
-  import type { ComponentSize } from "../../types/spacing"
+  import type { ComponentSize } from "../../types/sysStyling"
   import type { IconWithBgVariant } from "../../types/components/icons"
 
   import Icon from "./Icon.vue"

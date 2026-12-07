@@ -58,5 +58,8 @@ export function useLanguage() {
         localStorage.setItem("language", nextLanguage)
     }
 
-    return { initLanguage, currentLanguage }
+    return {
+        initLanguage,
+        currentLanguage
+    }
 }

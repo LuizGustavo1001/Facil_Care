@@ -92,8 +92,7 @@
   import type { FormPopupTemplate } from "../interfaces/IForm"
 
   import type { WarningCode } from "../types/components/feedback"
-  import type { FormValues } from "../types/components/appForm"
-  import type { FormContext } from "../types/components/popup"
+  import type { FormValues, FormContext } from "../types/components/forms"
 
   import { PAGES } from "../constants/sysPages"
   import {
@@ -102,7 +101,7 @@
     BUTTON_PADDING,
     BUTTON_TAGS
   } from "../constants/components/buttons"
-  import { BORDER_RADIUS } from "../constants/spacing"
+  import { BORDER_RADIUS } from "../constants/sysStyling"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFooter from "../components/layout/AppFooter.vue"

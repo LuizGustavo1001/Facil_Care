@@ -134,13 +134,13 @@
 
   import { PAGES, VITAL_SIGNS_PAGES, FOLLOW_UPS_PAGES } from "../constants/sysPages"
   import { BUTTON_PADDING, ICON_BTN_VARIANTS } from "../constants/components/buttons"
-  import { BORDER_RADIUS } from "../constants/spacing"
-  import { USER_MOOD_ICON } from "../constants/general"
+  import { BORDER_RADIUS } from "../constants/sysStyling"
+  import { USER_MOOD_ICON } from "../constants/generals"
 
   import type { WarningCode } from "../types/components/feedback"
   import type { TranslatableUnitItem }  from "../types/sysUnits"
   import type { FollowUpType, MonitoringRecord, VitalSignType } from "../types/sysPages"
-  import type { UserMood } from "../types/general"
+  import type { UserMood } from "../types/generals"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFallback from "./AppFallback.vue"
@@ -381,7 +381,7 @@
 
     const title = t("confirmPopupTemplates.deleteConfirm.title", { item: itemCategory.toLocaleLowerCase() }) + "?"
 
-    confirmPopup.confirmOpen(title, null, () => handleDeleteConfirmed(item))
+    confirmPopup.open(title, null, () => handleDeleteConfirmed(item))
   }
 
   // Executes the database query to delete an item

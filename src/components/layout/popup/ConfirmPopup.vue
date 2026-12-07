@@ -56,7 +56,7 @@
   import { computed } from "vue"
 
   import { useUtils } from "../../../composables/useUtils"
-  import type { PopupRefHolder } from "../../../types/components/popup"
+  import type { PopupRefHolder } from "../../../interfaces/IPopup"
   import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../../../constants/components/buttons"
 
   import AppPopup from "./AppPopup.vue"

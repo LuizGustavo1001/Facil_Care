@@ -1,9 +1,9 @@
 import { computed } from "vue"
 import { currentLanguage } from "./useLanguage"
 import { FORMATTED_LANGUAGES, LANGUAGES } from "../constants/sysLanguages"
-import { DAY_PERIODS } from "../constants/date"
+import { DAY_PERIODS } from "../constants/dates"
 
-import type { DateInput, DayPeriod, DateFormatOptions } from "../types/date"
+import type { DateInput, DayPeriod, DateFormatOptions } from "../types/dates"
 
 export const formatedLanguage = computed<string>(() => {
     switch(currentLanguage.value) {

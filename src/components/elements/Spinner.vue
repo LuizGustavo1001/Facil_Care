@@ -21,7 +21,7 @@
 </style>
 
 <script setup lang="ts">
-  import type { ComponentSize } from "../../types/spacing"
+  import type { ComponentSize } from "../../types/sysStyling"
 
   interface SpinnerProps {
     size?: ComponentSize

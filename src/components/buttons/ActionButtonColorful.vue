@@ -156,7 +156,7 @@
   } from "../../constants/components/buttons"
 
   import type { ActionBtnColorfulVariant, ButtonColor, ButtonFontSize, ButtonTag } from "../../types/components/buttons"
-  import type { ComponentSize } from "../../types/spacing"
+  import type { ComponentSize } from "../../types/sysStyling"
 
   import { useButtons } from "../../composables/components/useButtons"
 

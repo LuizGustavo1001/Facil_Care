@@ -21,7 +21,7 @@
               v-for="item in category.items"
               :key="item.id"
           >
-            <SelectInput
+            <Select
                 :modelValue="getCurrentEventValue(item)"
                 v-bind="getInputProps(category.id, item)"
                 @change="handleSelect(item.event, $event)"
@@ -33,7 +33,7 @@
               >
                 {{ utils.getOptionTranslate(item.id, option.id) }}
               </option>
-            </SelectInput>
+            </Select>
           </li>
         </ul>
       </section>
@@ -61,7 +61,7 @@
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
-  import SelectInput from "../components/inputs/SelectInput.vue"
+  import Select from "../components/inputs/Select.vue"
 
   // TYPES & INTERFACES
   type Preference =

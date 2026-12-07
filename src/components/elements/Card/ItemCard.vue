@@ -69,13 +69,13 @@
   import { computed } from "vue"
 
   import type { ItemCardVariant } from "../../../types/components/elements"
-  import type { BorderSize } from "../../../types/spacing"
+  import type { BorderSize } from "../../../types/sysStyling"
   import type { ButtonFontSize, ButtonPadding } from "../../../types/components/buttons"
 
   import { useUtils } from "../../../composables/useUtils"
 
   import { BUTTON_FONT_SIZE, BUTTON_PADDING } from "../../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../../constants/spacing"
+  import { BORDER_RADIUS } from "../../../constants/sysStyling"
   import { ITEM_CARD_VARIANTS } from "../../../constants/components/elements"
 
   // INTEFACES & TYPES

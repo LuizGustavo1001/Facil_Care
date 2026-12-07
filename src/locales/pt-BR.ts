@@ -2,8 +2,8 @@ import { PAGES } from "../constants/sysPages"
 import { THEME_PREFERENCES as THEMES } from "../constants/sysThemes"
 import { LANGUAGES } from "../constants/sysLanguages"
 import { UNITS } from "../constants/sysUnits"
-import { FORM_TYPES } from "../constants/components/appForms"
-import { USER_MOOD } from "../constants/general"
+import { FORM_TYPES } from "../constants/components/forms"
+import { USER_MOOD } from "../constants/generals"
 
 export default {
     pageTitle: {
@@ -881,8 +881,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Temperatura",
-                        placeholder: "ex: 33"
+                        label: "Temperatura"
                     },
                     dateTime: {
                         label: "Data e Hora da Medição"
@@ -906,8 +905,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Pressão Sanguínea",
-                        placeholder: "ex: 120/80"
+                        label: "Pressão Sanguínea"
                     },
                     dateTime: {
                         label: "Data e Hora da Medição"
@@ -931,8 +929,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Saturação",
-                        placeholder: "ex: 99"
+                        label: "Saturação"
                     },
                     dateTime: {
                         label: "Data e Hora da Medição"
@@ -956,8 +953,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Glicemia",
-                        placeholder: "ex: 120"
+                        label: "Glicemia"
                     },
                     dateTime: {
                         label: "Data e Hora da Medição"
@@ -981,8 +977,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Frequência Cardíaca",
-                        placeholder: "ex: 75"
+                        label: "Frequência Cardíaca"
                     },
                     dateTime: {
                         label: "Data e Hora da Medição"
@@ -1006,8 +1001,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Como está se sentindo?",
-                        placeholder: "ex: Paciente demonstra-se ansioso diante dos exames que serão realizados hoje..."
+                        label: "Como está se sentindo?"
                     },
                     dateTime: {
                         label: "Data e Hora da Medição"
@@ -1031,8 +1025,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Nível de Dor (0 a 10)",
-                        placeholder: "ex: 4"
+                        label: "Nível de Dor"
                     },
                     dateTime: {
                         label: "Data e Hora da Medição"
@@ -1056,8 +1049,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Qualidade do Sono (0 até 10)",
-                        placeholder: "ex: 4"
+                        label: "Qualidade do Sono"
                     },
                     dateTime: {
                         label: "Data e Hora da Medição"
@@ -1081,8 +1073,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Quantidade (litros)",
-                        placeholder: "ex: 1.5"
+                        label: "Quantidade"
                     },
                     dateTime: {
                         label: "Data e Hora da Medição"
@@ -1131,8 +1122,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Peso",
-                        placeholder: "ex: 65"
+                        label: "Peso"
                     },
                     dateTime: {
                         label: "Data e Hora da Medição"

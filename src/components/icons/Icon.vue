@@ -55,7 +55,7 @@
   import { computed } from "vue"
   import { BUTTON_COLORS } from "../../constants/components/buttons"
 
-  import type { PaddingSize } from "../../types/spacing"
+  import type { PaddingSize } from "../../types/sysStyling"
   import type { IconBgColor } from "../../types/components/icons"
   import { useUtils } from "../../composables/useUtils"
 
