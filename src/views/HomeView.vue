@@ -165,8 +165,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(var(--alpha-black-10), var(--alpha-black-40)),
-    url("../assets/images/Mount-Talbot-Morning.jpg") top / cover no-repeat;
+    background: url("../assets/images/86451.webp") top / cover no-repeat;
 
     z-index: -1;
   }

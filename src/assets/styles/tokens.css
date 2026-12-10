@@ -1,19 +1,19 @@
 /* =-=-=-=- PRIMAL TOKENS -=-=-=--= */
 :root {
     /* Colors */
-    --gray-950: #111213;
-    --gray-900: #181A1B;
-    --gray-850: #232526;
-    --gray-800: #2C2E30;
-    --gray-700: #3B3D3F;
-    --gray-600: #535454;
+    --gray-950: #0f1217;
+    --gray-900: #171a21;
+    --gray-850: #272c33;
+    --gray-800: #252c33;
+    --gray-700: #353b41;
+    --gray-600: #505256;
     --gray-500: #6E7072;
-    --gray-400: #9A9C9E;
-    --gray-350: #C4C6C8;
-    --gray-300: #DCDEDE;
-    --gray-200: #EDEDED;
-    --gray-150: #F3F3F3;
-    --gray-100: #F7F8F8;
+    --gray-400: #8e959b;
+    --gray-350: #aebac5;
+    --gray-300: #d0d3e1;
+    --gray-200: #e0e4ec;
+    --gray-150: #eef1fa;
+    --gray-100: #e6e6f3;
 
     --teal-900: #022334;
     --teal-800: #03364F;
