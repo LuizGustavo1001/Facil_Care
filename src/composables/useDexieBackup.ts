@@ -102,5 +102,12 @@ export function useDexieBackup() {
         }
     }
 
-    return { isExporting, isImporting, error, exportToJSON, importFromJSON, isBrandBackup }
+    return {
+        isExporting,
+        isImporting,
+        error,
+        exportToJSON,
+        importFromJSON,
+        isBrandBackup
+    }
 }

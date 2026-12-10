@@ -1,6 +1,6 @@
 import { useUtils } from "../useUtils"
 import { useI18n } from "vue-i18n"
-import type { BackupItem, BackupItemCategory } from "../../types/components/backup"
+import type { BackupItem, BackupItemCategory } from "../../types/components/backups"
 
 export function useBackup() {
     const utils = useUtils()

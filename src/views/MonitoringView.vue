@@ -2,7 +2,7 @@
   <div class="view regular">
     <!-- Monitoring View -->
     <template v-if="pageExists">
-      <AppHeader :title="utils.getPageTitle(currentCategory as string)"/>
+      <app-header :title="utils.getPageTitle(currentCategory as string)"/>
 
       <main class="main regular">
         <!-- Page Title -->
@@ -12,40 +12,38 @@
           </div>
 
           <!-- Monitorings List -->
-          <GroupedContainer>
-            <ActionButtonColorful
+          <grouped-container>
+            <action-button-colorful
                 v-for="item in currentTemplate.items"
                 :key="item.id"
 
-                :tag="BUTTON_TAGS.ROUTER"
+                :tag="BUTTON_TAG.ROUTER"
                 :to="item.href"
                 :title="getItemTitle(item.id)"
                 :leftIcon="item.iconLine"
                 :rightIcon="icons['chevron-right']"
                 :color="item.color"
             />
-          </GroupedContainer>
+          </grouped-container>
         </section>
       </main>
 
-      <AppFooter :page="String(currentCategory)" />
+      <app-footer :page="String(currentCategory)" />
     </template>
 
     <template v-else>
-      <AppFallback />
+      <app-fallback />
     </template>
   </div>
 </template>
-
-<style scoped></style>
 
 <script setup lang="ts">
   import { computed } from "vue"
   import { icons } from "../assets/icons/icons"
   import { monitoringViews } from "../locales/projectConfig"
 
-  import { MONITORING_PAGES } from "../constants/sysPages"
-  import { BUTTON_TAGS } from "../constants/components/buttons"
+  import { MONITORING_PAGE } from "../constants/sysPages"
+  import { BUTTON_TAG } from "../constants/components/tags"
 
   import type { MonitoringPageType } from "../types/sysPages"
 
@@ -56,7 +54,7 @@
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
   import AppFallback from "./AppFallback.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
-  import GroupedContainer from "../components/features/GroupedContainer.vue"
+  import GroupedContainer from "../components/lists/GroupedContainer.vue"
 
   // COMPOSABLES
   const route = useRoute()
@@ -69,7 +67,7 @@
 
     if (typeof category !== "string") return null
 
-    return MONITORING_PAGES.find(page => page === category) ?? null
+    return MONITORING_PAGE.find(page => page === category) ?? null
   })
 
   // Current template from "projectConfig"
@@ -97,3 +95,5 @@
     return utils.getTranslate(key)
   }
 </script>
+
+<style scoped></style>

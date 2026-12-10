@@ -1,220 +1,181 @@
 <template>
-  <component
-    :is="buttonServices.getComponentTag(props.tag)"
-    :type="isButton ? 'button' : undefined"
-    :to="isRouterLink ? to : undefined"
-    :href="!isButton ? (to || undefined) : undefined"
-    :target="!isButton ? parsedTarget : undefined"
-    :rel="!isButton && parsedTarget === '_blank' ? 'noopener noreferrer' : undefined"
-    :class="[variantClass]"
-    :style="[
-        props.padding,
-        utils.getBorderRadius(props.borderRadius),
-        shadowFocus ? 'box-shadow: var(--shadow-focus)' : ''
-    ]"
-    class="action-btn flex justify-between align-center gap-03 active-border cursor-pointer"
+  <app-button
+      v-bind="baseProps"
+      :data-variant="buttonServices.getVariantClass(props.variant)"
+      class="action-btn align-center flex gap-03"
+      :style="[props.padding]"
   >
-    <span class="flex align-center gap-05 width-full">
-      <Icon
-          v-if="leftIcon"
-          :icon="leftIcon"
-          :size="leftIconSize"
+    <!-- Left Icon -->
+    <template v-if="props.leftIcon" #leftBox>
+      <app-icon
+          :icon="props.leftIcon"
+          :size="props.leftIconSize"
           class="left-icon"
       />
+    </template>
 
-      <span class="btn-content flex flex-column flex-grow-1 gap-03">
-        <span
-            v-if="title || $slots.title"
-            class="btn-content-title truncate-multi width-full medium-weight"
-            :style="titleFontsize"
+    <!-- Text -->
+    <template #middleBox>
+      <div class="btn-text flex flex-column gap-03 flex-grow-1">
+        <p
+            v-if="props.title"
+            class="btn-text-title truncate-single medium-weight"
+            :style="[props.titleFontSize]"
         >
-          <slot name="title">{{ title }}</slot>
-        </span>
+          {{ props.title }}
+        </p>
 
-        <span
-            v-if="description || $slots.description"
-            class="btn-content-description flex flex-column text-muted normal-weight"
-            :style="descriptionFontsize"
+        <p
+            v-if="props.description"
+            class="btn-text-description truncate-multi"
+            :style="[props.descriptionFontSize]"
         >
-          <slot name="description">{{ description }}</slot>
-        </span>
-      </span>
-    </span>
+          {{ props.description }}
+        </p>
+      </div>
+    </template>
 
-    <Icon
-        v-if="rightIcon"
-        :icon="rightIcon"
-        :size="rightIconSize"
-        class="right-icon"
-    />
-  </component>
+    <!-- Right Icon -->
+    <template v-if="props.rightIcon" #rightBox>
+      <app-icon
+          :icon="props.rightIcon"
+          :size="props.rightIconSize"
+          class="right-icon"
+      />
+    </template>
+  </app-button>
 </template>
 
+<script setup lang="ts">
+  /**
+   * @file ActionButton.vue
+   * @author FacilCare Development Team
+   *
+   * @description
+   * A reusable and customizable regular action button component.
+   *
+   * @example
+   * <action-button
+   *   tag="button"
+   *   variant="brand"
+   *   :left-icon="icons.logo"
+   *   :right-icon="icons['chevron-right']"
+   *   title="Button title here"
+   *   description="Button description here"
+   * />
+   */
+
+  import { computed } from "vue"
+  import { BUTTON_FONT_SIZE, BUTTON_PADDING } from "../../constants/components/buttons"
+
+  import type { AppButtonProps, ActionButtonProps } from "../../interfaces/components/IButton"
+
+  import { useButton } from "../../composables/components/useButton"
+
+  import AppIcon from "../icons/AppIcon.vue"
+  import AppButton from "./AppButton.vue"
+
+  // COMPOSABLES
+  const buttonServices = useButton()
+
+  // BASE COMPONENT PROPS
+  const baseProps = computed<AppButtonProps>(() => ({
+    tag: props.tag,
+
+    to: props.to,
+    target: props.target,
+
+    padding: props.padding,
+    borderRadius: props.borderRadius,
+
+    alignCenter: props.alignCenter,
+    shadowFocus: props.shadowFocus
+  }))
+
+  // PROPS DEFAULT VALUES
+  const props = withDefaults(defineProps<ActionButtonProps>(), {
+    variant: "brand",
+    leftIcon: "",
+    rightIcon: "",
+
+    leftIconSize: '25px',
+    rightIconSize: '25px',
+
+    padding: () => BUTTON_PADDING.MEDIUM,
+
+    titleFontSize: () => BUTTON_FONT_SIZE.MEDIUM,
+    descriptionFontSize: () => BUTTON_FONT_SIZE.SMALL,
+
+    title: "",
+    description: ""
+  })
+</script>
+
 <style scoped>
-  .action-btn {
-    text-align: v-bind(textAlign);
-
-    border: none;
-    transition: 0.2s ease-out;
-  }
-
   /* VARIANTS */
+
   /* 1. Transparent */
-  .action-btn.transparent {
+  .action-btn[data-variant="transparent"] {
     background: transparent;
     color: var(--color-text-btn-primary);
   }
-  .action-btn.transparent:hover {
+  .action-btn[data-variant="transparent"]:hover {
     background: var(--color-bg-hover);
   }
 
-  .action-btn.transparent .left-icon {
+  .action-btn[data-variant="transparent"] .left-icon {
     color: var(--color-text-btn-primary-subtle);
   }
 
   /* 2. Subtle */
-  .action-btn.subtle {
+  .action-btn[data-variant="subtle"] {
     border: 1px solid transparent;
     background: var(--color-bg-subtle);
     color: var(--color-text-btn-primary);
   }
-  .action-btn.subtle:hover {
+  .action-btn[data-variant="subtle"]:hover {
     background: var(--color-bg-hover);
   }
 
-  .action-btn.subtle .left-icon {
+  .action-btn[data-variant="subtle"] .left-icon {
     color: var(--color-text-btn-primary-subtle);
   }
 
   /* 3. Destructive */
-  .action-btn.destructive {
+  .action-btn[data-variant="destructive"]  {
     color: var(--color-text-red);
     background: var(--color-bg-red);
   }
-  .action-btn.destructive:hover {
+  .action-btn[data-variant="destructive"]:hover {
     background: var(--color-bg-red-hover);
   }
-  .action-btn.destructive .btn-content-description {
+  .action-btn[data-variant="destructive"] .btn-content-description {
     color: var(--red-500);
   }
 
   /* 4. Brand */
-  .action-btn.brand {
+  .action-btn[data-variant="brand"] {
     background: var(--color-bg-brand);
     color: var(--color-text-btn-brand);
   }
-  .action-btn.brand:hover {
+  .action-btn[data-variant="brand"]:hover {
     background: var(--color-bg-brand-hover);
   }
 
-  .action-btn.brand .btn-content-description {
+  .action-btn[data-variant="brand"] .btn-content-description {
     color: var(--color-text-inverse-muted);
   }
 
   /* 5. Primary */
-  .action-btn.primary {
+  .action-btn[data-variant="primary"] {
     background: var(--color-bg-primary);
     color: var(--color-text-btn-primary);
   }
-  .action-btn.primary:hover {
+  .action-btn[data-variant="primary"]:hover {
     background: var(--color-bg-hover);
   }
 
-  .action-btn.primary .left-icon {
+  .action-btn[data-variant="primary"] .left-icon {
     color: var(--color-text-btn-primary-subtle);
   }
 </style>
-
-<script setup lang="ts">
-  import { computed } from "vue"
-
-  import type { ActionBtnVariant, ButtonFontSize, ButtonPadding, ButtonTag } from "../../types/components/buttons"
-  import type { BorderSize, ComponentSize } from "../../types/spacing"
-
-  import {
-    ACTION_BUTTON_VARIANTS,
-    BUTTON_FONT_SIZE,
-    BUTTON_PADDING,
-    BUTTON_TAGS
-  } from "../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../constants/spacing"
-
-  import { useButtons } from "../../composables/components/useButtons"
-  import { useUtils } from "../../composables/useUtils"
-
-  import Icon from "../icons/Icon.vue"
-
-  // COMPOSABLES
-  const utils = useUtils()
-  const buttonServices = useButtons()
-
-  // TYPES & INTERFACES
-  export interface ActionButtonProps {
-    tag?: ButtonTag
-    variant?: ActionBtnVariant
-
-    leftIcon?: string | null
-    leftIconSize?: ComponentSize
-
-    rightIcon?: string | null
-    rightIconSize?: ComponentSize
-
-    to?: string
-    target?: string
-
-    padding?: ButtonPadding
-    borderRadius?: BorderSize
-    alignCenter?: boolean
-    shadowFocus?: boolean
-
-    titleFontsize?: ButtonFontSize
-    descriptionFontsize?: ButtonFontSize
-
-    title?: string | null
-    description?: string | null
-  }
-
-  // PROPS DEFAULT VALUES
-  const props = withDefaults(defineProps<ActionButtonProps>(), {
-    tag: BUTTON_TAGS.LINK,
-    variant: ACTION_BUTTON_VARIANTS.BRAND,
-
-    leftIcon: null,
-    leftIconSize: '25px',
-
-    rightIcon: null,
-    rightIconSize: '25px',
-
-    to: '#',
-    target: "_self",
-
-    padding: () => BUTTON_PADDING.MEDIUM,
-    borderRadius: BORDER_RADIUS.FULL,
-    alignCenter: false,
-    shadowFocus: false,
-
-    titleFontsize: () => BUTTON_FONT_SIZE.MEDIUM,
-    descriptionFontsize: () => BUTTON_FONT_SIZE.SMALL,
-
-    title: null,
-    description: null
-  })
-
-  // COMPUTED PROPERTIES
-  const isButton = computed<boolean>(() => buttonServices.isButton(props.tag))
-  const isRouterLink = computed<boolean>(() => buttonServices.isRouterLink(props.tag))
-
-  const variantClass = computed<ActionBtnVariant>(() => {
-    return Object.values(ACTION_BUTTON_VARIANTS).includes(props.variant)
-        ? props.variant
-        : ACTION_BUTTON_VARIANTS.BRAND
-  })
-
-  const parsedTarget = buttonServices.getTarget(props.target)
-
-  const textAlign = computed<string>(() => {
-    return props.alignCenter
-        ? 'center'
-        : 'start'
-  })
-</script>

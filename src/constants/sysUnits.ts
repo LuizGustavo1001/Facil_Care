@@ -1,12 +1,12 @@
-import { PAGES } from "./sysPages.js"
+import { SYS_PAGE } from "./sysPages.js"
 
-export const UNITS = {
+export const SYS_UNIT = {
     METRIC: "metric",
     IMPERIAL: "imperial"
 } as const
 
-export const TRANSLATABLE_ITEMS = [
-    PAGES.BODY_TEMPERATURE,
-    PAGES.WATER_INTAKE,
-    PAGES.WEIGHT
+export const UNIT_TRANSLATABLE_ITEM = [
+    SYS_PAGE.BODY_TEMPERATURE,
+    SYS_PAGE.WATER_INTAKE,
+    SYS_PAGE.WEIGHT
 ] as const

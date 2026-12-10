@@ -51,5 +51,11 @@ export function useQRCode() {
         error.value = null
     }
 
-    return { isGenerating, URL, clear, error, generate }
+    return {
+        isGenerating,
+        URL,
+        clear,
+        error,
+        generate
+    }
 }

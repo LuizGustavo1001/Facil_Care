@@ -2,18 +2,18 @@
   <div class="view regular">
     <!-- Export Data Options View -->
 
-    <AppHeader :title="utils.getPageTitle(PAGES['EXPORT'])" />
+    <app-header :title="utils.getPageTitle(SYS_PAGE['EXPORT'])" />
 
     <main class="main regular">
       <!-- 1. Export Via QR Code -->
       <section
-          v-if="currentBackupType === PAGES.EXPORT_QR_CODE"
+          v-if="currentBackupType === SYS_PAGE.EXPORT_QR_CODE"
           class="main-section center text-center align-center gap-1"
       >
         <!-- QR Code Scanner -->
-        <IconWithBackground
-            :icon="pages[PAGES.EXPORT_QR_CODE].iconLine"
-            :color="pages[PAGES.EXPORT_QR_CODE].color"
+        <icon-with-background
+            :icon="pages[SYS_PAGE.EXPORT_QR_CODE].iconLine"
+            :color="pages[SYS_PAGE.EXPORT_QR_CODE].color"
             size="50px"
         />
 
@@ -40,12 +40,12 @@
         <div class="section-hero flex flex-column gap-03 justify-center align-center text-center">
           <!-- Generate Button/Restart -->
           <div v-if="peerStatus === PEER_STATUS.IDLE" class="actions">
-            <ActionButton
-                :tag="BUTTON_TAGS.BUTTON"
-                :variant="ACTION_BUTTON_VARIANTS.BRAND"
+            <action-button
+                :tag="BUTTON_TAG.BUTTON"
+                :variant="ACTION_BUTTON_VARIANT.BRAND"
                 :padding="BUTTON_PADDING.LARGE"
                 :leftIcon="icons['qr-code-fill']"
-                :title="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'generate')"
+                :title="backup.getActionLabel('export', SYS_PAGE.EXPORT_QR_CODE, 'generate')"
                 @click="handleStartP2PSession"
             />
           </div>
@@ -53,12 +53,14 @@
           <div>
             <!-- Status: Waiting Conection -->
             <div v-if="peerStatus === PEER_STATUS.WAITING" class="qr-wrapper flex flex-column gap-1 align-center">
-              <div v-if="isQRCodeGenerating" class="loading">{{ backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'generating') }}...</div>
+              <div v-if="isQRCodeGenerating" class="loading">{{
+                  backup.getActionLabel('export', SYS_PAGE.EXPORT_QR_CODE, 'generating')
+                }}...</div>
 
               <template v-else-if="qrCodeURL">
                 <!-- Copy QR Code URL Container -->
                 <div class="qr-code-link-container flex overflow-auto">
-                  <IconButton
+                  <icon-button
                       :icon="icons['copy-fill']"
                       size="30px"
                       :borderRadius="BORDER_RADIUS.NONE"
@@ -71,45 +73,48 @@
                 <img :src="qrCodeURL" alt="QR Code" class="qr-code-image">
               </template>
 
-              <Badge
-                  :text="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'awaiting')"
-                  :color="BUTTON_COLORS.YELLOW"
+              <app-badge
+                  :text="backup.getActionLabel('export', SYS_PAGE.EXPORT_QR_CODE, 'awaiting')"
+                  :color="BUTTON_COLOR.YELLOW"
                   :spacing="BUTTON_PADDING.SMALL"
               />
 
-              <ActionButton
-                  :tag="BUTTON_TAGS.BUTTON"
+              <action-button
+                  :tag="BUTTON_TAG.BUTTON"
                   :padding="BUTTON_PADDING.LARGE"
-                  :variant="ACTION_BUTTON_VARIANTS.SUBTLE"
+                  :variant="ACTION_BUTTON_VARIANT.SUBTLE"
                   :leftIcon="icons['shut-down-line']"
-                  :title="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'cancel')"
+                  :title="backup.getActionLabel('export', SYS_PAGE.EXPORT_QR_CODE, 'cancel')"
                   @click="handleCancelP2P"
               />
             </div>
 
             <!-- Status: Transferring -->
             <div v-if="peerStatus === PEER_STATUS.TRANSFERRING" class="status-wrapper">
-              <Spinner />
-              <Badge
-                  :text="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'connectionEstablished')"
-                  :color="BUTTON_COLORS.BLUE"
+              <app-spinner />
+              <app-badge
+                  :text="backup.getActionLabel('export', SYS_PAGE.EXPORT_QR_CODE, 'connectionEstablished')"
+                  :color="BUTTON_COLOR.BLUE"
                   :spacing="BUTTON_PADDING.SMALL"
               />
             </div>
 
             <!-- Status: Done -->
-            <UpdateCard v-if="peerStatus === PEER_STATUS.DONE" :text="backup.getActionLabel('export', PAGES.EXPORT_QR_CODE, 'done')" />
+            <app-info-card
+              v-if="peerStatus === PEER_STATUS.DONE"
+              title-code="qrCodeDone"
+            />
 
             <!-- P2P Errors -->
-            <Badge
+            <app-badge
                 v-if="qrCodeError"
-                :color="BUTTON_COLORS.RED"
+                :color="BUTTON_COLOR.RED"
                 :text="snackbar.getWarningTitle(qrCodeError as WarningCode)"
             />
 
-            <Badge
+            <app-badge
                 v-if="peerError"
-                :color="BUTTON_COLORS.RED"
+                :color="BUTTON_COLOR.RED"
                 :text="snackbar.getWarningTitle(peerError as WarningCode)"
             />
           </div>
@@ -118,14 +123,14 @@
 
       <!-- 2. Export Via Backup File (JSON) -->
       <section
-        v-else-if="currentBackupType === PAGES.EXPORT_JSON"
+        v-else-if="currentBackupType === SYS_PAGE.EXPORT_JSON"
         class="main-section center text-center align-center gap-1"
       >
         <!-- Backup File Export Explanation -->
         <div class="section-title-container flex flex-column gap-05 align-center">
-          <IconWithBackground
-              :icon="pages[PAGES.EXPORT_JSON].iconLine"
-              :color="pages[PAGES.EXPORT_JSON].color"
+          <icon-with-background
+              :icon="pages[SYS_PAGE.EXPORT_JSON].iconLine"
+              :color="pages[SYS_PAGE.EXPORT_JSON].color"
               size="50px"
           />
 
@@ -150,12 +155,12 @@
         </div>
 
         <div class="section-hero">
-          <ActionButton
-              :tag="BUTTON_TAGS.BUTTON"
+          <action-button
+              :tag="BUTTON_TAG.BUTTON"
               :padding="BUTTON_PADDING.LARGE"
               :title="isDexieExporting
-                ? backup.getActionLabel('export', PAGES.EXPORT_JSON, 'exporting')
-                : backup.getActionLabel('export', PAGES.EXPORT_JSON, 'download')"
+                ? backup.getActionLabel('export', SYS_PAGE.EXPORT_JSON, 'exporting')
+                : backup.getActionLabel('export', SYS_PAGE.EXPORT_JSON, 'download')"
               :leftIcon="isDexieExporting
                 ? ''
                 : icons['save-fill']"
@@ -164,16 +169,16 @@
           />
 
           <!-- Errors -->
-          <Badge
+          <app-badge
               v-if="dexieError"
-              :color="BUTTON_COLORS.RED"
+              :color="BUTTON_COLOR.RED"
               :text="snackbar.getWarningTitle(dexieError as WarningCode)"
           />
         </div>
       </section>
     </main>
 
-    <AppFooter :page="PAGES.EXPORT" />
+    <app-footer :page="SYS_PAGE.EXPORT" />
   </div>
 </template>
 
@@ -226,26 +231,27 @@
   import { useUtils } from "../composables/useUtils"
   import { useBackup } from "../composables/components/useBackup"
 
-  import { PAGES } from "../constants/sysPages"
-  import { BUTTON_COLORS, BUTTON_PADDING } from "../constants/components/buttons"
-  import { ACTION_BUTTON_VARIANTS, BUTTON_TAGS } from "../constants/components/buttons"
-  import { PEER_STATUS } from "../constants/peerSync"
-  import { QR_CODE_LINK_START } from "../constants/qrCode"
-  import { BORDER_RADIUS } from "../constants/spacing"
+  import { SYS_PAGE } from "../constants/sysPages"
+  import { BUTTON_COLOR, BUTTON_PADDING } from "../constants/components/buttons"
+  import { ACTION_BUTTON_VARIANT } from "../constants/components/buttons"
+  import { PEER_STATUS } from "../constants/peerSyncs"
+  import { QR_CODE_LINK_START } from "../constants/qrCodes"
+  import { BORDER_RADIUS } from "../constants/sysStylish"
+  import { BUTTON_TAG } from "../constants/components/tags"
 
-  import type { WarningCode } from "../types/components/feedback"
-  import type { QRCodeError, QRCodeURL } from "../types/qrCode"
-  import type { PeerStatus, PeerSyncError } from "../types/peerSync"
+  import type { QRCodeError, QRCodeURL } from "../types/qrCodes"
+  import type { PeerStatus, PeerSyncError } from "../types/peerSyncs"
   import type { DexieError } from "../types/dexie"
+  import type { WarningCode } from "../types/components/layout"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
-  import Badge from "../components/elements/Badge.vue"
+  import AppBadge from "../components/elements/AppBadge.vue"
   import IconWithBackground from "../components/icons/IconWithBackground.vue"
-  import Spinner from "../components/elements/Spinner.vue"
-  import UpdateCard from "../components/feedback/UpdateCard.vue"
+  import AppSpinner from "../components/elements/AppSpinner.vue"
   import IconButton from "../components/buttons/IconButton.vue"
+  import AppInfoCard from "../components/card/AppInfoCard.vue"
 
   // COMPOSABLES
   const utils = useUtils()

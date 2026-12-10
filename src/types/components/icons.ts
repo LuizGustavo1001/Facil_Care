@@ -1,5 +1,6 @@
-import { ICON_WITH_BG_VARIANTS } from "../../constants/components/icons"
+import { ICON_WITH_BG_VARIANT } from "../../constants/components/icons"
 import type { ButtonColor } from "./buttons"
 
+// 1. Icon With Background
 export type IconBgColor = ButtonColor | "transparent"
-export type IconWithBgVariant = typeof ICON_WITH_BG_VARIANTS[keyof typeof ICON_WITH_BG_VARIANTS]
+export type IconWithBgVariant = typeof ICON_WITH_BG_VARIANT[keyof typeof ICON_WITH_BG_VARIANT]

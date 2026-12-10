@@ -2,7 +2,7 @@
   <div class="view regular">
     <!-- Emergency Data View -->
 
-    <FormPopup
+    <form-dialog
         :isOpen="isFormOpen"
         :popupRef="formPopup.popupRef"
         :template="formTemplate"
@@ -10,7 +10,7 @@
         @submitForm="handleSubmit"
     />
 
-    <AppHeader :title="utils.getPageTitle(PAGES['EMERGENCY_DATA'])"/>
+    <app-header :title="utils.getPageTitle(SYS_PAGE['EMERGENCY_DATA'])"/>
 
     <main class="main regular gap-2">
       <!-- Category -->
@@ -37,12 +37,12 @@
               class="edit-link"
           >
             {{ utils.getTranslate(`utils.edit`) }}
-            <Icon :icon="icons['pencil-fill']"/>
+            <app-icon :icon="icons['pencil-fill']"/>
           </router-link>
         </div>
 
         <!-- Category Item List -->
-        <GroupedContainer>
+        <grouped-container>
           <component
               :is="buttonComponent(category)"
               v-for="btn in category.buttons"
@@ -51,11 +51,11 @@
               class="width-full"
               @click="handleButtonAction(category, btn, $event)"
           />
-        </GroupedContainer>
+        </grouped-container>
       </section>
     </main>
 
-    <AppFooter page="emergencyData" />
+    <app-footer page="emergencyData" />
   </div>
 </template>
 
@@ -91,34 +91,27 @@
   import type { IMedicine } from "../interfaces/IMedicine"
   import type { FormPopupTemplate } from "../interfaces/IForm"
 
-  import type { WarningCode } from "../types/components/feedback"
-  import type { FormValues } from "../types/components/appForm"
-  import type { FormContext } from "../types/components/popup"
+  import type { FormValues, FormContext } from "../types/components/forms"
+  import type { WarningCode } from "../types/components/layout"
 
-  import { PAGES } from "../constants/sysPages"
-  import {
-    ACTION_BUTTON_COLORFUL_VARIANTS,
-    ACTION_BUTTON_COMPONENTS,
-    BUTTON_PADDING,
-    BUTTON_TAGS
-  } from "../constants/components/buttons"
-  import { BORDER_RADIUS } from "../constants/spacing"
+  import { SYS_PAGE } from "../constants/sysPages"
+  import { ACTION_BUTTON_COMPONENT, BUTTON_TAG } from "../constants/components/tags"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
-  import FormPopup from "../components/layout/popup/FormPopup.vue"
-  import Icon from "../components/icons/Icon.vue"
-  import ItemCard from "../components/elements/Card/ItemCard.vue"
-  import GroupedContainer from "../components/features/GroupedContainer.vue"
+  import FormDialog from "../components/layout/popup/FormDialog.vue"
+  import AppIcon from "../components/icons/AppIcon.vue"
+  import GroupedContainer from "../components/lists/GroupedContainer.vue"
+  import EmergencyItem from "../components/contentItem/EmergencyItem.vue"
 
   // TYPES & INTERFACES
   // Emegergency data button template
   interface ButtonConfig {
     id: string
     title?: string
-    subtitle?: string
+    subtitle?: string[]
     icon?: string
     iconFill?: string
     color?: string
@@ -193,38 +186,43 @@
             return {
               ...button,
               subtitle: dbValue !== undefined && dbValue !== null
-                  ? String(dbValue)
-                  : "---"
+                  ? [String(dbValue)]
+                  : ["---"]
             }
           })
               break
 
-        case PAGES.EMERGENCY_CONTACTS:
+        case SYS_PAGE.EMERGENCY_CONTACTS:
           dbButtons = [
             ...emergencyContacts.value.map((contact) => ({
               id: String(contact._id),
               title: contact.name,
-              subtitle: `${utils.getOptionTranslate("kinship", String(contact.kinship))} • ${contact.phone || ""}`
+              subtitle: [
+                contact.phone || "",
+                utils.getOptionTranslate("kinship", String(contact.kinship))
+              ]
             })),
             ...currentButtons
           ]
               break
 
-        case PAGES.ALLERGIES:
+        case SYS_PAGE.ALLERGIES:
           dbButtons = [
             ...allergies.value.map((allergy) => ({
               id: String(allergy._id),
               title: allergy.name,
+              subtitle: []
             })),
             ...currentButtons
           ]
               break
 
-        case PAGES.HEALTH_PLANS:
+        case SYS_PAGE.HEALTH_PLANS:
           dbButtons = [
               ...healthPlans.value.map((plan) => ({
                 id: String(plan._id),
-                title: plan.name
+                title: plan.name,
+                subtitle: []
               })),
               ...currentButtons
           ]
@@ -233,17 +231,17 @@
           dbButtons = currentButtons.map((button) => {
             let count = 0
 
-            if(button.id === PAGES.DOCTORS) {
+            if(button.id === SYS_PAGE.DOCTORS) {
               count = doctors.value.length
-            } else if(button.id === PAGES.MEDICINES) {
+            } else if(button.id === SYS_PAGE.MEDICINES) {
               count = medicines.value.length
-            } else if(button.id === PAGES.CAREGIVERS) {
+            } else if(button.id === SYS_PAGE.CAREGIVERS) {
               count = caregivers.value.length
             }
 
             return {
               ...button,
-              subtitle: String(count)
+              subtitle: [String(count)]
             }
           })
           break
@@ -289,12 +287,12 @@
   // Returns the current button component
   const buttonComponent = (category: CategoryConfig): Component => {
     switch(category.component) {
-      case ACTION_BUTTON_COMPONENTS.COLORFUL:
+      case ACTION_BUTTON_COMPONENT.COLORFUL:
         return ActionButtonColorful
-      case ACTION_BUTTON_COMPONENTS.REGULAR:
+      case ACTION_BUTTON_COMPONENT.REGULAR:
         return ActionButton
       default:
-        return ItemCard
+        return EmergencyItem
     }
   }
 
@@ -308,7 +306,7 @@
 
   // Returns the current button component properties
   const getButtonPropsComponent = (category: CategoryConfig, button: ButtonConfig): Record<string, unknown> => {
-    if(category.component === ACTION_BUTTON_COMPONENTS.COLORFUL) {
+    if(category.component === ACTION_BUTTON_COMPONENT.COLORFUL) {
       const title = category.action === "popup"
           ? form.getInputLabel(button.id, button as any)
           : getButtonTitle(category, button)
@@ -317,7 +315,7 @@
         leftIcon: button.icon ?? button.iconFill ?? null,
         color: button.color,
         title: title,
-        description: getButtonSubtitle(category, button),
+        description: getButtonSubtitle(category, button)[0],
         to: button.href || "#"
       }
     }
@@ -325,10 +323,7 @@
     // Fallback
     return {
       title: getButtonTitle(category, button),
-      description: getButtonSubtitle(category, button),
-      padding: BUTTON_PADDING.LARGE,
-      variant: ACTION_BUTTON_COLORFUL_VARIANTS.SUBTLE,
-      borderRadius: BORDER_RADIUS.NONE
+      description: getButtonSubtitle(category, button)
     }
   }
 
@@ -337,7 +332,7 @@
     if(category.action === "popup") {
       return {
         rightIcon: icons["pencil-line"],
-        tag: BUTTON_TAGS.BUTTON,
+        tag: BUTTON_TAG.BUTTON,
         ref: formPopup.triggerRef
       }
     }
@@ -352,13 +347,13 @@
     if(category.action === "internalLink") {
       return {
         rightIcon: icons["chevron-right"],
-        tag: BUTTON_TAGS.ROUTER
+        tag: BUTTON_TAG.ROUTER
       }
     }
 
     // category.action === "none" or nothing
     return {
-      tag: BUTTON_TAGS.BUTTON
+      tag: BUTTON_TAG.BUTTON
     }
   }
 
@@ -370,13 +365,13 @@
   }
 
   // Returns the translated button subtitle
-  const getButtonSubtitle = (category: CategoryConfig, button: ButtonConfig): string => {
+  const getButtonSubtitle = (category: CategoryConfig, button: ButtonConfig): string[] => {
     // 1. Gets from database
     if(button.subtitle) return button.subtitle
 
     // 2. Gets from translate or Fallback
     const key = `views.emergencyData.categories.${category.id}.buttons.${button.id}.subtitle`
-    return utils.getTranslate(key)
+    return [utils.getTranslate(key)]
   }
 
   // Returns the category translated title

@@ -1,5 +1,6 @@
 <template>
   <div class="app-input-field week-days-input flex flex-column gap-03">
+
     <!-- Week Days Input -->
     <p
       v-if="label"
@@ -12,9 +13,12 @@
       <button
           v-for="day in weekDaysFormat"
           :key="day.value"
+
           class="week-day-button flex align-center justify-center semi-bold-weight active-border"
-          type="button"
           :class="{ active: isSelected(day.value) }"
+
+          type="button"
+
           @click="toggleDayBtn(day.value)"
       >
         {{ date.getDayLabel(day.value, "narrow") }}
@@ -25,12 +29,60 @@
     <input
         v-for="day in model"
         :key="day"
+
         type="hidden"
         :name="`${name}[]`"
         :value="day"
     >
   </div>
 </template>
+
+<script setup lang="ts">
+  /**
+   * @file RegularInput.vue
+   * @author FacilCare Development Team
+   *
+   * @description
+   * Row selectable input that represents the week days.
+   * Can have multiple input selected.
+   */
+  import { weekDaysFormat } from "../../locales/projectConfig"
+  import { useDate } from "../../composables/useDate"
+
+  // COMPOSABLES
+  const date = useDate()
+
+  // OPTIONS
+  defineOptions({
+    inheritAttrs: false
+  })
+
+  // MODEL
+  const model = defineModel<number[]>({ default: () => [] })
+
+  // TYPES & INTERFACES
+  interface WeekDaysInputProps {
+    label?: string
+    name?: string
+  }
+
+  // PROPS
+  const props = defineProps<WeekDaysInputProps>()
+
+  // FUNCTIONS
+  function isSelected (dayValue: number): boolean {
+    return model.value.includes(dayValue)
+  }
+
+  function toggleDayBtn(day: number): void {
+    if(isSelected(day)) {
+      model.value = model.value.filter(item => item !== day)
+      return
+    }
+
+    model.value = [...model.value, day].sort((a, b) => a - b)
+  }
+</script>
 
 <style scoped>
   .app-input-field {
@@ -66,42 +118,3 @@
     background: var(--color-bg-hover);
   }
 </style>
-
-<script setup lang="ts">
-  import { weekDaysFormat } from "../../locales/projectConfig"
-  import { useDate } from "../../composables/useDate"
-
-  // COMPOSABLES
-  const date = useDate()
-
-  // OPTIONS
-  defineOptions({
-    inheritAttrs: false
-  })
-
-  // MODEL
-  const model = defineModel<number[]>({ default: () => [] })
-
-  // TYPES & INTERFACES
-  interface WeekDaysInputProps {
-    label?: string
-    name?: string
-  }
-
-  // PROPS
-  const props = defineProps<WeekDaysInputProps>()
-
-  // FUNCTIONS
-  const isSelected = (dayValue: number): boolean => {
-    return model.value.includes(dayValue)
-  }
-
-  function toggleDayBtn(day: number): void {
-    if(isSelected(day)) {
-      model.value = model.value.filter(item => item !== day)
-      return
-    }
-
-    model.value = [...model.value, day].sort((a, b) => a - b)
-  }
-</script>

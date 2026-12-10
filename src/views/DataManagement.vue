@@ -1,7 +1,7 @@
 <template>
   <div class="view regular">
     <!-- Export Data View -->
-    <AppHeader :title="utils.getPageTitle(currentBackupCategory as string)" />
+    <app-header :title="utils.getPageTitle(currentBackupCategory as string)" />
 
     <main class="main regular">
       <section class="main-section regular gap-1">
@@ -11,12 +11,12 @@
         </div>
 
         <!-- Export Options -->
-        <GroupedContainer  v-if="backupButtons.length">
-          <ActionButtonColorful
+        <grouped-container  v-if="backupButtons.length">
+          <action-button-colorful
               v-for="button in backupButtons"
               :key="button.id"
 
-              :tag="BUTTON_TAGS.ROUTER"
+              :tag="BUTTON_TAG.ROUTER"
               :to="button.href"
               :color="button.color"
 
@@ -28,11 +28,11 @@
 
               :rightIcon="icons['chevron-right']"
           />
-        </GroupedContainer>
+        </grouped-container>
       </section>
     </main>
 
-    <AppFooter page="dataManagement" />
+    <app-footer page="dataManagement" />
   </div>
 </template>
 
@@ -42,9 +42,10 @@
   import { computed } from "vue"
 
   import { icons } from "../assets/icons/icons"
-  import { PAGES } from "../constants/sysPages"
-  import { BUTTON_TAGS } from "../constants/components/buttons"
   import { dataManagementView } from "../locales/projectConfig"
+
+  import { SYS_PAGE } from "../constants/sysPages"
+  import { BUTTON_TAG } from "../constants/components/tags"
 
   import { useUtils } from "../composables/useUtils"
   import { useRoute } from "vue-router"
@@ -52,7 +53,7 @@
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
-  import GroupedContainer from "../components/features/GroupedContainer.vue"
+  import GroupedContainer from "../components/lists/GroupedContainer.vue"
 
   // COMPOSABLES
   const utils = useUtils()
@@ -78,7 +79,7 @@
 
   // FUNCTIONS
   const getButtonTranslation = (buttonId: string, translation: ButtonTranslation): string => {
-    const key = `views.${PAGES.DATA_MANAGEMENT}.categories.${currentBackupCategory.value}.buttons.${buttonId}.${translation}`
+    const key = `views.${SYS_PAGE.DATA_MANAGEMENT}.categories.${currentBackupCategory.value}.buttons.${buttonId}.${translation}`
 
     return utils.getTranslate(key)
   }

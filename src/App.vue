@@ -1,31 +1,31 @@
 <template>
   <!-- Rendering Views -->
-    <routerView v-slot="{ Component }">
+    <router-view v-slot="{ Component }">
       <transition name="page-transition" mode="out-in">
         <component :is="Component" />
       </transition>
-    </routerView>
+    </router-view>
 
     <!-- Global Components -->
-    <Snackbar
-        :isActive="isActive"
-        :message="data.message"
-        :type="data.type || undefined"
-        @click="clear"
+    <app-snackbar
+        :isActive="isSnackvarActive"
+        :message="snackbarData.message"
+        :type="snackbarData.type || undefined"
+        @click="clearSnackar"
     />
 
-   <AppOverlay />
+   <app-overlay />
 
-    <ConfirmPopup
-        :isOpen="isConfirmOpen"
+    <app-modal
+        :isOpen="isConfirmPopupOpen"
         :popupRef="confirmPopupRef"
-        :title="confirmTitle"
-        :message="confirmMessage"
-        @cancel="confirmClose"
-        @confirm="handleConfirm"
+        :title="confirmPopupTitle"
+        :message="confirmPopupMessage"
+        @cancel="confirmPopupClose"
+        @confirm="confirmPopupHandleSubmit"
     />
 
-    <PwaUpdatePrompt />
+    <pwa-update-prompt />
 </template>
 
 <style scoped>
@@ -53,10 +53,10 @@
 
   import NotificationController from "./controllers/NotificationController"
   import WeeklyMedicineAdministrationController from "./controllers/WeeklyMedicineAdministrationController.ts"
-  import PwaUpdatePrompt from "./components/features/PWAUpdatePrompt.vue"
-  import Snackbar from "./components/feedback/Snackbar.vue"
+  import PwaUpdatePrompt from "./components/layout/PWAUpdatePrompt.vue"
+  import AppSnackbar from "./components/layout/AppSnackbar.vue"
   import AppOverlay from "./components/layout/AppOverlay.vue"
-  import ConfirmPopup from "./components/layout/popup/ConfirmPopup.vue"
+  import AppModal from "./components/layout/AppModal.vue"
 
   // CONTROLLERS
   const notificationsController = new NotificationController()
@@ -67,8 +67,21 @@
   const { initUnitSystem } = useUnitSystem()
   const { requestPersistence } = usePersistentStorage()
   const medicineAdministrationController = new WeeklyMedicineAdministrationController()
-  const { data, isActive, clear } = useSnackbar()
-  const { isConfirmOpen, confirmPopupRef, confirmTitle,confirmMessage, confirmClose, handleConfirm } = useConfirmPopup()
+
+  const {
+    data: snackbarData,
+    isActive: isSnackvarActive,
+    clear: clearSnackar
+  } = useSnackbar()
+
+  const {
+    isOpen: isConfirmPopupOpen,
+    popupRef: confirmPopupRef,
+    title: confirmPopupTitle,
+    message: confirmPopupMessage,
+    close: confirmPopupClose,
+    handleSubmit: confirmPopupHandleSubmit,
+  } = useConfirmPopup()
 
   // MOUNTED || UNMOUNTED
   onMounted(async () => {

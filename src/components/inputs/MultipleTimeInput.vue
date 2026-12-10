@@ -16,76 +16,70 @@
         class="time-input-row flex align-center justify-center gap-05"
       >
         <input
-          :id="index === 0
-            ? computedId
-            : `${computedId}-${index}`"
-          :name="`${name || 'time'}[]`"
-          type="time"
-          :value="time"
-          v-bind="$attrs"
-          :readonly="readonly"
-          class="alt-input-attr active-border flex-grow-1 medium-weight"
-          @input="updateTime(index, ($event.target as HTMLInputElement).value)"
+            v-bind="$attrs"
+
+            class="alt-input-attr active-border flex-grow-1 medium-weight"
+
+            :id="index === 0
+              ? computedId
+              : `${computedId}-${index}`"
+            :name="`${name || 'time'}[]`"
+            type="time"
+            :value="time"
+            :readonly="readonly"
+
+            @input="updateTime(index, ($event.target as HTMLInputElement).value)"
         >
 
-        <IconButton
+        <icon-button
             v-if="timeValues.length > 1 && !readonly"
+
+            class="remove-time-btn"
+
             tag="button"
             :icon="icons['delete-bin-fill']"
-            :variant="ICON_BTN_VARIANTS.DESTRUCTIVE"
+            :variant="ICON_BTN_VARIANT.DESTRUCTIVE"
             size="20px"
             type="button"
-            class="remove-time-btn"
+
             @click.stop="removeTime(index)"
         />
       </div>
 
-      <ActionButton
+      <action-button
           v-if="!readonly"
+
+          class="add-time-btn width-fit"
+          style="align-self: flex-end"
+
           tag="button"
-          :variant="ACTION_BUTTON_VARIANTS.PRIMARY"
+          type="button"
+          :variant="ACTION_BUTTON_VARIANT.PRIMARY"
           :description="t(`utils.addSchedule`)"
           :padding="BUTTON_PADDING.MEDIUM"
           :borderRadius="BORDER_RADIUS.FULL"
-          type="button"
-          class="add-time-btn width-fit"
-          style="align-self: flex-end"
+
           @click.stop="addTime"
       />
     </div>
   </div>
 </template>
 
-<style scoped>
-  .app-input-field {
-    padding-bottom: var(--spacing-md);
-  }
-
-  .alt-input-attr {
-    border-radius: var(--radius-xs);
-    border: 2px solid var(--color-border-default);
-
-    padding: var(--spacing-md);
-    font-weight: var(--medium-weight);
-    font-size: var(--font-label-md);
-    color: var(--color-text-primary-muted);
-
-    background: transparent;
-
-    transition: all 0.2s ease;
-  }
-  .alt-input-attr:focus {
-    color: var(--color-text-blue);
-    border-color: var(--color-border-brand);
-  }
-</style>
-
 <script setup lang="ts">
+  /**
+   * @file MultipleTimeInput.vue
+   * @author FacilCare Development Team
+   *
+   * @description
+   * Time input wrapper. Can add more than one input
+   * by clicking at the 'addTime' button.
+   */
+
   import { computed } from "vue"
   import { icons } from "../../assets/icons/icons.js"
 
-  import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, ICON_BTN_VARIANTS } from "../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../constants/spacing"
+  import { ACTION_BUTTON_VARIANT, BUTTON_PADDING, ICON_BTN_VARIANT } from "../../constants/components/buttons"
+  import { BORDER_RADIUS } from "../../constants/sysStylish"
 
   import { useI18n } from "vue-i18n"
   import { useDate } from "../../composables/useDate"
@@ -151,3 +145,27 @@
     model.value = timeValues.value.filter((_, i) => i !== index)
   }
 </script>
+
+<style scoped>
+  .app-input-field {
+    padding-bottom: var(--spacing-md);
+  }
+
+  .alt-input-attr {
+    border-radius: var(--radius-xs);
+    border: 2px solid var(--color-border-default);
+
+    padding: var(--spacing-md);
+    font-weight: var(--medium-weight);
+    font-size: var(--font-label-md);
+    color: var(--color-text-primary-muted);
+
+    background: transparent;
+
+    transition: all 0.2s ease;
+  }
+  .alt-input-attr:focus {
+    color: var(--color-text-blue);
+    border-color: var(--color-border-brand);
+  }
+</style>

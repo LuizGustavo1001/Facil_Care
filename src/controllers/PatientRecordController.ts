@@ -6,7 +6,7 @@ import type { Dexie, UpdateSpec } from "dexie"
 import db from "../database/db.js"
 
 import { isImperial, useUnitSystem } from "../composables/useUnitSystem"
-import { TRANSLATABLE_ITEMS } from "../constants/sysUnits"
+import { UNIT_TRANSLATABLE_ITEM } from "../constants/sysUnits"
 
 import type { MonitoringType } from "../types/sysPages"
 import type { TranslatableUnitItem } from "../types/sysUnits"
@@ -186,7 +186,7 @@ export default abstract class PatientRecordController <T extends IPatientRecordB
         let itemValue: string | number = newItem.value
 
         // Convert measurements back to the metric system
-        if(isImperial && TRANSLATABLE_ITEMS.includes(recordType as TranslatableUnitItem) && itemValue) {
+        if(isImperial && UNIT_TRANSLATABLE_ITEM.includes(recordType as TranslatableUnitItem) && itemValue) {
             newItem.value = <string>unit.toMetric(recordType, itemValue)
         }
 

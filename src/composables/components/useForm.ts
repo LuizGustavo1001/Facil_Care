@@ -4,14 +4,13 @@ import { useUnitSystem } from "../useUnitSystem"
 import { useDate } from "../useDate"
 import { useUtils } from "../useUtils"
 
-import Input from "../../components/inputs/Input.vue"
+import RegularInput from "../../components/inputs/RegularInput.vue"
 import TextArea from "../../components/inputs/TextArea.vue"
-import SelectInput from "../../components/inputs/SelectInput.vue"
+import AppSelect from "../../components/inputs/AppSelect.vue"
 import MultipleTimeInput from "../../components/inputs/MultipleTimeInput.vue"
 import WeekdaysInput from "../../components/inputs/WeekdaysInput.vue"
-import VerticalNumberInput from "../../components/inputs/VerticalNumberInput.vue"
-import MoodListInput from "../../components/inputs/MoodListInput.vue"
-import type { ActionButtonProps } from "../../components/buttons/ActionButton.vue"
+import NumberPicker from "../../components/inputs/digitPicker/NumberPicker.vue"
+import MoodInput from "../../components/inputs/MoodInput.vue"
 
 import type {
     DynamicOption,
@@ -21,12 +20,16 @@ import type {
     PopupSettings,
     SelectOption
 } from "../../interfaces/IForm"
-import type {DynamicData, FormRecord, Converter, FormValues, FormInputTag} from "../../types/components/appForm"
+import type { ActionButtonProps } from "../../interfaces/components/IButton"
+
+import type { DynamicData, FormRecord, Converter, FormValues, FormInputTag } from "../../types/components/forms"
 import type { ButtonTag } from "../../types/components/buttons"
 
-import { BUTTON_PADDING, BUTTON_TAGS } from "../../constants/components/buttons"
-import { BORDER_RADIUS } from "../../constants/spacing"
-import { INPUT_TYPE } from "../../constants/components/appForms"
+import { BUTTON_PADDING } from "../../constants/components/buttons"
+import { BORDER_RADIUS } from "../../constants/sysStylish"
+import { INPUT_TYPE } from "../../constants/components/forms"
+import { BUTTON_TAG } from "../../constants/components/tags"
+import BloodPressureInput from "../../components/inputs/BloodPressureInput.vue"
 
 export function useForm(){
     const isSubmitting = ref<boolean>(false)
@@ -57,7 +60,7 @@ export function useForm(){
     /**
      * Prepares database values for form inputs.
      *
-     * @param dataSource - Database data source (ex: patient.value, patient.value.emergencyContacts)
+     * @param dataSource - Database data source (ex: `patient.value`, `patient.value.emergencyContacts`)
      * @param idKey - Specifies the id format (ex: _id, id or doctorId)
      * @param template - Selected popup template
      **/
@@ -107,7 +110,7 @@ export function useForm(){
         event: SubmitEvent,
         template: FormRegularTemplate
     ): FormValues => {
-        // Event does not come from a HTML Form Element
+        // Event does not come from an HTML Form Element
         if(!(event.currentTarget instanceof HTMLFormElement)) {
             return {}
         }
@@ -148,9 +151,10 @@ export function useForm(){
             }
         }
 
+        console.log("dados do formulário: ", data)
+
         return data
     }
-
 
     /**
      * Returns the Vue component associated to an input tag.
@@ -159,13 +163,13 @@ export function useForm(){
     const getInputComponent = (tag: FormInputTag): Component | null => {
         switch (tag) {
             case INPUT_TYPE.INPUT:
-                return Input
+                return RegularInput
 
             case INPUT_TYPE.TEXT_AREA:
                 return TextArea
 
             case INPUT_TYPE.SELECT:
-                return SelectInput
+                return AppSelect
 
             case INPUT_TYPE.MULT_TIME:
                 return MultipleTimeInput
@@ -174,10 +178,13 @@ export function useForm(){
                 return WeekdaysInput
 
             case INPUT_TYPE.MOOD:
-                return MoodListInput
+                return MoodInput
 
-            case INPUT_TYPE.VERTICAL_NUMBER:
-                return VerticalNumberInput
+            case INPUT_TYPE.NUMBER_PICKER:
+                return NumberPicker
+
+            case INPUT_TYPE.BLOOD_PRESSURE:
+                return BloodPressureInput
 
             default:
                 return null
@@ -328,22 +335,39 @@ export function useForm(){
                     modelValue: currentValue ?? "",
                 }
 
-            case INPUT_TYPE.VERTICAL_NUMBER: {
+            case INPUT_TYPE.NUMBER_PICKER: {
                 const min = Number(input.min ?? 0)
-                const hasValue = currentValue !== "" && currentValue != null && !Number.isNaN(Number(currentValue))
+
+                const getModelValue = () => {
+                    if(!isEmpty) return Number(currentValue)
+
+                    if(input.modelValue) {
+                        return input.modelValue
+                    }
+
+                    return min
+                }
 
                 return {
                     label: title ?? "",
                     name: input.name,
-                    modelValue: hasValue
-                        ? Number(currentValue)
-                        : min,
-                    min: min,
-                    max: Number(input.max ?? 100),
-                    step: Number(input.step ?? 1),
-                    required: input.required
+                    modelValue: getModelValue(),
+                    integerDigits: input.integerDigits ?? 1,
+                    decimalDigits: input.decimalDigits ?? 0,
+                    maxVisibleNumber: input.maxVisibleNumber ?? [9],
+                    required: input.required,
+                    style: "margin: 0 auto"
                 }
             }
+
+            case INPUT_TYPE.BLOOD_PRESSURE: {
+                return {
+                    name: input.name,
+                    inputType: input.inputType ?? "number",
+                    modelValue: currentValue ?? ""
+                }
+            }
+
             default:
                 return {}
         }
@@ -411,9 +435,22 @@ export function useForm(){
             padding: BUTTON_PADDING.EXTRA_LARGE,
             borderRadius: BORDER_RADIUS.FULL,
             alignCenter: true,
-            tag: btn.tag as ButtonTag ?? BUTTON_TAGS.BUTTON,
+            tag: btn.tag as ButtonTag ?? BUTTON_TAG.BUTTON,
         }
     }
 
-    return { extractData, isSubmitting, formWarning, getInputValue, normalizeFormValues, convertFormValues, getInputComponent, getInputProps, getSelectOptions, getBtnProps, getInputPlaceholder, getInputLabel }
+    return {
+        extractData,
+        isSubmitting,
+        formWarning,
+        getInputValue,
+        normalizeFormValues,
+        convertFormValues,
+        getInputComponent,
+        getInputProps,
+        getSelectOptions,
+        getBtnProps,
+        getInputPlaceholder,
+        getInputLabel
+    }
 }

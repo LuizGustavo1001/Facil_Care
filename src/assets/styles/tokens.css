@@ -1,50 +1,77 @@
 /* =-=-=-=- PRIMAL TOKENS -=-=-=--= */
 :root {
     /* Colors */
-    --gray-900: #2e3440;
-    --gray-800: #3b4252;
-    --gray-700: #434c5e;
-    --gray-600: #4c566a;
-    --gray-500: #646f85;
-    --gray-400: #a8b2c5;
-    --gray-350: #b3bdcc;
-    --gray-300: #e3e6ef;
-    --gray-200: #eceff4;
-    --gray-100: #f0f3fd;
+    --gray-950: #0f1217;
+    --gray-900: #171a21;
+    --gray-850: #272c33;
+    --gray-800: #252c33;
+    --gray-700: #353b41;
+    --gray-600: #505256;
+    --gray-500: #6E7072;
+    --gray-400: #8e959b;
+    --gray-350: #aebac5;
+    --gray-300: #d0d3e1;
+    --gray-200: #e0e4ec;
+    --gray-150: #eef1fa;
+    --gray-100: #e6e6f3;
 
-    --blue-700: #2a507e;
-    --blue-600: #366298;
-    --blue-500: #50719a;
-    --blue-400: #81a1c1;
-    --blue-200: #b7d6ef;
-    --blue-100: #d3ecff;
+    --teal-900: #022334;
+    --teal-800: #03364F;
+    --teal-700: #1B4E67;
+    --teal-600: #1B7495;
+    --teal-500: #298FB5;
+    --teal-400: #5BB5D6;
+    --teal-300: #8ED0E8;
+    --teal-200: #BCE4F3;
+    --teal-100: #E3F4FA;
 
-    --red-700: #7e2a2a;
-    --red-500: #bf616a;
-    --red-400: #c18181;
-    --red-300: #e7a5a5;
-    --red-100: #ffdcdc;
+    --blue-800: #1d2e5c;
+    --blue-700: #2b458e;
+    --blue-500: #4b75c8;
+    --blue-400: #738ce5;
+    --blue-300: #a7bbf2;
+    --blue-200: #c3d4ff;
+    --blue-100: #e8ebfd;
 
-    --orange-700: #9a553f;
-    --orange-500: #d08770;
-    --orange-400: #e3a18c;
-    --orange-100: #ffddd1;
+    --red-800: #5C1D1D;
+    --red-700: #8E2B2B;
+    --red-500: #C84B4B;
+    --red-400: #E57373;
+    --red-300: #F2A7A7;
+    --red-200: #ffc7c7;
+    --red-100: #FDE8E8;
 
-    --purple-700: #7c5376;
-    --purple-500: #a8749f;
-    --purple-400: #e0b5d7;
-    --purple-100: #ffd6f6;
+    --orange-800: #66351E;
+    --orange-700: #9A4E28;
+    --orange-500: #D47642;
+    --orange-400: #EB9B6E;
+    --orange-300: #f3c0a2;
+    --orange-200: #ffdbc5;
+    --orange-100: #FCECE2;
 
-    --green-700: #6a8d4c;
-    --green-500: #84a46a;
-    --green-400: #b0e09e;
-    --green-100: #e7ffd2;
+    --purple-800: #4C2C52;
+    --purple-700: #72427B;
+    --purple-500: #9E63A9;
+    --purple-400: #C594CE;
+    --purple-300: #e3bbec;
+    --purple-200: #f7d7ff;
+    --purple-100: #F5E8F7;
 
-    --yellow-700: #c79841;
-    --yellow-500-alt: #ffdc00;
-    --yellow-500: #ccab69;
-    --yellow-400: #ebcb8b;
-    --yellow-100: #fff0d5;
+    --green-800: #234D29;
+    --green-700: #35733E;
+    --green-500: #4FA35B;
+    --green-400: #82C98C;
+    --green-300: #acefb6;
+    --green-200: #d1ffd7;
+    --green-100: #E5F6E8;
+
+    --yellow-800: #664D14;
+    --yellow-700: #99731D;
+    --yellow-500: #D9A736;
+    --yellow-400: #F0C96B;
+    --yellow-300: #ffe592;
+    --yellow-200: #fff3bd;
+    --yellow-100: #FDF5E0;
 
     --white: #FFFFFF;
     --black: #000000;
@@ -55,6 +82,11 @@
     --alpha-black-20: rgba(0, 0, 0, 0.2);
     --alpha-black-30: rgba(0, 0, 0, 0.3);
     --alpha-black-40: rgba(0, 0, 0, 0.4);
+    --alpha-black-60: rgba(0, 0, 0, 0.6);
+
+    --alpha-white-05: rgba(255, 255, 255, 0.05);
+    --alpha-white-10: rgba(255, 255, 255, 0.1);
+    --alpha-white-20: rgba(255, 255, 255, 0.2);
 
     /* Border Radius */
     --radius-0: 0;

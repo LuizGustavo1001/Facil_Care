@@ -1,4 +1,4 @@
-import { FORMATTED_LANGUAGES, LANGUAGES } from "../constants/sysLanguages"
+import { FORMATTED_LANGUAGE, SYS_LANGUAGE } from "../constants/sysLanguages"
 
-export type SysLanguage = typeof LANGUAGES[keyof typeof LANGUAGES]
-export type SysFormattedLanguage = typeof FORMATTED_LANGUAGES[keyof typeof FORMATTED_LANGUAGES]
+export type SysLanguage = typeof SYS_LANGUAGE[keyof typeof SYS_LANGUAGE]
+export type SysFormattedLanguage = typeof FORMATTED_LANGUAGE[keyof typeof FORMATTED_LANGUAGE]

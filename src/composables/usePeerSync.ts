@@ -5,8 +5,10 @@ import type { DataConnection } from "peerjs"
 
 import db from "../database/db.js"
 
-import type { PeerStatus, PeerSyncError } from "../types/peerSync"
-import { PEER_STATUS, PEER_SYNC_ERROR } from "../constants/peerSync"
+import type { PeerStatus, PeerSyncError } from "../types/peerSyncs"
+import type { DatabaseBackupMessage } from "../interfaces/IBackup"
+
+import { PEER_STATUS, PEER_SYNC_ERROR } from "../constants/peerSyncs"
 
 /**
  * PeerJS connection configuration.
@@ -39,14 +41,6 @@ const peerOptions = {
             },
         ]
     }
-}
-
-/**
- * Database backup message.
- */
-export interface DatabaseBackupMessage {
-    type: "DATABASE_BACKUP"
-    payload: string
 }
 
 /**

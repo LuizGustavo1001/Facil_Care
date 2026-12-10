@@ -4,8 +4,8 @@ import type { ConfirmPopupAction, ConfirmPopupMessage, ConfirmPopupTitle } from 
 
 const popupState = createPopupState()
 
-const title = ref<ConfirmPopupTitle>(undefined)
-const message = ref<ConfirmPopupMessage>(null)
+const title = ref<ConfirmPopupTitle>("")
+const message = ref<ConfirmPopupMessage>("")
 const action = ref<ConfirmPopupAction>(null)
 
 export function useConfirmPopup(){
@@ -28,7 +28,7 @@ export function useConfirmPopup(){
      * Clears the popup data.
      */
     const clear = ():void => {
-        title.value = undefined
+        title.value = ""
         message.value = null
         action.value = null
     }
@@ -44,7 +44,7 @@ export function useConfirmPopup(){
     /**
      * Executes the confirmation action.
      */
-    const handleConfirm = async (): Promise<void> => {
+    const handleSubmit = async (): Promise<void> => {
         const confirmAction = action.value
 
         if(!confirmAction) {
@@ -60,14 +60,14 @@ export function useConfirmPopup(){
     }
 
     return {
-        isConfirmOpen: popup.isOpen,
-        confirmPopupRef: popup.popupRef,
-        confirmPopupTriggerRef: popup.triggerRef,
-        confirmTitle: title,
-        confirmMessage: message,
-        confirmOpen: open,
-        confirmClose: close,
-        confirmClear: clear,
-        handleConfirm
+        isOpen: popup.isOpen,
+        popupRef: popup.popupRef,
+        triggerRef: popup.triggerRef,
+        title,
+        message,
+        open,
+        close,
+        clear,
+        handleSubmit
     }
 }

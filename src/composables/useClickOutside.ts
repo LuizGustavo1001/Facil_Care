@@ -1,8 +1,5 @@
 import { onMounted, onUnmounted, unref } from "vue"
-import type { DOMReference } from "../types/components/popup"
-import type { MaybeRef } from "vue"
-
-export type ClickOutsideTarget = MaybeRef<DOMReference>
+import type { ClickOutsideTarget } from "../types/generals"
 
 export function useClickOutside(
     targetRef: ClickOutsideTarget,

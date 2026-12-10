@@ -1,83 +1,83 @@
-import { PAGES } from "../constants/sysPages"
-import { THEME_PREFERENCES as THEMES } from "../constants/sysThemes"
-import { LANGUAGES } from "../constants/sysLanguages"
-import { UNITS } from "../constants/sysUnits"
-import { FORM_TYPES } from "../constants/components/appForms"
-import { USER_MOOD } from "../constants/general"
+import { SYS_PAGE } from "../constants/sysPages"
+import { THEME_PREFERENCE as THEMES } from "../constants/sysThemes"
+import { SYS_LANGUAGE } from "../constants/sysLanguages"
+import { SYS_UNIT } from "../constants/sysUnits"
+import { FORM_TYPE } from "../constants/components/forms"
+import { USER_MOOD } from "../constants/components/appItems"
 
 export default {
     pageTitle: {
-        [PAGES.HOME]: "Home Page",
-        [PAGES.REGISTRIES]: "Manage Medical Data",
-        [PAGES.PATIENT_DATA]: "Patient Data",
-        [PAGES.WEEK_SCHEDULE]: "Week Medication Schedule",
+        [SYS_PAGE.HOME]: "Home Page",
+        [SYS_PAGE.REGISTRIES]: "Manage Medical Data",
+        [SYS_PAGE.PATIENT_DATA]: "Patient Data",
+        [SYS_PAGE.WEEK_SCHEDULE]: "Week Medication Schedule",
 
-        [PAGES.VITAL_SIGNS]: "Vital Signs",
-        [PAGES.FOLLOW_UPS]: "Physiological and Behavioral Monitoring",
-        [PAGES.REGISTER]: "Register",
+        [SYS_PAGE.VITAL_SIGNS]: "Vital Signs",
+        [SYS_PAGE.FOLLOW_UPS]: "Physiological and Behavioral Monitoring",
+        [SYS_PAGE.REGISTER]: "Register",
 
-        [PAGES.EMERGENCY_DATA]: "Emergency Data",
+        [SYS_PAGE.EMERGENCY_DATA]: "Emergency Data",
 
-        [PAGES.MEDICINES]: "Medications",
-        [PAGES.ALLERGIES]: "Allergies",
-        [PAGES.DOCTORS]: "Doctors",
-        [PAGES.CAREGIVERS]: "Caregivers",
-        [PAGES.HEALTH_PLANS]: "Health Plans",
-        [PAGES.EMERGENCY_CONTACTS]: "Emergency Contacts",
+        [SYS_PAGE.MEDICINES]: "Medications",
+        [SYS_PAGE.ALLERGIES]: "Allergies",
+        [SYS_PAGE.DOCTORS]: "Doctors",
+        [SYS_PAGE.CAREGIVERS]: "Caregivers",
+        [SYS_PAGE.HEALTH_PLANS]: "Health Plans",
+        [SYS_PAGE.EMERGENCY_CONTACTS]: "Emergency Contacts",
 
-        [PAGES.DATA_MANAGEMENT]: "Data Management",
+        [SYS_PAGE.DATA_MANAGEMENT]: "Data Management",
 
-        [PAGES.IMPORT]: "Import Data",
-        [PAGES.IMPORT_P2P]: "Import Via P2P",
-        [PAGES.IMPORT_QR_CODE]: "Import Via QR Code",
-        [PAGES.IMPORT_FILE]: "Import Backup File",
+        [SYS_PAGE.IMPORT]: "Import Data",
+        [SYS_PAGE.IMPORT_P2P]: "Import Via P2P",
+        [SYS_PAGE.IMPORT_QR_CODE]: "Import Via QR Code",
+        [SYS_PAGE.IMPORT_FILE]: "Import Backup File",
 
-        [PAGES.EXPORT]: "Export Data",
-        [PAGES.EXPORT_JSON]: "Export Backup File",
-        [PAGES.EXPORT_QR_CODE]: "Export Via QR Code",
+        [SYS_PAGE.EXPORT]: "Export Data",
+        [SYS_PAGE.EXPORT_JSON]: "Export Backup File",
+        [SYS_PAGE.EXPORT_QR_CODE]: "Export Via QR Code",
 
-        [PAGES.USER_MANUAL]: "User's Manual",
-        [PAGES.TERMS]: "Terms",
+        [SYS_PAGE.USER_MANUAL]: "User's Manual",
+        [SYS_PAGE.TERMS]: "Terms",
 
-        [PAGES.BODY_TEMPERATURE]: "Body Temperature",
-        [PAGES.BLOOD_PRESSURE]: "Blood Pressure",
-        [PAGES.OXYGEN_SATURATION]: "Oxygen Saturation",
-        [PAGES.BLOOD_GLUCOSE]: "Blood Glucose",
-        [PAGES.HEART_RATE]: "Heart Rate",
+        [SYS_PAGE.BODY_TEMPERATURE]: "Body Temperature",
+        [SYS_PAGE.BLOOD_PRESSURE]: "Blood Pressure",
+        [SYS_PAGE.OXYGEN_SATURATION]: "Oxygen Saturation",
+        [SYS_PAGE.BLOOD_GLUCOSE]: "Blood Glucose",
+        [SYS_PAGE.HEART_RATE]: "Heart Rate",
 
-        [PAGES.MOOD]: "Mood",
-        [PAGES.PAIN_LEVEL]: "Pain Level",
-        [PAGES.SLEEP]: "Slee Quality",
-        [PAGES.WATER_INTAKE]: "Water Intake",
-        [PAGES.MEAL_ACCEPTANCE]: "Meal Acceptance",
-        [PAGES.WEIGHT]: "Weight",
-        [PAGES.NECESSITIES]: "Monitoring of Bowel and Urine",
+        [SYS_PAGE.MOOD]: "Mood",
+        [SYS_PAGE.PAIN_LEVEL]: "Pain Level",
+        [SYS_PAGE.SLEEP]: "Slee Quality",
+        [SYS_PAGE.WATER_INTAKE]: "Water Intake",
+        [SYS_PAGE.MEAL_ACCEPTANCE]: "Meal Acceptance",
+        [SYS_PAGE.WEIGHT]: "Weight",
+        [SYS_PAGE.NECESSITIES]: "Monitoring of Bowel and Urine",
 
-        [PAGES.NOTIFICATIONS]: "Notifications",
-        [PAGES.ERASE]: "Erase Data",
-        [PAGES.PREFERENCES]: "Preferences",
-        [PAGES.ABOUT]: "About FacilCare"
+        [SYS_PAGE.NOTIFICATIONS]: "Notifications",
+        [SYS_PAGE.ERASE]: "Erase Data",
+        [SYS_PAGE.PREFERENCES]: "Preferences",
+        [SYS_PAGE.ABOUT]: "About FacilCare"
     },
 
     meta: {
-        [PAGES.HOME]: "Home",
-        [PAGES.REGISTRIES]: "Registries",
-        [PAGES.PATIENT_DATA]: "Patient Data",
-        [PAGES.WEEK_SCHEDULE]: "Week Medication Schedule",
+        [SYS_PAGE.HOME]: "Home",
+        [SYS_PAGE.REGISTRIES]: "Registries",
+        [SYS_PAGE.PATIENT_DATA]: "Patient Data",
+        [SYS_PAGE.WEEK_SCHEDULE]: "Week Medication Schedule",
 
-        [PAGES.MONITORING]: "Monitoring",
-        [PAGES.MANAGE]: "Manage",
-        [PAGES.EMERGENCY_DATA]: "Emergency Data",
-        [PAGES.PREFERENCES]: "Preferences",
+        [SYS_PAGE.MONITORING]: "Monitoring",
+        [SYS_PAGE.MANAGE]: "Manage",
+        [SYS_PAGE.EMERGENCY_DATA]: "Emergency Data",
+        [SYS_PAGE.PREFERENCES]: "Preferences",
         register: "Register",
-        [PAGES.USER_MANUAL]: "User's Manual",
-        [PAGES.TERMS]: "Terms",
+        [SYS_PAGE.USER_MANUAL]: "User's Manual",
+        [SYS_PAGE.TERMS]: "Terms",
         notFound: 'Page not Found',
-        [PAGES.ERASE]: "Erase Data",
-        [PAGES.DATA_MANAGEMENT]: "Data Management",
-        [PAGES.IMPORT]: "Import Data",
-        [PAGES.EXPORT]: "Export Data",
-        [PAGES.ABOUT]: "About"
+        [SYS_PAGE.ERASE]: "Erase Data",
+        [SYS_PAGE.DATA_MANAGEMENT]: "Data Management",
+        [SYS_PAGE.IMPORT]: "Import Data",
+        [SYS_PAGE.EXPORT]: "Export Data",
+        [SYS_PAGE.ABOUT]: "About"
     },
 
     utils: {
@@ -118,8 +118,11 @@ export default {
         vitalSign: "Vital Sign",
         followUp: "Follow Up",
         measurements: "Measurement",
+
+        bloodPressure: "Blood Pressure",
         systolic: "Systolic",
         diastolic: "Diastolic",
+
         delete: "Delete",
         viewAdministered: "View Administered Medications"
     },
@@ -170,8 +173,8 @@ export default {
             ab_positive: "AB+"
         },
         units: {
-            [UNITS.METRIC]: "Metric",
-            [UNITS.IMPERIAL]: "Imperial"
+            [SYS_UNIT.METRIC]: "Metric",
+            [SYS_UNIT.IMPERIAL]: "Imperial"
         },
         themes: {
             [THEMES.LIGHT]: "Light Mode",
@@ -180,95 +183,96 @@ export default {
             [THEMES.HIGH_CONTRAST]: "High Contrast"
         },
         languages: {
-            [LANGUAGES.PT_BR]: "Portuguese Brazil",
-            [LANGUAGES.EN_US]: "English"
+            [SYS_LANGUAGE.PT_BR]: "Portuguese Brazil",
+            [SYS_LANGUAGE.EN_US]: "English"
         },
     },
 
     views: {
-        [PAGES.HOME]: {
+        [SYS_PAGE.HOME]: {
             todaysMedicines: "Daily Medications",
             newMedicine: "New Medication",
             quickAccess: {
-                [PAGES.VITAL_SIGNS]: { title: "Vital Signs" },
-                [PAGES.EMERGENCY_DATA]: { title: "Emergency" },
-                [PAGES.IMPORT]: { title: "Import" },
-                [PAGES.EXPORT]: { title: "Export" },
-                [PAGES.PREFERENCES]: { title: "Preferences" }
+                [SYS_PAGE.VITAL_SIGNS]: { title: "Vital Signs" },
+                [SYS_PAGE.EMERGENCY_DATA]: { title: "Emergency" },
+                [SYS_PAGE.DOCTORS]: { title: "Doctors" },
+                [SYS_PAGE.IMPORT]: { title: "Import" },
+                [SYS_PAGE.EXPORT]: { title: "Export" },
+                [SYS_PAGE.PREFERENCES]: { title: "Preferences" }
             }
         },
 
-        [PAGES.REGISTRIES]: {
+        [SYS_PAGE.REGISTRIES]: {
             registers: { title: "Registers" },
             patient: { title: "Patient" },
             others: { title: "Others" }
         },
 
-        [PAGES.PATIENT_DATA]: {
+        [SYS_PAGE.PATIENT_DATA]: {
             general: { title: "General" },
             manageData: { title: "Manage Data" },
             others: { title: "Others" }
         },
 
-        [PAGES.WEEK_SCHEDULE]: {
+        [SYS_PAGE.WEEK_SCHEDULE]: {
             subtitle: "View here the medications the patient should take each day of the week"
         },
 
-        [PAGES.REGISTER]: {
+        [SYS_PAGE.REGISTER]: {
             categories: {
-                [PAGES.MEDICINES]: { title: "Medication" },
+                [SYS_PAGE.MEDICINES]: { title: "Medication" },
 
-                [PAGES.BODY_TEMPERATURE]: { title: "Body Temperature" },
-                [PAGES.BLOOD_PRESSURE]: { title: "Blood Pressure" },
-                [PAGES.OXYGEN_SATURATION]: { title: "Oxygen Saturation" },
-                [PAGES.BLOOD_GLUCOSE]: { title: "Blood Glucose" },
-                [PAGES.HEART_RATE]: { title: "Heart Rate" },
+                [SYS_PAGE.BODY_TEMPERATURE]: { title: "Body Temperature" },
+                [SYS_PAGE.BLOOD_PRESSURE]: { title: "Blood Pressure" },
+                [SYS_PAGE.OXYGEN_SATURATION]: { title: "Oxygen Saturation" },
+                [SYS_PAGE.BLOOD_GLUCOSE]: { title: "Blood Glucose" },
+                [SYS_PAGE.HEART_RATE]: { title: "Heart Rate" },
 
-                [PAGES.MOOD]: { title: "Mood" },
-                [PAGES.PAIN_LEVEL]: { title: "Pain Level" },
-                [PAGES.SLEEP]: { title: "Sleep Quality" },
-                [PAGES.WATER_INTAKE]: { title: "Water Intake" },
-                [PAGES.MEAL_ACCEPTANCE]: { title: "Meal Acceptance" },
-                [PAGES.WEIGHT]: { title: "Weight" },
-                [PAGES.NECESSITIES]: { title: "Necessities" },
+                [SYS_PAGE.MOOD]: { title: "Mood" },
+                [SYS_PAGE.PAIN_LEVEL]: { title: "Pain Level" },
+                [SYS_PAGE.SLEEP]: { title: "Sleep Quality" },
+                [SYS_PAGE.WATER_INTAKE]: { title: "Water Intake" },
+                [SYS_PAGE.MEAL_ACCEPTANCE]: { title: "Meal Acceptance" },
+                [SYS_PAGE.WEIGHT]: { title: "Weight" },
+                [SYS_PAGE.NECESSITIES]: { title: "Necessities" },
 
-                [PAGES.ALLERGIES]: { title: "Allergy" },
-                [PAGES.DOCTORS]: { title: "Doctor" },
-                [PAGES.CAREGIVERS]: { title: "Caregiver" },
-                [PAGES.HEALTH_PLANS]: { title: "Health Plan" },
-                [PAGES.EMERGENCY_CONTACTS]: { title: "Emergency Contact" }
+                [SYS_PAGE.ALLERGIES]: { title: "Allergy" },
+                [SYS_PAGE.DOCTORS]: { title: "Doctor" },
+                [SYS_PAGE.CAREGIVERS]: { title: "Caregiver" },
+                [SYS_PAGE.HEALTH_PLANS]: { title: "Health Plan" },
+                [SYS_PAGE.EMERGENCY_CONTACTS]: { title: "Emergency Contact" }
             }
         },
 
-        [PAGES.MONITORING]: {
-            [PAGES.VITAL_SIGNS]: {
+        [SYS_PAGE.MONITORING]: {
+            [SYS_PAGE.VITAL_SIGNS]: {
                 subtitle: "Select one of the options bellow to view the desired information individualy",
 
                 items: {
-                    [PAGES.BODY_TEMPERATURE]: { title: "Body Temperature" },
-                    [PAGES.BLOOD_PRESSURE]: { title: "Blood Pressure" },
-                    [PAGES.OXYGEN_SATURATION]: { title: "Oxygen Saturation" },
-                    [PAGES.BLOOD_GLUCOSE]: { title: "Glucose" },
-                    [PAGES.HEART_RATE]: { title: "Heartbeat" }
+                    [SYS_PAGE.BODY_TEMPERATURE]: { title: "Body Temperature" },
+                    [SYS_PAGE.BLOOD_PRESSURE]: { title: "Blood Pressure" },
+                    [SYS_PAGE.OXYGEN_SATURATION]: { title: "Oxygen Saturation" },
+                    [SYS_PAGE.BLOOD_GLUCOSE]: { title: "Glucose" },
+                    [SYS_PAGE.HEART_RATE]: { title: "Heartbeat" }
                 }
             },
 
-            [PAGES.FOLLOW_UPS]: {
+            [SYS_PAGE.FOLLOW_UPS]: {
                 subtitle: "Select one of the options bellow to view the desired information individualy",
 
                 items: {
-                    [PAGES.MOOD]: { title: "Mood" },
-                    [PAGES.PAIN_LEVEL]: { title: "Pain Level" },
-                    [PAGES.SLEEP]: { title: "Sleep Quality" },
-                    [PAGES.WATER_INTAKE]: { title: "Water Intake" },
-                    [PAGES.MEAL_ACCEPTANCE]: { title: "Meal Acceptance" },
-                    [PAGES.WEIGHT]: { title: "Weight" },
-                    [PAGES.NECESSITIES]: { title: "Bowel and Urine" }
+                    [SYS_PAGE.MOOD]: { title: "Mood" },
+                    [SYS_PAGE.PAIN_LEVEL]: { title: "Pain Level" },
+                    [SYS_PAGE.SLEEP]: { title: "Sleep Quality" },
+                    [SYS_PAGE.WATER_INTAKE]: { title: "Water Intake" },
+                    [SYS_PAGE.MEAL_ACCEPTANCE]: { title: "Meal Acceptance" },
+                    [SYS_PAGE.WEIGHT]: { title: "Weight" },
+                    [SYS_PAGE.NECESSITIES]: { title: "Bowel and Urine" }
                 }
             }
         },
 
-        [PAGES.EMERGENCY_DATA]: {
+        [SYS_PAGE.EMERGENCY_DATA]: {
             categories: {
                 patient: {
                     title: "Patient Information",
@@ -281,18 +285,18 @@ export default {
                     }
                 },
 
-                [PAGES.EMERGENCY_CONTACTS]: { title: "Emergency Contacts" },
+                [SYS_PAGE.EMERGENCY_CONTACTS]: { title: "Emergency Contacts" },
 
-                [PAGES.ALLERGIES]: { title: "Known Allergies" },
+                [SYS_PAGE.ALLERGIES]: { title: "Known Allergies" },
 
-                [PAGES.HEALTH_PLANS]: { title: "Health Ensure Plans" },
+                [SYS_PAGE.HEALTH_PLANS]: { title: "Health Ensure Plans" },
 
                 others: {
                     title: "Others",
                     buttons: {
-                        [PAGES.DOCTORS]: { title: "Registered Doctors" },
-                        [PAGES.MEDICINES]: { title: "Registered Medications" },
-                        [PAGES.CAREGIVERS]: { title: "Registered Caregivers" }
+                        [SYS_PAGE.DOCTORS]: { title: "Registered Doctors" },
+                        [SYS_PAGE.MEDICINES]: { title: "Registered Medications" },
+                        [SYS_PAGE.CAREGIVERS]: { title: "Registered Caregivers" }
                     }
                 }
             },
@@ -300,13 +304,13 @@ export default {
             fallback: "No Information founded for this category"
         },
 
-        [PAGES.MEDICINES]: {
+        [SYS_PAGE.MEDICINES]: {
             categories: {
                 registers: { title: "Registered Medication" }
             }
         },
 
-        [PAGES.ALLERGIES]: {
+        [SYS_PAGE.ALLERGIES]: {
             categories: {
                 registers: {
                     title: "Registered Allergies"
@@ -314,31 +318,31 @@ export default {
             }
         },
 
-        [PAGES.DOCTORS]: {
+        [SYS_PAGE.DOCTORS]: {
             categories: {
                 registers: { title: "Registered Doctors" }
             }
         },
 
-        [PAGES.CAREGIVERS]: {
+        [SYS_PAGE.CAREGIVERS]: {
             categories: {
                 registers: { title: "Registered Caregivers" }
             }
         },
 
-        [PAGES.HEALTH_PLANS]: {
+        [SYS_PAGE.HEALTH_PLANS]: {
             categories: {
                 registers: { title: "Registered Health Plans" }
             }
         },
 
-        [PAGES.EMERGENCY_CONTACTS]: {
+        [SYS_PAGE.EMERGENCY_CONTACTS]: {
             categories: {
                 registers: { title: "Registered Emergency Contacts" }
             }
         },
 
-        [PAGES.PREFERENCES]: {
+        [SYS_PAGE.PREFERENCES]: {
             categories: {
                 general: {
                     title: "General",
@@ -351,27 +355,27 @@ export default {
             }
         },
 
-        [PAGES.DATA_MANAGEMENT]: {
+        [SYS_PAGE.DATA_MANAGEMENT]: {
             categories: {
-                [PAGES.EXPORT]: {
+                [SYS_PAGE.EXPORT]: {
                     buttons: {
-                        [PAGES.EXPORT_QR_CODE]: {
+                        [SYS_PAGE.EXPORT_QR_CODE]: {
                             title: "Via QR Code",
                             description: "QR code scanning for P2P connection between 2 devices"
                         },
-                        [PAGES.EXPORT_JSON]: {
+                        [SYS_PAGE.EXPORT_JSON]: {
                             title: "Generate Backup File",
                             description: "Download a file in JSON format to perform a manual backup in the future"
                         }
                     }
                 },
-                [PAGES.IMPORT]: {
+                [SYS_PAGE.IMPORT]: {
                     buttons: {
-                        [PAGES.IMPORT_QR_CODE]: {
+                        [SYS_PAGE.IMPORT_QR_CODE]: {
                             title: "QR Code Scanning",
                             description: "Scan the QR Code with your device câmera to retrieve the patient data"
                         },
-                        [PAGES.IMPORT_FILE]: {
+                        [SYS_PAGE.IMPORT_FILE]: {
                             title: "Backup File",
                             description: "Select a valid backup file to import the patient data"
                         }
@@ -380,12 +384,12 @@ export default {
             }
         },
 
-        [PAGES.IMPORT]: {
+        [SYS_PAGE.IMPORT]: {
             subtitle: "Select one of the options down bellow to import patient data",
             successImport: "Patient Data was imported successfully",
 
             categories: {
-                [PAGES.IMPORT_P2P]: {
+                [SYS_PAGE.IMPORT_P2P]: {
                     title: "Connecting to Emitter",
                     badges: {
                         finding: "Locating emitter device",
@@ -394,7 +398,7 @@ export default {
                     }
                 },
 
-                [PAGES.IMPORT_QR_CODE]: {
+                [SYS_PAGE.IMPORT_QR_CODE]: {
                     title: "Scan QR Code",
 
                     regularSubtitles: [
@@ -413,7 +417,7 @@ export default {
                     }
                 },
 
-                [PAGES.IMPORT_FILE]: {
+                [SYS_PAGE.IMPORT_FILE]: {
                     title: "Import Data via Local File",
 
                     regularSubtitles: [
@@ -428,11 +432,11 @@ export default {
             }
         },
 
-        [PAGES.EXPORT]: {
+        [SYS_PAGE.EXPORT]: {
             subtitle: "Select one of the options down bellow to export patient data",
 
             categories: {
-                [PAGES.EXPORT_QR_CODE]: {
+                [SYS_PAGE.EXPORT_QR_CODE]: {
                     title: "Via QR Code",
 
                     regularSubtitles: [
@@ -452,7 +456,7 @@ export default {
                         done: "Transferring concluded succesfully"
                     },
                 },
-                [PAGES.EXPORT_JSON]: {
+                [SYS_PAGE.EXPORT_JSON]: {
                     title: "Via Backup File",
 
                     regularSubtitles: [
@@ -468,7 +472,7 @@ export default {
             }
         },
 
-        [PAGES.ERASE]: {
+        [SYS_PAGE.ERASE]: {
             categories: {
                 erase: {
                     title: "Erase Patient Data",
@@ -490,9 +494,9 @@ export default {
             }
         },
 
-        [PAGES.USER_MANUAL]: {},
+        [SYS_PAGE.USER_MANUAL]: {},
 
-        [PAGES.TERMS]: {
+        [SYS_PAGE.TERMS]: {
             categories: {
                 consciousUse: {
                     title: "Disclaimer and Conscious Use",
@@ -607,7 +611,7 @@ export default {
     },
 
     footer: {
-        [PAGES.HOME]: {
+        [SYS_PAGE.HOME]: {
             buttons: {
                 primary: {
                     title: "Administer Medication"
@@ -615,35 +619,35 @@ export default {
             }
         },
 
-        [PAGES.BODY_TEMPERATURE]: {
+        [SYS_PAGE.BODY_TEMPERATURE]: {
             buttons: {
                 primary: {
                     title: "Record New Body Temperature"
                 }
             }
         },
-        [PAGES.BLOOD_PRESSURE]: {
+        [SYS_PAGE.BLOOD_PRESSURE]: {
             buttons: {
                 primary: {
                     title: "Record New Blood Pressure"
                 }
             }
         },
-        [PAGES.OXYGEN_SATURATION]: {
+        [SYS_PAGE.OXYGEN_SATURATION]: {
             buttons: {
                 primary: {
                     title: "Record New Oxygen Saturation"
                 }
             }
         },
-        [PAGES.BLOOD_GLUCOSE]: {
+        [SYS_PAGE.BLOOD_GLUCOSE]: {
             buttons: {
                 primary: {
                     title: "Record New Blood Glucose"
                 }
             }
         },
-        [PAGES.HEART_RATE]: {
+        [SYS_PAGE.HEART_RATE]: {
             buttons: {
                 primary: {
                     title: "Record New Heart Rate"
@@ -651,49 +655,49 @@ export default {
             }
         },
 
-        [PAGES.MOOD]: {
+        [SYS_PAGE.MOOD]: {
             buttons: {
                 primary: {
                     title: "Record New Mood"
                 }
             }
         },
-        [PAGES.PAIN_LEVEL]: {
+        [SYS_PAGE.PAIN_LEVEL]: {
             buttons: {
                 primary: {
                     title: "Record New Pain Level"
                 }
             }
         },
-        [PAGES.SLEEP]: {
+        [SYS_PAGE.SLEEP]: {
             buttons: {
                 primary: {
                     title: "Record New Sleep Quality"
                 }
             }
         },
-        [PAGES.WATER_INTAKE]: {
+        [SYS_PAGE.WATER_INTAKE]: {
             buttons: {
                 primary: {
                     title: "Record New Water Intake"
                 }
             }
         },
-        [PAGES.MEAL_ACCEPTANCE]: {
+        [SYS_PAGE.MEAL_ACCEPTANCE]: {
             buttons: {
                 primary: {
                     title: "Record New Meal Acceptance"
                 }
             }
         },
-        [PAGES.WEIGHT]: {
+        [SYS_PAGE.WEIGHT]: {
             buttons: {
                 primary: {
                     title: "Record New Weight"
                 }
             }
         },
-        [PAGES.NECESSITIES]: {
+        [SYS_PAGE.NECESSITIES]: {
             buttons: {
                 primary: {
                     title: "Record New Necessities"
@@ -701,7 +705,7 @@ export default {
             }
         },
 
-        [PAGES.MEDICINES]: {
+        [SYS_PAGE.MEDICINES]: {
             buttons: {
                 primary: {
                     title: "Record New Medication"
@@ -709,7 +713,7 @@ export default {
             }
         },
 
-        [PAGES.ALLERGIES]: {
+        [SYS_PAGE.ALLERGIES]: {
             buttons: {
                 primary: {
                     title: "Record new Allergy"
@@ -717,7 +721,7 @@ export default {
             }
         },
 
-        [PAGES.DOCTORS]: {
+        [SYS_PAGE.DOCTORS]: {
             buttons: {
                 primary: {
                     title: "Record New Doctor"
@@ -725,7 +729,7 @@ export default {
             }
         },
 
-        [PAGES.CAREGIVERS]: {
+        [SYS_PAGE.CAREGIVERS]: {
             buttons: {
                 primary: {
                     title: "Record New Caregiver"
@@ -733,7 +737,7 @@ export default {
             }
         },
 
-        [PAGES.HEALTH_PLANS]: {
+        [SYS_PAGE.HEALTH_PLANS]: {
             buttons: {
                 primary: {
                     title: "Record New Health Plan"
@@ -741,7 +745,7 @@ export default {
             }
         },
 
-        [PAGES.EMERGENCY_CONTACTS]: {
+        [SYS_PAGE.EMERGENCY_CONTACTS]: {
             buttons: {
                 primary: {
                     title: "Record New Emergency Contact"
@@ -750,7 +754,7 @@ export default {
         }
     },
 
-    [PAGES.NOTIFICATIONS]: {
+    [SYS_PAGE.NOTIFICATIONS]: {
         title: "Notifications",
         markAsRead: "Mark all as read"
     },
@@ -768,10 +772,10 @@ export default {
 
         fallback: "No chart to the selected element",
 
-        [PAGES.VITAL_SIGNS]: {
+        [SYS_PAGE.VITAL_SIGNS]: {
             fallback: "No valid measurement to display",
 
-            [PAGES.BLOOD_PRESSURE]: {
+            [SYS_PAGE.BLOOD_PRESSURE]: {
                 y_axis: "Blood Pressure",
                 x_axis: "Measurement Date",
                 values: {
@@ -779,28 +783,28 @@ export default {
                     diastolic: "Diastolic"
                 }
             },
-            [PAGES.BODY_TEMPERATURE]: {
+            [SYS_PAGE.BODY_TEMPERATURE]: {
                 y_axis: "Body Temperature",
                 x_axis: "Measurement Date",
                 values: {
                     value: "Body Temperature"
                 }
             },
-            [PAGES.OXYGEN_SATURATION]: {
+            [SYS_PAGE.OXYGEN_SATURATION]: {
                 y_axis: "Oxygen Saturation",
                 x_axis: "Measurement Date",
                 values: {
                     value: "Oxygen Saturation"
                 }
             },
-            [PAGES.BLOOD_GLUCOSE]: {
+            [SYS_PAGE.BLOOD_GLUCOSE]: {
                 y_axis: "Blood Glucose",
                 x_axis: "Measurement Date",
                 values: {
                     value: "Blood Glucose"
                 }
             },
-            [PAGES.HEART_RATE]: {
+            [SYS_PAGE.HEART_RATE]: {
                 y_axis: "Heart Rate",
                 x_axis: "Measurement Date",
                 values: {
@@ -811,8 +815,8 @@ export default {
     },
 
     formPopupTypes: {
-        [FORM_TYPES.CREATE]: { title: "Create" },
-        [FORM_TYPES.EDIT]: { title: "Update" }
+        [FORM_TYPE.CREATE]: { title: "Create" },
+        [FORM_TYPE.EDIT]: { title: "Update" }
     },
 
     formTemplates: {
@@ -871,7 +875,7 @@ export default {
             }
         },
 
-        [PAGES.BODY_TEMPERATURE]: {
+        [SYS_PAGE.BODY_TEMPERATURE]: {
             header: {
                 title: "Body Temperature Registry"
             },
@@ -879,8 +883,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Temperature",
-                        placeholder: "ex: 33"
+                        label: "Temperature"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -896,7 +899,7 @@ export default {
             }
         },
 
-        [PAGES.BLOOD_PRESSURE]: {
+        [SYS_PAGE.BLOOD_PRESSURE]: {
             header: {
                 title: "Blood Pressure Registry"
             },
@@ -904,8 +907,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Blood Pressure",
-                        placeholder: "ex: 120/80"
+                        label: "Blood Pressure"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -921,7 +923,7 @@ export default {
             }
         },
 
-        [PAGES.OXYGEN_SATURATION]: {
+        [SYS_PAGE.OXYGEN_SATURATION]: {
             header: {
                 title: "Oxygen Saturation Registry"
             },
@@ -929,8 +931,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Saturation",
-                        placeholder: "ex: 99"
+                        label: "Saturation"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -946,7 +947,7 @@ export default {
             }
         },
 
-        [PAGES.BLOOD_GLUCOSE]: {
+        [SYS_PAGE.BLOOD_GLUCOSE]: {
             header: {
                 title: "Blood Glucose Registry"
             },
@@ -954,8 +955,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Glucose",
-                        placeholder: "ex: 120"
+                        label: "Glucose"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -971,7 +971,7 @@ export default {
             }
         },
 
-        [PAGES.HEART_RATE]: {
+        [SYS_PAGE.HEART_RATE]: {
             header: {
                 title: "Heart Rate Registry"
             },
@@ -979,8 +979,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Heart Rate",
-                        placeholder: "ex: 75"
+                        label: "Heart Rate"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -996,7 +995,7 @@ export default {
             }
         },
 
-        [PAGES.MOOD]: {
+        [SYS_PAGE.MOOD]: {
             header: {
                 title: "Mood Registry"
             },
@@ -1004,8 +1003,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "How are you feeling?",
-                        placeholder: "ex: The patient appears anxious about the tests that will be performed today...."
+                        label: "How are you feeling?"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -1021,7 +1019,7 @@ export default {
             }
         },
 
-        [PAGES.PAIN_LEVEL]: {
+        [SYS_PAGE.PAIN_LEVEL]: {
             header: {
                 title: "Pain Level Registry"
             },
@@ -1029,8 +1027,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Pain Level (0 a 10)",
-                        placeholder: "ex: 4"
+                        label: "Pain Level"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -1046,7 +1043,7 @@ export default {
             }
         },
 
-        [PAGES.SLEEP]: {
+        [SYS_PAGE.SLEEP]: {
             header: {
                 title: "Sleep Quality Registry"
             },
@@ -1054,8 +1051,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Sleep Quality (0 throught 10)",
-                        placeholder: "ex: 4"
+                        label: "Sleep Quality"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -1071,7 +1067,7 @@ export default {
             }
         },
 
-        [PAGES.WATER_INTAKE]: {
+        [SYS_PAGE.WATER_INTAKE]: {
             header: {
                 title: "Water Intake Registry"
             },
@@ -1079,8 +1075,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Amount (liters)",
-                        placeholder: "ex: 1.5"
+                        label: "Amount"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -1096,7 +1091,7 @@ export default {
             }
         },
 
-        [PAGES.MEAL_ACCEPTANCE]: {
+        [SYS_PAGE.MEAL_ACCEPTANCE]: {
             header: {
                 title: "Meal Acceptance Registry"
             },
@@ -1121,7 +1116,7 @@ export default {
             }
         },
 
-        [PAGES.WEIGHT]: {
+        [SYS_PAGE.WEIGHT]: {
             header: {
                 title: "Weight Registry"
             },
@@ -1129,8 +1124,7 @@ export default {
             main: {
                 inputs: {
                     value: {
-                        label: "Weight (Kg)",
-                        placeholder: "ex: 65"
+                        label: "Weight"
                     },
                     dateTime: {
                         label: "Measurement Date-Time"
@@ -1146,7 +1140,7 @@ export default {
             }
         },
 
-        [PAGES.NECESSITIES]: {
+        [SYS_PAGE.NECESSITIES]: {
             header: {
                 title: "Necessities Registry"
             },
@@ -1171,7 +1165,7 @@ export default {
             }
         },
 
-        [PAGES.MEDICINES]: {
+        [SYS_PAGE.MEDICINES]: {
             header: {
                 title: "Medication Data"
             },
@@ -1199,7 +1193,7 @@ export default {
             }
         },
 
-        [PAGES.CAREGIVERS]: {
+        [SYS_PAGE.CAREGIVERS]: {
             header: {
                 title: "Caregiver Data"
             },
@@ -1220,7 +1214,7 @@ export default {
                 }
             }
         },
-        [PAGES.DOCTORS]: {
+        [SYS_PAGE.DOCTORS]: {
             header: {
                 title: "Doctor Data"
             },
@@ -1241,7 +1235,7 @@ export default {
                 }
             }
         },
-        [PAGES.ALLERGIES]: {
+        [SYS_PAGE.ALLERGIES]: {
             header: {
                 title: "Allergy Data"
             },
@@ -1255,7 +1249,7 @@ export default {
                 }
             }
         },
-        [PAGES.HEALTH_PLANS]: {
+        [SYS_PAGE.HEALTH_PLANS]: {
             header: {
                 title: "Health Plan Data"
             },
@@ -1269,7 +1263,7 @@ export default {
                 }
             }
         },
-        [PAGES.EMERGENCY_CONTACTS]: {
+        [SYS_PAGE.EMERGENCY_CONTACTS]: {
             header: {
                 title: "Emergency Contact Data"
             },
@@ -1298,6 +1292,21 @@ export default {
         },
         resetData: {
             title: "Are you sure that you want to reset patient's data to default"
+        }
+    },
+
+    infoCardMessages: {
+        successDelete: {
+            title: "Patient data has been reset to the default with success"
+        },
+        p2pDone: {
+            title: "Patient data imported with success"
+        },
+        qrCodeDone: {
+            title: "Transferring concluded succesfully"
+        },
+        successImport: {
+            title: "Patient Data was imported successfully"
         }
     },
 
@@ -1596,10 +1605,10 @@ export default {
     },
 
     mainNavigationBar: {
-        [PAGES.HOME]: { title: "Home" },
-        [PAGES.REGISTRIES]: { title: "Registries" },
-        [PAGES.PATIENT_DATA]: { title: "Patient" },
-        [PAGES.WEEK_SCHEDULE]: { title: "Calendar" }
+        [SYS_PAGE.HOME]: { title: "Home" },
+        [SYS_PAGE.REGISTRIES]: { title: "Registries" },
+        [SYS_PAGE.WEEK_SCHEDULE]: { title: "Calendar" },
+        [SYS_PAGE.PATIENT_DATA]: { title: "Others" }
     },
 
     pwaUpdate: {

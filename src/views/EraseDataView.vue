@@ -2,13 +2,17 @@
   <div class="view regular">
     <!-- Erase Data View -->
 
-    <AppHeader :title="utils.getPageTitle(PAGES['ERASE'])" />
+    <app-header :title="utils.getPageTitle(SYS_PAGE['ERASE'])" />
 
     <main class="main regular">
       <!-- Reset Confirmation Section -->
       <section v-if="!dataGotReset" class="main-section center text-center align-center gap-15">
 
-        <IconWithBackground :icon="pages[PAGES.ERASE].iconFill" size="40px" :color="BUTTON_COLORS.RED" />
+        <icon-with-background
+            :icon="pages[SYS_PAGE.ERASE].iconFill"
+            size="40px"
+            :color="BUTTON_COLOR.RED"
+        />
 
         <div class="section-title-container flex flex-column gap-05">
           <h1>{{ utils.getTranslate(`views.eraseData.categories.erase.title`) }}</h1>
@@ -23,21 +27,24 @@
           </div>
         </div>
 
-        <ActionButton
-            :tag="BUTTON_TAGS.BUTTON"
+        <action-button
+            :tag="BUTTON_TAG.BUTTON"
             :leftIcon="icons['warning-circle-fill']"
             :title="utils.getTranslate('views.eraseData.categories.erase.buttons[0]')"
             :padding="BUTTON_PADDING.LARGE"
-            :variant="ACTION_BUTTON_VARIANTS.DESTRUCTIVE"
+            :variant="ACTION_BUTTON_VARIANT.DESTRUCTIVE"
             @click.stop="handleClick"
         />
       </section>
 
       <!-- Reset Successfully Section -->
-      <UpdateCard v-else :text="utils.getTranslate(`views.eraseData.categories.erase.successDelete`)" />
+      <app-info-card
+        v-else
+        title-code="successDelete"
+      />
     </main>
 
-    <AppFooter page="eraseData" />
+    <app-footer page="eraseData" />
   </div>
 </template>
 
@@ -53,17 +60,19 @@
   import { useSnackbar } from "../composables/components/useSnackbar"
   import { useConfirmPopup } from "../composables/components/useConfirmPopup"
 
+  import type { WarningCode } from "../types/components/layout"
+
   import DatabaseController from "../controllers/DatabaseController"
 
-  import type { WarningCode } from "../types/components/feedback"
-  import { ACTION_BUTTON_VARIANTS, BUTTON_COLORS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
-  import { PAGES } from "../constants/sysPages"
+  import { ACTION_BUTTON_VARIANT, BUTTON_COLOR, BUTTON_PADDING } from "../constants/components/buttons"
+  import { SYS_PAGE } from "../constants/sysPages"
+  import { BUTTON_TAG } from "../constants/components/tags"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import IconWithBackground from "../components/icons/IconWithBackground.vue"
-  import UpdateCard from "../components/feedback/UpdateCard.vue"
+  import AppInfoCard from "../components/card/AppInfoCard.vue"
 
   // COMPOSABLES
   const { tm } = useI18n()
@@ -83,7 +92,7 @@
 
     let title = utils.getTranslate(titleKey) + "?"
 
-    confirmPopup.confirmOpen(title, null, () => resetData())
+    confirmPopup.open(title, null, () => resetData())
   }
 
   const resetData = async (): Promise<void> => {

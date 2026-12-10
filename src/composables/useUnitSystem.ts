@@ -1,10 +1,10 @@
 import { computed, ref } from "vue"
-import { PAGES } from "../constants/sysPages"
-import { TRANSLATABLE_ITEMS, UNITS } from "../constants/sysUnits"
+import { SYS_PAGE } from "../constants/sysPages"
+import { UNIT_TRANSLATABLE_ITEM, SYS_UNIT } from "../constants/sysUnits"
 import type { TranslatableUnitItem, UnitSystem } from "../types/sysUnits"
 
-export const currentUnit = ref<string>(localStorage.getItem("unit") ?? UNITS.METRIC)
-export const isImperial = computed((): boolean => currentUnit.value === UNITS.IMPERIAL)
+export const currentUnit = ref<string>(localStorage.getItem("unit") ?? SYS_UNIT.METRIC)
+export const isImperial = computed((): boolean => currentUnit.value === SYS_UNIT.IMPERIAL)
 
 export function useUnitSystem() {
 
@@ -45,7 +45,7 @@ export function useUnitSystem() {
      * @param nextUnit - The specific unit code (ex: `metric` or `imperial`). Defaults to "".
      **/
     const setUnit = (nextUnit: UnitSystem | string = ""): void => {
-        if(!Object.values(UNITS).includes(nextUnit as UnitSystem)) return
+        if(!Object.values(SYS_UNIT).includes(nextUnit as UnitSystem)) return
 
         currentUnit.value = nextUnit as UnitSystem
 
@@ -59,19 +59,19 @@ export function useUnitSystem() {
      */
     const getUnit = (type: string) => {
         switch(type) {
-            case PAGES.BLOOD_PRESSURE:
+            case SYS_PAGE.BLOOD_PRESSURE:
                 return "mmHg"
-            case PAGES.BODY_TEMPERATURE:
+            case SYS_PAGE.BODY_TEMPERATURE:
                 return isImperial.value ? "°F" : "°C"
-            case PAGES.OXYGEN_SATURATION:
+            case SYS_PAGE.OXYGEN_SATURATION:
                 return "%"
-            case PAGES.BLOOD_GLUCOSE:
+            case SYS_PAGE.BLOOD_GLUCOSE:
                 return "mg/dL"
-            case PAGES.HEART_RATE:
+            case SYS_PAGE.HEART_RATE:
                 return "bpm"
-            case PAGES.WATER_INTAKE:
-                return isImperial.value ? "fl oz" : "L"
-            case PAGES.WEIGHT:
+            case SYS_PAGE.WATER_INTAKE:
+                return isImperial.value ? "fl oz" : "mL"
+            case SYS_PAGE.WEIGHT:
                 return isImperial.value ? "lb" : "Kg"
             default:
                 return ""
@@ -91,7 +91,7 @@ export function useUnitSystem() {
 
         return {
             unit: getUnit(type),
-            value: strValue.includes("/") || !TRANSLATABLE_ITEMS.includes(type)
+            value: strValue.includes("/") || !UNIT_TRANSLATABLE_ITEM.includes(type)
                 ? value
                 : toImperial(type, value)
         };
@@ -111,11 +111,11 @@ export function useUnitSystem() {
         if(Number.isNaN(numericValue)) return value
 
         switch(type) {
-            case PAGES.BODY_TEMPERATURE:
+            case SYS_PAGE.BODY_TEMPERATURE:
                 return (numericValue - 32) * 5 / 9
-            case PAGES.WATER_INTAKE:
-                return numericValue / 33.8140227
-            case PAGES.WEIGHT:
+            case SYS_PAGE.WATER_INTAKE:
+                return numericValue / 29.574
+            case SYS_PAGE.WEIGHT:
                 return numericValue / 2.20462262
             default:
                 return value
@@ -129,21 +129,29 @@ export function useUnitSystem() {
      * @param value - Measurement value (metric system).
      **/
     const toImperial = (type: TranslatableUnitItem, value: string | number): string | number => {
-        if(!isImperial.value || value === null || value === "" || !TRANSLATABLE_ITEMS.includes(type)) return value
+        if(!isImperial.value || value === null || value === "" || !UNIT_TRANSLATABLE_ITEM.includes(type)) return value
 
         const numericValue: number = Number(value)
 
         switch(type) {
-            case PAGES.BODY_TEMPERATURE:
+            case SYS_PAGE.BODY_TEMPERATURE:
                 return Number((numericValue * 9 / 5) + 32).toFixed(2)
-            case PAGES.WATER_INTAKE:
-                return Number(numericValue * 33.8140227).toFixed(2)
-            case PAGES.WEIGHT:
+            case SYS_PAGE.WATER_INTAKE:
+                return Number(numericValue * 29.574).toFixed(2)
+            case SYS_PAGE.WEIGHT:
                 return Number(numericValue * 2.20462262).toFixed(2)
             default:
                 return value
         }
     }
 
-    return { currentUnit, initUnitSystem, getTranslatedUnit, toImperial, getUnit, toMetric, isImperial }
+    return {
+        currentUnit,
+        initUnitSystem,
+        getTranslatedUnit,
+        toImperial,
+        getUnit,
+        toMetric,
+        isImperial
+    }
 }

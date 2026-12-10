@@ -25,5 +25,10 @@ export function useOverlay() {
         activeCount.value = 0
     }
 
-    return { isActive, show, hide, reset }
+    return {
+        isActive,
+        show,
+        hide,
+        reset
+    }
 }

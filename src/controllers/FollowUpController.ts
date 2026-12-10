@@ -1,6 +1,6 @@
 import PatientRecordController from "./PatientRecordController"
 import {type ControllerResult, fallbackReturn} from "./settings"
-import { FOLLOW_UPS_PAGES } from "../constants/sysPages"
+import { FOLLOW_UPS_PAGE } from "../constants/sysPages"
 import type { IFollowUp } from "../interfaces/IFollowUp"
 import { FollowUpModel } from "../models/FollowUpModel"
 import type { FollowUpType } from "../types/sysPages"
@@ -14,7 +14,7 @@ export default class FollowUpController extends PatientRecordController<IFollowU
 
     public async create(newItem: IFollowUp, recordType: FollowUpType, patientId: number = 1): Promise<ControllerResult<IFollowUp>> {
         try {
-            if(FOLLOW_UPS_PAGES.includes(recordType)) {
+            if(FOLLOW_UPS_PAGE.includes(recordType)) {
                 return await super.create(newItem, recordType, patientId)
             }
 

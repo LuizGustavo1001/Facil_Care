@@ -6,7 +6,7 @@ import type { Ref } from "vue"
 import { useOverlay } from "./useOverlay"
 import { useClickOutside } from "../useClickOutside"
 
-import type { DOMReference } from "../../types/components/popup"
+import type { DOMReference } from "../../types/generals"
 
 export interface PopupState {
     isOpen: Ref<boolean>
@@ -75,9 +75,7 @@ export function usePopup(state: PopupState) {
         }
     }
 
-    useClickOutside(
-        state.popupRef,
-        () => {
+    useClickOutside(state.popupRef, () => {
             if(state.isOpen.value) close()
         },
         state.triggerRef

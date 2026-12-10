@@ -1,4 +1,4 @@
-export const PAGES = {
+export const SYS_PAGE = {
     HOME: "home",
     REGISTRIES: "registries",
     PATIENT_DATA: "patientData",
@@ -56,35 +56,35 @@ export const PAGES = {
     ABOUT: "about"
 } as const
 
-export const MANAGE_PAGES = [
-    PAGES['ALLERGIES'],
-    PAGES['DOCTORS'],
-    PAGES['CAREGIVERS'],
-    PAGES['MEDICINES'],
-    PAGES['MEDICINE_REGISTRIES'],
-    PAGES['HEALTH_PLANS'],
-    PAGES['EMERGENCY_CONTACTS']
+export const MANAGE_PAGE = [
+    SYS_PAGE['ALLERGIES'],
+    SYS_PAGE['DOCTORS'],
+    SYS_PAGE['CAREGIVERS'],
+    SYS_PAGE['MEDICINES'],
+    SYS_PAGE['MEDICINE_REGISTRIES'],
+    SYS_PAGE['HEALTH_PLANS'],
+    SYS_PAGE['EMERGENCY_CONTACTS']
 ] as const
 
-export const MONITORING_PAGES = [
-    PAGES['VITAL_SIGNS'],
-    PAGES['FOLLOW_UPS']
+export const MONITORING_PAGE = [
+    SYS_PAGE['VITAL_SIGNS'],
+    SYS_PAGE['FOLLOW_UPS']
 ] as const
 
-export const VITAL_SIGNS_PAGES = [
-    PAGES['BODY_TEMPERATURE'],
-    PAGES['BLOOD_PRESSURE'],
-    PAGES['OXYGEN_SATURATION'],
-    PAGES['BLOOD_GLUCOSE'],
-    PAGES['HEART_RATE']
+export const VITAL_SIGNS_PAGE = [
+    SYS_PAGE['BODY_TEMPERATURE'],
+    SYS_PAGE['BLOOD_PRESSURE'],
+    SYS_PAGE['OXYGEN_SATURATION'],
+    SYS_PAGE['BLOOD_GLUCOSE'],
+    SYS_PAGE['HEART_RATE']
 ] as const
 
-export const FOLLOW_UPS_PAGES = [
-    PAGES['MOOD'],
-    PAGES['PAIN_LEVEL'],
-    PAGES['SLEEP'],
-    PAGES['WATER_INTAKE'],
-    PAGES['MEAL_ACCEPTANCE'],
-    PAGES['WEIGHT'],
-    PAGES['NECESSITIES']
+export const FOLLOW_UPS_PAGE = [
+    SYS_PAGE['MOOD'],
+    SYS_PAGE['PAIN_LEVEL'],
+    SYS_PAGE['SLEEP'],
+    SYS_PAGE['WATER_INTAKE'],
+    SYS_PAGE['MEAL_ACCEPTANCE'],
+    SYS_PAGE['WEIGHT'],
+    SYS_PAGE['NECESSITIES']
 ] as const

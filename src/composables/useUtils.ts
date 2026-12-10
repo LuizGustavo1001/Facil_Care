@@ -1,16 +1,16 @@
 import { useI18n } from "vue-i18n"
 
-import type { BorderSize, PaddingSize } from "../types/spacing"
-import type { DayPeriod } from "../types/date"
+import type { BorderSize, PaddingSize } from "../types/sysStylish"
+import type { DayPeriod } from "../types/dates"
 import type { ButtonColor } from "../types/components/buttons"
-import type { WarningCode } from "../types/components/feedback"
 
-import { DAY_PERIODS } from "../constants/date"
-import { BUTTON_COLORS } from "../constants/components/buttons"
-import { BORDER_RADIUS } from "../constants/spacing"
+import { DAY_PERIOD } from "../constants/dates"
+import { BUTTON_COLOR } from "../constants/components/buttons"
+import {BORDER_RADIUS, PADDING_SIZE} from "../constants/sysStylish"
 
 import { useDate } from "./useDate"
 import { useSnackbar } from "./components/useSnackbar"
+import type {WarningCode} from "../types/components/layout";
 
 export function useUtils() {
     const { t, te } = useI18n()
@@ -62,14 +62,14 @@ export function useUtils() {
         const dayPeriod: DayPeriod = date.getDayPeriod(formattedTime)
 
         switch (dayPeriod) {
-            case DAY_PERIODS.AFTERNOON:
-                return BUTTON_COLORS.ORANGE
+            case DAY_PERIOD.AFTERNOON:
+                return BUTTON_COLOR.ORANGE
 
-            case DAY_PERIODS.EVENING:
-                return BUTTON_COLORS.PURPLE
+            case DAY_PERIOD.EVENING:
+                return BUTTON_COLOR.PURPLE
 
             default:
-                return BUTTON_COLORS.BLUE
+                return BUTTON_COLOR.BLUE
         }
     }
 
@@ -89,8 +89,13 @@ export function useUtils() {
     }
 
     // Returns the padding CSS style based on the selected padding
-    const getPaddingStyle = (padding: PaddingSize): string => {
-        return `padding: var(--spacing-${padding})`
+    const getPaddingStyle = (padding: PaddingSize) => {
+        if(padding === PADDING_SIZE.NONE) return ""
+
+        return Object.values(PADDING_SIZE).includes(padding)
+            ? { padding: `var(--spacing-${padding})` }
+            : {}
+
     }
 
     // Copies the selected valeu to the clipboard
@@ -115,5 +120,16 @@ export function useUtils() {
         return value || fallback
     }
 
-    return { getPageTitle, pageExists, getOptionTranslate, getTranslate, getBadgeColor, getRouteAdminLabel, getBorderRadius, getPaddingStyle, copyClipboard, getCssVar }
+    return {
+        getPageTitle,
+        pageExists,
+        getOptionTranslate,
+        getTranslate,
+        getBadgeColor,
+        getRouteAdminLabel,
+        getBorderRadius,
+        getPaddingStyle,
+        copyClipboard,
+        getCssVar
+    }
 }
