@@ -24,7 +24,10 @@
         />
       </chips-list>
 
-      <medicine-list :medicineList="dailyMedicines" />
+      <medicine-list
+          :day="selectedDay"
+          :medicine-list="dailyMedicines"
+      />
     </main>
 
     <app-nav-bar :activeItem="mainNavigationBar.find(page => page.id === SYS_PAGE.WEEK_SCHEDULE)?.id" />

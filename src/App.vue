@@ -1,7 +1,7 @@
 <template>
   <!-- Rendering Views -->
     <router-view v-slot="{ Component }">
-      <transition name="page-transition" mode="out-in">
+      <transition name="page-transition" mode="out-in" appear>
         <component :is="Component" />
       </transition>
     </router-view>
@@ -31,12 +31,19 @@
 <style scoped>
   .page-transition-enter-active,
   .page-transition-leave-active {
-    transition: all 0.2s ease-out;
+    transition:
+        transform 0.35s cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 0.25s ease;
   }
 
-  .page-transition-enter-from,
+  .page-transition-enter-from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+
   .page-transition-leave-to {
     opacity: 0;
+    transform: translateX(-20px);
   }
 </style>
 

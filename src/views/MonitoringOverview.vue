@@ -36,7 +36,7 @@
           />
         </div>
 
-        <template v-if="weeklyFormattedData.length > 0">
+        <template v-if="weeklyFormattedData.length">
 
           <!-- Chart Section -->
           <section
@@ -50,33 +50,41 @@
           </section>
 
           <!-- Monitoring Item List Section -->
-          <section class="main-section regular gap-1">
-            <mood-list
-                v-if="currentMonitoring === SYS_PAGE.MOOD"
-                style="flex-wrap: wrap"
+          <transition name="list-transition" mode="out-in" appear>
+            <section
+                class="main-section regular gap-1"
+                :key="selectedWeek"
             >
-              <mood-item
-                v-for="item in weeklyFormattedData"
-                :key="item.id"
+              <mood-list
+                  v-if="currentMonitoring === SYS_PAGE.MOOD"
+                  style="flex-wrap: wrap"
+              >
+                <mood-item
+                    v-for="item in weeklyFormattedData"
+                    :key="item.id"
 
-                :moodLabel="getItemTitle(item)"
-                :moodIcon="USER_MOOD_ICON[item.value.toUpperCase() as UserMood]"
-                :mood-description="item.description"
-                @delete="handleDelete(item)"
-              />
-            </mood-list>
+                    :moodLabel="getItemTitle(item)"
+                    :moodIcon="USER_MOOD_ICON[item.value.toUpperCase() as UserMood]"
+                    :mood-description="item.description"
+                    @delete="handleDelete(item)"
+                />
+              </mood-list>
 
-            <grouped-container v-else class="overflow-hidden">
-              <monitoring-item
-                  v-for="item in weeklyFormattedData"
-                  :key="item.id"
+              <grouped-container
+                  v-else
+                  class="overflow-hidden"
+              >
+                <monitoring-item
+                    v-for="item in weeklyFormattedData"
+                    :key="item.id"
 
-                  :title="getItemTitle(item)"
-                  :description="item.description"
-                  @delete="handleDelete(item)"
-              />
-            </grouped-container>
-          </section>
+                    :title="getItemTitle(item)"
+                    :description="item.description"
+                    @delete="handleDelete(item)"
+                />
+              </grouped-container>
+            </section>
+          </transition>
         </template>
 
         <!-- FallBack Section -->
@@ -417,5 +425,18 @@
     box-shadow: var(--shadow-surrouding);
 
     border: 1px solid var(--color-border-default-subtle);
+  }
+
+  .list-transition-enter-active,
+  .list-transition-leave-active {
+    transition:
+        opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .list-transition-enter-from,
+  .list-transition-leave-to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
   }
 </style>
