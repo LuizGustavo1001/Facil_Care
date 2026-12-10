@@ -1,7 +1,7 @@
 <template>
   <div class="view regular">
     <!-- System Preferences View -->
-    <AppHeader :title="utils.getPageTitle(PAGES['PREFERENCES'])" />
+    <app-header :title="utils.getPageTitle(SYS_PAGE['PREFERENCES'])" />
 
     <main class="main regular gap-2">
       <!-- Categories List -->
@@ -21,7 +21,7 @@
               v-for="item in category.items"
               :key="item.id"
           >
-            <Select
+            <App-select
                 :modelValue="getCurrentEventValue(item)"
                 v-bind="getInputProps(category.id, item)"
                 @change="handleSelect(item.event, $event)"
@@ -33,17 +33,15 @@
               >
                 {{ utils.getOptionTranslate(item.id, option.id) }}
               </option>
-            </Select>
+            </App-select>
           </li>
         </ul>
       </section>
     </main>
 
-    <AppFooter :page="PAGES.PREFERENCES" />
+    <app-footer :page="SYS_PAGE.PREFERENCES" />
   </div>
 </template>
-
-<style scoped></style>
 
 <script setup lang="ts">
   import { LANGUAGE_OPTIONS, preferencesView, THEME_OPTIONS, UNITS_OPTIONS } from "../locales/projectConfig"
@@ -57,11 +55,11 @@
   import type { SysTheme } from "../types/sysThemes"
   import type { UnitSystem } from "../types/sysUnits"
 
-  import { PAGES } from "../constants/sysPages"
+  import { SYS_PAGE } from "../constants/sysPages"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
-  import Select from "../components/inputs/Select.vue"
+  import AppSelect from "../components/inputs/AppSelect.vue"
 
   // TYPES & INTERFACES
   type Preference =
@@ -142,3 +140,5 @@
     return utils.getTranslate(key)
   }
 </script>
+
+<style scoped></style>

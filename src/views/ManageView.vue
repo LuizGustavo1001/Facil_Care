@@ -11,7 +11,7 @@
         - Emergency Contacts
     -->
     <template v-if="pageExists">
-      <FormPopup
+      <form-dialog
           :isOpen="isFormOpen"
           :popupRef="formPopup.popupRef"
           :template="formTemplate"
@@ -20,7 +20,7 @@
           @submitForm="handleSubmit"
       />
 
-      <AppHeader :title="utils.getPageTitle(currentCategory as string)" />
+      <app-header :title="utils.getPageTitle(currentCategory as string)" />
 
       <main class="main regular gap-2">
         <!-- Registries List -->
@@ -29,62 +29,42 @@
             <h2 class="section-title text-muted">{{ getCategoryTitle(currentCategory as string) }}</h2>
           </div>
 
-          <GroupedContainer class="">
-            <div
-                v-for="item in formattedData" :key="item.id"
-                class="flex align-center gap-05"
-            >
-              <ActionButton
-                  :tag="BUTTON_TAGS.BUTTON"
-                  :rightIcon="icons['pencil-line']"
-                  rightIconSize="20px"
-                  :title="item.title"
-                  :description="item.description"
-                  :variant="ACTION_BUTTON_VARIANTS.SUBTLE"
-                  :borderRadius="BORDER_RADIUS.EXTRA_SMALL_2"
-                  class="flex-grow-1"
-                  @click.stop="handleButtonAction(item, $event)"
-              />
+          <grouped-container>
+            <monitoring-button
+              v-for="item in formattedData"
+              :key="item.id"
 
-              <!-- Delete Registry Icon -->
-              <IconButton
-                  :icon="icons['delete-bin-line']"
-                  size="25px"
-                  :variant="ICON_BTN_VARIANTS.DESTRUCTIVE"
-                  @click.stop="handleDelete(item)"
-              />
-            </div>
-          </GroupedContainer>
+              :title="item.title"
+              :description="[item.description as string]"
+
+              @open-dialog="handleButtonAction(item, $event)"
+              @delete="handleDelete(item)"
+            />
+          </grouped-container>
         </section>
 
-        <NotFoundCard v-else class="main-section center"/>
+        <fallback-card
+          v-else
+          class="main-section center"
+        />
       </main>
-      <AppFooter :page="String(currentCategory)" />
+      <app-footer :page="String(currentCategory)" />
     </template>
 
     <template v-else>
-      <AppFallback />
+      <app-fallback />
     </template>
   </div>
 </template>
 
-<style scoped></style>
-
 <script setup lang="ts">
   import { computed, ref, watch } from "vue"
-  import { icons } from "../assets/icons/icons"
+
   import { formTemplates } from "../locales/projectConfig"
 
-  import { MANAGE_PAGES, PAGES } from "../constants/sysPages"
-  import { FORM_TYPES } from "../constants/components/forms"
-  import {
-    ACTION_BUTTON_VARIANTS,
-    BUTTON_TAGS,
-    ICON_BTN_VARIANTS
-  } from "../constants/components/buttons"
-  import { BORDER_RADIUS } from "../constants/sysStyling"
+  import { MANAGE_PAGE, SYS_PAGE } from "../constants/sysPages"
+  import { FORM_TYPE } from "../constants/components/forms"
 
-  import type { WarningCode } from "../types/components/feedback"
   import type { FormValues, FormContext } from "../types/components/forms"
   import type { ManagePageType } from "../types/sysPages"
 
@@ -112,15 +92,15 @@
   import type { IMedicine } from "../interfaces/IMedicine"
   import type { FormPopupTemplate } from "../interfaces/IForm"
 
+  import type { WarningCode } from "../types/components/layout"
+
   import AppHeader from "../components/layout/AppHeader.vue"
-  import ActionButton from "../components/buttons/ActionButton.vue"
   import AppFallback from "./AppFallback.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
-  import NotFoundCard from "../components/feedback/NotFoundCard.vue"
-  import IconButton from "../components/buttons/IconButton.vue"
-  import FormPopup from "../components/layout/popup/FormPopup.vue"
-  import ConfirmPopup from "../components/layout/popup/ConfirmPopup.vue"
-  import GroupedContainer from "../components/features/GroupedContainer.vue"
+  import FormDialog from "../components/layout/popup/FormDialog.vue"
+  import GroupedContainer from "../components/lists/GroupedContainer.vue"
+  import MonitoringButton from "../components/buttons/MonitoringButton.vue"
+  import FallbackCard from "../components/card/FallbackCard.vue"
 
   // TYPES & INTERFACES
   interface FormattedItem {
@@ -170,27 +150,27 @@
   const medicinesList = ref([])
 
   const categoryConfig = {
-    [PAGES.MEDICINES]: {
+    [SYS_PAGE.MEDICINES]: {
       controller: medicineController,
       setData: (data: IMedicine[]) => medicines.value = data
     },
-    [PAGES.CAREGIVERS]: {
+    [SYS_PAGE.CAREGIVERS]: {
       controller: caregiverController,
       setData: (data: ICaregiver[]) => caregivers.value = data
     },
-    [PAGES.DOCTORS]: {
+    [SYS_PAGE.DOCTORS]: {
       controller: doctorController,
       setData: (data: IDoctor[]) => doctors.value = data
     },
-    [PAGES.EMERGENCY_CONTACTS]: {
+    [SYS_PAGE.EMERGENCY_CONTACTS]: {
       controller: emergencyContactController,
       setData: (data: IEmergencyContact[]) => emergencyContacts.value = data
     },
-    [PAGES.ALLERGIES]: {
+    [SYS_PAGE.ALLERGIES]: {
       controller: allergyController,
       setData: (data: IAllergy[]) => allergies.value = data
     },
-    [PAGES.HEALTH_PLANS]: {
+    [SYS_PAGE.HEALTH_PLANS]: {
       controller: healthPlanController,
       setData: (data: IHealthPlan[]) => healthPlans.value = data
     }
@@ -216,13 +196,13 @@
 
     if(!rawId) return false
 
-    return MANAGE_PAGES.includes(rawId as ManagePageType)
+    return MANAGE_PAGE.includes(rawId as ManagePageType)
   })
 
   // Formatting each category item data
   const formattedData = computed<FormattedItem[]>( () => {
     switch(currentCategory.value) {
-      case PAGES.CAREGIVERS:
+      case SYS_PAGE.CAREGIVERS:
         return caregivers.value.map(caregiver => ({
           id: caregiver._id,
           title: caregiver.name,
@@ -232,7 +212,7 @@
           ])
         }))
 
-      case PAGES.DOCTORS:
+      case SYS_PAGE.DOCTORS:
         return doctors.value.map(doctor => ({
           id: doctor._id,
           title: doctor.name,
@@ -242,13 +222,13 @@
           ])
         }))
 
-      case PAGES.ALLERGIES:
+      case SYS_PAGE.ALLERGIES:
         return allergies.value.map(allergy => ({
           id: allergy._id,
           title: allergy.name
         }))
 
-      case PAGES.MEDICINES:
+      case SYS_PAGE.MEDICINES:
         return medicines.value.map(medicine => ({
           id: medicine._id,
           title: medicine.name
@@ -260,13 +240,13 @@
           ])
         }))
 
-      case PAGES.HEALTH_PLANS:
+      case SYS_PAGE.HEALTH_PLANS:
         return healthPlans.value.map(plan => ({
           id: plan._id,
           title: plan.name
         }))
 
-      case PAGES.EMERGENCY_CONTACTS:
+      case SYS_PAGE.EMERGENCY_CONTACTS:
         return emergencyContacts.value.map(contact => ({
           id: contact._id,
           title: contact.name,
@@ -441,7 +421,7 @@
         popupTemplate,
         currentInputValues as FormValues,
         context,
-        FORM_TYPES.EDIT
+        FORM_TYPE.EDIT
     )
   }
 
@@ -456,3 +436,5 @@
       { immediate: true }
   )
 </script>
+
+<style scoped></style>

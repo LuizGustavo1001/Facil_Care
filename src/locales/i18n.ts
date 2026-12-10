@@ -2,7 +2,7 @@ import { watch } from "vue"
 import { createI18n } from "vue-i18n"
 
 import { currentLanguage } from "../composables/useLanguage"
-import { LANGUAGES } from "../constants/sysLanguages"
+import { SYS_LANGUAGE } from "../constants/sysLanguages"
 import type { SysLanguage } from "../types/sysLanguages"
 
 import ptBR from "./pt-BR"
@@ -12,10 +12,10 @@ export const i18n = createI18n({
     legacy: false,
     globalInjection: true,
     locale: currentLanguage.value,
-    fallbackLocale: LANGUAGES.EN_US,
+    fallbackLocale: SYS_LANGUAGE.EN_US,
     messages: {
-        [LANGUAGES.PT_BR]: ptBR,
-        [LANGUAGES.EN_US]: enUS
+        [SYS_LANGUAGE.PT_BR]: ptBR,
+        [SYS_LANGUAGE.EN_US]: enUS
     }
 })
 

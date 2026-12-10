@@ -1,42 +1,44 @@
 import { icons } from "../assets/icons/icons"
 
-import { THEME_PREFERENCES } from "../constants/sysThemes"
-import { LANGUAGES } from "../constants/sysLanguages"
-import { PAGES } from "../constants/sysPages"
-import { UNITS } from "../constants/sysUnits"
-import { ACTION_BUTTON_COMPONENTS, BUTTON_COLORS } from "../constants/components/buttons"
-import { WEEK_DAYS } from "../constants/dates"
-import { USER_MOOD } from "../constants/generals"
+import { THEME_PREFERENCE } from "../constants/sysThemes"
+import { SYS_LANGUAGE } from "../constants/sysLanguages"
+import { SYS_PAGE } from "../constants/sysPages"
+import { SYS_UNIT } from "../constants/sysUnits"
+import { BUTTON_COLOR } from "../constants/components/buttons"
+import { WEEK_DAY } from "../constants/dates"
+import { USER_MOOD } from "../constants/components/appItems"
 import { INPUT_TYPE } from "../constants/components/forms"
+import { ACTION_BUTTON_COMPONENT } from "../constants/components/tags"
+import { INFO_CARD_TYPE } from "../constants/components/layouts"
 
 import type { FormRegularTemplate } from "../interfaces/IForm"
 import type { FormType } from "../types/components/forms"
 
 export const THEME_OPTIONS = [
-    { id: THEME_PREFERENCES.LIGHT },
-    { id: THEME_PREFERENCES.DARK },
-    { id: THEME_PREFERENCES.HIGH_CONTRAST },
-    { id: THEME_PREFERENCES.SYSTEM }
+    { id: THEME_PREFERENCE.LIGHT },
+    { id: THEME_PREFERENCE.DARK },
+    { id: THEME_PREFERENCE.HIGH_CONTRAST },
+    { id: THEME_PREFERENCE.SYSTEM }
 ]
 
 export const LANGUAGE_OPTIONS = [
-    { id: LANGUAGES.PT_BR },
-    { id: LANGUAGES.EN_US }
+    { id: SYS_LANGUAGE.PT_BR },
+    { id: SYS_LANGUAGE.EN_US }
 ]
 
 export const UNITS_OPTIONS = [
-    { id: UNITS.METRIC },
-    { id: UNITS.IMPERIAL }
+    { id: SYS_UNIT.METRIC },
+    { id: SYS_UNIT.IMPERIAL }
 ]
 
 export const weekDaysFormat = {
-    [WEEK_DAYS.SUNDAY]: { value: 0, label: WEEK_DAYS.SUNDAY },
-    [WEEK_DAYS.MONDAY]: { value: 1, label: WEEK_DAYS.MONDAY },
-    [WEEK_DAYS.TUESDAY]: { value: 2, label: WEEK_DAYS.TUESDAY },
-    [WEEK_DAYS.WEDNESDAY]: { value: 3, label: WEEK_DAYS.WEDNESDAY },
-    [WEEK_DAYS.THURSDAY]: { value: 4, label: WEEK_DAYS.THURSDAY },
-    [WEEK_DAYS.FRIDAY]: { value: 5, label: WEEK_DAYS.FRIDAY },
-    [WEEK_DAYS.SATURDAY]: { value: 6, label: WEEK_DAYS.SATURDAY }
+    [WEEK_DAY.SUNDAY]: { value: 0, label: WEEK_DAY.SUNDAY },
+    [WEEK_DAY.MONDAY]: { value: 1, label: WEEK_DAY.MONDAY },
+    [WEEK_DAY.TUESDAY]: { value: 2, label: WEEK_DAY.TUESDAY },
+    [WEEK_DAY.WEDNESDAY]: { value: 3, label: WEEK_DAY.WEDNESDAY },
+    [WEEK_DAY.THURSDAY]: { value: 4, label: WEEK_DAY.THURSDAY },
+    [WEEK_DAY.FRIDAY]: { value: 5, label: WEEK_DAY.FRIDAY },
+    [WEEK_DAY.SATURDAY]: { value: 6, label: WEEK_DAY.SATURDAY }
 }
 
 export const userMoods = {
@@ -71,266 +73,267 @@ export const userMoods = {
 }
 
 export const pages = {
-    [PAGES.HOME]: {
-        id: PAGES.HOME,
+    [SYS_PAGE.HOME]: {
+        id: SYS_PAGE.HOME,
         iconFill: icons['logo-fill'],
         iconLine: icons['logo-line'],
         href: "/"
     },
-    [PAGES.REGISTRIES]: {
-        id: PAGES.REGISTRIES,
+    [SYS_PAGE.REGISTRIES]: {
+        id: SYS_PAGE.REGISTRIES,
         iconFill: icons['hospital-fill'],
         iconLine: icons['hospital-line'],
-        href: `/${PAGES.REGISTRIES}`
+        href: `/${SYS_PAGE.REGISTRIES}`
     },
-    [PAGES.PATIENT_DATA]: {
-        id: PAGES.PATIENT_DATA,
+    [SYS_PAGE.PATIENT_DATA]: {
+        id: SYS_PAGE.PATIENT_DATA,
         iconFill: icons['user-circle-gear-fill'],
         iconLine: icons['user-circle-gear-line'],
-        href: `/${PAGES.PATIENT_DATA}`
+        href: `/${SYS_PAGE.PATIENT_DATA}`
     },
-    [PAGES.WEEK_SCHEDULE]: {
-        id: PAGES.WEEK_SCHEDULE,
+    [SYS_PAGE.WEEK_SCHEDULE]: {
+        id: SYS_PAGE.WEEK_SCHEDULE,
         iconFill: icons['calendar-schedule-fill'],
         iconLine: icons['calendar-schedule-line'],
-        href: `/${PAGES.WEEK_SCHEDULE}`
+        href: `/${SYS_PAGE.WEEK_SCHEDULE}`
     },
-    [PAGES.VITAL_SIGNS]: {
-        id: PAGES.VITAL_SIGNS,
+    [SYS_PAGE.VITAL_SIGNS]: {
+        id: SYS_PAGE.VITAL_SIGNS,
         iconFill: icons['vital-sign'],
         iconLine: icons['vital-sign'],
-        href: `/${PAGES.MONITORING}/${PAGES.VITAL_SIGNS}`,
-        color: BUTTON_COLORS.RED
+        href: `/${SYS_PAGE.MONITORING}/${SYS_PAGE.VITAL_SIGNS}`,
+        color: BUTTON_COLOR.RED
     },
-    [PAGES.FOLLOW_UPS]: {
-        id: PAGES.FOLLOW_UPS,
+    [SYS_PAGE.FOLLOW_UPS]: {
+        id: SYS_PAGE.FOLLOW_UPS,
         iconFill: icons['brain-fill'],
         iconLine: icons['brain-line'],
-        href: `/${PAGES.MONITORING}/${PAGES.FOLLOW_UPS}`,
-        color: BUTTON_COLORS.BLUE
+        href: `/${SYS_PAGE.MONITORING}/${SYS_PAGE.FOLLOW_UPS}`,
+        color: BUTTON_COLOR.BLUE
     },
-    [PAGES.MEDICINES]: {
-        id: PAGES.MEDICINES,
+    [SYS_PAGE.MEDICINES]: {
+        id: SYS_PAGE.MEDICINES,
         iconFill: icons['medicine-bottle-fill'],
         iconLine: icons['medicine-bottle-line'],
-        href: `/${PAGES.MANAGE}/${PAGES.MEDICINES}`,
-        color: BUTTON_COLORS.GREEN
+        href: `/${SYS_PAGE.MANAGE}/${SYS_PAGE.MEDICINES}`,
+        color: BUTTON_COLOR.GREEN
     },
-    [PAGES.ALLERGIES]: {
-        id: PAGES.ALLERGIES,
+    [SYS_PAGE.ALLERGIES]: {
+        id: SYS_PAGE.ALLERGIES,
         iconFill: icons['virus-fill'],
         iconLine: icons['virus-line'],
-        href: `/${PAGES.MANAGE}/${PAGES.ALLERGIES}`,
-        color: BUTTON_COLORS.PURPLE
+        href: `/${SYS_PAGE.MANAGE}/${SYS_PAGE.ALLERGIES}`,
+        color: BUTTON_COLOR.PURPLE
     },
-    [PAGES.HEALTH_PLANS]: {
-        id: PAGES.HEALTH_PLANS,
+    [SYS_PAGE.HEALTH_PLANS]: {
+        id: SYS_PAGE.HEALTH_PLANS,
         iconFill: icons['first-aid-fill'],
         iconLine: icons['first-aid-line'],
-        href: `${PAGES.MANAGE}/${PAGES.HEALTH_PLANS}`,
-        color: BUTTON_COLORS.BLUE
+        href: `${SYS_PAGE.MANAGE}/${SYS_PAGE.HEALTH_PLANS}`,
+        color: BUTTON_COLOR.BLUE
     },
-    [PAGES.EMERGENCY_CONTACTS]: {
-        id: PAGES.EMERGENCY_CONTACTS,
+    [SYS_PAGE.EMERGENCY_CONTACTS]: {
+        id: SYS_PAGE.EMERGENCY_CONTACTS,
         iconFill: icons['contacts-fill'],
         iconLine: icons['contacts-line'],
-        href: `${PAGES.MANAGE}/${PAGES.EMERGENCY_CONTACTS}`,
-        color: BUTTON_COLORS.ORANGE
+        href: `${SYS_PAGE.MANAGE}/${SYS_PAGE.EMERGENCY_CONTACTS}`,
+        color: BUTTON_COLOR.ORANGE
     },
-    [PAGES.CAREGIVERS]: {
-        id: PAGES.CAREGIVERS,
+    [SYS_PAGE.CAREGIVERS]: {
+        id: SYS_PAGE.CAREGIVERS,
         iconFill: icons['nurse-fill'],
         iconLine: icons['nurse-line'],
-        href: `${PAGES.MANAGE}/${PAGES.CAREGIVERS}`,
-        color: BUTTON_COLORS.YELLOW
+        href: `${SYS_PAGE.MANAGE}/${SYS_PAGE.CAREGIVERS}`,
+        color: BUTTON_COLOR.YELLOW
     },
-    [PAGES.DOCTORS]: {
-        id: PAGES.DOCTORS,
+    [SYS_PAGE.DOCTORS]: {
+        id: SYS_PAGE.DOCTORS,
         iconFill: icons['stethoscope-line'],
         iconLine: icons['stethoscope-line'],
-        href: `${PAGES.MANAGE}/${PAGES.DOCTORS}`,
-        color: BUTTON_COLORS.BLUE
+        href: `${SYS_PAGE.MANAGE}/${SYS_PAGE.DOCTORS}`,
+        color: BUTTON_COLOR.BLUE
     },
-    [PAGES.BODY_TEMPERATURE]: {
-        id: PAGES['BODY_TEMPERATURE'],
+    [SYS_PAGE.BODY_TEMPERATURE]: {
+        id: SYS_PAGE['BODY_TEMPERATURE'],
         iconFill: icons["thermometer-line"],
         iconLine: icons["thermometer-line"],
-        href: `/${PAGES['MONITORING']}/${PAGES['VITAL_SIGNS']}/${PAGES['BODY_TEMPERATURE']}`,
-        color: BUTTON_COLORS.RED
+        href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['VITAL_SIGNS']}/${SYS_PAGE['BODY_TEMPERATURE']}`,
+        color: BUTTON_COLOR.RED
     },
-    [PAGES.BLOOD_PRESSURE]: {
-        id: PAGES['BLOOD_PRESSURE'],
+    [SYS_PAGE.BLOOD_PRESSURE]: {
+        id: SYS_PAGE['BLOOD_PRESSURE'],
         iconFill: icons["blood-pressure-fill"],
         iconLine: icons["blood-pressure-line"],
-        href: `/${PAGES['MONITORING']}/${PAGES['VITAL_SIGNS']}/${PAGES['BLOOD_PRESSURE']}`,
-        color: BUTTON_COLORS.YELLOW
+        href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['VITAL_SIGNS']}/${SYS_PAGE['BLOOD_PRESSURE']}`,
+        color: BUTTON_COLOR.YELLOW
     },
-    [PAGES.OXYGEN_SATURATION]: {
-        id: PAGES['OXYGEN_SATURATION'],
+    [SYS_PAGE.OXYGEN_SATURATION]: {
+        id: SYS_PAGE['OXYGEN_SATURATION'],
         iconFill: icons["oxygen-fill"],
         iconLine: icons["oxygen-line"],
-        href: `/${PAGES['MONITORING']}/${PAGES['VITAL_SIGNS']}/${PAGES['OXYGEN_SATURATION']}`,
-        color: BUTTON_COLORS.BLUE
+        href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['VITAL_SIGNS']}/${SYS_PAGE['OXYGEN_SATURATION']}`,
+        color: BUTTON_COLOR.BLUE
     },
-    [PAGES.BLOOD_GLUCOSE]: {
-        id: PAGES['BLOOD_GLUCOSE'],
+    [SYS_PAGE.BLOOD_GLUCOSE]: {
+        id: SYS_PAGE['BLOOD_GLUCOSE'],
         iconFill: icons["glucose-fill"],
         iconLine: icons["glucose-line"],
-        href: `/${PAGES['MONITORING']}/${PAGES['VITAL_SIGNS']}/${PAGES['BLOOD_GLUCOSE']}`,
-        color: BUTTON_COLORS.RED
+        href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['VITAL_SIGNS']}/${SYS_PAGE['BLOOD_GLUCOSE']}`,
+        color: BUTTON_COLOR.RED
     },
-    [PAGES.HEART_RATE]: {
-        id: PAGES['HEART_RATE'],
+    [SYS_PAGE.HEART_RATE]: {
+        id: SYS_PAGE['HEART_RATE'],
         iconFill: icons["heart-pulse-fill"],
         iconLine: icons["heart-pulse-line"],
-        href: `/${PAGES['MONITORING']}/${PAGES['VITAL_SIGNS']}/${PAGES['HEART_RATE']}`,
-        color: BUTTON_COLORS.GREEN
+        href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['VITAL_SIGNS']}/${SYS_PAGE['HEART_RATE']}`,
+        color: BUTTON_COLOR.GREEN
     },
-    [PAGES.MOOD]: {
-        id: PAGES['MOOD'],
+    [SYS_PAGE.MOOD]: {
+        id: SYS_PAGE['MOOD'],
         iconFill: icons["user-smile-fill"],
         iconLine: icons["user-smile-line"],
-        href: `/${PAGES.MONITORING}/${PAGES['FOLLOW_UPS']}/${PAGES['MOOD']}`,
-        color: BUTTON_COLORS.YELLOW
+        href: `/${SYS_PAGE.MONITORING}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['MOOD']}`,
+        color: BUTTON_COLOR.YELLOW
     },
-    [PAGES.PAIN_LEVEL]: {
-        id: PAGES['PAIN_LEVEL'],
+    [SYS_PAGE.PAIN_LEVEL]: {
+        id: SYS_PAGE['PAIN_LEVEL'],
         iconFill: icons["emotion-unhappy-fill"],
         iconLine:  icons["emotion-unhappy-line"],
-        href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['PAIN_LEVEL']}`,
-        color: BUTTON_COLORS.RED
+        href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['PAIN_LEVEL']}`,
+        color: BUTTON_COLOR.RED
     },
-    [PAGES.SLEEP]: {
-        id: PAGES['SLEEP'],
+    [SYS_PAGE.SLEEP]: {
+        id: SYS_PAGE['SLEEP'],
         iconFill: icons["rest-time-fill"],
         iconLine: icons["rest-time-line"],
-        href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['SLEEP']}`,
-        color: BUTTON_COLORS.BLUE
+        href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['SLEEP']}`,
+        color: BUTTON_COLOR.BLUE
     },
-    [PAGES.WATER_INTAKE]: {
-        id: PAGES['WATER_INTAKE'],
+    [SYS_PAGE.WATER_INTAKE]: {
+        id: SYS_PAGE['WATER_INTAKE'],
         iconFill: icons["drop-fill"],
         iconLine: icons["drop-line"],
-        href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['WATER_INTAKE']}`,
-        color: BUTTON_COLORS.BLUE
+        href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['WATER_INTAKE']}`,
+        color: BUTTON_COLOR.BLUE
     },
-    [PAGES.MEAL_ACCEPTANCE]: {
-        id:PAGES['MEAL_ACCEPTANCE'],
+    [SYS_PAGE.MEAL_ACCEPTANCE]: {
+        id:SYS_PAGE['MEAL_ACCEPTANCE'],
         iconFill: icons["fork-knife-fill"],
         iconLine: icons["fork-knife-line"],
-        href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['MEAL_ACCEPTANCE']}`,
-        color: BUTTON_COLORS.GREEN
+        href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['MEAL_ACCEPTANCE']}`,
+        color: BUTTON_COLOR.GREEN
     },
-    [PAGES.WEIGHT]: {
-        id: PAGES['WEIGHT'],
+    [SYS_PAGE.WEIGHT]: {
+        id: SYS_PAGE['WEIGHT'],
         iconFill: icons["weight-fill"],
         iconLine: icons["weight-line"],
-        href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['WEIGHT']}`,
-        color: BUTTON_COLORS.ORANGE
+        href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['WEIGHT']}`,
+        color: BUTTON_COLOR.ORANGE
     },
-    [PAGES.NECESSITIES]: {
-        id: PAGES['NECESSITIES'],
+    [SYS_PAGE.NECESSITIES]: {
+        id: SYS_PAGE['NECESSITIES'],
         iconFill: icons["toilet-fill"],
         iconLine: icons["toilet-line"],
-        href: `/${PAGES['MONITORING']}/${PAGES['FOLLOW_UPS']}/${PAGES['NECESSITIES']}`,
-        color: BUTTON_COLORS.YELLOW
+        href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['NECESSITIES']}`,
+        color: BUTTON_COLOR.YELLOW
     },
-    [PAGES.EMERGENCY_DATA]: {
-        id: PAGES['EMERGENCY_DATA'],
+    [SYS_PAGE.EMERGENCY_DATA]: {
+        id: SYS_PAGE['EMERGENCY_DATA'],
         iconFill: icons["emergency-fill"],
         iconLine: icons["emergency-line"],
-        href: `/${PAGES['EMERGENCY_DATA']}`,
-        color: BUTTON_COLORS.RED
+        href: `/${SYS_PAGE['EMERGENCY_DATA']}`,
+        color: BUTTON_COLOR.RED
     },
-    [PAGES.PREFERENCES]: {
-        id: PAGES['PREFERENCES'],
+    [SYS_PAGE.PREFERENCES]: {
+        id: SYS_PAGE['PREFERENCES'],
         iconFill: icons["settings-fill"],
         iconLine: icons["settings-line"],
-        href: `/${PAGES.PREFERENCES}`,
-        color: BUTTON_COLORS.YELLOW
+        href: `/${SYS_PAGE.PREFERENCES}`,
+        color: BUTTON_COLOR.YELLOW
     },
 
-    [PAGES.EXPORT]: {
-        id: PAGES['EXPORT'],
+    [SYS_PAGE.EXPORT]: {
+        id: SYS_PAGE['EXPORT'],
         iconFill: icons["export"],
         iconLine: icons["export"],
-        href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}`,
-        color: BUTTON_COLORS.GREEN
+        href: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.EXPORT}`,
+        color: BUTTON_COLOR.GREEN
     },
-    [PAGES.EXPORT_QR_CODE]: {
-        id: PAGES.EXPORT_QR_CODE,
+    [SYS_PAGE.EXPORT_QR_CODE]: {
+        id: SYS_PAGE.EXPORT_QR_CODE,
         iconFill: icons["qr-code-fill"],
         iconLine: icons["qr-code-line"],
-        href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}/${PAGES.EXPORT_QR_CODE}`,
-        color: BUTTON_COLORS.GREEN
+        href: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.EXPORT}/${SYS_PAGE.EXPORT_QR_CODE}`,
+        color: BUTTON_COLOR.GREEN
     },
-    [PAGES.EXPORT_JSON]: {
-        id: PAGES.EXPORT_JSON,
+    [SYS_PAGE.EXPORT_JSON]: {
+        id: SYS_PAGE.EXPORT_JSON,
         iconFill: icons["file-add-fill"],
         iconLine: icons["file-add-line"],
-        href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.EXPORT}/${PAGES.EXPORT_JSON}`,
-        color: BUTTON_COLORS.YELLOW
+        href: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.EXPORT}/${SYS_PAGE.EXPORT_JSON}`,
+        color: BUTTON_COLOR.YELLOW
     },
 
-    [PAGES.IMPORT]: {
-        id: PAGES['IMPORT'],
+    [SYS_PAGE.IMPORT]: {
+        id: SYS_PAGE['IMPORT'],
         iconFill: icons["import"],
         iconLine: icons["import"],
-        href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}`,
-        color: BUTTON_COLORS.YELLOW
+        href: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.IMPORT}`,
+        color: BUTTON_COLOR.YELLOW
     },
-    [PAGES.IMPORT_QR_CODE]: {
-        id: PAGES.IMPORT_QR_CODE,
+    [SYS_PAGE.IMPORT_QR_CODE]: {
+        id: SYS_PAGE.IMPORT_QR_CODE,
         iconFill: icons["qr-scan-fill"],
         iconLine: icons["qr-scan-line"],
-        href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}/${PAGES.IMPORT_QR_CODE}`,
-        color: BUTTON_COLORS.YELLOW
+        href: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.IMPORT}/${SYS_PAGE.IMPORT_QR_CODE}`,
+        color: BUTTON_COLOR.YELLOW
     },
-    [PAGES.IMPORT_FILE]: {
-        id: PAGES.IMPORT_FILE,
+    [SYS_PAGE.IMPORT_FILE]: {
+        id: SYS_PAGE.IMPORT_FILE,
         iconFill: icons["folder-open-fill"],
         iconLine: icons["folder-open-line"],
-        href: `/${PAGES.DATA_MANAGEMENT}/${PAGES.IMPORT}/${PAGES.IMPORT_FILE}`,
-        color: BUTTON_COLORS.BLUE
+        href: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.IMPORT}/${SYS_PAGE.IMPORT_FILE}`,
+        color: BUTTON_COLOR.BLUE
     },
 
-    [PAGES.USER_MANUAL]: {
-        id: PAGES['USER_MANUAL'],
+    [SYS_PAGE.USER_MANUAL]: {
+        id: SYS_PAGE['USER_MANUAL'],
         iconFill: icons['book-open-text-fill'],
         iconLine: icons["book-open-text-line"],
-        href: `/${PAGES.USER_MANUAL}`,
-        color: BUTTON_COLORS.BLUE
+        href: `/${SYS_PAGE.USER_MANUAL}`,
+        color: BUTTON_COLOR.BLUE
     },
-    [PAGES.TERMS]: {
-        id: PAGES['TERMS'],
+    [SYS_PAGE.TERMS]: {
+        id: SYS_PAGE['TERMS'],
         iconFill: icons["shield-star-fill"],
         iconLine: icons["shield-star-line"],
-        href: `/${PAGES.TERMS}`,
-        color: BUTTON_COLORS.PURPLE
+        href: `/${SYS_PAGE.TERMS}`,
+        color: BUTTON_COLOR.PURPLE
     },
-    [PAGES.ABOUT]: {
-        id: PAGES['ABOUT'],
+    [SYS_PAGE.ABOUT]: {
+        id: SYS_PAGE['ABOUT'],
         iconFill: icons['information-circle-fill'],
         iconLine: icons["information-circle-line"],
-        href: `/${PAGES.ABOUT}`,
-        color: BUTTON_COLORS.BLUE
+        href: `/${SYS_PAGE.ABOUT}`,
+        color: BUTTON_COLOR.BLUE
     },
-    [PAGES.ERASE]: {
-        id: PAGES['ERASE'],
+    [SYS_PAGE.ERASE]: {
+        id: SYS_PAGE['ERASE'],
         iconFill: icons["delete-bin-fill"],
         iconLine: icons["delete-bin-line"],
-        href: `/${PAGES.ERASE}`,
-        color: BUTTON_COLORS.RED
+        href: `/${SYS_PAGE.ERASE}`,
+        color: BUTTON_COLOR.RED
     }
 }
 
 export const homeView = {
     quickAccess: [
-        pages[PAGES.VITAL_SIGNS],
-        pages[PAGES.EMERGENCY_DATA],
-        pages[PAGES.IMPORT],
-        pages[PAGES.EXPORT],
-        pages[PAGES.PREFERENCES]
+        pages[SYS_PAGE.VITAL_SIGNS],
+        pages[SYS_PAGE.EMERGENCY_DATA],
+        pages[SYS_PAGE.DOCTORS],
+        pages[SYS_PAGE.IMPORT],
+        pages[SYS_PAGE.EXPORT],
+        pages[SYS_PAGE.PREFERENCES]
     ]
 }
 
@@ -338,24 +341,24 @@ export const registriesView = [
     {
       id: "registers",
       buttons: [
-          pages[PAGES.VITAL_SIGNS],
-          pages[PAGES.FOLLOW_UPS]
+          pages[SYS_PAGE.VITAL_SIGNS],
+          pages[SYS_PAGE.FOLLOW_UPS]
       ]
     },
     {
         id: "patient",
         buttons: [
-            pages[PAGES.MEDICINES],
-            pages[PAGES.ALLERGIES],
-            pages[PAGES.HEALTH_PLANS],
-            pages[PAGES.EMERGENCY_CONTACTS]
+            pages[SYS_PAGE.MEDICINES],
+            pages[SYS_PAGE.ALLERGIES],
+            pages[SYS_PAGE.HEALTH_PLANS],
+            pages[SYS_PAGE.EMERGENCY_CONTACTS]
         ]
     },
     {
         id: "others",
         buttons: [
-            pages[PAGES.CAREGIVERS],
-            pages[PAGES.DOCTORS]
+            pages[SYS_PAGE.CAREGIVERS],
+            pages[SYS_PAGE.DOCTORS]
         ]
     }
 ]
@@ -365,27 +368,27 @@ export const patientDataView = {
         {
             id: "general",
             buttons: [
-                pages[PAGES.EMERGENCY_DATA],
-                pages[PAGES.PREFERENCES]
+                pages[SYS_PAGE.EMERGENCY_DATA],
+                pages[SYS_PAGE.PREFERENCES]
             ]
         },
         {
             id: "manageData",
             buttons: [
-                pages[PAGES.EXPORT],
-                pages[PAGES.IMPORT]
+                pages[SYS_PAGE.EXPORT],
+                pages[SYS_PAGE.IMPORT]
             ]
         },
         {
             id: "others",
             buttons: [
-                pages[PAGES.USER_MANUAL],
-                pages[PAGES.TERMS],
-                pages[PAGES.ABOUT]
+                pages[SYS_PAGE.USER_MANUAL],
+                pages[SYS_PAGE.TERMS],
+                pages[SYS_PAGE.ABOUT]
             ]
         }
     ],
-    delete: pages[PAGES.ERASE]
+    delete: pages[SYS_PAGE.ERASE]
 }
 
 export const preferencesView = {
@@ -422,23 +425,23 @@ export const preferencesView = {
 export const monitoringViews = {
     vitalSigns: {
         items: [
-            pages[PAGES.BODY_TEMPERATURE],
-            pages[PAGES.BLOOD_PRESSURE],
-            pages[PAGES.OXYGEN_SATURATION],
-            pages[PAGES.BLOOD_GLUCOSE],
-            pages[PAGES.HEART_RATE]
+            pages[SYS_PAGE.BODY_TEMPERATURE],
+            pages[SYS_PAGE.BLOOD_PRESSURE],
+            pages[SYS_PAGE.OXYGEN_SATURATION],
+            pages[SYS_PAGE.BLOOD_GLUCOSE],
+            pages[SYS_PAGE.HEART_RATE]
         ]
     },
 
     followUps: {
         items: [
-            pages[PAGES.MOOD],
-            pages[PAGES.PAIN_LEVEL],
-            pages[PAGES.SLEEP],
-            pages[PAGES.WATER_INTAKE],
-            pages[PAGES.MEAL_ACCEPTANCE],
-            pages[PAGES.WEIGHT],
-            pages[PAGES.NECESSITIES]
+            pages[SYS_PAGE.MOOD],
+            pages[SYS_PAGE.PAIN_LEVEL],
+            pages[SYS_PAGE.SLEEP],
+            pages[SYS_PAGE.WATER_INTAKE],
+            pages[SYS_PAGE.MEAL_ACCEPTANCE],
+            pages[SYS_PAGE.WEIGHT],
+            pages[SYS_PAGE.NECESSITIES]
         ]
     }
 }
@@ -448,49 +451,49 @@ export const emergencyDataView = {
         {
             id: "patient",
             icon: icons['user-fill'],
-            component: ACTION_BUTTON_COMPONENTS.COLORFUL,
+            component: ACTION_BUTTON_COMPONENT.COLORFUL,
             action: "popup",
 
             buttons: [
                 {
                     id: "name",
-                    color: BUTTON_COLORS.BLUE,
+                    color: BUTTON_COLOR.BLUE,
                     icon: icons["user-fill"]
                 },
                 {
                     id: "birthDate",
-                    color: BUTTON_COLORS.GREEN,
+                    color: BUTTON_COLOR.GREEN,
                     icon: icons["cake-fill"]
                 },
                 {
                     id: "bloodType",
-                    color: BUTTON_COLORS.RED,
+                    color: BUTTON_COLOR.RED,
                     icon: icons["blood-type-fill"]
                 },
                 {
                     id: "address",
-                    color: BUTTON_COLORS.BLUE,
+                    color: BUTTON_COLOR.BLUE,
                     icon: icons["pin-user-fill"]
                 }
             ]
         },
 
         {
-            ...pages[PAGES.EMERGENCY_CONTACTS],
+            ...pages[SYS_PAGE.EMERGENCY_CONTACTS],
             edit: true,
             component: "item-card",
             action: "none"
         },
 
         {
-            ...pages[PAGES.ALLERGIES],
+            ...pages[SYS_PAGE.ALLERGIES],
             edit: true,
             component: "item-card",
             action: "none"
         },
 
         {
-            ...pages[PAGES.HEALTH_PLANS],
+            ...pages[SYS_PAGE.HEALTH_PLANS],
             edit: true,
             component: "item-card",
             action: "none"
@@ -498,13 +501,13 @@ export const emergencyDataView = {
 
         {
             id: "others",
-            component: ACTION_BUTTON_COMPONENTS.COLORFUL,
+            component: ACTION_BUTTON_COMPONENT.COLORFUL,
             action: "internalLink",
 
             buttons: [
-                pages[PAGES.DOCTORS],
-                pages[PAGES.MEDICINES],
-                pages[PAGES.CAREGIVERS]
+                pages[SYS_PAGE.DOCTORS],
+                pages[SYS_PAGE.MEDICINES],
+                pages[SYS_PAGE.CAREGIVERS]
             ]
         }
     ]
@@ -541,16 +544,16 @@ export const termsView = {
 
 export const dataManagementView = {
     categories: {
-        [PAGES.EXPORT]: {
+        [SYS_PAGE.EXPORT]: {
             buttons: [
-                { ...pages[PAGES.EXPORT_QR_CODE] },
-                { ...pages[PAGES.EXPORT_JSON] }
+                { ...pages[SYS_PAGE.EXPORT_QR_CODE] },
+                { ...pages[SYS_PAGE.EXPORT_JSON] }
             ]
         },
-        [PAGES.IMPORT]: {
+        [SYS_PAGE.IMPORT]: {
             buttons: [
-                { ...pages[PAGES.IMPORT_QR_CODE] },
-                { ...pages[PAGES.IMPORT_FILE] }
+                { ...pages[SYS_PAGE.IMPORT_QR_CODE] },
+                { ...pages[SYS_PAGE.IMPORT_FILE] }
             ]
         }
     }
@@ -595,6 +598,13 @@ export const charts = {
             days: null
         }
     }
+}
+
+export const infoCardMessages = {
+    successDelete: INFO_CARD_TYPE.SUCCESS,
+    p2pDone: INFO_CARD_TYPE.SUCCESS,
+    qrCodeDone: INFO_CARD_TYPE.SUCCESS,
+    successImport: INFO_CARD_TYPE.SUCCESS
 }
 
 export const warningMessages = {
@@ -720,7 +730,7 @@ export const formCommonFields = {
         tag: INPUT_TYPE.SELECT,
         name: "caregiverId",
         for: "caregiverId",
-        dynamicKey: PAGES.CAREGIVERS,
+        dynamicKey: SYS_PAGE.CAREGIVERS,
         required: true
     },
     dateTimeInput: {
@@ -851,7 +861,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.MEDICINES,
+        id: SYS_PAGE.MEDICINES,
         main: {
             inputs: [
                 {
@@ -901,7 +911,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.CAREGIVERS,
+        id: SYS_PAGE.CAREGIVERS,
         main: {
             inputs: [
                 {
@@ -930,7 +940,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.DOCTORS,
+        id: SYS_PAGE.DOCTORS,
         main: {
             inputs: [
                 {
@@ -1007,7 +1017,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.ALLERGIES,
+        id: SYS_PAGE.ALLERGIES,
         main: {
             inputs: [
                 {
@@ -1026,7 +1036,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.HEALTH_PLANS,
+        id: SYS_PAGE.HEALTH_PLANS,
         main: {
             inputs: [
                 {
@@ -1045,7 +1055,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.EMERGENCY_CONTACTS,
+        id: SYS_PAGE.EMERGENCY_CONTACTS,
         main: {
             inputs: [
                 {
@@ -1127,7 +1137,7 @@ export const formTemplates = [
     },
 
     {
-        id: PAGES.BODY_TEMPERATURE,
+        id: SYS_PAGE.BODY_TEMPERATURE,
         main: {
             inputs: [
                 {
@@ -1142,7 +1152,7 @@ export const formTemplates = [
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
-                        measurementUnitType: PAGES.BODY_TEMPERATURE
+                        measurementUnitType: SYS_PAGE.BODY_TEMPERATURE
                     },
                 },
                 { ...formCommonFields.dateTimeInput },
@@ -1155,19 +1165,19 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.BLOOD_PRESSURE,
+        id: SYS_PAGE.BLOOD_PRESSURE,
         main: {
             inputs: [
                 {
                     id: "value",
-                    tag: INPUT_TYPE.INPUT,
+                    tag: INPUT_TYPE.BLOOD_PRESSURE,
                     name: "value",
                     for: "value",
                     inputType: "text",
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
-                        measurementUnitType: PAGES.BLOOD_PRESSURE
+                        measurementUnitType: SYS_PAGE.BLOOD_PRESSURE
                     },
                 },
                 { ...formCommonFields.dateTimeInput },
@@ -1180,7 +1190,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.OXYGEN_SATURATION,
+        id: SYS_PAGE.OXYGEN_SATURATION,
         main: {
             inputs: [
                 {
@@ -1195,7 +1205,7 @@ export const formTemplates = [
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
-                        measurementUnitType: PAGES.OXYGEN_SATURATION
+                        measurementUnitType: SYS_PAGE.OXYGEN_SATURATION
                     }
                 },
                 { ...formCommonFields.dateTimeInput },
@@ -1208,7 +1218,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.BLOOD_GLUCOSE,
+        id: SYS_PAGE.BLOOD_GLUCOSE,
         main: {
             inputs: [
                 {
@@ -1223,7 +1233,7 @@ export const formTemplates = [
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
-                        measurementUnitType: PAGES.BLOOD_GLUCOSE
+                        measurementUnitType: SYS_PAGE.BLOOD_GLUCOSE
                     }
                 },
                 { ...formCommonFields.dateTimeInput },
@@ -1236,7 +1246,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.HEART_RATE,
+        id: SYS_PAGE.HEART_RATE,
         main: {
             inputs: [
                 {
@@ -1251,7 +1261,7 @@ export const formTemplates = [
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
-                        measurementUnitType: PAGES.HEART_RATE
+                        measurementUnitType: SYS_PAGE.HEART_RATE
                     }
                 },
                 { ...formCommonFields.dateTimeInput },
@@ -1265,7 +1275,7 @@ export const formTemplates = [
     },
 
     {
-      id: PAGES.MOOD,
+      id: SYS_PAGE.MOOD,
       main: {
           inputs: [
               {
@@ -1286,7 +1296,7 @@ export const formTemplates = [
       }
     },
     {
-        id: PAGES.PAIN_LEVEL,
+        id: SYS_PAGE.PAIN_LEVEL,
         main: {
             inputs: [
                 {
@@ -1310,7 +1320,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.SLEEP,
+        id: SYS_PAGE.SLEEP,
         main: {
             inputs: [
                 {
@@ -1334,7 +1344,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.WATER_INTAKE,
+        id: SYS_PAGE.WATER_INTAKE,
         main: {
             inputs: [
                 {
@@ -1349,7 +1359,7 @@ export const formTemplates = [
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
-                        measurementUnitType: PAGES.WATER_INTAKE
+                        measurementUnitType: SYS_PAGE.WATER_INTAKE
                     }
                 },
                 { ...formCommonFields.dateTimeInput },
@@ -1362,7 +1372,7 @@ export const formTemplates = [
         }
     },
     {
-      id: PAGES.MEAL_ACCEPTANCE,
+      id: SYS_PAGE.MEAL_ACCEPTANCE,
         main: {
             inputs: [
                 {
@@ -1384,7 +1394,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.WEIGHT,
+        id: SYS_PAGE.WEIGHT,
         main: {
             inputs: [
                 {
@@ -1399,7 +1409,7 @@ export const formTemplates = [
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
-                        measurementUnitType: PAGES.WEIGHT
+                        measurementUnitType: SYS_PAGE.WEIGHT
                     }
                 },
                 { ...formCommonFields.dateTimeInput },
@@ -1412,7 +1422,7 @@ export const formTemplates = [
         }
     },
     {
-        id: PAGES.NECESSITIES,
+        id: SYS_PAGE.NECESSITIES,
         main: {
             inputs: [
                 {
@@ -1437,184 +1447,184 @@ export const formTemplates = [
 
 export const footers = [
     {
-        id: PAGES.BODY_TEMPERATURE,
+        id: SYS_PAGE.BODY_TEMPERATURE,
         buttons: [
             {
                 id: "primary",
-                leftIcon: pages[PAGES.BODY_TEMPERATURE].iconFill,
-                link: `/register/${PAGES['BODY_TEMPERATURE']}`
+                leftIcon: pages[SYS_PAGE.BODY_TEMPERATURE].iconFill,
+                link: `/register/${SYS_PAGE['BODY_TEMPERATURE']}`
             }
         ]
     },
     {
-        id: PAGES.BLOOD_PRESSURE,
+        id: SYS_PAGE.BLOOD_PRESSURE,
         buttons: [
             {
                 id: "primary",
-                leftIcon: pages[PAGES.BLOOD_PRESSURE].iconFill,
-                link: `/register/${PAGES['BLOOD_PRESSURE']}`
+                leftIcon: pages[SYS_PAGE.BLOOD_PRESSURE].iconFill,
+                link: `/register/${SYS_PAGE['BLOOD_PRESSURE']}`
             }
         ]
     },
     {
-        id: PAGES.OXYGEN_SATURATION,
+        id: SYS_PAGE.OXYGEN_SATURATION,
         buttons: [
             {
                 id: "primary",
-                leftIcon: pages[PAGES.OXYGEN_SATURATION].iconFill,
-                link: `/register/${PAGES['OXYGEN_SATURATION']}`
+                leftIcon: pages[SYS_PAGE.OXYGEN_SATURATION].iconFill,
+                link: `/register/${SYS_PAGE['OXYGEN_SATURATION']}`
             }
         ]
     },
     {
-        id: PAGES.BLOOD_GLUCOSE,
+        id: SYS_PAGE.BLOOD_GLUCOSE,
         buttons: [
             {
                 id: "primary",
-                leftIcon: pages[PAGES.BLOOD_GLUCOSE].iconFill,
-                link: `/register/${PAGES['BLOOD_GLUCOSE']}`
+                leftIcon: pages[SYS_PAGE.BLOOD_GLUCOSE].iconFill,
+                link: `/register/${SYS_PAGE['BLOOD_GLUCOSE']}`
             }
         ]
     },
     {
-        id: PAGES.HEART_RATE,
+        id: SYS_PAGE.HEART_RATE,
         buttons: [
             {
                 id: "primary",
-                leftIcon: pages[PAGES.HEART_RATE].iconFill,
-                link: `/register/${PAGES['HEART_RATE']}`
-            }
-        ]
-    },
-
-    {
-        id: PAGES.MOOD,
-        buttons: [
-            {
-                id: "primary",
-                leftIcon: pages[PAGES.MOOD].iconFill,
-                link: `/register/${PAGES['MOOD']}`
-            }
-        ]
-    },
-    {
-        id: PAGES.PAIN_LEVEL,
-        buttons: [
-            {
-                id: "primary",
-                leftIcon: pages[PAGES.PAIN_LEVEL].iconFill,
-                link: `/register/${PAGES['PAIN_LEVEL']}`
-            }
-        ]
-    },
-    {
-        id: PAGES.SLEEP,
-        buttons: [
-            {
-                id: "primary",
-                leftIcon: pages[PAGES.SLEEP].iconFill,
-                link: `/register/${PAGES['SLEEP']}`
-            }
-        ]
-    },
-    {
-        id: PAGES.WATER_INTAKE,
-        buttons: [
-            {
-                id: "primary",
-                leftIcon: pages[PAGES.WATER_INTAKE].iconFill,
-                link: `/register/${PAGES['WATER_INTAKE']}`
-            }
-        ]
-    },
-    {
-        id: PAGES.MEAL_ACCEPTANCE,
-        buttons: [
-            {
-                id: "primary",
-                leftIcon: pages[PAGES.MEAL_ACCEPTANCE].iconFill,
-                link: `/register/${PAGES['MEAL_ACCEPTANCE']}`
-            }
-        ]
-    },
-    {
-        id: PAGES.WEIGHT,
-        buttons: [
-            {
-                id: "primary",
-                leftIcon: pages[PAGES.WEIGHT].iconFill,
-                link: `/register/${PAGES['WEIGHT']}`
-            }
-        ]
-    },
-    {
-        id: PAGES.NECESSITIES,
-        buttons: [
-            {
-                id: "primary",
-                leftIcon: pages[PAGES.NECESSITIES].iconFill,
-                link: `/register/${PAGES['NECESSITIES']}`
+                leftIcon: pages[SYS_PAGE.HEART_RATE].iconFill,
+                link: `/register/${SYS_PAGE['HEART_RATE']}`
             }
         ]
     },
 
     {
-        id: PAGES['MEDICINES'],
+        id: SYS_PAGE.MOOD,
         buttons: [
             {
                 id: "primary",
-                leftIcon: pages[PAGES.MEDICINES].iconFill,
-                link: `/register/${PAGES['MEDICINES']}`
+                leftIcon: pages[SYS_PAGE.MOOD].iconFill,
+                link: `/register/${SYS_PAGE['MOOD']}`
             }
         ]
     },
     {
-        id: PAGES['ALLERGIES'],
+        id: SYS_PAGE.PAIN_LEVEL,
         buttons: [
             {
                 id: "primary",
-                leftIcon: pages[PAGES.ALLERGIES].iconFill,
-                link: `/register/${PAGES['ALLERGIES']}`
+                leftIcon: pages[SYS_PAGE.PAIN_LEVEL].iconFill,
+                link: `/register/${SYS_PAGE['PAIN_LEVEL']}`
             }
         ]
     },
     {
-        id: PAGES['DOCTORS'],
+        id: SYS_PAGE.SLEEP,
         buttons: [
             {
                 id: "primary",
-                leftIcon: pages[PAGES.DOCTORS].iconFill,
-                link: `/register/${PAGES['DOCTORS']}`,
+                leftIcon: pages[SYS_PAGE.SLEEP].iconFill,
+                link: `/register/${SYS_PAGE['SLEEP']}`
             }
         ]
     },
     {
-        id: PAGES['CAREGIVERS'],
+        id: SYS_PAGE.WATER_INTAKE,
         buttons: [
             {
                 id: "primary",
-                leftIcon: pages[PAGES.CAREGIVERS].iconFill,
-                link: `/register/${PAGES['CAREGIVERS']}`
+                leftIcon: pages[SYS_PAGE.WATER_INTAKE].iconFill,
+                link: `/register/${SYS_PAGE['WATER_INTAKE']}`
             }
         ]
     },
     {
-        id: PAGES['HEALTH_PLANS'],
+        id: SYS_PAGE.MEAL_ACCEPTANCE,
         buttons: [
             {
                 id: "primary",
-                leftIcon: pages[PAGES.HEALTH_PLANS].iconFill,
-                link: `/register/${PAGES['HEALTH_PLANS']}`
+                leftIcon: pages[SYS_PAGE.MEAL_ACCEPTANCE].iconFill,
+                link: `/register/${SYS_PAGE['MEAL_ACCEPTANCE']}`
             }
         ]
     },
     {
-        id: PAGES['EMERGENCY_CONTACTS'],
+        id: SYS_PAGE.WEIGHT,
         buttons: [
             {
                 id: "primary",
-                leftIcon: pages[PAGES.EMERGENCY_CONTACTS].iconFill,
-                link: `/register/${PAGES['EMERGENCY_CONTACTS']}`
+                leftIcon: pages[SYS_PAGE.WEIGHT].iconFill,
+                link: `/register/${SYS_PAGE['WEIGHT']}`
+            }
+        ]
+    },
+    {
+        id: SYS_PAGE.NECESSITIES,
+        buttons: [
+            {
+                id: "primary",
+                leftIcon: pages[SYS_PAGE.NECESSITIES].iconFill,
+                link: `/register/${SYS_PAGE['NECESSITIES']}`
+            }
+        ]
+    },
+
+    {
+        id: SYS_PAGE['MEDICINES'],
+        buttons: [
+            {
+                id: "primary",
+                leftIcon: pages[SYS_PAGE.MEDICINES].iconFill,
+                link: `/register/${SYS_PAGE['MEDICINES']}`
+            }
+        ]
+    },
+    {
+        id: SYS_PAGE['ALLERGIES'],
+        buttons: [
+            {
+                id: "primary",
+                leftIcon: pages[SYS_PAGE.ALLERGIES].iconFill,
+                link: `/register/${SYS_PAGE['ALLERGIES']}`
+            }
+        ]
+    },
+    {
+        id: SYS_PAGE['DOCTORS'],
+        buttons: [
+            {
+                id: "primary",
+                leftIcon: pages[SYS_PAGE.DOCTORS].iconFill,
+                link: `/register/${SYS_PAGE['DOCTORS']}`,
+            }
+        ]
+    },
+    {
+        id: SYS_PAGE['CAREGIVERS'],
+        buttons: [
+            {
+                id: "primary",
+                leftIcon: pages[SYS_PAGE.CAREGIVERS].iconFill,
+                link: `/register/${SYS_PAGE['CAREGIVERS']}`
+            }
+        ]
+    },
+    {
+        id: SYS_PAGE['HEALTH_PLANS'],
+        buttons: [
+            {
+                id: "primary",
+                leftIcon: pages[SYS_PAGE.HEALTH_PLANS].iconFill,
+                link: `/register/${SYS_PAGE['HEALTH_PLANS']}`
+            }
+        ]
+    },
+    {
+        id: SYS_PAGE['EMERGENCY_CONTACTS'],
+        buttons: [
+            {
+                id: "primary",
+                leftIcon: pages[SYS_PAGE.EMERGENCY_CONTACTS].iconFill,
+                link: `/register/${SYS_PAGE['EMERGENCY_CONTACTS']}`
             }
         ]
     }
@@ -1644,10 +1654,10 @@ export const popupTypes = {
 >
 
 export const mainNavigationBar = [
-    pages[PAGES.HOME],
-    pages[PAGES.REGISTRIES],
-    pages[PAGES.WEEK_SCHEDULE],
-    pages[PAGES.PATIENT_DATA]
+    pages[SYS_PAGE.HOME],
+    pages[SYS_PAGE.REGISTRIES],
+    pages[SYS_PAGE.WEEK_SCHEDULE],
+    pages[SYS_PAGE.PATIENT_DATA]
 ]
 
 export const socialMedias = {

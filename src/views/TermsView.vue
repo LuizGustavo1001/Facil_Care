@@ -1,7 +1,7 @@
 <template>
   <div class="view regular">
     <!-- System Terms View -->
-    <AppHeader :title="utils.getPageTitle(PAGES['TERMS'])" />
+    <app-header :title="utils.getPageTitle(SYS_PAGE['TERMS'])" />
 
     <main class="main regular gap-1">
       <section class="main-section regular gap-2">
@@ -11,13 +11,18 @@
             class="item flex flex-column gap-05"
         >
           <div class="title flex align-center gap-03">
-            <Icon v-if="category.icon" :icon="category.icon" size="25px" />
-            <h2>{{ utils.getTranslate(`views.${PAGES.TERMS}.categories.${category.id}.title`) }}</h2>
+            <app-icon
+                v-if="category.icon"
+                :icon="category.icon"
+                size="25px"
+            />
+
+            <h2>{{ utils.getTranslate(`views.${SYS_PAGE.TERMS}.categories.${category.id}.title`) }}</h2>
           </div>
 
           <ul class="content flex flex-column gap-03 overflow-hidden">
             <li
-                v-for="(item, index) in tm(`views.${PAGES.TERMS}.categories.${category.id}.contents`)"
+                v-for="(item, index) in tm(`views.${SYS_PAGE.TERMS}.categories.${category.id}.contents`)"
                 :key="index"
                 class="flex flex-column"
             >
@@ -48,7 +53,7 @@
       </section>
     </main>
 
-    <AppFooter page="terms" />
+    <app-footer page="terms" />
   </div>
 </template>
 
@@ -71,14 +76,14 @@
 <script setup lang="ts">
   import { termsView } from "../locales/projectConfig"
 
-  import { PAGES } from "../constants/sysPages"
+  import { SYS_PAGE } from "../constants/sysPages"
 
   import { useI18n } from "vue-i18n"
   import { useUtils } from "../composables/useUtils"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
-  import Icon from "../components/icons/Icon.vue"
+  import AppIcon from "../components/icons/AppIcon.vue"
 
   // COMPOSABLES
   const utils = useUtils()

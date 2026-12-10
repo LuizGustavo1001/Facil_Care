@@ -33,74 +33,29 @@
   </div>
 </template>
 
-<style scoped>
-  .number-input {
-    border: 1px solid var(--color-border-default-subtle);
-    box-shadow: var(--shadow-surrouding);
-
-    background: var(--color-bg-subtle);
-    height: v-bind(viewportHeightStyle);
-    min-width: v-bind(viewportWidthStyle);
-
-    cursor: grab;
-    touch-action: none;
-    user-select: none;
-  }
-  .number-input:after {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    background: linear-gradient(
-        to bottom,
-        var(--color-bg-subtle) 0%,
-        transparent 32%,
-        transparent 68%,
-        var(--color-bg-subtle) 100%
-    );
-
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .number-input,
-  .number-input:after {
-    border-radius: var(--radius-sm);
-  }
-
-  .number-input.dragging {
-    cursor: grabbing;
-  }
-
-  .picker-item {
-    top: 50%;
-    margin-top: calc(v-bind(itemHeightStyle) * -0.5);
-    height: v-bind(itemHeightStyle);
-
-    font-size: var(--font-body-lg);
-    color: var(--color-text-primary-muted);
-
-    transition: all 180ms ease;
-    pointer-events: none;
-  }
-  .picker-item.selected {
-    font-size: 1.75em;
-    color: var(--color-text-primary);
-  }
-
-  .number-input.dragging .picker-item {
-    transition: font-size 150ms cubic-bezier(.78,.05,.42,1.02);
-  }
-
-  .picker-item.hidden {
-    visibility: hidden;
-  }
-</style>
-
 <script setup lang="ts">
+  /**
+   * @file NumberDigitPicker.vue
+   * @author FacilCare Development Team
+   *
+   * @description
+   * Number picker digit to select a specific number.
+   *
+   * @example
+   * <number-digit-picker
+   *    :model-value="digit"
+   *    class="picker"
+   *    :min="DIGIT_MIN"
+   *    :max="maxVisibleNumber[index]"
+   *    :step="DIGIT_STEP"
+   *    :orientation="props.orientation"
+   *    !@update:model-value="value => updateDigit(index, value)"
+   * />
+   */
+
   import { computed, ref, watch } from "vue"
 
-  import { PICKER_ORIENTATION, ITEM_HEIGHT, ITEM_STEP } from "../../../constants/components/inputs"
+  import {PICKER_ORIENTATION, ITEM_HEIGHT, ITEM_STEP, DIGIT_MIN, DIGIT_STEP} from "../../../constants/components/inputs"
   import type { NumberPickerOrientation } from "../../../types/components/inputs"
 
   const emit = defineEmits<{
@@ -292,3 +247,67 @@
       { immediate: true }
   )
 </script>
+
+<style scoped>
+  .number-input {
+    border: 1px solid var(--color-border-default-subtle);
+    box-shadow: var(--shadow-surrouding);
+
+    background: var(--color-bg-subtle);
+    height: v-bind(viewportHeightStyle);
+    min-width: v-bind(viewportWidthStyle);
+
+    cursor: grab;
+    touch-action: none;
+    user-select: none;
+  }
+  .number-input:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        to bottom,
+        var(--color-bg-subtle) 0%,
+        transparent 32%,
+        transparent 68%,
+        var(--color-bg-subtle) 100%
+    );
+
+    pointer-events: none;
+    user-select: none;
+  }
+
+  .number-input,
+  .number-input:after {
+    border-radius: var(--radius-sm);
+  }
+
+  .number-input.dragging {
+    cursor: grabbing;
+  }
+
+  .picker-item {
+    top: 50%;
+    margin-top: calc(v-bind(itemHeightStyle) * -0.5);
+    height: v-bind(itemHeightStyle);
+
+    font-size: var(--font-body-lg);
+    color: var(--color-text-primary-muted);
+
+    transition: all 180ms ease;
+    pointer-events: none;
+  }
+  .picker-item.selected {
+    font-size: 1.75em;
+    color: var(--color-text-primary);
+  }
+
+  .number-input.dragging .picker-item {
+    transition: font-size 150ms cubic-bezier(.78,.05,.42,1.02);
+  }
+
+  .picker-item.hidden {
+    visibility: hidden;
+  }
+</style>

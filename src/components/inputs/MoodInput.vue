@@ -23,7 +23,7 @@
       >
 
       <span class="flex gap-05 align-center width-full cursor-pointer">
-        <Icon :icon="mood.icon" size="40px" />
+        <app-icon :icon="mood.icon" size="40px" />
 
         <label :for="`${name}-${mood.value}`" class="truncate-single flex-grow-1 cursor-pointer"> {{ utils.getTranslate(`userMoods.${mood.value}.label`) }} </label>
       </span>
@@ -31,30 +31,20 @@
   </div>
 </template>
 
-<style scoped>
-  .mood-input-list {
-    background: var(--color-bg-subtle);
-
-    box-shadow: var(--shadow-surrouding);
-
-    padding-block: var(--spacing-md);
-    padding-inline: var(--spacing-lg);
-    border-radius: var(--radius-md);
-  }
-
-  .mood-item label {
-    border-bottom: 1px solid var(--color-border-default);
-    margin-bottom: 0.5em;
-    padding-block: 0.5em;
-  }
-
-</style>
-
 <script setup lang="ts">
+  /**
+   * @file MoodInput.vue
+   * @author FacilCare Development Team
+   *
+   * @description
+   * Mood select input. Select just one. Returns
+   * a string that represents the mood.
+   */
+
   import { userMoods } from "../../locales/projectConfig"
   import { useUtils } from "../../composables/useUtils"
 
-  import Icon from "../icons/Icon.vue"
+  import AppIcon from "../icons/AppIcon.vue"
 
   // OPTIONS
   defineOptions({
@@ -77,3 +67,21 @@
 
   const utils = useUtils()
 </script>
+
+<style scoped>
+  .mood-input-list {
+    background: var(--color-bg-subtle);
+
+    box-shadow: var(--shadow-surrouding);
+
+    padding-block: var(--spacing-md);
+    padding-inline: var(--spacing-lg);
+    border-radius: var(--radius-md);
+  }
+
+  .mood-item label {
+    border-bottom: 1px solid var(--color-border-default);
+    margin-bottom: 0.5em;
+    padding-block: 0.5em;
+  }
+</style>

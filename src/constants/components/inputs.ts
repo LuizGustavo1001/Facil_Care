@@ -4,7 +4,7 @@ export const PICKER_ORIENTATION = {
     VERTICAL: "vertical"
 } as const
 
-export const ITEM_HEIGHT = 48
+export const ITEM_HEIGHT = 45
 export const ITEM_STEP = 32
 
 export const DIGIT_MIN = 0

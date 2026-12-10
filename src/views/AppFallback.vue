@@ -4,8 +4,8 @@
     <div class="flex align-center justify-center flex-column gap-1" style="height: 100dvh">
       <p class="medium-weight">{{ getFallbackMessage() }}...</p>
 
-      <ActionButton
-          :tag="BUTTON_TAGS.ROUTER"
+      <action-button
+          :tag="BUTTON_TAG.ROUTER"
           to="/"
           :title="getFallbackBtnMessage()"
           :padding="BUTTON_PADDING.MEDIUM"
@@ -18,7 +18,8 @@
 
 <script setup lang="ts">
   import { useUtils } from "../composables/useUtils"
-  import { BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
+  import { BUTTON_TAG } from "../constants/components/tags"
+  import { BUTTON_PADDING } from "../constants/components/buttons"
 
   import ActionButton from "../components/buttons/ActionButton.vue"
   import AppFooter from "../components/layout/AppFooter.vue"

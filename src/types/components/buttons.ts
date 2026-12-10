@@ -1,17 +1,14 @@
 import {
-    ACTION_BUTTON_COLORFUL_VARIANTS,
-    ACTION_BUTTON_VARIANTS,
+    APP_BUTTON_VARIANT,
     BUTTON_FONT_SIZE,
-    BUTTON_PADDING,
-    ICON_BTN_VARIANTS
+    BUTTON_PADDING
 } from "../../constants/components/buttons"
-import { BUTTON_COLORS, BUTTON_TAGS } from "../../constants/components/buttons"
+import { BUTTON_COLOR } from "../../constants/components/buttons"
+import { BUTTON_TAG } from "../../constants/components/tags"
 
-export type IconBtnVariant = typeof ICON_BTN_VARIANTS[keyof typeof ICON_BTN_VARIANTS]
-export type ActionBtnVariant = typeof ACTION_BUTTON_VARIANTS[keyof typeof ACTION_BUTTON_VARIANTS]
-export type ActionBtnColorfulVariant = typeof ACTION_BUTTON_COLORFUL_VARIANTS[keyof typeof ACTION_BUTTON_COLORFUL_VARIANTS]
+export type AppButtonVariant = typeof APP_BUTTON_VARIANT[keyof typeof APP_BUTTON_VARIANT]
 
-export type ButtonColor = typeof BUTTON_COLORS[keyof typeof BUTTON_COLORS]
-export type ButtonTag = typeof BUTTON_TAGS[keyof typeof BUTTON_TAGS]
+export type ButtonColor = typeof BUTTON_COLOR[keyof typeof BUTTON_COLOR]
+export type ButtonTag = typeof BUTTON_TAG[keyof typeof BUTTON_TAG]
 export type ButtonPadding = typeof BUTTON_PADDING[keyof typeof BUTTON_PADDING]
 export type ButtonFontSize = typeof BUTTON_FONT_SIZE[keyof typeof BUTTON_FONT_SIZE]

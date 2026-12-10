@@ -3,7 +3,7 @@
     <!-- App Footer -->
     <div v-if="currentPage">
       <template v-for="btn in currentPage.buttons" :key="btn.id">
-        <ActionButton
+        <action-button
             tag="router"
             :to="btn.link"
             :leftIcon="btn.leftIcon"
@@ -18,6 +18,41 @@
     <p class="brand text-muted text-center">2026 - Facil Care</p>
   </footer>
 </template>
+
+<script setup lang="ts">
+  import { computed } from "vue"
+  import { icons } from "../../assets/icons/icons"
+  import { footers } from "../../locales/projectConfig"
+
+  import { SYS_PAGE } from "../../constants/sysPages"
+  import { BORDER_RADIUS } from "../../constants/sysStylish"
+  import { BUTTON_PADDING } from "../../constants/components/buttons"
+
+  import { useUtils } from "../../composables/useUtils"
+
+  import ActionButton from "../buttons/ActionButton.vue"
+  import type { FooterPage } from "../../interfaces/ILayout"
+
+  // TYPES & INTERFACES
+  interface Props {
+    page?: string
+  }
+
+  // PROPS DEFAULT VALUES
+  const props = withDefaults(defineProps<Props>(), {
+    page: SYS_PAGE.HOME
+  })
+
+  // COMPOSABLES
+  const utils = useUtils()
+
+  // COMPUTED PROPERTIES
+  const currentPage = computed<FooterPage | null>(() => {
+    const foundPage = (footers as FooterPage[]).find(footer => footer.id === props.page)
+
+    return foundPage || null
+  })
+</script>
 
 <style scoped>
   .footer {
@@ -34,38 +69,3 @@
     font-weight: var(--bold-weight);
   }
 </style>
-
-<script setup lang="ts">
-  import { computed } from "vue"
-  import { icons } from "../../assets/icons/icons"
-  import { footers } from "../../locales/projectConfig"
-
-  import { PAGES } from "../../constants/sysPages"
-  import { BORDER_RADIUS } from "../../constants/sysStyling"
-  import { BUTTON_PADDING } from "../../constants/components/buttons"
-
-  import { useUtils } from "../../composables/useUtils"
-
-  import ActionButton from "../buttons/ActionButton.vue"
-  import type { FooterPage } from "../../interfaces/ILayout"
-
-  // TYPES & INTERFACES
-  interface Props {
-    page?: string
-  }
-
-  // PROPS DEFAULT VALUES
-  const props = withDefaults(defineProps<Props>(), {
-    page: PAGES.HOME
-  })
-
-  // COMPOSABLES
-  const utils = useUtils()
-
-  // COMPUTED PROPERTIES
-  const currentPage = computed<FooterPage | null>(() => {
-    const foundPage = (footers as FooterPage[]).find(footer => footer.id === props.page)
-
-    return foundPage || null
-  })
-</script>

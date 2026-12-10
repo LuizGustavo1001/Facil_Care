@@ -1,4 +1,4 @@
-import { BACKUP_ITEM_CATEGORIES, BACKUP_ITEMS } from "../../constants/components/backups"
+import { BACKUP_ITEM_CATEGORY, BACKUP_ITEM } from "../../constants/components/backups"
 
-export type BackupItem = typeof BACKUP_ITEMS[keyof typeof BACKUP_ITEMS]
-export type BackupItemCategory = typeof BACKUP_ITEM_CATEGORIES[keyof typeof BACKUP_ITEM_CATEGORIES]
+export type BackupItem = typeof BACKUP_ITEM[keyof typeof BACKUP_ITEM]
+export type BackupItemCategory = typeof BACKUP_ITEM_CATEGORY[keyof typeof BACKUP_ITEM_CATEGORY]

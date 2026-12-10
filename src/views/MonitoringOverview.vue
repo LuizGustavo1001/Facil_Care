@@ -4,15 +4,15 @@
     <!-- Here you can manage a specific Follow Ups and Vital Signs monitoring, like body temperature, or sleep quality -->
 
     <template v-if="pageExists()">
-      <AppHeader :title="utils.getPageTitle(currentMonitoring as string)" />
+      <app-header :title="utils.getPageTitle(currentMonitoring as string)" />
 
       <main class="main regular gap-1">
 
         <!-- Period Navigation -->
         <div class="chart-navigation flex align-center justify-between gap-1">
-          <IconButton
+          <icon-button
               :icon="icons['chevron-left']"
-              :variant="ICON_BTN_VARIANTS.SUBTLE"
+              :variant="ICON_BTN_VARIANT.SUBTLE"
               size="25px"
               @click="navigatePeriod(-1)"
           />
@@ -22,14 +22,14 @@
               {{ periodLabel }}
             </h2>
 
-            <Badge
+            <app-badge
                 :text="`${weeklyFormattedData.length} ${utils.getTranslate(`utils.measurements`)}`"
             />
           </div>
 
-          <IconButton
+          <icon-button
               :icon="icons['chevron-right']"
-              :variant="ICON_BTN_VARIANTS.SUBTLE"
+              :variant="ICON_BTN_VARIANT.SUBTLE"
               size="25px"
               :disabled="selectedWeek === 0"
               @click="navigatePeriod(1)"
@@ -40,10 +40,10 @@
 
           <!-- Chart Section -->
           <section
-              v-if="currentCategory === PAGES.VITAL_SIGNS"
+              v-if="currentCategory === SYS_PAGE.VITAL_SIGNS"
               class="chart-section flex flex-column gap-1"
           >
-            <VitalSignsChart
+            <vital-signs-chart
                 :type="currentMonitoring as string"
                 :records="weeklyMonitoringData"
             />
@@ -51,70 +51,49 @@
 
           <!-- Monitoring Item List Section -->
           <section class="main-section regular gap-1">
-            <MoodList
-                v-if="currentMonitoring === PAGES.MOOD"
+            <mood-list
+                v-if="currentMonitoring === SYS_PAGE.MOOD"
                 style="flex-wrap: wrap"
             >
-              <MoodCard
+              <mood-item
+                v-for="item in weeklyFormattedData"
+                :key="item.id"
+
+                :moodLabel="getItemTitle(item)"
+                :moodIcon="USER_MOOD_ICON[item.value.toUpperCase() as UserMood]"
+                :mood-description="item.description"
+                @delete="handleDelete(item)"
+              />
+            </mood-list>
+
+            <grouped-container v-else class="overflow-hidden">
+              <monitoring-item
                   v-for="item in weeklyFormattedData"
                   :key="item.id"
-                  :moodIcon="USER_MOOD_ICON[item.value.toUpperCase() as UserMood]"
-                  :moodLabel="getItemTitle(item)"
-                  :moodDate="item.description as string"
+
+                  :title="getItemTitle(item)"
+                  :description="item.description"
                   @delete="handleDelete(item)"
               />
-            </MoodList>
-
-            <GroupedContainer v-else class="overflow-hidden">
-              <div
-                  v-for="item in weeklyFormattedData" :key="item.id" class="flex align-center gap-05"
-              >
-                <ItemCard
-                    :title="getItemTitle(item)"
-                    :description="item.description as string"
-                    :padding="BUTTON_PADDING.MEDIUM"
-                    :borderRadius="BORDER_RADIUS.EXTRA_SMALL_2"
-                    class="width-full"
-                />
-
-                <IconButton
-                    :icon="icons['delete-bin-line']"
-                    :variant="ICON_BTN_VARIANTS.DESTRUCTIVE"
-                    size="25px"
-                    @click.stop="handleDelete(item)"
-                />
-              </div>
-            </GroupedContainer>
+            </grouped-container>
           </section>
         </template>
 
         <!-- FallBack Section -->
-        <NotFoundCard v-else class="main-section center"/>
+        <fallback-card
+            v-else
+            class="main-section center"
+        />
       </main>
 
-      <AppFooter :page="currentMonitoring as string" />
+      <app-footer :page="currentMonitoring as string" />
     </template>
 
     <template v-else>
-      <AppFallback />
+      <app-fallback />
     </template>
   </div>
 </template>
-
-<style scoped>
-  .chart-navigation-title {
-    background: var(--color-bg-subtle);
-    width: fit-content;
-
-    padding: var(--spacing-md);
-    border-radius: var(--radius-md);
-
-    box-shadow: var(--shadow-surrouding);
-
-    border: 1px solid var(--color-border-default-subtle);
-  }
-
-</style>
 
 <script setup lang="ts">
   import { computed, ref, watch } from "vue"
@@ -132,33 +111,32 @@
   import FollowUpController from "../controllers/FollowUpController"
   import CaregiverController from "../controllers/CaregiverController"
 
-  import { PAGES, VITAL_SIGNS_PAGES, FOLLOW_UPS_PAGES } from "../constants/sysPages"
-  import { BUTTON_PADDING, ICON_BTN_VARIANTS } from "../constants/components/buttons"
-  import { BORDER_RADIUS } from "../constants/sysStyling"
-  import { USER_MOOD_ICON } from "../constants/generals"
+  import { SYS_PAGE, VITAL_SIGNS_PAGE, FOLLOW_UPS_PAGE } from "../constants/sysPages"
+  import { ICON_BTN_VARIANT } from "../constants/components/buttons"
+  import { USER_MOOD_ICON } from "../constants/components/appItems"
 
-  import type { WarningCode } from "../types/components/feedback"
   import type { TranslatableUnitItem }  from "../types/sysUnits"
   import type { FollowUpType, MonitoringRecord, VitalSignType } from "../types/sysPages"
-  import type { UserMood } from "../types/generals"
+  import type { UserMood } from "../types/components/appItems"
+  import type { WarningCode } from "../types/components/layout"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFallback from "./AppFallback.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
-  import NotFoundCard from "../components/feedback/NotFoundCard.vue"
   import IconButton from "../components/buttons/IconButton.vue"
   import VitalSignsChart from "../components/dashboard/charts/VitalSignsChart.vue"
-  import ItemCard from "../components/elements/Card/ItemCard.vue"
-  import GroupedContainer from "../components/features/GroupedContainer.vue"
-  import MoodCard from "../components/elements/Card/MoodCard.vue"
-  import MoodList from "../components/features/MoodList.vue"
-  import Badge from "../components/elements/Badge.vue"
+  import GroupedContainer from "../components/lists/GroupedContainer.vue"
+  import MoodList from "../components/lists/MoodList.vue"
+  import AppBadge from "../components/elements/AppBadge.vue"
+  import MonitoringItem from "../components/contentItem/MonitoringItem.vue"
+  import MoodItem from "../components/contentItem/MoodItem.vue"
+  import FallbackCard from "../components/card/FallbackCard.vue"
 
   // TYPES & INTERFACES
   interface FormattedMonitoringItem {
     id: number | undefined
     value: string
-    description: string
+    description: string[]
     type: string
     originalRecord: MonitoringRecord
   }
@@ -251,12 +229,12 @@
 
   // VALIDATION
   const pageExists = (): boolean => {
-    if(currentCategory.value === PAGES['FOLLOW_UPS']) {
-      return FOLLOW_UPS_PAGES.includes(currentMonitoring.value as FollowUpType)
+    if(currentCategory.value === SYS_PAGE['FOLLOW_UPS']) {
+      return FOLLOW_UPS_PAGE.includes(currentMonitoring.value as FollowUpType)
     }
 
-    if(currentCategory.value === PAGES['VITAL_SIGNS']) {
-      return VITAL_SIGNS_PAGES.includes(currentMonitoring.value as VitalSignType)
+    if(currentCategory.value === SYS_PAGE['VITAL_SIGNS']) {
+      return VITAL_SIGNS_PAGE.includes(currentMonitoring.value as VitalSignType)
     }
 
     return false
@@ -265,12 +243,12 @@
   // DATA FETCHING
   const getMonitoringRecords = async () => {
     switch(currentCategory.value) {
-      case PAGES.FOLLOW_UPS:
+      case SYS_PAGE.FOLLOW_UPS:
         return followUpsController.getByField(
             currentMonitoring.value as FollowUpType
         )
 
-      case PAGES.VITAL_SIGNS:
+      case SYS_PAGE.VITAL_SIGNS:
         return vitalSignsController.getByField(
             currentMonitoring.value as VitalSignType
         )
@@ -356,7 +334,7 @@
       description.push(formattedDate)
     }
 
-    return description.join("\n")
+    return description
   }
 
   const setFormattedData = async (records: MonitoringRecord[]): Promise<void> => {
@@ -375,7 +353,7 @@
   // DELETE
   // Opens the confirmation popup to delete an item
   const handleDelete = (item: FormattedMonitoringItem): void => {
-    const itemCategory = currentCategory.value === PAGES.VITAL_SIGNS
+    const itemCategory = currentCategory.value === SYS_PAGE.VITAL_SIGNS
         ? utils.getTranslate("utils.vitalSign")
         : utils.getTranslate("utils.followUp")
 
@@ -391,11 +369,11 @@
     const itemId = item.id as number
 
     switch(currentCategory.value) {
-      case PAGES.VITAL_SIGNS:
+      case SYS_PAGE.VITAL_SIGNS:
         result = await vitalSignsController.delete(itemId)
         break
 
-      case PAGES.FOLLOW_UPS:
+      case SYS_PAGE.FOLLOW_UPS:
         result = await followUpsController.delete(itemId)
         break
     }
@@ -427,3 +405,17 @@
 
   watch(monitoringData, setFormattedData, { immediate: true })
 </script>
+
+<style scoped>
+  .chart-navigation-title {
+    background: var(--color-bg-subtle);
+    width: fit-content;
+
+    padding: var(--spacing-md);
+    border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-surrouding);
+
+    border: 1px solid var(--color-border-default-subtle);
+  }
+</style>

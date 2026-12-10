@@ -11,7 +11,7 @@
     </p>
 
     <!-- Number Picker Container -->
-    <div class="number-picker relative width-fit flex align-center gap-1">
+    <div class="number-picker relative width-fit flex align-center justify-center gap-1" style="flex-wrap: wrap">
       <template
           v-for="(digit, index) in digits"
           :key="index"
@@ -20,10 +20,11 @@
         <span
             v-if="index === computedIntegerDigits"
             class="decimal-separator"
-        >●</span>
+        >●
+        </span>
 
         <!-- Digit Picker -->
-        <NumberDigitPicker
+        <number-digit-picker
             :model-value="digit"
             class="picker"
             :min="DIGIT_MIN"
@@ -51,20 +52,17 @@
   </div>
 </template>
 
-<style scoped>
-  .sr-only-input {
-    position: absolute;
-    inset: 0;
-    opacity: 0;
-    pointer-events: none;
-  }
-
-  .decimal-separator {
-    align-self: flex-end;
-  }
-</style>
-
 <script setup lang="ts">
+  /**
+   * @file NumberDigitPicker.vue
+   * @author FacilCare Development Team
+   *
+   * @description
+   * Number picker wrapper to select a specific number interval.
+   * Includes support to decimal numbers.
+   *
+   */
+
   import { computed, ref, watch } from "vue"
 
   import type { NumberPickerOrientation } from "../../../types/components/inputs"
@@ -189,3 +187,16 @@
       { immediate: true }
   )
 </script>
+
+<style scoped>
+  .sr-only-input {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .decimal-separator {
+    align-self: flex-end;
+  }
+</style>

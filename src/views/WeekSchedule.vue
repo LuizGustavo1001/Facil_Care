@@ -2,11 +2,11 @@
   <div class="view regular">
     <!-- Week Schedule (Medicines) -->
 
-    <AppHeader
-        :title="utils.getPageTitle(PAGES['WEEK_SCHEDULE'])"
-        :leftIcon="pages[PAGES.WEEK_SCHEDULE].iconLine"
+    <app-header
+        :title="utils.getPageTitle(SYS_PAGE['WEEK_SCHEDULE'])"
+        :leftIcon="pages[SYS_PAGE.WEEK_SCHEDULE].iconLine"
         :hasNotifications="false"
-        :type="HEADER_TYPES['NO_BUTTON']"
+        :type="HEADER_TYPE['NO_BUTTON']"
     />
 
     <main class="main regular gap-1">
@@ -14,32 +14,28 @@
         <p class="section-description text-muted">{{ getPageSubtitle() }}:</p>
       </div>
 
-      <ChipsList>
-        <Chips
+      <chips-list>
+        <app-chips
             v-for="weekDay in weekScheculeView.weekDaysFormat"
             :label="date.getDayLabel(weekDay.value)"
             :isActive="weekDay.value === selectedDay"
             @click="selectedDay = weekDay.value"
             class="capitalize-words"
         />
-      </ChipsList>
+      </chips-list>
 
-      <MedicineList :medicineList="dailyMedicines" />
+      <medicine-list :medicineList="dailyMedicines" />
     </main>
 
-    <AppNavBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.WEEK_SCHEDULE)?.id" />
+    <app-nav-bar :activeItem="mainNavigationBar.find(page => page.id === SYS_PAGE.WEEK_SCHEDULE)?.id" />
   </div>
 </template>
-
-<style scoped>
-
-</style>
 
 <script setup lang="ts">
   import { ref, watch } from "vue"
 
-  import { PAGES } from "../constants/sysPages"
-  import { HEADER_TYPES } from "../constants/components/layouts"
+  import { SYS_PAGE } from "../constants/sysPages"
+  import { HEADER_TYPE } from "../constants/components/layouts"
 
   import { useUtils } from "../composables/useUtils"
   import { useDate } from "../composables/useDate"
@@ -51,13 +47,13 @@
 
   import type { IFormattedMedicine } from "../interfaces/IMedicine"
 
-  import type { WarningCode } from "../types/components/feedback"
+  import type { WarningCode } from "../types/components/layout"
 
   import AppNavBar from "../components/layout/AppNavBar.vue"
   import AppHeader from "../components/layout/AppHeader.vue"
-  import Chips from "../components/elements/Chips.vue"
-  import MedicineList from "../components/features/MedicineList.vue"
-  import ChipsList from "../components/features/ChipsList.vue"
+  import AppChips from "../components/elements/AppChips.vue"
+  import MedicineList from "../components/lists/MedicineList.vue"
+  import ChipsList from "../components/lists/ChipsList.vue"
 
   // COMPOSABLES
   const utils = useUtils()
@@ -86,7 +82,7 @@
   }
 
   const getPageSubtitle = (): string => {
-    const key = `views.${PAGES.WEEK_SCHEDULE}.subtitle`
+    const key = `views.${SYS_PAGE.WEEK_SCHEDULE}.subtitle`
     return utils.getTranslate(key)
   }
 
@@ -97,3 +93,5 @@
       { immediate: true }
   )
 </script>
+
+<style scoped></style>

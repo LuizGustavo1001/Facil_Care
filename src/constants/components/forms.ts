@@ -1,4 +1,4 @@
-export const FORM_TYPES = {
+export const FORM_TYPE = {
     CREATE: "create",
     EDIT: "edit"
 } as const
@@ -10,5 +10,6 @@ export const INPUT_TYPE = {
     MULT_TIME: "mpTime",
     MULT_DAY: "mpDays",
     MOOD: "mood",
-    NUMBER_PICKER: "numberPicker"
+    NUMBER_PICKER: "numberPicker",
+    BLOOD_PRESSURE: "bloodPressure"
 } as const

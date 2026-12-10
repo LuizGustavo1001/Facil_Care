@@ -1,17 +1,17 @@
 import { computed } from "vue"
 import { currentLanguage } from "./useLanguage"
-import { FORMATTED_LANGUAGES, LANGUAGES } from "../constants/sysLanguages"
-import { DAY_PERIODS } from "../constants/dates"
+import { FORMATTED_LANGUAGE, SYS_LANGUAGE } from "../constants/sysLanguages"
+import { DAY_PERIOD } from "../constants/dates"
 
 import type { DateInput, DayPeriod, DateFormatOptions } from "../types/dates"
 
 export const formatedLanguage = computed<string>(() => {
     switch(currentLanguage.value) {
-        case LANGUAGES.PT_BR:
-            return FORMATTED_LANGUAGES.PT_BR
+        case SYS_LANGUAGE.PT_BR:
+            return FORMATTED_LANGUAGE.PT_BR
 
         default:
-            return FORMATTED_LANGUAGES.EN_US
+            return FORMATTED_LANGUAGE.EN_US
     }
 })
 
@@ -361,13 +361,13 @@ export function useDate() {
     const getDayPeriod = (dateInput: DateInput = new Date()): DayPeriod => {
         const date = parseDate(dateInput)
 
-        if(!date) return DAY_PERIODS.AFTERNOON
+        if(!date) return DAY_PERIOD.AFTERNOON
 
         const dayPeriod = date.toLocaleString("en-US", { dayPeriod: "short" })
 
-        if(dayPeriod.endsWith(DAY_PERIODS.MORNING)) return DAY_PERIODS.MORNING
-        if(dayPeriod.endsWith(DAY_PERIODS.EVENING)) return DAY_PERIODS.EVENING
-        else return DAY_PERIODS.AFTERNOON
+        if(dayPeriod.endsWith(DAY_PERIOD.MORNING)) return DAY_PERIOD.MORNING
+        if(dayPeriod.endsWith(DAY_PERIOD.EVENING)) return DAY_PERIOD.EVENING
+        else return DAY_PERIOD.AFTERNOON
     }
 
     /**

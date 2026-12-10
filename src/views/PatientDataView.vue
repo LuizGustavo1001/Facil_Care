@@ -3,11 +3,11 @@
     <!-- Patient Data View -->
     <!-- Here you can manage patient's data and execute some system actions -->
 
-    <AppHeader
-        :title="utils.getPageTitle(PAGES['PATIENT_DATA'])"
-        :leftIcon="pages[PAGES.PATIENT_DATA].iconLine"
+    <app-header
+        :title="utils.getPageTitle(SYS_PAGE['PATIENT_DATA'])"
+        :leftIcon="pages[SYS_PAGE.PATIENT_DATA].iconLine"
         :hasNotifications="false"
-        :type="HEADER_TYPES['NO_BUTTON']"
+        :type="HEADER_TYPE['NO_BUTTON']"
     />
 
     <main class="main flex flex-column gap-15">
@@ -17,7 +17,10 @@
             v-if="patient"
             class="patient-info flex gap-05 align-center"
         >
-          <Icon :icon="icons['id-badge-fill']" size="30px" />
+          <app-icon
+              :icon="icons['id-badge-fill']"
+              size="30px"
+          />
 
           <div class="flex flex-column">
             <h3>{{ patient.name }}</h3>
@@ -35,105 +38,71 @@
         >
           <p class="category-title text-uppercase">{{ getCategoryTitle(category.id) }}</p>
 
-          <GroupedContainer>
-            <ActionButton
+          <card-button-list>
+            <card-button
                 v-for="button in category.buttons"
                 :key="button.id"
 
-                :leftIcon="button.iconFill"
-                leftIconSize="20px"
-
-                :rightIcon="icons['chevron-right']"
-                rightIconSize="15px"
-
-                :title="getButtonTitle(button.id)"
-
-                :tag="BUTTON_TAGS.ROUTER"
+                :tag="BUTTON_TAG.ROUTER"
                 :to="button.href"
 
-                :variant="ACTION_BUTTON_VARIANTS.SUBTLE"
-                :borderRadius="BORDER_RADIUS.NONE"
-                :padding="BUTTON_PADDING.LARGE"
+                :title="getButtonTitle(button.id)"
+                :top-icon="button.iconFill"
+                :top-icon-color="button.color"
+
+                :variant="ACTION_BUTTON_VARIANT.SUBTLE"
             />
-          </GroupedContainer>
+          </card-button-list>
         </div>
       </section>
 
       <!-- Reset Data Router Button -->
       <section class="main-section regular gap-1">
-        <ActionButton
+        <action-button
             v-if="patientDataView.delete"
-            :tag="BUTTON_TAGS.ROUTER"
+            :tag="BUTTON_TAG.ROUTER"
             :to="`${patientDataView.delete.href}`"
             :leftIcon="patientDataView.delete.iconFill"
-            :variant="ACTION_BUTTON_VARIANTS.DESTRUCTIVE"
+            :variant="ACTION_BUTTON_VARIANT.DESTRUCTIVE"
             :title="utils.getTranslate(`utils.deleteAccount`)"
             :padding="BUTTON_PADDING.MEDIUM"
             :shadowFocus="true"
             class="width-fit"
-            style="align-self: flex-end"
+            style="align-self: flex-start"
         />
       </section>
     </main>
 
-    <AppNavBar :activeItem="mainNavigationBar.find(page => page.id === PAGES.PATIENT_DATA)?.id" />
+    <app-nav-bar :activeItem="mainNavigationBar.find(page => page.id === SYS_PAGE.PATIENT_DATA)?.id" />
   </div>
 </template>
-
-<style scoped>
-  .patient-info {
-    padding: var(--spacing-md);
-    border-radius: var(--radius-sm);
-    background: var(--color-bg-brand) url("../assets/images/lm-doodles.svg") center / cover;
-
-    box-shadow: var(--shadow-elevation-md);
-
-    color: var(--color-text-brand);
-  }
-
-  .patient-info p {
-    font-size: var(--font-body-sm);
-    font-weight: var(--medium-weight);
-    color: var(--color-text-brand);
-  }
-
-  /* DARK MODE */
-  .dark .patient-info {
-    background: var(--color-bg-brand) url("../assets/images/dm-doodles.svg") center / cover;
-  }
-
-
-  /* HIGH CONTRAST */
-  .highContrast .patient-info,
-  .highContrast .patient-info p {
-    color: var(--color-text-inverse);
-  }
-</style>
 
 <script setup lang="ts">
   import { computed, onMounted, ref } from "vue"
   import { icons } from "../assets/icons/icons"
   import { mainNavigationBar, pages, patientDataView } from "../locales/projectConfig"
 
-  import { PAGES } from "../constants/sysPages"
-  import { ACTION_BUTTON_VARIANTS, BUTTON_PADDING, BUTTON_TAGS } from "../constants/components/buttons"
-  import { HEADER_TYPES } from "../constants/components/layouts"
-  import { BORDER_RADIUS } from "../constants/sysStyling"
+  import { SYS_PAGE } from "../constants/sysPages"
+  import { ACTION_BUTTON_VARIANT, BUTTON_PADDING } from "../constants/components/buttons"
+  import { HEADER_TYPE } from "../constants/components/layouts"
+  import { BUTTON_TAG } from "../constants/components/tags"
 
   import { useUtils } from "../composables/useUtils"
   import { useSnackbar } from "../composables/components/useSnackbar"
   import { useDate } from "../composables/useDate"
 
+  import type { WarningCode } from "../types/components/layout"
+
   import PatientController from "../controllers/PatientController"
 
   import type { IPatient } from "../interfaces/IPatient"
-  import type { WarningCode } from "../types/components/feedback"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppNavBar from "../components/layout/AppNavBar.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
-  import Icon from "../components/icons/Icon.vue"
-  import GroupedContainer from "../components/features/GroupedContainer.vue"
+  import AppIcon from "../components/icons/AppIcon.vue"
+  import CardButton from "../components/buttons/CardButton.vue"
+  import CardButtonList from "../components/lists/CardButtonList.vue"
 
   // COMPOSABLES
   const utils = useUtils()
@@ -157,7 +126,7 @@
   }
 
   const getCategoryTitle = (categoryId: string): string => {
-    const key = `views.${PAGES.PATIENT_DATA}.${categoryId}.title`
+    const key = `views.${SYS_PAGE.PATIENT_DATA}.${categoryId}.title`
     return utils.getTranslate(key)
   }
 
@@ -173,3 +142,32 @@
     }
   })
 </script>
+
+<style scoped>
+  .patient-info {
+    padding: var(--spacing-md);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-brand) url("../assets/images/lm-doodles.svg") center / cover;
+
+    box-shadow: var(--shadow-elevation-md);
+
+    color: var(--color-text-btn-brand);
+  }
+
+  .patient-info p {
+    font-size: var(--font-body-sm);
+    font-weight: var(--medium-weight);
+    color: var(--color-text-btn-brand-subtle);
+  }
+
+  /* DARK MODE */
+  [data-theme="dark"] .patient-info {
+    background: var(--color-bg-brand) url("../assets/images/dm-doodles.svg") center / cover;
+  }
+
+  /* HIGH CONTRAST */
+  [data-theme="highContrast"] .patient-info,
+  [data-theme="highContrast"]  .patient-info p {
+    color: var(--color-text-inverse);
+  }
+</style>

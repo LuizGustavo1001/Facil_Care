@@ -1,0 +1,107 @@
+<template>
+  <div
+      class="badge flex gap-05 align-center semi-bold-weight width-fit flex-shrink"
+      :style="props.spacing"
+
+      :data-color="computedColor"
+  >
+    <app-icon
+        v-if="props.icon"
+        :icon="props.icon"
+        class="flex-shrink"
+        size="20px"
+    />
+
+    <p class="flex-grow-1">{{ props.text }}</p>
+  </div>
+</template>
+
+<script setup lang="ts">
+  /**
+   * @file AppBadge.vue
+   * @author FacilCare Development Team
+   *
+   * @description
+   * A reusable and customizable badge component.
+   *
+   * @example
+   * <app-badge
+   *    text="Badge Text here..."
+   *    :color="BUTTON_COLOR.GREEN"
+   *    :spacing="BUTTON_PADDING.EXTRA_SMALL"
+   * />
+   */
+
+  import { computed } from "vue"
+  import { BUTTON_COLOR, BUTTON_PADDING } from "../../constants/components/buttons"
+
+  import type { ButtonColor, ButtonPadding } from "../../types/components/buttons"
+
+  import AppIcon from "../icons/AppIcon.vue"
+
+  // TYPES & INTERFACES
+  interface Props {
+    text?: string
+    color?: ButtonColor
+    spacing?: ButtonPadding
+    icon?: string
+  }
+
+  // PROPS DEFAULT VALUES
+  const props = withDefaults(defineProps<Props>(), {
+    text: "",
+    color: BUTTON_COLOR.BLUE,
+    spacing: () => BUTTON_PADDING.EXTRA_SMALL,
+    icon: ""
+  })
+
+  // COMPUTED PROPERTIES
+  const computedColor = computed(() => {
+    if(!Object.values(BUTTON_COLOR).includes(props.color)) {
+      return BUTTON_COLOR.BLUE
+    }
+
+    return props.color
+  })
+</script>
+
+
+<style scoped>
+  .badge {
+    border-radius: var(--radius-lg);
+    font-size: var(--font-body-sm);
+  }
+
+  /* VARIANTS */
+
+  /* 1. Blue */
+  .badge[data-color="blue"] {
+    background: var(--color-bg-blue);
+    color: var(--color-text-blue);
+  }
+  /* 2. Red */
+  .badge[data-color="red"] {
+    background: var(--color-bg-red);
+    color: var(--color-text-red);
+  }
+  /* 3. Green */
+  .badge[data-color="green"] {
+    background: var(--color-bg-green);
+    color: var(--color-text-green);
+  }
+  /* 4. Yellow */
+  .badge[data-color="yellow"] {
+    background: var(--color-bg-yellow);
+    color: var(--color-text-yellow);
+  }
+  /* 5. Purple */
+  .badge[data-color="purple"] {
+    background: var(--color-bg-purple);
+    color: var(--color-text-purple);
+  }
+  /* 6. Orange */
+  .badge[data-color="orange"] {
+    background: var(--color-bg-orange);
+    color: var(--color-text-orange);
+  }
+</style>

@@ -2,11 +2,11 @@
   <div class="view regular">
     <!-- Register View -->
 
-    <AppHeader :title="getPageTitle()"/>
+    <app-header :title="getPageTitle()"/>
 
     <main class="main regular gap-1">
       <!-- Form Section -->
-      <section v-if="!addSuccess" class="main-section regular gap-15">
+      <section class="main-section regular gap-15">
         <form
             v-if="template"
             class="main-form flex flex-column gap-1"
@@ -24,53 +24,31 @@
           <div
               class="popup-bts fixed flex flex-column gap-05"
           >
-            <ActionButton
+            <action-button
                 v-for="btn in getButtons()"
                 :key="btn.id"
-                v-bind="form.getBtnProps(btn, FORM_TYPES.CREATE)"
+                v-bind="form.getBtnProps(btn, FORM_TYPE.CREATE)"
                 type="submit"
                 :aria-disabled="form.isSubmitting"
             />
           </div>
         </form>
       </section>
-
-      <!-- Item Registred Successfully Section -->
-      <UpdateCard v-else :text="successMessage" />
     </main>
 
-    <AppFooter page="register" />
+    <app-footer page="register" />
   </div>
 </template>
 
-<style scoped>
-  .success-section .icon-wrapper {
-    background: var(--green-400);
-    border-radius: var(--radius-xl);
-  }
-
-  .popup-bts {
-    bottom: 4em;
-    left: 50%;
-    transform: translateX(-50%);
-  }
-
-  .popup-bts > * {
-    box-shadow: var(--shadow-elevation-lg);
-    min-width: 300px;
-    max-width: 80dvw;
-  }
-</style>
-
 <script setup lang="ts">
   import { computed, onMounted, ref } from "vue"
+
   import { formTemplates } from "../locales/projectConfig"
 
-  import { PAGES } from "../constants/sysPages"
-  import { FORM_TYPES } from "../constants/components/forms"
-  import { VITAL_SIGNS_PAGES, FOLLOW_UPS_PAGES } from "../constants/sysPages"
+  import { SYS_PAGE } from "../constants/sysPages"
+  import { FORM_TYPE } from "../constants/components/forms"
+  import { VITAL_SIGNS_PAGE, FOLLOW_UPS_PAGE } from "../constants/sysPages"
 
-  import type { WarningCode } from "../types/components/feedback"
   import type { FollowUpType, VitalSignType } from "../types/sysPages"
   import type { FormRecord } from "../types/components/forms"
 
@@ -78,6 +56,7 @@
   import { useSnackbar } from "../composables/components/useSnackbar"
   import { useForm } from "../composables/components/useForm"
   import { useUtils } from "../composables/useUtils"
+  import { useNavigation } from "../composables/useNavigation"
 
   import MedicinesController from "../controllers/MedicineController"
   import HealthPlanController from "../controllers/HealthPlanController"
@@ -91,10 +70,12 @@
   import type { ICaregiver } from "../interfaces/ICaregiver"
   import type { FormRegularTemplate } from "../interfaces/IForm"
 
+  import type { WarningCode } from "../types/components/layout"
+
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
-  import UpdateCard from "../components/feedback/UpdateCard.vue"
+
 
   // TYPES & INTERFACES
   type RegisterResult =
@@ -112,6 +93,7 @@
   const route = useRoute()
   const form = useForm()
   const utils = useUtils()
+  const navigation = useNavigation()
 
   // CONTROLLERS
   const medicineController = new MedicinesController()
@@ -127,8 +109,6 @@
 
   // STATES
   const caregiversList = ref<ICaregiver[]>([])
-  const addSuccess = ref<boolean>(false)
-  const successMessage = ref<string>("")
 
   // Search for dynamic data to mount on the screen
   onMounted(async() => {
@@ -158,7 +138,7 @@
 
   // FUNCTIONS
   const getPageTitle = (): string => {
-    const registerKey = `pageTitle.${PAGES.REGISTER}`
+    const registerKey = `pageTitle.${SYS_PAGE.REGISTER}`
     const currentCategoryKey = `views.register.categories.${currentCategory.value}.title`
 
     const registerLabel = utils.getTranslate(registerKey)
@@ -176,28 +156,28 @@
     // Cast payload to any / target input type per controller mapping
     const payload = formData as any
 
-    if(category === PAGES.CAREGIVERS) {
+    if(category === SYS_PAGE.CAREGIVERS) {
       return caregiverController.create(payload)
     }
-    if(category === PAGES.HEALTH_PLANS) {
+    if(category === SYS_PAGE.HEALTH_PLANS) {
       return healthPlanController.create(payload)
     }
-    if(category === PAGES.ALLERGIES) {
+    if(category === SYS_PAGE.ALLERGIES) {
       return allergyController.create(payload)
     }
-    if(category === PAGES.DOCTORS) {
+    if(category === SYS_PAGE.DOCTORS) {
       return doctorController.create(payload)
     }
-    if(category === PAGES.EMERGENCY_CONTACTS) {
+    if(category === SYS_PAGE.EMERGENCY_CONTACTS) {
       return emergencyContactController.create(payload)
     }
-    if(category === PAGES.MEDICINES) {
+    if(category === SYS_PAGE.MEDICINES) {
       return medicineController.create(payload)
     }
-    if(VITAL_SIGNS_PAGES.includes(category as VitalSignType)) {
+    if(VITAL_SIGNS_PAGE.includes(category as VitalSignType)) {
       return vitalSignController.create(payload, category as VitalSignType)
     }
-    if(FOLLOW_UPS_PAGES.includes(category as FollowUpType)) {
+    if(FOLLOW_UPS_PAGE.includes(category as FollowUpType)) {
       return followUpController.create(payload, category as FollowUpType)
     }
 
@@ -222,8 +202,9 @@
 
     if(result?.success) {
       formElement.reset()
-      addSuccess.value = true
-      successMessage.value = snackbar.getWarningTitle(result.code as WarningCode)
+
+      navigation.handleReturn()
+      snackbar.open(result.code as WarningCode)
     }
 
     if(result?.code) {
@@ -231,3 +212,17 @@
     }
   }
 </script>
+
+<style scoped>
+.popup-bts {
+  bottom: 4em;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.popup-bts > * {
+  box-shadow: var(--shadow-elevation-lg);
+  min-width: 300px;
+  max-width: 80dvw;
+}
+</style>

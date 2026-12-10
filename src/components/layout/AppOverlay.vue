@@ -8,6 +8,12 @@
   </transition>
 </template>
 
+<script setup lang="ts">
+  import { useOverlay } from "../../composables/components/useOverlay"
+
+  const { isActive: isOverlayActive } = useOverlay()
+</script>
+
 <style scoped>
   .overlay {
     background: var(--color-overlay);
@@ -30,9 +36,3 @@
     opacity: 0;
   }
 </style>
-
-<script setup lang="ts">
-  import { useOverlay } from "../../composables/components/useOverlay"
-
-  const { isActive: isOverlayActive } = useOverlay()
-</script>

@@ -1,7 +1,7 @@
 <template>
   <div class="chart-container width-full overflow-hidden flex flex-column">
     <template v-if="parsedRecords.length">
-      <VChart
+      <v-chart
         class="chart width-full"
         :option="chartOptions"
         :autoresize="true"
@@ -9,28 +9,27 @@
     </template>
 
     <p v-else>
-      {{ utils.getTranslate(`charts.${PAGES.VITAL_SIGNS}.fallback`) }}
+      {{ utils.getTranslate(`charts.${SYS_PAGE.VITAL_SIGNS}.fallback`) }}
     </p>
   </div>
 </template>
 
-<style scoped>
-  .chart-container {
-    min-width: 0;
-    max-width: 100%;
-
-    height: 300px;
-  }
-
-  .chart {
-    flex: 1;
-
-    min-width: 0;
-    min-height: 0;
-  }
-</style>
-
 <script setup lang="ts">
+  /**
+   * @file VitalSignsChart.vue
+   * @author FacilCare Development Team
+   *
+   * @description
+   * A chart specific to represent Vital Signs. Loaded with features to format
+   * the vital signs values based on the selected one.
+   *
+   * @example
+   * <vital-signs-chart
+   *    :type="currentMonitoring as string"
+   *    :records="MonitoringRecord[]"
+   * />
+   */
+
   import { computed, ref, watch } from "vue"
 
   import VChart from "vue-echarts"
@@ -46,9 +45,9 @@
 
   import type { EChartsOption } from "echarts"
 
-  import { PAGES } from "../../../constants/sysPages"
+  import { SYS_PAGE } from "../../../constants/sysPages"
   import { charts } from "../../../locales/projectConfig"
-  import { TRANSLATABLE_ITEMS } from "../../../constants/sysUnits"
+  import { UNIT_TRANSLATABLE_ITEM } from "../../../constants/sysUnits"
 
   import type { TranslatableUnitItem } from "../../../types/sysUnits"
   import type { MonitoringRecord } from "../../../types/sysPages"
@@ -67,7 +66,7 @@
     LegendComponent
   ])
 
-  // TYPES & INTERFACES
+  // INTERFACES
   export interface ParsedRecord {
     dateTime: string
     values: Record<string, number>
@@ -192,7 +191,7 @@
         type: "category",
         boundaryGap: false,
 
-        name: utils.getTranslate(`charts.${PAGES.VITAL_SIGNS}.${props.type}.x_axis`),
+        name: utils.getTranslate(`charts.${SYS_PAGE.VITAL_SIGNS}.${props.type}.x_axis`),
 
         nameLocation: "middle",
         nameGap: 30,
@@ -238,7 +237,7 @@
         scale: true,
 
         name: `${utils.getTranslate(
-            `charts.${PAGES.VITAL_SIGNS}.${props.type}.y_axis`
+            `charts.${SYS_PAGE.VITAL_SIGNS}.${props.type}.y_axis`
         )} (${currentUnit.value})`,
 
         nameLocation: "middle",
@@ -282,7 +281,7 @@
 
       series: seriesKeys.value.map((key, index) => ({
         name: utils.getTranslate(
-            `charts.${PAGES.VITAL_SIGNS}.${props.type}.values.${key}`
+            `charts.${SYS_PAGE.VITAL_SIGNS}.${props.type}.values.${key}`
         ),
 
         type: "line",
@@ -363,11 +362,11 @@
   function normalizeValues(value: unknown): Record<string, number> {
     let parsedValue = value
 
-    if(props.type === PAGES.BLOOD_PRESSURE) {
+    if(props.type === SYS_PAGE.BLOOD_PRESSURE) {
       parsedValue = parseBloodPressure(parsedValue)
     }
 
-    const isTranslatable = (TRANSLATABLE_ITEMS as readonly string[]).includes(props.type)
+    const isTranslatable = (UNIT_TRANSLATABLE_ITEM as readonly string[]).includes(props.type)
 
     if(isTranslatable) {
       parsedValue = Number(unit.toImperial(props.type as TranslatableUnitItem, parsedValue as string | number))
@@ -421,3 +420,19 @@
       }
   )
 </script>
+
+<style scoped>
+  .chart-container {
+    min-width: 0;
+    max-width: 100%;
+
+    height: 300px;
+  }
+
+  .chart {
+    flex: 1;
+
+    min-width: 0;
+    min-height: 0;
+  }
+</style>

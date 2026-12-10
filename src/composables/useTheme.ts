@@ -1,9 +1,9 @@
 import { ref } from "vue"
-import { THEME_PREFERENCES, THEMES } from "../constants/sysThemes"
+import { THEME_PREFERENCE, SYS_THEME } from "../constants/sysThemes"
 import type { SysTheme, SysThemePreference } from "../types/sysThemes"
 
-const currentTheme = ref<SysTheme>(THEMES.LIGHT) // current applied theme
-const currentPreference = ref<SysThemePreference>(THEME_PREFERENCES.SYSTEM) // user's preference selection
+const currentTheme = ref<SysTheme>(SYS_THEME.LIGHT) // current applied theme
+const currentPreference = ref<SysThemePreference>(THEME_PREFERENCE.SYSTEM) // user's preference selection
 
 export function useTheme() {
     /**
@@ -19,19 +19,19 @@ export function useTheme() {
         let preference: string | null = null
 
         // 1. Specific preference required
-        if(nextPreference &&  Object.values(THEME_PREFERENCES).includes(nextPreference)) {
+        if(nextPreference &&  Object.values(THEME_PREFERENCE).includes(nextPreference)) {
             preference = nextPreference
         }
 
         // 2. Try to get preference from localStorage
         const savedPreference: string | null = localStorage.getItem("theme")
-        if(!preference && savedPreference && Object.values(THEME_PREFERENCES).includes(savedPreference as SysThemePreference)) {
+        if(!preference && savedPreference && Object.values(THEME_PREFERENCE).includes(savedPreference as SysThemePreference)) {
             preference = savedPreference
         }
 
         // 3. No local storage item -> set browser default
         if(!preference) {
-            preference = THEME_PREFERENCES.SYSTEM
+            preference = THEME_PREFERENCE.SYSTEM
         }
 
         toggleTheme(preference as SysThemePreference)
@@ -41,7 +41,7 @@ export function useTheme() {
      * @param nextPreference
      **/
     const toggleTheme = (nextPreference: SysThemePreference | null = null): void => {
-        if(!nextPreference || !Object.values(THEME_PREFERENCES).includes(nextPreference)) return
+        if(!nextPreference || !Object.values(THEME_PREFERENCE).includes(nextPreference)) return
 
         // Update user's preference
         currentPreference.value = nextPreference
@@ -50,26 +50,24 @@ export function useTheme() {
         setLocalStorage(nextPreference)
 
         // System preference
-        if(nextPreference === THEME_PREFERENCES.SYSTEM){
+        if(nextPreference === THEME_PREFERENCE.SYSTEM){
             setSystemPreference()
             return
         }
 
         // Specific theme
-        setBodyClass(nextPreference)
+        setBodyDataset(nextPreference)
     }
 
     /**
-     * Set the `body` element class representing the selected theme and update current apllied theme
+     * Set the `body` dataset representing the selected theme and update current apllied theme
      *
      * @param nextTheme
      **/
-    const setBodyClass = (nextTheme: SysTheme): void => {
-        if(!Object.values(THEMES).includes(nextTheme) ) return
+    const setBodyDataset = (nextTheme: SysTheme): void => {
+        if(!Object.values(SYS_THEME).includes(nextTheme)) return
 
-        // Remove all theme classes from body and add current one
-        document.body.classList.remove(...Object.values(THEMES))
-        document.body.classList.add(nextTheme)
+        document.body.dataset.theme = nextTheme
 
         // Update current applied theme
         currentTheme.value = nextTheme
@@ -90,9 +88,9 @@ export function useTheme() {
     const setSystemPreference = (): void => {
         const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
 
-        setBodyClass(systemDark
-            ? THEMES.DARK
-            : THEMES.LIGHT
+        setBodyDataset(systemDark
+            ? SYS_THEME.DARK
+            : SYS_THEME.LIGHT
         )
     }
 

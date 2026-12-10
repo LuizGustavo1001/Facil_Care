@@ -1,83 +1,60 @@
 <template>
   <header
       class="app-header flex justify-center align-center gap-05 sticky"
-      :class="[
-          computedType,
-          computedVariant
-      ]"
+
+      :data-type="computedType"
+      :data-variant="computedVariant"
   >
     <!-- App Header -->
     <div class="flex align-center gap-05 flex-grow-1">
-      <!-- Left Icon -->
+      <!-- Left AppIcon -->
       <!-- 1. Return Button -->
-      <template v-if="computedType === HEADER_TYPES.DEFAULT">
-        <IconButton
+      <template v-if="computedType === HEADER_TYPE.DEFAULT">
+        <icon-button
             :icon="icons['chevron-left']"
             size="25px"
-            :variant="ICON_BTN_VARIANTS.SUBTLE"
+            :variant="ICON_BTN_VARIANT.SUBTLE"
             @click="navigation.handleReturn"
         />
       </template>
 
-      <!-- 2. Page Icon -->
-      <template v-if="computedType === HEADER_TYPES['NO_BUTTON']">
-        <Icon
+      <!-- 2. Page AppIcon -->
+      <template v-if="computedType === HEADER_TYPE['NO_BUTTON']">
+        <app-icon
           :icon="props.leftIcon"
           size="25px"
         />
       </template>
 
       <!-- Page Title -->
-      <h3 class="title flex-grow-1 truncate-single medium-weight">
+      <h3 class="title flex-grow-1 truncate-single bold-weight">
         <slot>
-          <strong>{{ props.title }}</strong>
+          {{ props.title }}
         </slot>
       </h3>
     </div>
 
     <!-- Notifications Menu -->
     <div class="relative">
-      <IconButton
+      <icon-button
           v-if="hasNotifications"
-          :tag="BUTTON_TAGS.BUTTON"
+          :tag="BUTTON_TAG.BUTTON"
           :icon="icons['notification-line']"
           size="25px"
           :variant="computedVariant === 'transparent'
-            ? ICON_BTN_VARIANTS.SUBTLE
-            : ICON_BTN_VARIANTS.TRANSPARENT
+            ? ICON_BTN_VARIANT.SUBTLE
+            : ICON_BTN_VARIANT.TRANSPARENT
           "
           @click="toggleNotifications"
       />
 
-      <NotificationsMenu
+      <app-notifications-menu
         :isOpen="isNotificationsOpen"
         @close="isNotificationsOpen = false"
       />
     </div>
   </header>
 </template>
-
-<style scoped>
-  .app-header {
-    top: 0;
-    padding-inline: var(--spacing-md);
-    padding-block: var(--spacing-sm);
-
-    z-index: 1;
-  }
-
-  /* VARIANTS */
-  /* 1. Transparent */
-  .app-header.transparent {
-    background: transparent;
-    color: var(--color-text-primary);
-  }
-
-  /* 2. Subtle */
-  .app-header.subtle {
-    background: var(--color-bg-primary);
-  }
-</style>
 
 <script setup lang="ts">
   import { computed, ref } from "vue"
@@ -87,13 +64,13 @@
 
   import type { AppHeaderType, AppHeaderVariant } from "../../types/components/layout"
 
-  import { HEADER_TYPES, HEADER_VARIANTS } from "../../constants/components/layouts"
-  import { BUTTON_TAGS } from "../../constants/components/buttons"
-  import { ICON_BTN_VARIANTS } from "../../constants/components/buttons"
+  import { HEADER_TYPE, HEADER_VARIANT } from "../../constants/components/layouts"
+  import { ICON_BTN_VARIANT } from "../../constants/components/buttons"
 
   import IconButton from "../buttons/IconButton.vue"
-  import NotificationsMenu from "../features/NotificationsMenu.vue"
-  import Icon from "../icons/Icon.vue"
+  import AppNotificationsMenu from "./AppNotificationsMenu.vue"
+  import AppIcon from "../icons/AppIcon.vue"
+  import {BUTTON_TAG} from "../../constants/components/tags";
 
   // TYPES & INTERFACES
   interface Props {
@@ -107,9 +84,9 @@
   // PROPS DEFAULT VALUES
   const props = withDefaults(defineProps<Props>(), {
     leftIcon: "",
-    type: HEADER_TYPES.DEFAULT,
+    type: HEADER_TYPE.DEFAULT,
     hasNotifications: false,
-    variant: HEADER_VARIANTS.SUBTLE,
+    variant: HEADER_VARIANT.SUBTLE,
   })
 
   // COMPOSABLES
@@ -124,34 +101,36 @@
   }
 
   const computedType = computed<AppHeaderType>(() => {
-    return Object.values(HEADER_TYPES).includes(props.type)
+    return Object.values(HEADER_TYPE).includes(props.type)
         ? props.type
-        : HEADER_TYPES.DEFAULT
+        : HEADER_TYPE.DEFAULT
   })
 
   const computedVariant = computed<AppHeaderVariant>(() => {
-    return Object.values(HEADER_VARIANTS).includes(props.variant)
+    return Object.values(HEADER_VARIANT).includes(props.variant)
         ? props.variant
-        : HEADER_VARIANTS.SUBTLE
+        : HEADER_VARIANT.SUBTLE
   })
-
-  /*
-    <!-- Simple title -->
-    <AppHeader title="Dashboard" />
-
-    <!-- Greeting with bold username -->
-    <AppHeader>
-      {{ $t('greetings.hello') }}, <strong>{{ username }}</strong>!
-    </AppHeader>
-  */
-
-  /*
-    <AppHeader
-        toggleBtnRef="toggleBtnRef"
-        :hasNotifications="true"
-        @sidebarToggle="sidebar.toggle"
-    >
-      {{ t('utils.hello') }}, <strong>{{ patient.name }}</strong>!
-    </AppHeader>
-  */
 </script>
+
+<style scoped>
+  .app-header {
+    top: 0;
+    padding-inline: var(--spacing-md);
+    padding-block: var(--spacing-sm);
+
+    z-index: 1;
+  }
+
+  /* VARIANTS */
+  /* 1. Transparent */
+  .app-header[data-variant="transparent"] {
+    background: transparent;
+    color: var(--color-text-primary);
+  }
+
+  /* 2. Subtle */
+  .app-header[data-variant="subtle"] {
+    background: var(--color-bg-primary);
+  }
+</style>

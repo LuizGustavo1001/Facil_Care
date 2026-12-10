@@ -2,7 +2,8 @@ import { reactive, ref } from "vue"
 import { useI18n } from "vue-i18n"
 
 import { warningMessages } from "../../locales/projectConfig"
-import type { WarningCode } from "../../types/components/feedback"
+
+import type { WarningCode } from "../../types/components/layout"
 
 const isActive = ref<boolean>(false)
 

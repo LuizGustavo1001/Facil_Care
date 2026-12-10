@@ -1,7 +1,7 @@
 import { createPopupState, usePopup } from "./usePopup"
 import { ref } from "vue"
 
-import { FORM_TYPES } from "../../constants/components/forms"
+import { FORM_TYPE } from "../../constants/components/forms"
 import type { FormRegularTemplate } from "../../interfaces/IForm"
 
 import type { FormContext } from "../../types/components/forms"
@@ -12,7 +12,7 @@ const popupState = createPopupState()
 const template = ref<FormRegularTemplate | null>(null) // Represents the desired popup data, based on the select popup template
 const values = ref<FormValues | null>(null) // Represents the value of each input within the popup form
 const context = ref<FormContext | null>(null) // Guide the form behavior when `handleSubmit` is triggered (ex: { sectionId: 'patient', fieldId: 'weight' })
-const type = ref<FormType>(FORM_TYPES.CREATE) // Represents the form type
+const type = ref<FormType>(FORM_TYPE.CREATE) // Represents the form type
 
 export function useFormPopup() {
     const popup = usePopup(popupState)
@@ -20,7 +20,7 @@ export function useFormPopup() {
     /**
      * Opens Form Popup.
      **/
-    const open = (nextTemplate: FormRegularTemplate, nextValues?: FormValues, nextContext?: FormContext, nextType: FormType = FORM_TYPES.CREATE): void => {
+    const open = (nextTemplate: FormRegularTemplate, nextValues?: FormValues, nextContext?: FormContext, nextType: FormType = FORM_TYPE.CREATE): void => {
         clear()
 
         template.value = nextTemplate
@@ -38,7 +38,7 @@ export function useFormPopup() {
         template.value = null
         values.value = null
         context.value = null
-        type.value = FORM_TYPES.CREATE
+        type.value = FORM_TYPE.CREATE
     }
 
     /**

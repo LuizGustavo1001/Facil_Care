@@ -1,10 +1,10 @@
-export const DAY_PERIODS = {
+export const DAY_PERIOD = {
     AFTERNOON: "afternoon",
     EVENING: "evening",
     MORNING: "morning"
 } as const
 
-export const WEEK_DAYS = {
+export const WEEK_DAY = {
     MONDAY: "monday",
     TUESDAY: "tuesday",
     WEDNESDAY: "wednesday",
