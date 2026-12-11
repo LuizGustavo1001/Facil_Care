@@ -35,14 +35,12 @@
         </div>
       </section>
     </main>
-
-    <app-nav-bar :activeItem="mainNavigationBar.find(page => page.id === SYS_PAGE.REGISTRIES)?.id" />
   </div>
 </template>
 
 <script setup lang="ts">
   import { icons } from "../assets/icons/icons"
-  import { mainNavigationBar, pages, registriesView } from "../locales/projectConfig"
+  import { pages, registriesView } from "../locales/projectConfig"
 
   import { BUTTON_TAG } from "../constants/components/tags"
   import { SYS_PAGE } from "../constants/sysPages"
@@ -50,7 +48,6 @@
 
   import { useUtils } from "../composables/useUtils"
 
-  import AppNavBar from "../components/layout/AppNavBar.vue"
   import AppHeader from "../components/layout/AppHeader.vue"
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
   import GroupedContainer from "../components/lists/GroupedContainer.vue"

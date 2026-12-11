@@ -8,10 +8,6 @@ q<template>
     <main class="main regular gap-1">
       <section class="main-section regular gap-05">...</section>
     </main>
-
-    <app-footer
-        :page="SYS_PAGE.USER_MANUAL"
-    />
   </div>
 </template>
 
@@ -23,7 +19,6 @@ q<template>
   import { useUtils } from "../composables/useUtils"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
 
   // COMPOSABLES
   const utils = useUtils()

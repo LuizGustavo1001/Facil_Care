@@ -208,7 +208,11 @@
     outline-offset: 3px;
     outline: transparent solid 2px;
 }
-.active-border:active, .active-border:focus-within {
+.active-border:active {
+    outline-color: var(--color-border-brand-alt);
+}
+
+.active-border-fcs:focus-within {
     outline-color: var(--color-border-brand-alt);
 }
 

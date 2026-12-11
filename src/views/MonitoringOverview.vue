@@ -93,8 +93,6 @@
             class="main-section center"
         />
       </main>
-
-      <app-footer :page="currentMonitoring as string" />
     </template>
 
     <template v-else>
@@ -130,7 +128,6 @@
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFallback from "./AppFallback.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
   import IconButton from "../components/buttons/IconButton.vue"
   import VitalSignsChart from "../components/dashboard/charts/VitalSignsChart.vue"
   import GroupedContainer from "../components/lists/GroupedContainer.vue"

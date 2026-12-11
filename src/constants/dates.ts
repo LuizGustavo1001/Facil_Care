@@ -1,6 +1,6 @@
 export const DAY_PERIOD = {
     AFTERNOON: "afternoon",
-    EVENING: "evening",
+    EVENING: "night",
     MORNING: "morning"
 } as const
 

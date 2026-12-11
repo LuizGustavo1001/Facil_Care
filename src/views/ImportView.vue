@@ -201,8 +201,6 @@
           title-code="successImport"
       />
     </main>
-
-    <app-footer :page="SYS_PAGE.IMPORT" />
   </div>
 </template>
 
@@ -230,7 +228,6 @@
   import { BrowserQRCodeReader, type IScannerControls } from "@zxing/browser"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import AppBadge from "../components/elements/AppBadge.vue"
   import IconWithBackground from "../components/icons/IconWithBackground.vue"

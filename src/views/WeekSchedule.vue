@@ -29,8 +29,6 @@
           :medicine-list="dailyMedicines"
       />
     </main>
-
-    <app-nav-bar :activeItem="mainNavigationBar.find(page => page.id === SYS_PAGE.WEEK_SCHEDULE)?.id" />
   </div>
 </template>
 
@@ -44,7 +42,7 @@
   import { useDate } from "../composables/useDate"
   import { useSnackbar } from "../composables/components/useSnackbar"
 
-  import { mainNavigationBar, pages, weekScheculeView } from "../locales/projectConfig"
+  import { pages, weekScheculeView } from "../locales/projectConfig"
 
   import WeeklyMedicineAdministrationController from "../controllers/WeeklyMedicineAdministrationController"
 
@@ -52,7 +50,6 @@
 
   import type { WarningCode } from "../types/components/layout"
 
-  import AppNavBar from "../components/layout/AppNavBar.vue"
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppChips from "../components/elements/AppChips.vue"
   import MedicineList from "../components/lists/MedicineList.vue"

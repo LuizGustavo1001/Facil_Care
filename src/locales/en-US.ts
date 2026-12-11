@@ -4,6 +4,7 @@ import { SYS_LANGUAGE } from "../constants/sysLanguages"
 import { SYS_UNIT } from "../constants/sysUnits"
 import { FORM_TYPE } from "../constants/components/forms"
 import { USER_MOOD } from "../constants/components/appItems"
+import {DAY_PERIOD} from "../constants/dates";
 
 export default {
     pageTitle: {
@@ -125,6 +126,14 @@ export default {
 
         delete: "Delete",
         viewAdministered: "View Administered Medications"
+    },
+
+    dayPeriod: {
+        greetings: {
+            [DAY_PERIOD.MORNING]: "Good Morning",
+            [DAY_PERIOD.EVENING]: "Good Evening",
+            [DAY_PERIOD.AFTERNOON]: "Good Afternoon"
+        }
     },
 
     options: {

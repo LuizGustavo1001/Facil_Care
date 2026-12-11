@@ -38,8 +38,6 @@
         </ul>
       </section>
     </main>
-
-    <app-footer :page="SYS_PAGE.PREFERENCES" />
   </div>
 </template>
 
@@ -58,7 +56,6 @@
   import { SYS_PAGE } from "../constants/sysPages"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
   import AppSelect from "../components/inputs/AppSelect.vue"
 
   // TYPES & INTERFACES

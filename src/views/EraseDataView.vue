@@ -43,8 +43,6 @@
         title-code="successDelete"
       />
     </main>
-
-    <app-footer page="eraseData" />
   </div>
 </template>
 
@@ -69,7 +67,6 @@
   import { BUTTON_TAG } from "../constants/components/tags"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import IconWithBackground from "../components/icons/IconWithBackground.vue"
   import AppInfoCard from "../components/card/AppInfoCard.vue"

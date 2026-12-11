@@ -14,7 +14,7 @@
           v-for="day in weekDaysFormat"
           :key="day.value"
 
-          class="week-day-button flex align-center justify-center semi-bold-weight active-border"
+          class="week-day-button flex align-center justify-center semi-bold-weight active-border active-border-fcs"
           :class="{ active: isSelected(day.value) }"
 
           type="button"

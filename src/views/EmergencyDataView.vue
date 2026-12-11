@@ -54,8 +54,6 @@
         </grouped-container>
       </section>
     </main>
-
-    <app-footer page="emergencyData" />
   </div>
 </template>
 
@@ -98,7 +96,6 @@
   import { ACTION_BUTTON_COMPONENT, BUTTON_TAG } from "../constants/components/tags"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
   import FormDialog from "../components/layout/popup/FormDialog.vue"

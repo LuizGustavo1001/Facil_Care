@@ -72,15 +72,13 @@
         />
       </section>
     </main>
-
-    <app-nav-bar :activeItem="mainNavigationBar.find(page => page.id === SYS_PAGE.PATIENT_DATA)?.id" />
   </div>
 </template>
 
 <script setup lang="ts">
   import { computed, onMounted, ref } from "vue"
   import { icons } from "../assets/icons/icons"
-  import { mainNavigationBar, pages, patientDataView } from "../locales/projectConfig"
+  import { pages, patientDataView } from "../locales/projectConfig"
 
   import { SYS_PAGE } from "../constants/sysPages"
   import { ACTION_BUTTON_VARIANT, BUTTON_PADDING } from "../constants/components/buttons"
@@ -98,7 +96,6 @@
   import type { IPatient } from "../interfaces/IPatient"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppNavBar from "../components/layout/AppNavBar.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import AppIcon from "../components/icons/AppIcon.vue"
   import CardButton from "../components/buttons/CardButton.vue"

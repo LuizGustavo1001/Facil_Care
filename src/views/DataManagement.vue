@@ -31,8 +31,6 @@
         </grouped-container>
       </section>
     </main>
-
-    <app-footer page="dataManagement" />
   </div>
 </template>
 
@@ -51,7 +49,6 @@
   import { useRoute } from "vue-router"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
   import GroupedContainer from "../components/lists/GroupedContainer.vue"
 

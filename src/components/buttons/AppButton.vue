@@ -11,7 +11,7 @@
     :style="[utils.getBorderRadius(props.borderRadius), computedFocusShadow]"
 
     :class="[computedAlignCenter]"
-    class="app-button active-border cursor-pointer"
+    class="app-button active-border active-border-fcs cursor-pointer"
   >
     <slot name="leftBox" />
     <slot name="middleBox"/>

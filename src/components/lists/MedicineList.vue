@@ -16,7 +16,7 @@
           :observation="medicine.observations"
 
           :schedule-time="medicine.scheduledTime"
-          :scheduled-badge-color="utils.getBadgeColor(medicine.scheduledTime)"
+          :scheduled-badge-color="date.getDayPeriodColor(medicine.scheduledTime)"
 
           @check-schedule="handleCheckEvent(medicine.medicineId, medicine.scheduledWeekDay, medicine.scheduledTime)"
       />
@@ -44,7 +44,9 @@
    */
 
   import type { IFormattedMedicine } from "../../interfaces/IMedicine"
+
   import { useUtils } from "../../composables/useUtils"
+  import { useDate } from "../../composables/useDate"
 
   import { FALLBACK_CARD_ICON_SIZE, FALLBACK_CARD_TYPE } from "../../constants/components/cards"
 
@@ -55,6 +57,7 @@
 
   // COMPOSABLES
   const utils = useUtils()
+  const date = useDate()
 
   // CONTROLLERS
   const weeklyScheduleController = new WeeklyMedicineAdministrationController()

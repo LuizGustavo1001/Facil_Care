@@ -1,20 +1,24 @@
 <template>
-  <!-- Rendering Views -->
-    <router-view v-slot="{ Component }">
-      <transition name="page-transition" mode="out-in" appear>
-        <component :is="Component" />
-      </transition>
-    </router-view>
+  <template v-if="isRouterReady">
+    <!-- Rendering Views -->
+    <div class="page-viewport">
+      <router-view v-slot="{ Component }">
+        <transition name="page-transition" mode="out-in">
+          <component :is="Component" />
+        </transition>
+      </router-view>
+    </div>
+
 
     <!-- Global Components -->
     <app-snackbar
         :isActive="isSnackvarActive"
         :message="snackbarData.message"
-        :type="snackbarData.type || undefined"
+        :type="snackbarData.type as SnackbarType"
         @click="clearSnackar"
     />
 
-   <app-overlay />
+    <app-overlay />
 
     <app-modal
         :isOpen="isConfirmPopupOpen"
@@ -26,44 +30,92 @@
     />
 
     <pwa-update-prompt />
+
+    <!-- Main Navigation Bar -->
+    <transition name="nav-bar-transition" mode="out-in" appear>
+      <app-nav-bar
+          v-if="isMainPage(currentPage)"
+          :activeItem="mainNavigationBar.find(page => page.id === currentPage)?.id"
+      />
+
+      <app-footer
+          v-else
+          :page="currentPage"
+      />
+    </transition>
+  </template>
 </template>
 
-<style scoped>
-  .page-transition-enter-active,
-  .page-transition-leave-active {
-    transition:
-        transform 0.35s cubic-bezier(0.32, 0.72, 0, 1),
-        opacity 0.25s ease;
-  }
+<style>
+.page-transition-enter-active,
+.page-transition-leave-active {
+  transition:
+      transform 0.35s cubic-bezier(0.32, 0.72, 0, 1),
+      opacity 0.25s ease;
+}
 
-  .page-transition-enter-from {
-    opacity: 0;
-    transform: translateX(40px);
-  }
+.page-transition-enter-from {
+  opacity: 0;
+  transform: translateX(40px);
+}
 
-  .page-transition-leave-to {
-    opacity: 0;
-    transform: translateX(-20px);
-  }
+.page-transition-leave-to {
+  opacity: 0;
+  transform: translateX(-20px);
+}
+
+.page-viewport {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: clip;
+}
+
+.nav-bar-transition-enter-active {
+  transition:
+      opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.nav-bar-transition-leave-active {
+  transition:
+      opacity 0.18s cubic-bezier(0.4, 0, 1, 1),
+      transform 0.18s cubic-bezier(0.4, 0, 1, 1);
+  will-change: opacity, transform;
+  pointer-events: none;
+}
+
+.nav-bar-transition-enter-from,
+.nav-bar-transition-leave-to {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0) scale(0.96);
+}
 </style>
 
-<script setup>
-  import { RouterView } from 'vue-router'
+<script setup lang="ts">
+  import { RouterView, useRoute } from 'vue-router'
+  import {computed, onMounted, ref} from "vue"
 
-  import { onMounted } from "vue"
+  import { mainNavigationBar, pages } from "./locales/projectConfig"
+
   import { useTheme } from "./composables/useTheme"
   import { useLanguage } from "./composables/useLanguage"
   import { usePersistentStorage } from "./composables/usePersistentStorage"
   import { useUnitSystem } from "./composables/useUnitSystem"
-  import { useSnackbar } from "./composables/components/useSnackbar.ts"
-  import { useConfirmPopup } from "./composables/components/useConfirmPopup.ts"
+  import { useSnackbar } from "./composables/components/useSnackbar"
+  import { useConfirmPopup } from "./composables/components/useConfirmPopup"
+  import type { SnackbarType } from "./types/components/layout"
 
   import NotificationController from "./controllers/NotificationController"
-  import WeeklyMedicineAdministrationController from "./controllers/WeeklyMedicineAdministrationController.ts"
+  import WeeklyMedicineAdministrationController from "./controllers/WeeklyMedicineAdministrationController"
   import PwaUpdatePrompt from "./components/layout/PWAUpdatePrompt.vue"
   import AppSnackbar from "./components/layout/AppSnackbar.vue"
   import AppOverlay from "./components/layout/AppOverlay.vue"
   import AppModal from "./components/layout/AppModal.vue"
+  import AppNavBar from "./components/layout/AppNavBar.vue"
+  import AppFooter from "./components/layout/AppFooter.vue";
+  import router from "./router/vueRoute";
 
   // CONTROLLERS
   const notificationsController = new NotificationController()
@@ -89,6 +141,27 @@
     close: confirmPopupClose,
     handleSubmit: confirmPopupHandleSubmit,
   } = useConfirmPopup()
+
+  const route = useRoute()
+
+  const isRouterReady = ref(false)
+  router.isReady().then(() => {
+    isRouterReady.value = true
+  })
+
+  // COMPUTED
+  const currentPage = computed(() => {
+    const path = route.path.split("/").filter(Boolean)
+
+    return path.length > 0
+        ? path[path.length -1]
+        : pages.home.id
+  })
+
+  // FUNCTIONS
+  const isMainPage = (path: string): boolean => {
+    return !!mainNavigationBar.find(page => page.id === path)?.id
+  }
 
   // MOUNTED || UNMOUNTED
   onMounted(async () => {

@@ -18,7 +18,7 @@
         <input
             v-bind="$attrs"
 
-            class="alt-input-attr active-border flex-grow-1 medium-weight"
+            class="alt-input-attr active-border active-border-fcs flex-grow-1 medium-weight"
 
             :id="index === 0
               ? computedId

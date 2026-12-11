@@ -4,7 +4,7 @@
     :data-variant="variantClass"
     :data-active="props.isActive"
 
-    class="chips flex gap-03 align-center cursor-pointer active-border normal-weight flex-shrink"
+    class="chips flex gap-03 align-center cursor-pointer active-border medium-weight flex-shrink"
     :style="[props.padding]"
   >
     <app-icon
@@ -124,6 +124,7 @@
   }
   .chips[data-variant="subtle"][data-active=true] {
     background: var(--color-bg-blue);
+    color: var(--color-text-blue);
   }
 
   /* 4. Primary */

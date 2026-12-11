@@ -63,7 +63,7 @@
    *    :observation="medicine.observations"
    *
    *    :schedule-time="medicine.scheduledTime"
-   *    :scheduled-badge-color="utils.getBadgeColor(medicine.scheduledTime)"
+   *    :scheduled-badge-color="date.getDayPeriodColor(medicine.scheduledTime)"
    * />
    */
   import { computed } from "vue"

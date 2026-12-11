@@ -4,8 +4,10 @@ import { FORMATTED_LANGUAGE, SYS_LANGUAGE } from "../constants/sysLanguages"
 import { DAY_PERIOD } from "../constants/dates"
 
 import type { DateInput, DayPeriod, DateFormatOptions } from "../types/dates"
+import type {ButtonColor} from "../types/components/buttons";
+import {BUTTON_COLOR} from "../constants/components/buttons";
 
-export const formatedLanguage = computed<string>(() => {
+export const formattedLanguage = computed<string>(() => {
     switch(currentLanguage.value) {
         case SYS_LANGUAGE.PT_BR:
             return FORMATTED_LANGUAGE.PT_BR
@@ -16,12 +18,19 @@ export const formatedLanguage = computed<string>(() => {
 })
 
 /**
+ * Creates an Intl.DateTimeFormat using the current language.
+ **/
+const createFormatter = (options: DateFormatOptions): Intl.DateTimeFormat => {
+    return new Intl.DateTimeFormat(formattedLanguage.value, options)
+}
+
+/**
  * Default date formatters.
  * Automatically update when the application language changes.
  */
 const formatters = {
     fullDate: computed(() =>
-        new Intl.DateTimeFormat(formatedLanguage.value, {
+        createFormatter({
             weekday: "long",
             day: "numeric",
             month: "long",
@@ -29,25 +38,27 @@ const formatters = {
         })
     ),
     numericDate: computed(() =>
-        new Intl.DateTimeFormat(formatedLanguage.value, {
+        createFormatter({
             day: "2-digit",
             month: "2-digit",
             year: "numeric"
         })
     ),
     numericTime: computed(() =>
-        new Intl.DateTimeFormat(formatedLanguage.value, {
+        createFormatter({
             hour: "2-digit",
-            minute: "2-digit"
+            minute: "2-digit",
+            hourCycle: "h23"
         })
     ),
     numericDateTime: computed(() =>
-        new Intl.DateTimeFormat(formatedLanguage.value, {
+        createFormatter({
             day: "2-digit",
             month: "2-digit",
             year: "numeric",
             hour: "2-digit",
-            minute: "2-digit"
+            minute: "2-digit",
+            hourCycle: "h23"
         })
     )
 }
@@ -69,6 +80,65 @@ export function useDate() {
     const isTimeString = (value: string) => {
         return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)
     }
+
+    /**
+     * Returns the current local date in `YYYY-MM-DD` format.
+     **/
+    const getToday = (): string => {
+        const today = new Date()
+
+        return [
+            today.getFullYear(),
+            pad(today.getMonth() + 1),
+            pad(today.getDate())
+        ].join("-")
+    }
+
+    /**
+     * Returns the current local date and time in datetime-local format.
+     * Uses the current date unless a reference date is provided.
+     *
+     * Example: 2026-10-11T18:00
+     **/
+    const getCurrentDateTimeLocal = (date: DateInput = new Date()): string => {
+        const parsedDate = parseDate(date)
+
+        if(!parsedDate) return ""
+
+        const year = parsedDate.getFullYear()
+        const month = pad(parsedDate.getMonth() + 1)
+        const day = pad(parsedDate.getDate())
+
+        const hours = pad(parsedDate.getHours())
+        const minutes = pad(parsedDate.getMinutes())
+
+        return `${year}-${month}-${day}T${hours}:${minutes}`
+    }
+
+
+    /**
+     * Converts a Date into a standalone local time (HH:mm) without locale.
+     */
+    const dateToTime = (input: DateInput = new Date()): string => {
+        const date = parseDate(input)
+
+        if (!date) return ""
+
+        return `${pad(date.getHours())}:${pad(date.getMinutes())}`
+    }
+
+    /**
+     * Returns the number that represents the selected day.
+     * Uses the current date unless a reference date is provided.
+     **/
+    const getDayNumber = (day: DateInput = new Date()): number => {
+        const date = parseDate(day)
+
+        if(!date) return 0
+
+        return date.getDay()
+    }
+
 
     /**
      * Converts an input into a valid Date instance.
@@ -117,14 +187,9 @@ export function useDate() {
         // 6. Fallback
         const date = new Date(input)
 
-        return isValidDate(date) ? date : null
-    }
-
-    /**
-     * Creates an Intl.DateTimeFormat using the current language.
-     **/
-    const createFormatter = (options: DateFormatOptions): Intl.DateTimeFormat => {
-        return new Intl.DateTimeFormat(formatedLanguage.value, options)
+        return isValidDate(date)
+            ? date
+            : null
     }
 
     const formatDate = (input: DateInput, options: DateFormatOptions): string => {
@@ -163,6 +228,7 @@ export function useDate() {
      * Uses the current date unless a reference date is provided.
      **/
     const timeToDate = (time: string, referenceDate: DateInput = new Date()): Date | null => {
+        console.log("PASSOU", time)
         if(!isTimeString(time)) return null
 
         const date = parseDate(referenceDate)
@@ -176,50 +242,8 @@ export function useDate() {
         return date
     }
 
-    /**
-     * Converts a Date into a standalone local time (HH:mm) without locale.
-     */
-    const dateToTime = (input: DateInput = new Date()): string => {
-        const date = parseDate(input)
 
-        if (!date) return ""
 
-        return `${pad(date.getHours())}:${pad(date.getMinutes())}`
-    }
-
-    /**
-    * Returns the current local date in `YYYY-MM-DD` format.
-    **/
-    const getToday = (): string => {
-        const today = new Date()
-
-        return [
-            today.getFullYear(),
-            pad(today.getMonth() + 1),
-            pad(today.getDate())
-        ].join("-")
-    }
-
-    /**
-     * Returns the current local date and time in datetime-local format.
-     * Uses the current date unless a reference date is provided.
-     *
-     * Example: 2026-10-11T18:00
-     **/
-    const getCurrentDateTimeLocal = (date: DateInput = new Date()): string => {
-        const parsedDate = parseDate(date)
-
-        if(!parsedDate) return ""
-
-        const year = parsedDate.getFullYear()
-        const month = pad(parsedDate.getMonth() + 1)
-        const day = pad(parsedDate.getDate())
-
-        const hours = pad(parsedDate.getHours())
-        const minutes = pad(parsedDate.getMinutes())
-
-        return `${year}-${month}-${day}T${hours}:${minutes}`
-    }
 
     /**
      * Converts a date into the datetime-local input format.
@@ -363,11 +387,12 @@ export function useDate() {
 
         if(!date) return DAY_PERIOD.AFTERNOON
 
-        const dayPeriod = date.toLocaleString("en-US", { dayPeriod: "short" })
+        const hours = date.getHours()
 
-        if(dayPeriod.endsWith(DAY_PERIOD.MORNING)) return DAY_PERIOD.MORNING
-        if(dayPeriod.endsWith(DAY_PERIOD.EVENING)) return DAY_PERIOD.EVENING
-        else return DAY_PERIOD.AFTERNOON
+        if(hours >= 5 && hours < 12) return DAY_PERIOD.MORNING
+        if(hours >= 12 && hours < 18) return DAY_PERIOD.AFTERNOON
+
+        return DAY_PERIOD.EVENING
     }
 
     /**
@@ -382,21 +407,33 @@ export function useDate() {
         // 05/01/2025 it's a sunday
         const date = new Date(2025, 0, 5 + dayNumber)
 
-        return date.toLocaleString(formatedLanguage.value, {
+        return date.toLocaleString(formattedLanguage.value, {
             weekday: type
         })
     }
 
-    /**
-     * Returns the number that represents the selected day.
-     * Uses the current date unless a reference date is provided.
-     **/
-    const getDayNumber = (day: DateInput = new Date()): number => {
-        const date = parseDate(day)
+    // Returns the time badge color based at the current day period
+    const getDayPeriodColor = (schedule: string = getNumericHour()): ButtonColor => {
+        console.log("NUMERIC HOUR: ", schedule)
+        const date = timeToDate(schedule)
 
-        if(!date) return 0
+        if(!date) return BUTTON_COLOR.BLUE
 
-        return date.getDay()
+        const dayPeriod = getDayPeriod(date)
+
+        switch(dayPeriod) {
+            case DAY_PERIOD.MORNING:
+                return BUTTON_COLOR.BLUE
+
+            case DAY_PERIOD.AFTERNOON:
+                return BUTTON_COLOR.ORANGE
+
+            case DAY_PERIOD.EVENING:
+                return BUTTON_COLOR.PURPLE
+
+            default:
+                return BUTTON_COLOR.BLUE
+        }
     }
 
     return {
@@ -414,9 +451,13 @@ export function useDate() {
         getNumericDate,
         getNumericHour,
         getNumericDateTime,
+
         getDayPeriod,
+        getDayPeriodColor,
+
         getToday,
         getCurrentDateTimeLocal,
+
         getDayLabel,
         getDayNumber
     }

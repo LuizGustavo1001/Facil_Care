@@ -1,7 +1,7 @@
 <template>
   <div
       class="badge flex gap-05 align-center semi-bold-weight width-fit flex-shrink"
-      :style="props.spacing"
+      :style="[props.textFontSize, props.spacing]"
 
       :data-color="computedColor"
   >
@@ -38,10 +38,14 @@
   import type { ButtonColor, ButtonPadding } from "../../types/components/buttons"
 
   import AppIcon from "../icons/AppIcon.vue"
+  import type {BadgeFontSize} from "../../types/components/elements";
+  import {BADGE_FONT_SIZE} from "../../constants/components/elements";
 
   // TYPES & INTERFACES
   interface Props {
     text?: string
+    textFontSize?: BadgeFontSize
+
     color?: ButtonColor
     spacing?: ButtonPadding
     icon?: string
@@ -50,6 +54,7 @@
   // PROPS DEFAULT VALUES
   const props = withDefaults(defineProps<Props>(), {
     text: "",
+    textFontSize: () => BADGE_FONT_SIZE.NORMAL,
     color: BUTTON_COLOR.BLUE,
     spacing: () => BUTTON_PADDING.EXTRA_SMALL,
     icon: ""
@@ -69,7 +74,7 @@
 <style scoped>
   .badge {
     border-radius: var(--radius-lg);
-    font-size: var(--font-body-sm);
+    font-size: var(--font-caption);
   }
 
   /* VARIANTS */

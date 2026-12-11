@@ -32,6 +32,7 @@
     /* =-=-=-=- SEMANTIC TOKENS -=-=-=-= */
 
     /* Font Size */
+    --font-heading: var(--font-size-900);
     --font-heading-1: var(--font-size-700);
     --font-heading-2: var(--font-size-600);
     --font-heading-3: var(--font-size-400);

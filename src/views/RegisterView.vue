@@ -35,8 +35,6 @@
         </form>
       </section>
     </main>
-
-    <app-footer page="register" />
   </div>
 </template>
 
@@ -74,7 +72,6 @@
   import type { WarningCode } from "../types/components/layout"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
 
   // TYPES & INTERFACES

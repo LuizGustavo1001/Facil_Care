@@ -55,24 +55,6 @@ export function useUtils() {
             : ""
     }
 
-    // Returns the time badge color based at the current day period
-    const getBadgeColor = (schedule: string): ButtonColor => {
-        const formattedTime = date.timeToDate(schedule) as Date
-
-        const dayPeriod: DayPeriod = date.getDayPeriod(formattedTime)
-
-        switch (dayPeriod) {
-            case DAY_PERIOD.AFTERNOON:
-                return BUTTON_COLOR.ORANGE
-
-            case DAY_PERIOD.EVENING:
-                return BUTTON_COLOR.PURPLE
-
-            default:
-                return BUTTON_COLOR.BLUE
-        }
-    }
-
     // Returns the translated medicine route admin
     const getRouteAdminLabel = (route: string): string => {
         const key = `options.routeAdmin.${route}`
@@ -125,7 +107,6 @@ export function useUtils() {
         pageExists,
         getOptionTranslate,
         getTranslate,
-        getBadgeColor,
         getRouteAdminLabel,
         getBorderRadius,
         getPaddingStyle,
