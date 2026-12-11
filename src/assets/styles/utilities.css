@@ -250,7 +250,8 @@
 .category-title {
     color: var(--color-text-brand-subtle);
     font-weight: var(--semi-bold-weight);
-    font-size: var(--font-heading-3);
+    font-size: var(--font-heading-4);
+    font-family: var(--font-mono);
 }
 
 .truncate-single {

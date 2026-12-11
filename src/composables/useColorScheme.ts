@@ -1,5 +1,6 @@
-import type { ColorScheme } from "../types/sysColorSchemes"
 import { ref } from "vue"
+
+import type { ColorScheme } from "../types/sysColorSchemes"
 import { SYS_COLOR_THEME } from "../constants/sysColorSchemes"
 
 const defaultColorScheme = SYS_COLOR_THEME.BLUE

@@ -1,5 +1,6 @@
 import { onUnmounted, ref } from "vue"
 import { exportDB, importInto } from "dexie-export-import"
+
 import Peer from "peerjs"
 import type { DataConnection } from "peerjs"
 
@@ -73,7 +74,9 @@ export function usePeerSync(){
     /**
      * Closes active P2P connection in memory and destroys the Peer instance.
      *
-     * @param keepStatus - `TRUE` represents the state to keep the `peerStatus` (avoid problems when the P2P transferring is done). Otherwise, `FALSE`.
+     * @param keepStatus - `TRUE` represents the state to keep the
+     * `peerStatus` (avoid problems when the P2P transferring is done).
+     * Otherwise, `FALSE`.
      **/
     const closeSession = (keepStatus: boolean = false): void => {
         // 1. Closes current connection
@@ -96,12 +99,14 @@ export function usePeerSync(){
     }
 
     /**
-     * HOST MODE: Creates a P2P lobby, expose peerId and waits for a receiver connection.
+     * HOST MODE: Creates a P2P lobby, expose peerId and
+     * waits for a receiver connection.
      *
      * @returns Host PeerJS ID.
-     **/
+     */
     const startHostSession = () => {
         closeSession()
+
         peerStatus.value = PEER_STATUS.WAITING
         peerError.value = PEER_SYNC_ERROR.NULL
 
@@ -137,6 +142,7 @@ export function usePeerSync(){
                     } catch(err) {
                         peerStatus.value = PEER_STATUS.ERROR
                         peerError.value = PEER_SYNC_ERROR.EXPORT_FAILED
+
                         console.error('[usePeerSync]: ', err)
                     }
 
@@ -161,12 +167,14 @@ export function usePeerSync(){
     }
 
     /**
-     * RECEIVER MODE: Connects to the host via hostPeerId and imports the received database.
+     * RECEIVER MODE: Connects to the host via hostPeerId and
+     * imports the received database.
      *
      * @param hostPeerId Emitter ID from URL *(?peerId=<xxx>)*
-     **/
+     */
     const connectToHostAndImport = async (hostPeerId: string): Promise<void> => {
         closeSession()
+
         peerStatus.value = PEER_STATUS.CONNECTING
         peerError.value = PEER_SYNC_ERROR.NULL
 

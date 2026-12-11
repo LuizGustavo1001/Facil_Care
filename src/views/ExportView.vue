@@ -274,7 +274,7 @@
   const dexieError = computed<DexieError>(() => dexieBackup.error.value)
 
   const currentBackupType = computed<string | null>(() => {
-    return backup.getCurrentBackupType(route.params.type)
+    return backup.getCurrentBackupMethod(route.params.type)
   })
 
   // FUNCTIONS

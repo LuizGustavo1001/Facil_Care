@@ -1,15 +1,17 @@
 import { ref } from "vue"
+
 import { SYS_LANGUAGE } from "../constants/sysLanguages"
 import type { SysLanguage } from "../types/sysLanguages"
 
 export const currentLanguage = ref<SysLanguage>(SYS_LANGUAGE.PT_BR)
 
 export function useLanguage() {
+
     /**
      * Initializes or updates the application's language.
      *
      * @param nextLanguage - The specific language code (ex: `ptBR` or `enUS`). Defaults to `null`.
-     **/
+     */
     const initLanguage = (nextLanguage: SysLanguage | null = null): void => {
         // 1. Next language already set
         if(nextLanguage && nextLanguage === currentLanguage.value) {

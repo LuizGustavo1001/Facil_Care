@@ -1,5 +1,4 @@
 /* 1. LIGHT MODE */
-
 body[data-theme="light"] {
     color-scheme: light;
 
@@ -85,6 +84,7 @@ body[data-theme="light"] {
     --shadow-up: 0 -2px 4px 0 var(--light-shadow);
 }
 
+/* 2. DARK MODE */
 body[data-theme="dark"] {
     color-scheme: dark;
 
@@ -168,6 +168,7 @@ body[data-theme="dark"] {
     --shadow-up: 0 -2px 4px 0 var(--normal-shadow);
 }
 
+/* 3. HIGH CONTRAST */
 body[data-theme="highContrast"] {
     color-scheme: dark;
 
@@ -213,7 +214,7 @@ body[data-theme="highContrast"] {
     --color-bg-yellow: var(--yellow-800);
     --color-bg-green: var(--green-800);
     --color-bg-orange: var(--orange-800);
-    --color-bg-blue: var(--teal-900);
+    --color-bg-blue: var(--blue-800);
     --color-bg-purple: var(--purple-800);
 
     /* Border Color */
@@ -231,17 +232,17 @@ body[data-theme="highContrast"] {
     --bold-shadow: transparent;
 
     /* Surrounding */
-    --shadow-surrouding: 0 0 0 1px var(--white);
+    --shadow-surrouding: none;
 
     /* Elevation */
-    --shadow-elevation-sm: 0 0 0 1px var(--white);
-    --shadow-elevation-md: 0 0 0 2px var(--white);
-    --shadow-elevation-lg: 0 0 0 2px var(--teal-200);
-    --shadow-elevation-xl: 0 0 0 3px var(--teal-200);
+    --shadow-elevation-sm: none;
+    --shadow-elevation-md: none;
+    --shadow-elevation-lg: none;
+    --shadow-elevation-xl: none;
 
     /* Focus (anel duplo amarelo de alta visibilidade) */
-    --shadow-focus: 0 0 0 2px var(--black), 0 0 0 4px var(--yellow-300);
+    --shadow-focus: none;
 
     /* Directional */
-    --shadow-up: 0 -2px 0 0 var(--white);
+    --shadow-up: none;
 }

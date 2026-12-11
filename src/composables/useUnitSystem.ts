@@ -1,7 +1,10 @@
 import { computed, ref } from "vue"
+
 import { SYS_PAGE } from "../constants/sysPages"
 import { UNIT_TRANSLATABLE_ITEM, SYS_UNIT } from "../constants/sysUnits"
+
 import type { TranslatableUnitItem, UnitSystem } from "../types/sysUnits"
+
 
 export const currentUnit = ref<string>(localStorage.getItem("unit") ?? SYS_UNIT.METRIC)
 export const isImperial = computed((): boolean => currentUnit.value === SYS_UNIT.IMPERIAL)
@@ -14,7 +17,8 @@ export function useUnitSystem() {
      * - Explicity provided unit.
      * - Saved unit at `localStorage`.
      *
-     * @param nextUnit - The specific unit code (ex: `metric` or `imperial`). Defaults to "".
+     * @param nextUnit - The specific unit code (ex: `metric` or `imperial`).
+     * Defaults to "".
      **/
     const initUnitSystem = (nextUnit: UnitSystem | null = null): void => {
         // 1. Next Unit not declared (null) -> fallback
@@ -42,7 +46,8 @@ export function useUnitSystem() {
     /**
      * Updates the application's unit.
      *
-     * @param nextUnit - The specific unit code (ex: `metric` or `imperial`). Defaults to "".
+     * @param nextUnit - The specific unit code (ex: `metric` or `imperial`).
+     * Defaults to "".
      **/
     const setUnit = (nextUnit: UnitSystem | string = ""): void => {
         if(!Object.values(SYS_UNIT).includes(nextUnit as UnitSystem)) return
@@ -62,7 +67,9 @@ export function useUnitSystem() {
             case SYS_PAGE.BLOOD_PRESSURE:
                 return "mmHg"
             case SYS_PAGE.BODY_TEMPERATURE:
-                return isImperial.value ? "°F" : "°C"
+                return isImperial.value
+                    ? "°F"
+                    : "°C"
             case SYS_PAGE.OXYGEN_SATURATION:
                 return "%"
             case SYS_PAGE.BLOOD_GLUCOSE:
@@ -70,18 +77,22 @@ export function useUnitSystem() {
             case SYS_PAGE.HEART_RATE:
                 return "bpm"
             case SYS_PAGE.WATER_INTAKE:
-                return isImperial.value ? "fl oz" : "mL"
+                return isImperial.value
+                    ? "fl oz"
+                    : "mL"
             case SYS_PAGE.WEIGHT:
-                return isImperial.value ? "lb" : "Kg"
+                return isImperial.value
+                    ? "lb"
+                    : "Kg"
             default:
                 return ""
         }
     }
 
     /**
-     * Returns the current measurement unit and converted value.
+     * Returns the current `measurement unit` and converted value.
      *
-     * @description If a string value contais "/" = "blood pressure".
+     * If a string value contais "/" = "blood pressure".
      *
      * @param type - Measurement type (ex: "bloodPressure" and "heartRate").
      * @param value - Measurement value (metric system).
@@ -98,7 +109,7 @@ export function useUnitSystem() {
     };
 
     /**
-     * Converts imperial values to metric values.
+     * Converts `imperial values` to `metric values`.
      *
      * @param type - Measurement type (ex: "bloodPressure" and "heartRate").
      * @param value - Measurement value (imperial system).
@@ -123,7 +134,7 @@ export function useUnitSystem() {
     }
 
     /**
-     * Converts metric values to imperial values.
+     * Converts `metric values` to `imperial values`.
      *
      * @param type - Measurement type (ex: "bloodPressure" and "heartRate").
      * @param value - Measurement value (metric system).

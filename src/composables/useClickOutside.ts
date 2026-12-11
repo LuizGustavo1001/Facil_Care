@@ -1,22 +1,16 @@
 import { onMounted, onUnmounted, unref } from "vue"
 import type { ClickOutsideTarget } from "../types/generals"
 
-export function useClickOutside(
-    targetRef: ClickOutsideTarget,
-    callback: (event: MouseEvent
-    ) => void, ignoreRef?: ClickOutsideTarget
-): void {
+export function useClickOutside(targetRef: ClickOutsideTarget, callback: (event: MouseEvent) => void, ignoreRef?: ClickOutsideTarget): void {
 
     /**
      * Verifies if the `container` reference **contains** the triggered `targetElement`.
+     *
      * **Unwraps** Vue refs, components, and arrays to **extract the raw DOM node** for comparison.
      *
      * @return `TRUE` if the container contains the `targetElement`. Otherwise, returns `FALSE`.
      **/
-    const containsTarget = (
-        container: ClickOutsideTarget,
-        targetElement: EventTarget | null
-    ): boolean => {
+    const containsTarget = (container: ClickOutsideTarget, targetElement: EventTarget | null): boolean => {
         if(!(targetElement instanceof Node)) return false
 
         const raw = unref(container)
@@ -33,6 +27,7 @@ export function useClickOutside(
 
     /**
      * Handles the *DOM* click event to **determinate if it occurred outside the target element**.
+     *
      * It evaluates conditions for the main reference and ignored references before executing the callback.
      **/
     const handleClick = (event: MouseEvent): void => {

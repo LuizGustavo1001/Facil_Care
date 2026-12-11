@@ -1,7 +1,9 @@
-import { createPopupState, usePopup } from "./usePopup"
 import { ref } from "vue"
 
+import { createPopupState, usePopup } from "./usePopup"
+
 import { FORM_TYPE } from "../../constants/components/forms"
+
 import type { FormRegularTemplate } from "../../interfaces/IForm"
 
 import type { FormContext } from "../../types/components/forms"
@@ -15,11 +17,14 @@ const context = ref<FormContext | null>(null) // Guide the form behavior when `h
 const type = ref<FormType>(FORM_TYPE.CREATE) // Represents the form type
 
 export function useFormPopup() {
+
+    // COMPOSABLES
     const popup = usePopup(popupState)
 
     /**
-     * Opens Form Popup.
-     **/
+     * Updates/Clears the content data and opens the
+     * form popup.
+     */
     const open = (nextTemplate: FormRegularTemplate, nextValues?: FormValues, nextContext?: FormContext, nextType: FormType = FORM_TYPE.CREATE): void => {
         clear()
 
@@ -32,8 +37,8 @@ export function useFormPopup() {
     }
 
     /**
-     * Cleans the old values of the popup.
-     **/
+     * Cleans the popup contenet data.
+     */
     const clear = (): void => {
         template.value = null
         values.value = null
@@ -42,9 +47,8 @@ export function useFormPopup() {
     }
 
     /**
-     * Closes Form Popup calling the `usePopup.close()`
-     * and cleans the old values from the form.
-     **/
+     * Closes the popup and clears its content data.
+     */
     const close = (): void => {
         popup.close()
         clear()

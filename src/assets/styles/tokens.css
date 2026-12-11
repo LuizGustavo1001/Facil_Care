@@ -15,16 +15,6 @@
     --gray-150: #eef1fa;
     --gray-100: #e6e6f3;
 
-    --teal-900: #022334;
-    --teal-800: #03364F;
-    --teal-700: #1B4E67;
-    --teal-600: #1B7495;
-    --teal-500: #298FB5;
-    --teal-400: #5BB5D6;
-    --teal-300: #8ED0E8;
-    --teal-200: #BCE4F3;
-    --teal-100: #E3F4FA;
-
     --blue-800: #1d2e5c;
     --blue-700: #2b458e;
     --blue-600: #34509b;
@@ -90,12 +80,7 @@
     --alpha-black-40: rgba(0, 0, 0, 0.4);
     --alpha-black-60: rgba(0, 0, 0, 0.6);
 
-    --alpha-white-05: rgba(255, 255, 255, 0.05);
-    --alpha-white-10: rgba(255, 255, 255, 0.1);
-    --alpha-white-20: rgba(255, 255, 255, 0.2);
-
     /* Border Radius */
-    --radius-0: 0;
     --radius-2xs: 4px;
     --radius-xs: 8px;
     --radius-sm: 12px;

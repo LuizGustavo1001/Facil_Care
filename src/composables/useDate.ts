@@ -2,11 +2,12 @@ import { computed } from "vue"
 import { currentLanguage } from "./useLanguage"
 import { FORMATTED_LANGUAGE, SYS_LANGUAGE } from "../constants/sysLanguages"
 import { DAY_PERIOD } from "../constants/dates"
+import { BUTTON_COLOR } from "../constants/components/buttons"
 
 import type { DateInput, DayPeriod, DateFormatOptions } from "../types/dates"
-import type {ButtonColor} from "../types/components/buttons";
-import {BUTTON_COLOR} from "../constants/components/buttons";
+import type { ButtonColor } from "../types/components/buttons"
 
+// Returns the formatted language value to use as locale.
 export const formattedLanguage = computed<string>(() => {
     switch(currentLanguage.value) {
         case SYS_LANGUAGE.PT_BR:
@@ -18,7 +19,7 @@ export const formattedLanguage = computed<string>(() => {
 })
 
 /**
- * Creates an Intl.DateTimeFormat using the current language.
+ * Creates a date time format using the current language.
  **/
 const createFormatter = (options: DateFormatOptions): Intl.DateTimeFormat => {
     return new Intl.DateTimeFormat(formattedLanguage.value, options)
@@ -26,6 +27,7 @@ const createFormatter = (options: DateFormatOptions): Intl.DateTimeFormat => {
 
 /**
  * Default date formatters.
+ *
  * Automatically update when the application language changes.
  */
 const formatters = {
@@ -64,6 +66,9 @@ const formatters = {
 }
 
 export function useDate() {
+    /**
+     * Time number format. (e.g. 8:0 -> 08:00)
+     */
     const pad = (value: number): string =>
         String(value).padStart(2, "0")
 
@@ -75,7 +80,7 @@ export function useDate() {
     }
 
     /**
-     * Checks whether a string represents a standalone time (HH:mm).
+     * Checks whether a string represents a standalone time `(HH:mm)`.
      **/
     const isTimeString = (value: string) => {
         return /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value)
@@ -95,10 +100,12 @@ export function useDate() {
     }
 
     /**
-     * Returns the current local date and time in datetime-local format.
-     * Uses the current date unless a reference date is provided.
+     * Returns the current local date and time in `datetime-local` format.
      *
-     * Example: 2026-10-11T18:00
+     * Uses the `current date` unless a reference date is provided.
+     *
+     * @example
+     * getCurrentDateTimeLocal() // 2026-10-11T18:00
      **/
     const getCurrentDateTimeLocal = (date: DateInput = new Date()): string => {
         const parsedDate = parseDate(date)
@@ -115,9 +122,8 @@ export function useDate() {
         return `${year}-${month}-${day}T${hours}:${minutes}`
     }
 
-
     /**
-     * Converts a Date into a standalone local time (HH:mm) without locale.
+     * Converts a Date into a standalone local time `(HH:mm)` without locale.
      */
     const dateToTime = (input: DateInput = new Date()): string => {
         const date = parseDate(input)
@@ -129,7 +135,8 @@ export function useDate() {
 
     /**
      * Returns the number that represents the selected day.
-     * Uses the current date unless a reference date is provided.
+     *
+     * Uses the `current date` unless a reference date is provided.
      **/
     const getDayNumber = (day: DateInput = new Date()): number => {
         const date = parseDate(day)
@@ -139,10 +146,10 @@ export function useDate() {
         return date.getDay()
     }
 
-
     /**
      * Converts an input into a valid Date instance.
-     * Date-only strings (YYYY-MM-DD) are interpreted as *local calendar dates*,
+     *
+     * Date-only strings `(YYYY-MM-DD)` are interpreted as *local calendar dates*,
      * avoiding `UTC` date shifts.
      **/
     const parseDate = (input: DateInput): Date | null => {
@@ -192,17 +199,9 @@ export function useDate() {
             : null
     }
 
-    const formatDate = (input: DateInput, options: DateFormatOptions): string => {
-        const date = parseDate(input)
-
-        if(!date) return ""
-
-        return createFormatter(options).format(date)
-    }
-
     /**
-     * Sorts a standalone times vector ([HH:mm]) (ascending or descending).
-     **/
+     * Sorts a standalone-time vector `([HH:mm])` *(ascending or descending)*.
+     */
     const sortTimes = (times: string[], ascending: boolean = true): string[] => {
         if(ascending) {
             return times.filter(Boolean)
@@ -224,9 +223,10 @@ export function useDate() {
     }
 
     /**
-     * Converts standalone times (HH:mm) into Date Object.
-     * Uses the current date unless a reference date is provided.
-     **/
+     * Converts standalone-time `(HH:mm)` into `Date Object`.
+     *
+     * Uses the `current date` unless a reference date is provided.
+     */
     const timeToDate = (time: string, referenceDate: DateInput = new Date()): Date | null => {
         if(!isTimeString(time)) return null
 
@@ -241,11 +241,9 @@ export function useDate() {
         return date
     }
 
-
-
-
     /**
-     * Converts a date into the datetime-local input format.
+     * Converts a date into the `datetime-local` input format.
+     *
      * ISO timestamps are converted to local time.
      **/
     const formatToDateTimeLocal = (input: DateInput): string => {
@@ -253,12 +251,14 @@ export function useDate() {
     }
 
     /**
-     * Converts a datetime-local value into a valid Date Object.
+     * Converts a datetime-local value into a valid `Date Object`.
+     *
      * The input is interpreted as local time.
      **/
     const parseDateTimeLocal = (input: string): Date | null => {
         if(!input) return null
 
+        // YYYY-MM-DDThh:mm:ss
         const match = input.match(/^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})(?::(\d{2}))?$/)
 
         if(!match) return null
@@ -280,9 +280,7 @@ export function useDate() {
             date.getHours() !== Number(hours) ||
             date.getMinutes() !== Number(minutes) ||
             date.getSeconds() !== Number(seconds)
-        ) {
-            return null
-        }
+        ) return null
 
         return date
     }
@@ -308,8 +306,9 @@ export function useDate() {
     }
 
     /**
-     * Returns a full date formatted according to the current system language.
-     * Uses the current date unless a reference date is provided.
+     * Returns a `full date` formatted according to the `current system language`.
+     *
+     * Uses the `current date` unless a reference date is provided.
      **/
     const getFullDate = (dateInput: DateInput = new Date()): string => {
         const date = parseDate(dateInput)
@@ -320,7 +319,8 @@ export function useDate() {
     }
 
     /**
-     * Returns a numeric date.
+     * Returns a numeric date `(YYYY-MM-DD)`.
+     *
      * Uses the current date unless a reference date is provided.
      **/
     const getNumericDate = (dateInput: DateInput = new Date()): string => {
@@ -332,8 +332,9 @@ export function useDate() {
     }
 
     /**
-     * Returns a numeric date and time.
-     * Uses the current date unless a reference date is provided.
+     * Returns a `numeric date` and time `(YYYY-MM-DDThh:mm:ss)`.
+     *
+     * Uses the `current date` unless a reference date is provided.
      **/
     const getNumericDateTime = (dateInput: DateInput = new Date()): string => {
         const date = parseDate(dateInput)
@@ -349,13 +350,13 @@ export function useDate() {
      * By default, returns `date and time`.
      * Set includeTime as false to return only the `date`.
      *
-     * Supports standalone times (HH:mm).
+     * Supports standalone times `(HH:mm)`.
      */
     const getFormatted = (dateInput: DateInput, includeTime: boolean = true): string => {
         if(!dateInput) return ""
 
         // 1. Handle standalone times (HH:mm)
-        if (typeof dateInput === "string" && isTimeString(dateInput)) {
+        if(typeof dateInput === "string" && isTimeString(dateInput)) {
             return getNumericHour(dateInput)
         }
 
@@ -366,8 +367,9 @@ export function useDate() {
     }
 
     /**
-     * Returns a numeric hour formatted based on the current application language.
-     * Uses the current date unless a reference date is provided.
+     * Returns a `numeric hour` (HH:MM) formatted based on the current application language.
+     *
+     * Uses the `current date` unless a reference date is provided.
      */
     const getNumericHour = (dateInput: DateInput = new Date()): string => {
         const date = parseDate(dateInput)
@@ -378,7 +380,8 @@ export function useDate() {
     }
 
     /**
-     * Returns current day period based in the current hour of the `date`
+     * Returns current `day period` based in the current hour of the `date`.
+     *
      * Uses the current date unless a reference date is provided.
      **/
     const getDayPeriod = (dateInput: DateInput = new Date()): DayPeriod => {
@@ -401,9 +404,11 @@ export function useDate() {
      * getDayLabel(0, "long"): "sunday"
      *
      * getDayLabel(2, "short"): "tue" // (tuesday)
+     *
+     * getDayLabel(2, "narrow"): "t" // (tuesday)
      **/
     const getDayLabel = (dayNumber: number, type: "narrow" | "short" | "long" = "long"): string => {
-        // 05/01/2025 it's a sunday
+        // 05/01/2025 it's a sunday (constant date)
         const date = new Date(2025, 0, 5 + dayNumber)
 
         return date.toLocaleString(formattedLanguage.value, {
@@ -411,7 +416,9 @@ export function useDate() {
         })
     }
 
-    // Returns the time badge color based at the current day period
+    /**
+     * Returns the time badge color based at the current day period.
+     */
     const getDayPeriodColor = (schedule: string = getNumericHour()): ButtonColor => {
         const date = timeToDate(schedule)
 
@@ -439,7 +446,6 @@ export function useDate() {
         parseDateTimeLocal,
         timeToDate,
         dateToTime,
-        formatDate,
         formatToDateTimeLocal,
         sortTimes,
 

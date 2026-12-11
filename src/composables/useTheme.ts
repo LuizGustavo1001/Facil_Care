@@ -1,4 +1,5 @@
 import { ref } from "vue"
+
 import { THEME_PREFERENCE, SYS_THEME } from "../constants/sysThemes"
 import type { SysTheme, SysThemePreference } from "../types/sysThemes"
 
@@ -6,6 +7,7 @@ const currentTheme = ref<SysTheme>(SYS_THEME.LIGHT) // current applied theme
 const currentPreference = ref<SysThemePreference>(THEME_PREFERENCE.SYSTEM) // user's preference selection
 
 export function useTheme() {
+
     /**
      * Initializes or updates the application's theme.
      * The theme selection follows a hierarchy:
@@ -38,8 +40,9 @@ export function useTheme() {
     }
 
     /**
-     * @param nextPreference
-     **/
+     * Updates the local storage variable that represents
+     * the system theme and set the theme dataset at body.
+     */
     const toggleTheme = (nextPreference: SysThemePreference | null = null): void => {
         if(!nextPreference || !Object.values(THEME_PREFERENCE).includes(nextPreference)) return
 
@@ -60,8 +63,9 @@ export function useTheme() {
     }
 
     /**
-     * Set the `body` dataset representing the selected theme and update current apllied theme
-     **/
+     * Set the `body` dataset representing the selected theme
+     * and update current apllied theme.
+     */
     const setBodyDataset = (nextTheme: SysTheme): void => {
         if(!Object.values(SYS_THEME).includes(nextTheme)) return
 
@@ -72,17 +76,15 @@ export function useTheme() {
     }
 
     /**
-     * Set `localStorage` item that represents the current `theme`
-     *
-     * @param nextTheme
-     **/
+     * Set `localStorage` item that represents the current `theme`.
+     */
     const setLocalStorage = (nextTheme: SysThemePreference): void => {
         localStorage.setItem("theme", nextTheme)
     }
 
     /**
      * Set system preference theme *(navigator preference)*
-     **/
+     */
     const setSystemPreference = (): void => {
         const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches
 
