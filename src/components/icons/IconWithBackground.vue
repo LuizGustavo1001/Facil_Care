@@ -74,7 +74,7 @@
     return formattedSize.value + sizeUnit.value as ComponentSize
   })
   const bgIconSize = computed(() => {
-    return Number(Number(formattedSize.value) + 24) + sizeUnit.value as ComponentSize
+    return Number(Number(formattedSize.value) + 42) + sizeUnit.value as ComponentSize
   })
 
   const computedColor = computed<IconWithBgVariant>(() => {

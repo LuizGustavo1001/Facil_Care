@@ -15,9 +15,15 @@
       <!-- Patient Information -->
       <section class="home-patient-card flex flex-column gap-05">
         <h1 class="home-patient-name bold-weight">
-            <day-period-greetings suffix="," />
+          <day-period-greetings suffix="," />
+
           <br>
-          <span class="semi-bold-weight">{{ patient?.name ?? "" }}!</span>
+
+          <em>
+            <span class="semi-bold-weight">
+              {{ patient?.name ?? "" }}!
+            </span>
+          </em>
         </h1>
 
         <!-- Current Date -->
@@ -42,7 +48,7 @@
       <!-- Quick Access -->
       <section class="quick-access flex flex-column gap-05">
         <div class="section-title-container">
-          <p class="category-title text-uppercase">{{ utils.getTranslate(`utils.quickAccess`) }}</p>
+          <p class="category-title">{{ utils.getTranslate(`utils.quickAccess`) }}</p>
         </div>
 
         <div class="quick-access-list flex gap-15 overflow-scroll">
@@ -63,7 +69,7 @@
       <!-- Today's Medicine -->
       <section class="home-medicines flex flex-column gap-05 flex-grow-1">
         <div class="section-title-container">
-          <p class="category-title text-uppercase">{{ utils.getTranslate(`views.${SYS_PAGE.HOME}.todaysMedicines`) }}</p>
+          <p class="category-title">{{ utils.getTranslate(`views.${SYS_PAGE.HOME}.todaysMedicines`) }}</p>
         </div>
 
         <medicine-list
@@ -178,7 +184,7 @@
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, var(--color-bg-primary), v-bind(dayPeriodColorStyle));
+    background: linear-gradient(to right, var(--color-bg-primary), v-bind(dayPeriodColorStyle));
 
     z-index: -1;
   }

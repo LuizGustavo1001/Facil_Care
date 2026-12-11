@@ -2,17 +2,21 @@
   <footer class="footer flex flex-column gap-05 fixed width-full">
     <!-- App Footer -->
     <div v-if="currentPage">
-      <template v-for="btn in currentPage.buttons" :key="btn.id">
-        <action-button
-            tag="router"
-            :to="btn.link"
-            :leftIcon="btn.leftIcon"
-            :padding="BUTTON_PADDING.MEDIUM"
-            :borderRadius="BORDER_RADIUS.FULL"
-            :rightIcon="btn?.rightIcon || icons['chevron-right']"
-            :title="utils.getTranslate(`footer.${props.page}.buttons.${btn.id}.title`)"
-        />
-      </template>
+      <action-button
+          v-for="btn in currentPage.buttons"
+          :key="btn.id"
+
+          tag="router"
+          :to="btn.link"
+
+          :leftIcon="btn.leftIcon"
+          :rightIcon="btn?.rightIcon || icons['chevron-right']"
+
+          :padding="BUTTON_PADDING.MEDIUM"
+          :borderRadius="BORDER_RADIUS.FULL"
+
+          :title="utils.getTranslate(`footer.${props.page}.buttons.${btn.id}.title`)"
+      />
     </div>
 
     <p class="brand text-muted text-center">2026 - Facil Care</p>
@@ -24,7 +28,6 @@
   import { icons } from "../../assets/icons/icons"
   import { footers } from "../../locales/projectConfig"
 
-  import { SYS_PAGE } from "../../constants/sysPages"
   import { BORDER_RADIUS } from "../../constants/sysStylish"
   import { BUTTON_PADDING } from "../../constants/components/buttons"
 
@@ -40,7 +43,7 @@
 
   // PROPS DEFAULT VALUES
   const props = withDefaults(defineProps<Props>(), {
-    page: SYS_PAGE.HOME
+    page: ""
   })
 
   // COMPOSABLES

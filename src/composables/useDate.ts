@@ -431,7 +431,7 @@ export function useDate() {
                 return BUTTON_COLOR.BLUE
 
             case DAY_PERIOD.AFTERNOON:
-                return BUTTON_COLOR.ORANGE
+                return BUTTON_COLOR.YELLOW
 
             case DAY_PERIOD.EVENING:
                 return BUTTON_COLOR.PURPLE

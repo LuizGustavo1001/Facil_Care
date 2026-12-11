@@ -17,7 +17,7 @@
           class="flex flex-column gap-05"
         >
           <!-- Category -->
-          <p class="category-title text-uppercase"> {{ getCategoryTitle(category.id) }} </p>
+          <p class="category-title"> {{ getCategoryTitle(category.id) }} </p>
 
           <grouped-container>
             <action-button-colorful

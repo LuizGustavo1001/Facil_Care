@@ -1,5 +1,6 @@
 <template>
   <template v-if="isRouterReady">
+
     <!-- Rendering Views -->
     <div class="page-viewport">
       <router-view v-slot="{ Component }">
@@ -9,12 +10,12 @@
       </router-view>
     </div>
 
-
     <!-- Global Components -->
     <app-snackbar
         :isActive="isSnackvarActive"
         :message="snackbarData.message"
         :type="snackbarData.type as SnackbarType"
+
         @click="clearSnackar"
     />
 
@@ -25,13 +26,13 @@
         :popupRef="confirmPopupRef"
         :title="confirmPopupTitle"
         :message="confirmPopupMessage"
+
         @cancel="confirmPopupClose"
         @confirm="confirmPopupHandleSubmit"
     />
 
     <pwa-update-prompt />
 
-    <!-- Main Navigation Bar -->
     <transition name="nav-bar-transition" mode="out-in" appear>
       <app-nav-bar
           v-if="isMainPage(currentPage)"
@@ -40,7 +41,10 @@
 
       <app-footer
           v-else
-          :page="currentPage"
+          :page="isRegisterPage
+              ? ''
+              : currentPage
+          "
       />
     </transition>
   </template>
@@ -94,11 +98,14 @@
 </style>
 
 <script setup lang="ts">
-  import { RouterView, useRoute } from 'vue-router'
-  import { computed, onMounted, ref } from "vue"
   import router from "./router/vueRoute"
 
+  import { RouterView, useRoute } from 'vue-router'
+  import { computed, onMounted, ref } from "vue"
+
   import { mainNavigationBar, pages } from "./locales/projectConfig"
+
+  import { SYS_PAGE } from "./constants/sysPages"
 
   import { useTheme } from "./composables/useTheme"
   import { useLanguage } from "./composables/useLanguage"
@@ -107,6 +114,7 @@
   import { useSnackbar } from "./composables/components/useSnackbar"
   import { useConfirmPopup } from "./composables/components/useConfirmPopup"
   import { useColorScheme } from "./composables/useColorScheme"
+  import { useScrollRestoration } from "vue-router/experimental"
 
   import type { SnackbarType } from "./types/components/layout"
 
@@ -128,6 +136,7 @@
   const { initLanguage } = useLanguage()
   const { initUnitSystem } = useUnitSystem()
   const { requestPersistence } = usePersistentStorage()
+  useScrollRestoration()
 
   const medicineAdministrationController = new WeeklyMedicineAdministrationController()
 
@@ -154,12 +163,18 @@
   })
 
   // COMPUTED
-  const currentPage = computed(() => {
-    const path = route.path.split("/").filter(Boolean)
+  const pagePath = computed<string[]>(() => {
+    return route.path.split("/").filter(Boolean)
+  })
 
-    return path.length > 0
-        ? path[path.length -1]
+  const currentPage = computed(() => {
+    return pagePath.value.length > 0
+        ? pagePath.value[pagePath.value.length -1]
         : pages.home.id
+  })
+
+  const isRegisterPage = computed(() => {
+    return pagePath.value.includes(SYS_PAGE.REGISTER)
   })
 
   // FUNCTIONS

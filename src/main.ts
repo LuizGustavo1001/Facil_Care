@@ -1,4 +1,11 @@
 import { createApp } from 'vue'
+import {
+    ScrollRestoration,
+    SCROLL_RESTORATION_CAPTURE_DEFAULT,
+    SCROLL_RESTORATION_RESTORE_DEFAULT
+} from 'vue-router/experimental'
+
+
 import App from './App.vue'
 
 import router from './router/vueRoute'
@@ -16,6 +23,12 @@ import { registerSW } from "virtual:pwa-register"
 registerSW({ immediate: true })
 
 const app = createApp(App)
+
+app.use(ScrollRestoration, {
+    router,
+    capture: SCROLL_RESTORATION_CAPTURE_DEFAULT,
+    restore: SCROLL_RESTORATION_RESTORE_DEFAULT
+})
 
 app.use(i18n)
 app.use(router)

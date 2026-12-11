@@ -27,6 +27,7 @@
         <p
           v-if="props.observation"
           class="item-text-description text-muted truncate-single"
+          :style="props.observationFontSize"
         >
           {{ props.observation }}
         </p>

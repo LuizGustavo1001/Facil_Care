@@ -36,7 +36,7 @@
             :key="category.id"
             class="flex flex-column gap-05"
         >
-          <p class="category-title text-uppercase">{{ getCategoryTitle(category.id) }}</p>
+          <p class="category-title">{{ getCategoryTitle(category.id) }}</p>
 
           <card-button-list>
             <card-button
