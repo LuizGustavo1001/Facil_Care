@@ -10,9 +10,11 @@ import { USER_MOOD } from "../constants/components/appItems"
 import { INPUT_TYPE } from "../constants/components/forms"
 import { ACTION_BUTTON_COMPONENT } from "../constants/components/tags"
 import { INFO_CARD_TYPE } from "../constants/components/layouts"
+import { SYS_COLOR_THEME } from "../constants/sysColorSchemes"
 
 import type { FormRegularTemplate } from "../interfaces/IForm"
 import type { FormType } from "../types/components/forms"
+
 
 export const THEME_OPTIONS = [
     { id: THEME_PREFERENCE.LIGHT },
@@ -29,6 +31,15 @@ export const LANGUAGE_OPTIONS = [
 export const UNITS_OPTIONS = [
     { id: SYS_UNIT.METRIC },
     { id: SYS_UNIT.IMPERIAL }
+]
+
+export const COLOR_SCHEME_OPTIONS = [
+    { id: SYS_COLOR_THEME.BLUE },
+    { id: SYS_COLOR_THEME.RED },
+    { id: SYS_COLOR_THEME.GREEN },
+    { id: SYS_COLOR_THEME.ORANGE },
+    { id: SYS_COLOR_THEME.YELLOW },
+    { id: SYS_COLOR_THEME.PURPLE }
 ]
 
 export const weekDaysFormat = {
@@ -416,6 +427,13 @@ export const preferencesView = {
                     for: "app-unit",
                     event: "toggle-unit",
                     options: UNITS_OPTIONS
+                },
+                {
+                    id: "colorSchemes",
+                    name: "app-colorScheme",
+                    for: "app-colorScheme",
+                    event: "toggle-color-scheme",
+                    options: COLOR_SCHEME_OPTIONS
                 }
             ]
         }

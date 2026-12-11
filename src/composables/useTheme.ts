@@ -50,7 +50,7 @@ export function useTheme() {
         setLocalStorage(nextPreference)
 
         // System preference
-        if(nextPreference === THEME_PREFERENCE.SYSTEM){
+        if(nextPreference === THEME_PREFERENCE.SYSTEM) {
             setSystemPreference()
             return
         }
@@ -61,8 +61,6 @@ export function useTheme() {
 
     /**
      * Set the `body` dataset representing the selected theme and update current apllied theme
-     *
-     * @param nextTheme
      **/
     const setBodyDataset = (nextTheme: SysTheme): void => {
         if(!Object.values(SYS_THEME).includes(nextTheme)) return

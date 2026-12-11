@@ -144,7 +144,7 @@
   .patient-info {
     padding: var(--spacing-md);
     border-radius: var(--radius-sm);
-    background: var(--color-bg-brand) url("../assets/images/lm-doodles.svg") center / cover;
+    background: linear-gradient(45deg, var(--color-bg-brand), var(--color-bg-brand-secondary));
 
     box-shadow: var(--shadow-elevation-md);
 
@@ -157,14 +157,9 @@
     color: var(--color-text-btn-brand-subtle);
   }
 
-  /* DARK MODE */
-  [data-theme="dark"] .patient-info {
-    background: var(--color-bg-brand) url("../assets/images/dm-doodles.svg") center / cover;
-  }
-
   /* HIGH CONTRAST */
   [data-theme="highContrast"] .patient-info,
   [data-theme="highContrast"]  .patient-info p {
-    color: var(--color-text-inverse);
+    color: var(--white);
   }
 </style>

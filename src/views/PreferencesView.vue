@@ -42,16 +42,24 @@
 </template>
 
 <script setup lang="ts">
-  import { LANGUAGE_OPTIONS, preferencesView, THEME_OPTIONS, UNITS_OPTIONS } from "../locales/projectConfig"
+  import {
+    COLOR_SCHEME_OPTIONS,
+    LANGUAGE_OPTIONS,
+    preferencesView,
+    THEME_OPTIONS,
+    UNITS_OPTIONS
+  } from "../locales/projectConfig"
 
   import { useLanguage } from "../composables/useLanguage"
   import { useUnitSystem } from "../composables/useUnitSystem"
   import { useTheme } from "../composables/useTheme"
   import { useUtils } from "../composables/useUtils"
+  import { useColorScheme } from "../composables/useColorScheme"
 
   import type { SysLanguage } from "../types/sysLanguages"
   import type { SysTheme } from "../types/sysThemes"
   import type { UnitSystem } from "../types/sysUnits"
+  import type { ColorScheme } from "../types/sysColorSchemes"
 
   import { SYS_PAGE } from "../constants/sysPages"
 
@@ -63,6 +71,7 @@
       | typeof THEME_OPTIONS[number]["id"]
       | typeof LANGUAGE_OPTIONS[number]["id"]
       | typeof UNITS_OPTIONS[number]["id"]
+      | typeof COLOR_SCHEME_OPTIONS[number]["id"]
 
   interface PreferenceOption {
     id: Preference
@@ -81,6 +90,7 @@
   const language = useLanguage()
   const theme = useTheme()
   const unit = useUnitSystem()
+  const colorScheme = useColorScheme()
 
   // FUNCTIONS
   const getCurrentEventValue = (item: PreferenceItem): string => {
@@ -93,6 +103,10 @@
 
       case "toggle-unit":
         return unit.currentUnit.value
+
+      case "toggle-color-scheme":
+        console.log()
+        return colorScheme.currentScheme.value
 
       default:
         return item.for
@@ -120,6 +134,9 @@
       case "toggle-unit":
         unit.initUnitSystem(selectedValue as UnitSystem)
         break
+
+      case "toggle-color-scheme":
+        colorScheme.initColorScheme(selectedValue as ColorScheme)
     }
   }
 

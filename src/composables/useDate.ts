@@ -228,7 +228,6 @@ export function useDate() {
      * Uses the current date unless a reference date is provided.
      **/
     const timeToDate = (time: string, referenceDate: DateInput = new Date()): Date | null => {
-        console.log("PASSOU", time)
         if(!isTimeString(time)) return null
 
         const date = parseDate(referenceDate)
@@ -414,7 +413,6 @@ export function useDate() {
 
     // Returns the time badge color based at the current day period
     const getDayPeriodColor = (schedule: string = getNumericHour()): ButtonColor => {
-        console.log("NUMERIC HOUR: ", schedule)
         const date = timeToDate(schedule)
 
         if(!date) return BUTTON_COLOR.BLUE

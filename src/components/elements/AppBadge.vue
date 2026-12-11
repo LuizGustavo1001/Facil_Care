@@ -33,13 +33,15 @@
    */
 
   import { computed } from "vue"
-  import { BUTTON_COLOR, BUTTON_PADDING } from "../../constants/components/buttons"
+  import { currentScheme } from "../../composables/useColorScheme"
 
+  import { BUTTON_COLOR, BUTTON_PADDING } from "../../constants/components/buttons"
+  import { BADGE_FONT_SIZE } from "../../constants/components/elements"
+
+  import type { BadgeFontSize } from "../../types/components/elements"
   import type { ButtonColor, ButtonPadding } from "../../types/components/buttons"
 
   import AppIcon from "../icons/AppIcon.vue"
-  import type {BadgeFontSize} from "../../types/components/elements";
-  import {BADGE_FONT_SIZE} from "../../constants/components/elements";
 
   // TYPES & INTERFACES
   interface Props {
@@ -55,7 +57,7 @@
   const props = withDefaults(defineProps<Props>(), {
     text: "",
     textFontSize: () => BADGE_FONT_SIZE.NORMAL,
-    color: BUTTON_COLOR.BLUE,
+    color: currentScheme.value as ButtonColor,
     spacing: () => BUTTON_PADDING.EXTRA_SMALL,
     icon: ""
   })
@@ -75,6 +77,7 @@
   .badge {
     border-radius: var(--radius-lg);
     font-size: var(--font-caption);
+    font-family: var(--font-mono), monospace;
   }
 
   /* VARIANTS */

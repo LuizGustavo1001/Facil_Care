@@ -95,7 +95,8 @@
 
 <script setup lang="ts">
   import { RouterView, useRoute } from 'vue-router'
-  import {computed, onMounted, ref} from "vue"
+  import { computed, onMounted, ref } from "vue"
+  import router from "./router/vueRoute"
 
   import { mainNavigationBar, pages } from "./locales/projectConfig"
 
@@ -105,6 +106,8 @@
   import { useUnitSystem } from "./composables/useUnitSystem"
   import { useSnackbar } from "./composables/components/useSnackbar"
   import { useConfirmPopup } from "./composables/components/useConfirmPopup"
+  import { useColorScheme } from "./composables/useColorScheme"
+
   import type { SnackbarType } from "./types/components/layout"
 
   import NotificationController from "./controllers/NotificationController"
@@ -114,17 +117,18 @@
   import AppOverlay from "./components/layout/AppOverlay.vue"
   import AppModal from "./components/layout/AppModal.vue"
   import AppNavBar from "./components/layout/AppNavBar.vue"
-  import AppFooter from "./components/layout/AppFooter.vue";
-  import router from "./router/vueRoute";
+  import AppFooter from "./components/layout/AppFooter.vue"
 
   // CONTROLLERS
   const notificationsController = new NotificationController()
 
   // COMPOSABLES
   const { initToggleTheme } = useTheme()
+  const { initColorScheme } = useColorScheme()
   const { initLanguage } = useLanguage()
   const { initUnitSystem } = useUnitSystem()
   const { requestPersistence } = usePersistentStorage()
+
   const medicineAdministrationController = new WeeklyMedicineAdministrationController()
 
   const {
@@ -166,6 +170,7 @@
   // MOUNTED || UNMOUNTED
   onMounted(async () => {
     initToggleTheme()
+    initColorScheme()
     initLanguage()
     initUnitSystem()
 

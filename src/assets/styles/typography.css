@@ -6,11 +6,20 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('../fonts/JetBrainsMono-VariableFont_wght.ttf') format('woff2');
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     /* =-=-=-=- PRIMAL TOKENS -=-=-=-= */
 
     /* Font Families */
     --font-default: 'Albert Sans', system-ui;
+    --font-mono: 'JetBrains Mono', monospace;
 
     /* Font Scale */
     --font-size-100: 0.75rem;    /* 12px */

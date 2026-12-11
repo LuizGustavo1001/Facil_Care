@@ -4,7 +4,8 @@ import { SYS_LANGUAGE } from "../constants/sysLanguages"
 import { SYS_UNIT } from "../constants/sysUnits"
 import { FORM_TYPE } from "../constants/components/forms"
 import { USER_MOOD } from "../constants/components/appItems"
-import {DAY_PERIOD} from "../constants/dates";
+import { DAY_PERIOD } from "../constants/dates"
+import { SYS_COLOR_THEME } from "../constants/sysColorSchemes"
 
 export default {
     pageTitle: {
@@ -195,6 +196,14 @@ export default {
             [SYS_LANGUAGE.PT_BR]: "Portuguese Brazil",
             [SYS_LANGUAGE.EN_US]: "English"
         },
+        colorSchemes: {
+            [SYS_COLOR_THEME.BLUE]: "Blue",
+            [SYS_COLOR_THEME.RED]: "Red",
+            [SYS_COLOR_THEME.GREEN]: "Green",
+            [SYS_COLOR_THEME.YELLOW]: "Yellow",
+            [SYS_COLOR_THEME.PURPLE]: "Purple",
+            [SYS_COLOR_THEME.ORANGE]: "Orange",
+        }
     },
 
     views: {
@@ -358,7 +367,8 @@ export default {
                     items: {
                         themes: { title: "System Theme" },
                         languages: { title: "System Language" },
-                        units: { title: "Unit of Measurement" }
+                        units: { title: "Unit of Measurement" },
+                        colorSchemes: { title: "Color Scheme" }
                     }
                 }
             }

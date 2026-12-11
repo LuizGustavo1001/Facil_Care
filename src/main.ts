@@ -9,6 +9,7 @@ import './assets/styles/typography.css'
 import './assets/styles/global.css'
 import './assets/styles/themes.css'
 import './assets/styles/utilities.css'
+import './assets/styles/colorScheme.css'
 
 import { registerSW } from "virtual:pwa-register"
 

@@ -97,8 +97,8 @@
     border-color: transparent;
   }
   .chips[data-variant="wBorder"][data-active=true] {
-    background: var(--color-bg-blue);
-    color: var(--color-text-blue);
+    background: var(--color-bg-brand);
+    color: var(--color-text-brand);
     border-color: transparent;
   }
 
@@ -123,8 +123,8 @@
     background: var(--color-bg-primary);
   }
   .chips[data-variant="subtle"][data-active=true] {
-    background: var(--color-bg-blue);
-    color: var(--color-text-blue);
+    background: var(--color-bg-brand);
+    color: var(--color-text-btn-brand);
   }
 
   /* 4. Primary */
@@ -146,7 +146,7 @@
   }
   .chips[data-variant="brand"]:hover,
   .chips[data-variant="brand"]:focus {
-    background: var(--color-bg-blue);
+    background: var(--color-bg-brand);
   }
   .chips[data-variant="brand"][data-active=true] {
     background: var(--color-bg-brand-hover);
