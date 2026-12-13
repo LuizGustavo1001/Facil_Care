@@ -1,6 +1,6 @@
 import { WeeklyMedicineAdministrationModel } from "../models/WeeklyMedicineAdministrationModel"
 import db from "../database/db"
-import {type ControllerResult, fallbackReturn} from "./settings"
+import { type ControllerResult, fallbackReturn } from "./settings"
 import type { IWeeklyMedicineAdministration } from "../interfaces/IWeeklyMedicineAdministration"
 import type { IFormattedMedicine, IMedicine } from "../interfaces/IMedicine"
 import MedicineController from "./MedicineController"

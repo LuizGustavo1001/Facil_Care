@@ -241,17 +241,16 @@
 
 .edit-link {
     color: var(--color-text-brand);
+    font-weight: var(--bold-weight);
     display: flex;
     align-items: center;
     gap: 0.3em;
-    text-decoration: underline;
 }
 
 .category-title {
     color: var(--color-text-brand-subtle);
     font-weight: var(--semi-bold-weight);
     font-size: var(--font-heading-3);
-    font-family: var(--font-mono);
 }
 
 .truncate-single {
@@ -271,7 +270,7 @@
 
 /* Buttons | Item Card */
 .btn-text-title, .item-text-title {
-    font-weight: var(--medium-weight);
+    font-weight: var(--semi-bold-weight);
 }
 
 .btn-text-description, .item-text-description {

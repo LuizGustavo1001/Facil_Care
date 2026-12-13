@@ -1,7 +1,7 @@
 import SubCategoryController from "./SubCategoryController"
 import type { IMedicine } from "../interfaces/IMedicine"
 import { MedicineModel } from "../models/MedicineModel"
-import {type ControllerResult, fallbackReturn} from "./settings"
+import { type ControllerResult, fallbackReturn } from "./settings"
 
 export default class MedicineController extends SubCategoryController<IMedicine, MedicineModel> {
     public constructor() {

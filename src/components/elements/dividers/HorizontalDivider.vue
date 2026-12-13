@@ -20,6 +20,6 @@ interface HorizontalDividerProps {
     width: 100%;
     height: v-bind(thickness);
 
-    background: var(--color-border-default);
+    background: var(--color-border-default-subtle);
   }
 </style>

@@ -18,3 +18,7 @@ export interface BloodPressureInputProps extends InputWithLabel {
     systolicValue?: number,
     diastolicValue?: number
 }
+
+export interface AppChoiceInputProps extends InputWithLabel {}
+
+export interface ColorSchemePickerProps extends AppChoiceInputProps {}

@@ -6,6 +6,7 @@ import { FORM_TYPE } from "../constants/components/forms"
 import { USER_MOOD } from "../constants/components/appItems"
 import { DAY_PERIOD } from "../constants/dates"
 import { SYS_COLOR_THEME } from "../constants/sysColorSchemes"
+import { SYS_PREFERENCE } from "../constants/sysPreferences"
 
 export default {
     pageTitle: {
@@ -182,21 +183,21 @@ export default {
             ab_negative: "AB-",
             ab_positive: "AB+"
         },
-        units: {
+        [SYS_PREFERENCE.UNIT]: {
             [SYS_UNIT.METRIC]: "Metric",
             [SYS_UNIT.IMPERIAL]: "Imperial"
         },
-        themes: {
+        [SYS_PREFERENCE.THEME]: {
             [THEMES.LIGHT]: "Light Mode",
             [THEMES.DARK]: "Dark Mode",
             [THEMES.SYSTEM]: "Follow System",
             [THEMES.HIGH_CONTRAST]: "High Contrast"
         },
-        languages: {
+        [SYS_PREFERENCE.LANGUAGE]: {
             [SYS_LANGUAGE.PT_BR]: "Portuguese Brazil",
             [SYS_LANGUAGE.EN_US]: "English"
         },
-        colorSchemes: {
+        [SYS_PREFERENCE.SCHEME]: {
             [SYS_COLOR_THEME.BLUE]: "Blue",
             [SYS_COLOR_THEME.RED]: "Red",
             [SYS_COLOR_THEME.GREEN]: "Green",
@@ -365,10 +366,10 @@ export default {
                 general: {
                     title: "General",
                     items: {
-                        themes: { title: "System Theme" },
-                        languages: { title: "System Language" },
-                        units: { title: "Unit of Measurement" },
-                        colorSchemes: { title: "Color Scheme" }
+                        [SYS_PREFERENCE.THEME]: { title: "System Theme" },
+                        [SYS_PREFERENCE.LANGUAGE]: { title: "System Language" },
+                        [SYS_PREFERENCE.UNIT]: { title: "Unit of Measurement" },
+                        [SYS_PREFERENCE.SCHEME]: { title: "Color Scheme" }
                     }
                 }
             }

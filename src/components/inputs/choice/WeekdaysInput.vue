@@ -46,8 +46,8 @@
    * Row selectable input that represents the week days.
    * Can have multiple input selected.
    */
-  import { weekDaysFormat } from "../../locales/projectConfig"
-  import { useDate } from "../../composables/useDate"
+  import { weekDaysFormat } from "../../../locales/projectConfig"
+  import { useDate } from "../../../composables/useDate"
 
   // COMPOSABLES
   const date = useDate()
@@ -109,8 +109,8 @@
   }
   .week-day-button.active,
   .week-day-button:hover {
-    background: var(--color-bg-blue);
-    color: var(--color-text-blue);
+    background: var(--color-bg-brand);
+    color: var(--color-text-brand);
     border-color: transparent;
   }
 

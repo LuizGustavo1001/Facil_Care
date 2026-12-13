@@ -51,50 +51,50 @@
 </template>
 
 <style>
-.page-transition-enter-active,
-.page-transition-leave-active {
-  transition:
-      transform 0.35s cubic-bezier(0.32, 0.72, 0, 1),
-      opacity 0.25s ease;
-}
+  .page-transition-enter-active,
+  .page-transition-leave-active {
+    transition:
+        transform 0.35s cubic-bezier(0.32, 0.72, 0, 1),
+        opacity 0.25s ease;
+  }
 
-.page-transition-enter-from {
-  opacity: 0;
-  transform: translateX(40px);
-}
+  .page-transition-enter-from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
 
-.page-transition-leave-to {
-  opacity: 0;
-  transform: translateX(-20px);
-}
+  .page-transition-leave-to {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
 
-.page-viewport {
-  position: relative;
-  width: 100%;
-  min-height: 100dvh;
-  overflow-x: clip;
-}
+  .page-viewport {
+    position: relative;
+    width: 100%;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
 
-.nav-bar-transition-enter-active {
-  transition:
-      opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
-      transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
+  .nav-bar-transition-enter-active {
+    transition:
+        opacity 0.32s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
 
-.nav-bar-transition-leave-active {
-  transition:
-      opacity 0.18s cubic-bezier(0.4, 0, 1, 1),
-      transform 0.18s cubic-bezier(0.4, 0, 1, 1);
-  will-change: opacity, transform;
-  pointer-events: none;
-}
+  .nav-bar-transition-leave-active {
+    transition:
+        opacity 0.18s cubic-bezier(0.4, 0, 1, 1),
+        transform 0.18s cubic-bezier(0.4, 0, 1, 1);
+    will-change: opacity, transform;
+    pointer-events: none;
+  }
 
-.nav-bar-transition-enter-from,
-.nav-bar-transition-leave-to {
-  opacity: 0;
-  transform: translate3d(0, 16px, 0) scale(0.96);
-}
+  .nav-bar-transition-enter-from,
+  .nav-bar-transition-leave-to {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0) scale(0.96);
+  }
 </style>
 
 <script setup lang="ts">

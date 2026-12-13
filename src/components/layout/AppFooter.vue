@@ -31,10 +31,11 @@
   import { BORDER_RADIUS } from "../../constants/sysStylish"
   import { BUTTON_PADDING } from "../../constants/components/buttons"
 
+  import type { FooterPage } from "../../interfaces/ILayout"
+
   import { useUtils } from "../../composables/useUtils"
 
   import ActionButton from "../buttons/ActionButton.vue"
-  import type { FooterPage } from "../../interfaces/ILayout"
 
   // TYPES & INTERFACES
   interface Props {

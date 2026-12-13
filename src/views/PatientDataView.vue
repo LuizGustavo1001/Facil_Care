@@ -38,21 +38,25 @@
         >
           <p class="category-title">{{ getCategoryTitle(category.id) }}</p>
 
-          <card-button-list>
-            <card-button
+          <grouped-container>
+            <action-button
                 v-for="button in category.buttons"
                 :key="button.id"
 
                 :tag="BUTTON_TAG.ROUTER"
                 :to="button.href"
+                :variant="ACTION_BUTTON_VARIANT.SUBTLE"
 
                 :title="getButtonTitle(button.id)"
-                :top-icon="button.iconFill"
-                :top-icon-color="button.color"
 
-                :variant="ACTION_BUTTON_VARIANT.SUBTLE"
+                :leftIcon="button.iconLine"
+
+                :rightIcon="icons['chevron-right']"
+                right-icon-size="15px"
+
+                :border-radius="BORDER_RADIUS.NONE"
             />
-          </card-button-list>
+          </grouped-container>
         </div>
       </section>
 
@@ -84,6 +88,7 @@
   import { ACTION_BUTTON_VARIANT, BUTTON_PADDING } from "../constants/components/buttons"
   import { HEADER_TYPE } from "../constants/components/layouts"
   import { BUTTON_TAG } from "../constants/components/tags"
+  import { BORDER_RADIUS } from "../constants/sysStylish"
 
   import { useUtils } from "../composables/useUtils"
   import { useSnackbar } from "../composables/components/useSnackbar"
@@ -98,8 +103,7 @@
   import AppHeader from "../components/layout/AppHeader.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import AppIcon from "../components/icons/AppIcon.vue"
-  import CardButton from "../components/buttons/CardButton.vue"
-  import CardButtonList from "../components/lists/CardButtonList.vue"
+  import GroupedContainer from "../components/lists/GroupedContainer.vue"
 
   // COMPOSABLES
   const utils = useUtils()

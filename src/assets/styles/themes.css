@@ -3,14 +3,12 @@ body[data-theme="light"] {
     color-scheme: light;
 
     /* Text Color */
-    --color-text-primary: var(--gray-850);
+    --color-text-primary: var(--gray-800);
     --color-text-primary-muted: var(--gray-600);
     --color-text-primary-subtle: var(--gray-700);
 
-    --color-text-secondary: var(--gray-500);
-
     --color-text-inverse: var(--gray-100);
-    --color-text-inverse-muted: var(--gray-350);
+    --color-text-inverse-muted: var(--gray-300);
     --color-text-inverse-subtle: var(--gray-200);
 
     --color-text-brand: var(--scheme-600);
@@ -23,16 +21,16 @@ body[data-theme="light"] {
     --color-text-blue: var(--blue-700);
     --color-text-purple: var(--purple-700);
 
-    --color-text-btn-primary: var(--gray-850);
-    --color-text-btn-primary-subtle: var(--gray-600);
+    --color-text-btn-primary: var(--gray-900);
+    --color-text-btn-primary-subtle: var(--gray-800);
 
     --color-text-btn-brand: var(--scheme-100);
     --color-text-btn-brand-subtle: var(--scheme-200);
 
     /* Background Color */
-    --color-bg-primary: var(--gray-150);
-    --color-bg-secondary: var(--gray-200);
-    --color-bg-subtle: var(--white);
+    --color-bg-primary: var(--white);
+    --color-bg-secondary: var(--gray-150);
+    --color-bg-subtle: var(--gray-100);
     --color-bg-hover: var(--gray-200);
 
     --color-bg-primary-alpha-90: color-mix(
@@ -56,9 +54,10 @@ body[data-theme="light"] {
 
     /* Border Color */
     --color-border-default: var(--gray-300);
-    --color-border-default-subtle: var(--gray-200);
-    --color-border-brand: var(--scheme-200);
-    --color-border-brand-alt: var(--scheme-600);
+    --color-border-default-subtle: var(--gray-100);
+
+    --color-border-brand: var(--scheme-400);
+    --color-border-brand-alt: var(--scheme-500);
 
     /* Others */
     --color-overlay: var(--alpha-black-20);
@@ -94,7 +93,7 @@ body[data-theme="dark"] {
     --color-text-primary-subtle: var(--gray-300);
 
     --color-text-inverse: var(--gray-900);
-    --color-text-inverse-muted: var(--gray-600);
+    --color-text-inverse-muted: var(--gray-800);
     --color-text-inverse-subtle: var(--gray-700);
 
     --color-text-brand: var(--scheme-300);
@@ -108,29 +107,29 @@ body[data-theme="dark"] {
     --color-text-purple: var(--purple-200);
 
     --color-text-btn-primary: var(--gray-100);
-    --color-text-btn-primary-subtle: var(--gray-400);
+    --color-text-btn-primary-subtle: var(--gray-200);
 
-    --color-text-btn-brand: var(--gray-100);
-    --color-text-btn-brand-subtle: var(--scheme-100);
+    --color-text-btn-brand: var(--scheme-100);
+    --color-text-btn-brand-subtle: var(--scheme-200);
 
     /* Background Color */
-    --color-bg-primary: var(--gray-900);
-    --color-bg-secondary: var(--gray-950);
-    --color-bg-subtle: var(--gray-850);
-    --color-bg-hover: var(--gray-700);
+    --color-bg-primary: var(--gray-950);
+    --color-bg-secondary: var(--gray-900);
+    --color-bg-subtle: var(--gray-900);
+    --color-bg-hover: var(--gray-850);
 
     --color-bg-brand: var(--scheme-600);
     --color-bg-brand-subtle: var(--scheme-700);
     --color-bg-brand-secondary: var(--scheme-800);
     --color-bg-brand-hover: var(--scheme-500);
 
-    --color-bg-red: color-mix(in srgb, var(--red-500) 55%, var(--gray-900));
-    --color-bg-red-hover: color-mix(in srgb, var(--red-500) 80%, var(--gray-900));
-    --color-bg-yellow: color-mix(in srgb, var(--yellow-500) 55%, var(--gray-900));
-    --color-bg-green: color-mix(in srgb, var(--green-500) 55%, var(--gray-900));
-    --color-bg-orange: color-mix(in srgb, var(--orange-500) 55%, var(--gray-900));
-    --color-bg-blue: color-mix(in srgb, var(--blue-500) 55%, var(--gray-900));
-    --color-bg-purple: color-mix(in srgb, var(--purple-500) 55%, var(--gray-900));
+    --color-bg-red: color-mix(in srgb, var(--red-500) 45%, var(--color-bg-primary));
+    --color-bg-red-hover: color-mix(in srgb, var(--red-500) 80%, var(--color-bg-primary));
+    --color-bg-yellow: color-mix(in srgb, var(--yellow-500) 45%, var(--color-bg-primary));
+    --color-bg-green: color-mix(in srgb, var(--green-500) 45%, var(--color-bg-primary));
+    --color-bg-orange: color-mix(in srgb, var(--orange-500) 45%, var(--color-bg-primary));
+    --color-bg-blue: color-mix(in srgb, var(--blue-500) 45%, var(--color-bg-primary));
+    --color-bg-purple: color-mix(in srgb, var(--purple-500) 45%, var(--color-bg-primary));
 
     --color-bg-primary-alpha-90: color-mix(
             in srgb,
@@ -141,6 +140,7 @@ body[data-theme="dark"] {
     /* Border Color */
     --color-border-default: var(--gray-700);
     --color-border-default-subtle: var(--gray-800);
+
     --color-border-brand: var(--scheme-700);
     --color-border-brand-alt: var(--scheme-400);
 

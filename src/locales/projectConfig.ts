@@ -11,10 +11,10 @@ import { INPUT_TYPE } from "../constants/components/forms"
 import { ACTION_BUTTON_COMPONENT } from "../constants/components/tags"
 import { INFO_CARD_TYPE } from "../constants/components/layouts"
 import { SYS_COLOR_THEME } from "../constants/sysColorSchemes"
+import { SYS_PREFERENCE, SYS_PREFERENCE_COMPONENT } from "../constants/sysPreferences"
 
 import type { FormRegularTemplate } from "../interfaces/IForm"
 import type { FormType } from "../types/components/forms"
-
 
 export const THEME_OPTIONS = [
     { id: THEME_PREFERENCE.LIGHT },
@@ -408,31 +408,27 @@ export const preferencesView = {
             id: "general",
             items: [
                 {
-                    id: "themes",
+                    id: SYS_PREFERENCE.THEME,
                     name: "app-theme",
-                    for: "app-theme",
-                    event: "toggle-theme",
+                    component: SYS_PREFERENCE_COMPONENT.SELECT,
                     options: THEME_OPTIONS
                 },
                 {
-                    id: "languages",
+                    id: SYS_PREFERENCE.LANGUAGE,
                     name: "app-lang",
-                    for: "app-lang",
-                    event: "toggle-language",
+                    component: SYS_PREFERENCE_COMPONENT.SELECT,
                     options: LANGUAGE_OPTIONS
                 },
                 {
-                    id: "units",
+                    id: SYS_PREFERENCE.UNIT,
                     name: "app-unit",
-                    for: "app-unit",
-                    event: "toggle-unit",
+                    component: SYS_PREFERENCE_COMPONENT.TOGGLE,
                     options: UNITS_OPTIONS
                 },
                 {
-                    id: "colorSchemes",
-                    name: "app-colorScheme",
-                    for: "app-colorScheme",
-                    event: "toggle-color-scheme",
+                    id: SYS_PREFERENCE.SCHEME,
+                    name: "app-color-scheme",
+                    component: SYS_PREFERENCE_COMPONENT.COLOR_SCHEME,
                     options: COLOR_SCHEME_OPTIONS
                 }
             ]
