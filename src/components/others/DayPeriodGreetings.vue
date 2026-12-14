@@ -1,7 +1,7 @@
 <template>
 <span
     class="day-period-greetings"
-    :data-color="date.getDayPeriodColor()"
+    :data-color="inheritColor ? '' : date.getDayPeriodColor()"
 >
   {{ computedGreetings }}{{ suffix }}
 </span>
@@ -18,10 +18,13 @@
   const date = useDate()
 
   interface DayPeriodGreetingsProps {
-    suffix?: string
+    suffix?: string,
+    inheritColor?: boolean
   }
 
-  const props = defineProps<DayPeriodGreetingsProps>()
+  const props = withDefaults(defineProps<DayPeriodGreetingsProps>(), {
+    inheritColor: false
+  })
 
   const computedGreetings = computed(() => {
     const dayPeriodLabel = date.getDayPeriod()
@@ -33,6 +36,7 @@
 <style scoped>
   .day-period-greetings {
     font-size: var(--font-heading);
+    color: inherit;
   }
   .day-period-greetings[data-color="blue"] {
     color: var(--color-text-blue);

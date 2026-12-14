@@ -15,7 +15,7 @@
       <!-- Patient Information -->
       <section class="home-patient-card flex flex-column gap-05">
         <h1 class="home-patient-name bold-weight">
-          <day-period-greetings suffix="," />
+          <day-period-greetings suffix="," :inherit-color="true" />
 
           <br>
 
