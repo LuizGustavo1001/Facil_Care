@@ -10,25 +10,37 @@ import { USER_MOOD } from "../constants/components/appItems"
 import { INPUT_TYPE } from "../constants/components/forms"
 import { ACTION_BUTTON_COMPONENT } from "../constants/components/tags"
 import { INFO_CARD_TYPE } from "../constants/components/layouts"
+import { SYS_COLOR_THEME } from "../constants/sysColorSchemes"
+import { SYS_PREFERENCE, SYS_PREFERENCE_COMPONENT } from "../constants/sysPreferences"
+import { BUTTON_ACTION } from "../constants/components/emergencyData"
 
-import type { FormRegularTemplate } from "../interfaces/IForm"
+import type { FormRegularTemplate } from "../interfaces/components/IForm"
 import type { FormType } from "../types/components/forms"
 
 export const THEME_OPTIONS = [
-    { id: THEME_PREFERENCE.LIGHT },
-    { id: THEME_PREFERENCE.DARK },
-    { id: THEME_PREFERENCE.HIGH_CONTRAST },
-    { id: THEME_PREFERENCE.SYSTEM }
+    THEME_PREFERENCE.LIGHT,
+    THEME_PREFERENCE.DARK,
+    THEME_PREFERENCE.HIGH_CONTRAST,
+    THEME_PREFERENCE.SYSTEM
 ]
 
 export const LANGUAGE_OPTIONS = [
-    { id: SYS_LANGUAGE.PT_BR },
-    { id: SYS_LANGUAGE.EN_US }
+    SYS_LANGUAGE.PT_BR,
+    SYS_LANGUAGE.EN_US
 ]
 
 export const UNITS_OPTIONS = [
-    { id: SYS_UNIT.METRIC },
-    { id: SYS_UNIT.IMPERIAL }
+    SYS_UNIT.METRIC,
+    SYS_UNIT.IMPERIAL
+]
+
+export const COLOR_SCHEME_OPTIONS = [
+    SYS_COLOR_THEME.BLUE,
+    SYS_COLOR_THEME.RED,
+    SYS_COLOR_THEME.GREEN,
+    SYS_COLOR_THEME.ORANGE,
+    SYS_COLOR_THEME.YELLOW,
+    SYS_COLOR_THEME.PURPLE
 ]
 
 export const weekDaysFormat = {
@@ -397,25 +409,28 @@ export const preferencesView = {
             id: "general",
             items: [
                 {
-                    id: "themes",
+                    id: SYS_PREFERENCE.THEME,
                     name: "app-theme",
-                    for: "app-theme",
-                    event: "toggle-theme",
+                    component: SYS_PREFERENCE_COMPONENT.SELECT,
                     options: THEME_OPTIONS
                 },
                 {
-                    id: "languages",
+                    id: SYS_PREFERENCE.LANGUAGE,
                     name: "app-lang",
-                    for: "app-lang",
-                    event: "toggle-language",
+                    component: SYS_PREFERENCE_COMPONENT.SELECT,
                     options: LANGUAGE_OPTIONS
                 },
                 {
-                    id: "units",
+                    id: SYS_PREFERENCE.UNIT,
                     name: "app-unit",
-                    for: "app-unit",
-                    event: "toggle-unit",
+                    component: SYS_PREFERENCE_COMPONENT.TOGGLE,
                     options: UNITS_OPTIONS
+                },
+                {
+                    id: SYS_PREFERENCE.SCHEME,
+                    name: "app-color-scheme",
+                    component: SYS_PREFERENCE_COMPONENT.COLOR_SCHEME,
+                    options: COLOR_SCHEME_OPTIONS
                 }
             ]
         }
@@ -452,7 +467,7 @@ export const emergencyDataView = {
             id: "patient",
             icon: icons['user-fill'],
             component: ACTION_BUTTON_COMPONENT.COLORFUL,
-            action: "popup",
+            action: BUTTON_ACTION.POPUP,
 
             buttons: [
                 {
@@ -482,27 +497,27 @@ export const emergencyDataView = {
             ...pages[SYS_PAGE.EMERGENCY_CONTACTS],
             edit: true,
             component: "item-card",
-            action: "none"
+            action: BUTTON_ACTION.NONE
         },
 
         {
             ...pages[SYS_PAGE.ALLERGIES],
             edit: true,
             component: "item-card",
-            action: "none"
+            action: BUTTON_ACTION.NONE
         },
 
         {
             ...pages[SYS_PAGE.HEALTH_PLANS],
             edit: true,
             component: "item-card",
-            action: "none"
+            action: BUTTON_ACTION.NONE
         },
 
         {
             id: "others",
             component: ACTION_BUTTON_COMPONENT.COLORFUL,
-            action: "internalLink",
+            action: BUTTON_ACTION.INTERNAL_LINK,
 
             buttons: [
                 pages[SYS_PAGE.DOCTORS],
@@ -1674,7 +1689,7 @@ export const aboutView = {
     social: [
         socialMedias['github']
     ],
-    version: "2.1.0"
+    version: "2.1.1"
 }
 
 export const weekScheculeView = {

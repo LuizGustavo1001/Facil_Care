@@ -29,7 +29,7 @@ System Pictures
       <img src="/docs/preview/home.webp" alt="Home Page">
     </td>
     <td>
-      <img src="/docs/preview/data.webp" alt="Manage Example Page">
+      <img src="/docs/preview/registries.webp" alt="Manage Example Page">
     </td>
     <td>
       <img src="/docs/preview/register.webp" alt="Registry Example Page">
@@ -38,7 +38,7 @@ System Pictures
       <img src="/docs/preview/statistics.webp" alt="Statistics Example Page">
     </td>
     <td>
-      <img src="/docs/preview/qr-code.webp" alt="Export Data Example Page">
+      <img src="/docs/preview/week-schedule.webp" alt="Week Schedule Example Page">
     </td>
   </tr>
 </table>

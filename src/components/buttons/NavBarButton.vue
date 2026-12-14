@@ -1,7 +1,7 @@
 <template>
   <app-button
     v-bind="baseProps"
-    class="nav-bar-button flex flex-column align-center gap-03 tap-highlight animated active-border overflow-hidden medium-weight"
+    class="nav-bar-button flex flex-column align-center gap-03 tap-highlight animated overflow-hidden medium-weight"
     :data-active="props.isActive"
   >
   <template #middleBox>
@@ -84,7 +84,7 @@
   .nav-bar-button {
     isolation: isolate;
 
-    padding: var(--spacing-xs) var(--spacing-xl);
+    padding: var(--spacing-2xs) var(--spacing-xl);
     border-radius: var(--radius-full);
 
     font-size: var(--font-caption);
@@ -95,22 +95,17 @@
     transition: all 0.2s ease
   }
   .nav-bar-button[data-active="true"] {
-    background: var(--color-bg-primary);
+    background: var(--color-bg-hover);
     color: var(--color-text-brand);
   }
   .nav-bar-button:hover {
-    background: var(--color-bg-hover);
+    background: var(--color-bg-primary);
   }
-  .nav-bar-button:focus-visible {
-    outline: 2px solid var(--color-text-brand);
-    outline-offset: 2px;
-  }
+
 
   /* HIGH CONTRAST */
   [data-theme="highContrast"] .nav-bar-button[data-active="true"] {
     color: var(--color-text-brand);
   }
-  [data-theme="highContrast"] .nav-bar-button:focus-visible {
-    outline-color: var(--color-text-brand);
-  }
+
 </style>

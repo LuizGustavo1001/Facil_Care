@@ -2,11 +2,13 @@
   <app-button
     v-bind="baseProps"
     class="card-button flex flex-column gap-03"
+
     :data-variant="buttonServices.getVariantClass(props.variant)"
   >
     <template v-if="props.topIcon" #leftBox>
       <icon-with-background
           class="top-icon"
+
           :icon="props.topIcon"
           :size="props.topIconSize"
           :color="props.topIconColor"

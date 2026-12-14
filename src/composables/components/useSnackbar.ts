@@ -5,27 +5,28 @@ import { warningMessages } from "../../locales/projectConfig"
 
 import type { WarningCode } from "../../types/components/layout"
 
+// STATES
 const isActive = ref<boolean>(false)
-
 const data = reactive({
     message: "",
     type: ""
 })
 
 // Timeout to close the snackbar
+const DEFAULT_TIMEOUT: number = 5000
 let timeout: ReturnType<typeof setTimeout> | null = null
 
 export function useSnackbar() {
+
+    // COMPOSABLES
     const { t, te } = useI18n()
 
     /**
      * Defines the snackbar content based in:
-     * - Warning message from translate files.
-     * - Warning type (ex: "error", "success" or "warning").
+     * - Warning message from translate file.
+     * - Warning type.
      *
      * Automatically closes it after **5 seconds**.
-     *
-     * @param code - Desired warning code
      **/
     const open = (code: WarningCode): void => {
         clear()
@@ -36,11 +37,11 @@ export function useSnackbar() {
         data.type = warningTemplate || ""
         isActive.value = true
 
-        timeout = setTimeout(clear, 5000)
+        timeout = setTimeout(clear, DEFAULT_TIMEOUT)
     }
 
     /**
-     * Closes the snackbar and clears its timeout.
+     * Closes the snackbar and remove its timeout.
      */
     const clear = () => {
         if (timeout !== null) {
@@ -55,6 +56,7 @@ export function useSnackbar() {
 
     /**
      * Returns the translated warning message based on the selected `warning code`.
+     *
      * If key not found, returns the `current warning message key`
      */
     const getWarningTitle = (code: WarningCode): string => {

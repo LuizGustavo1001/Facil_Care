@@ -88,3 +88,10 @@ export const FOLLOW_UPS_PAGE = [
     SYS_PAGE['WEIGHT'],
     SYS_PAGE['NECESSITIES']
 ] as const
+
+export const MAIN_PAGE = [
+    SYS_PAGE['HOME'],
+    SYS_PAGE['REGISTRIES'],
+    SYS_PAGE['WEEK_SCHEDULE'],
+    SYS_PAGE['PATIENT_DATA'],
+] as const

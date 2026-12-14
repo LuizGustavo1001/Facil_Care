@@ -1,7 +1,7 @@
 <template>
   <div
       class="badge flex gap-05 align-center semi-bold-weight width-fit flex-shrink"
-      :style="props.spacing"
+      :style="[props.textFontSize, props.spacing]"
 
       :data-color="computedColor"
   >
@@ -12,7 +12,7 @@
         size="20px"
     />
 
-    <p class="flex-grow-1">{{ props.text }}</p>
+    <p class="flex-grow-1 medium-weight" :class="computedAlignCenter">{{ props.text }}</p>
   </div>
 </template>
 
@@ -33,8 +33,12 @@
    */
 
   import { computed } from "vue"
-  import { BUTTON_COLOR, BUTTON_PADDING } from "../../constants/components/buttons"
+  import { currentScheme } from "../../composables/useColorScheme"
 
+  import { BUTTON_COLOR, BUTTON_PADDING } from "../../constants/components/buttons"
+  import { BADGE_FONT_SIZE } from "../../constants/components/elements"
+
+  import type { BadgeFontSize } from "../../types/components/elements"
   import type { ButtonColor, ButtonPadding } from "../../types/components/buttons"
 
   import AppIcon from "../icons/AppIcon.vue"
@@ -42,26 +46,38 @@
   // TYPES & INTERFACES
   interface Props {
     text?: string
+    textFontSize?: BadgeFontSize
+
     color?: ButtonColor
     spacing?: ButtonPadding
+
+    alignCenter?: boolean
     icon?: string
   }
 
   // PROPS DEFAULT VALUES
   const props = withDefaults(defineProps<Props>(), {
     text: "",
-    color: BUTTON_COLOR.BLUE,
+    textFontSize: () => BADGE_FONT_SIZE.SMALL,
     spacing: () => BUTTON_PADDING.EXTRA_SMALL,
+
+    alignCenter: true,
     icon: ""
   })
 
   // COMPUTED PROPERTIES
   const computedColor = computed(() => {
-    if(!Object.values(BUTTON_COLOR).includes(props.color)) {
-      return BUTTON_COLOR.BLUE
-    }
+    const color = props.color ?? currentScheme.value
 
-    return props.color
+    return Object.values(BUTTON_COLOR).includes(color)
+        ? color
+        : BUTTON_COLOR.BLUE
+  })
+
+  const computedAlignCenter = computed(() => {
+    return props.alignCenter
+        ? "text-center"
+        : ""
   })
 </script>
 
@@ -69,7 +85,9 @@
 <style scoped>
   .badge {
     border-radius: var(--radius-lg);
-    font-size: var(--font-body-sm);
+    font-size: var(--font-caption);
+    font-family: var(--font-secondary);
+
   }
 
   /* VARIANTS */

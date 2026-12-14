@@ -2,7 +2,9 @@ import { watch } from "vue"
 import { createI18n } from "vue-i18n"
 
 import { currentLanguage } from "../composables/useLanguage"
+
 import { SYS_LANGUAGE } from "../constants/sysLanguages"
+
 import type { SysLanguage } from "../types/sysLanguages"
 
 import ptBR from "./pt-BR"

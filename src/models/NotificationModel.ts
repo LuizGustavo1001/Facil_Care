@@ -19,7 +19,7 @@ export default class NotificationModel {
     }
 
     /**
-     * Marks an notification as `READ` bu the notification `ID`.
+     * Marks a notification as `READ` by the notification `ID`.
      *
      * @returns
      * `TRUE` if the notification has been marked as read.

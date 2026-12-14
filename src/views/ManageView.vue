@@ -48,7 +48,6 @@
           class="main-section center"
         />
       </main>
-      <app-footer :page="String(currentCategory)" />
     </template>
 
     <template v-else>
@@ -90,13 +89,12 @@
   import type { IAllergy } from "../interfaces/IAllergy"
   import type { IEmergencyContact } from "../interfaces/IEmergencyContact"
   import type { IMedicine } from "../interfaces/IMedicine"
-  import type { FormPopupTemplate } from "../interfaces/IForm"
+  import type { FormPopupTemplate } from "../interfaces/components/IForm"
 
   import type { WarningCode } from "../types/components/layout"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFallback from "./AppFallback.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
   import FormDialog from "../components/layout/popup/FormDialog.vue"
   import GroupedContainer from "../components/lists/GroupedContainer.vue"
   import MonitoringButton from "../components/buttons/MonitoringButton.vue"

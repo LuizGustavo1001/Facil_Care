@@ -1,5 +1,6 @@
-import { createPopupState, usePopup } from "./usePopup"
 import { ref } from "vue"
+
+import { createPopupState, usePopup } from "./usePopup"
 import type { ConfirmPopupAction, ConfirmPopupMessage, ConfirmPopupTitle } from "../../types/components/popup"
 
 const popupState = createPopupState()
@@ -9,10 +10,13 @@ const message = ref<ConfirmPopupMessage>("")
 const action = ref<ConfirmPopupAction>(null)
 
 export function useConfirmPopup(){
+
+    // COMPOSABLES
     const popup = usePopup(popupState)
 
     /**
-     * Opens the confirmation popup.
+     * Updates the content data and opens the
+     * confirmation popup.
      */
     const open = (nextTitle: ConfirmPopupTitle, nextMessage?: ConfirmPopupMessage, nextAction?: ConfirmPopupAction): void => {
         clear()
@@ -25,7 +29,7 @@ export function useConfirmPopup(){
     }
 
     /**
-     * Clears the popup data.
+     * Clears the popup content data.
      */
     const clear = ():void => {
         title.value = ""
@@ -34,7 +38,7 @@ export function useConfirmPopup(){
     }
 
     /**
-     * Closes the popup and clears its data.
+     * Closes the popup and clears its content data.
      */
     const close = ():void => {
         popup.close()
@@ -42,7 +46,7 @@ export function useConfirmPopup(){
     }
 
     /**
-     * Executes the confirmation action.
+     * Executes the action emitted by the confirm button.
      */
     const handleSubmit = async (): Promise<void> => {
         const confirmAction = action.value

@@ -6,12 +6,12 @@ import { i18n } from "../locales/i18n"
 // mapping routes
 const routes: RouteRecordRaw[] = [
     {
-      path: '/',
-      name: 'home',
-      component: () => import('../views/HomeView.vue'),
-      meta: {
-          title: SYS_PAGE.HOME
-      }
+        path: '/',
+        name: 'home',
+        component: () => import('../views/HomeView.vue'),
+        meta: {
+            title: SYS_PAGE.HOME
+        }
     },
     {
         path: `/${SYS_PAGE.REGISTRIES}`,
@@ -30,9 +30,9 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-      path: `/${SYS_PAGE.WEEK_SCHEDULE}`,
-      name: SYS_PAGE.WEEK_SCHEDULE,
-      component: () => import('../views/WeekSchedule.vue'),
+        path: `/${SYS_PAGE.WEEK_SCHEDULE}`,
+        name: SYS_PAGE.WEEK_SCHEDULE,
+        component: () => import('../views/WeekSchedule.vue'),
         meta: {
           title: SYS_PAGE.WEEK_SCHEDULE
         }
@@ -78,12 +78,12 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-      path: `/${SYS_PAGE.REGISTER}/:category`,
-      name: 'register-form',
-      component: () => import('../views/RegisterView.vue'),
-      meta: {
+        path: `/${SYS_PAGE.REGISTER}/:category`,
+        name: 'register-form',
+        component: () => import('../views/RegisterView.vue'),
+        meta: {
           title: SYS_PAGE.REGISTER
-      }
+        }
     },
     {
         path: `/${SYS_PAGE.DATA_MANAGEMENT}/:category`,
@@ -102,12 +102,12 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
-      path: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.EXPORT}/:type`,
-      name: "export-data",
-      component: () => import('../views/ExportView.vue'),
-      meta: {
+        path: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.EXPORT}/:type`,
+        name: "export-data",
+        component: () => import('../views/ExportView.vue'),
+        meta: {
           title: SYS_PAGE.EXPORT
-      }
+        }
     },
     {
         path: `/${SYS_PAGE.USER_MANUAL}`,

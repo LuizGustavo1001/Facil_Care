@@ -15,28 +15,26 @@
         :key="index"
         class="time-input-row flex align-center justify-center gap-05"
       >
-        <input
-            v-bind="$attrs"
+        <app-input
+          v-bind="$attrs"
 
-            class="alt-input-attr active-border flex-grow-1 medium-weight"
+          class="alt-input-attr active-border active-border-fcs flex-grow-1 medium-weight"
 
-            :id="index === 0
-              ? computedId
-              : `${computedId}-${index}`"
-            :name="`${name || 'time'}[]`"
-            type="time"
-            :value="time"
-            :readonly="readonly"
+          :id="index === 0 ? computedId : `${computedId}-${index}`"
+          :name="`${props.name || 'time'}[]`"
+          input-type="time"
+          :readonly="readonly"
 
-            @input="updateTime(index, ($event.target as HTMLInputElement).value)"
-        >
+          :model-value="time"
+          @update:model-value="updateTime(index, String($event))"
+        />
 
         <icon-button
             v-if="timeValues.length > 1 && !readonly"
 
             class="remove-time-btn"
 
-            tag="button"
+            :tag="BUTTON_TAG.BUTTON"
             :icon="icons['delete-bin-fill']"
             :variant="ICON_BTN_VARIANT.DESTRUCTIVE"
             size="20px"
@@ -52,7 +50,7 @@
           class="add-time-btn width-fit"
           style="align-self: flex-end"
 
-          tag="button"
+          :tag="BUTTON_TAG.BUTTON"
           type="button"
           :variant="ACTION_BUTTON_VARIANT.PRIMARY"
           :description="t(`utils.addSchedule`)"
@@ -80,25 +78,22 @@
 
   import { ACTION_BUTTON_VARIANT, BUTTON_PADDING, ICON_BTN_VARIANT } from "../../constants/components/buttons"
   import { BORDER_RADIUS } from "../../constants/sysStylish"
+  import { BUTTON_TAG } from "../../constants/components/tags"
 
   import { useI18n } from "vue-i18n"
   import { useDate } from "../../composables/useDate"
 
+  import type { MultipleTimeInputProps } from "../../interfaces/components/IInput"
+
   import IconButton from "../buttons/IconButton.vue"
   import ActionButton from "../buttons/ActionButton.vue"
+  import AppInput from "./AppInput.vue"
 
   // OPTIONS
   defineOptions({
     inheritAttrs: false
   })
 
-  // TYPES & INTERFACES
-  interface Props {
-    label?: string
-    for?: string
-    name?: string
-    readonly?: boolean
-  }
 
   // MODEL
   const model = defineModel<string[]>({
@@ -110,7 +105,7 @@
   const date = useDate()
 
   // PROPS DEFAULT VALUES
-  const props = withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<MultipleTimeInputProps>(), {
     readonly: false
   })
 
@@ -164,6 +159,7 @@
 
     transition: all 0.2s ease;
   }
+
   .alt-input-attr:focus {
     color: var(--color-text-blue);
     border-color: var(--color-border-brand);

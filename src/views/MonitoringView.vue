@@ -27,8 +27,6 @@
           </grouped-container>
         </section>
       </main>
-
-      <app-footer :page="String(currentCategory)" />
     </template>
 
     <template v-else>
@@ -53,7 +51,6 @@
   import AppHeader from "../components/layout/AppHeader.vue"
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
   import AppFallback from "./AppFallback.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
   import GroupedContainer from "../components/lists/GroupedContainer.vue"
 
   // COMPOSABLES

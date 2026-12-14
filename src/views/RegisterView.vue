@@ -29,14 +29,12 @@
                 :key="btn.id"
                 v-bind="form.getBtnProps(btn, FORM_TYPE.CREATE)"
                 type="submit"
-                :aria-disabled="form.isSubmitting"
+                :title-font-size="BUTTON_FONT_SIZE.LARGE"
             />
           </div>
         </form>
       </section>
     </main>
-
-    <app-footer page="register" />
   </div>
 </template>
 
@@ -48,6 +46,7 @@
   import { SYS_PAGE } from "../constants/sysPages"
   import { FORM_TYPE } from "../constants/components/forms"
   import { VITAL_SIGNS_PAGE, FOLLOW_UPS_PAGE } from "../constants/sysPages"
+  import { BUTTON_FONT_SIZE } from "../constants/components/buttons"
 
   import type { FollowUpType, VitalSignType } from "../types/sysPages"
   import type { FormRecord } from "../types/components/forms"
@@ -68,14 +67,12 @@
   import VitalSignController from "../controllers/VitalSignController"
 
   import type { ICaregiver } from "../interfaces/ICaregiver"
-  import type { FormRegularTemplate } from "../interfaces/IForm"
+  import type { FormRegularTemplate } from "../interfaces/components/IForm"
 
   import type { WarningCode } from "../types/components/layout"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
-
 
   // TYPES & INTERFACES
   type RegisterResult =

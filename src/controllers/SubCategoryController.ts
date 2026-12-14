@@ -1,5 +1,5 @@
 import type { IPatientSubCategoryBase } from "../interfaces/IPatientSubCategoryBase"
-import {type ControllerResult, fallbackReturn} from "./settings"
+import { type ControllerResult, fallbackReturn } from "./settings"
 import type { Dexie, UpdateSpec } from "dexie"
 import { PatientSubCategoryModel } from "../models/PatientSubCategoryModel"
 
@@ -104,7 +104,7 @@ export default abstract class SubCategoryController <T extends IPatientSubCatego
     }
 
     /**
-     * Updates a item that matches the `ID` from selected sub-category.
+     * Updates an item that matches the `ID` from selected sub-category.
      **/
     public async update(itemId: number, newData: UpdateSpec<T>): Promise<ControllerResult<T>> {
         try {
@@ -129,7 +129,7 @@ export default abstract class SubCategoryController <T extends IPatientSubCatego
     }
 
     /**
-     * Deletes a item that matches the `ID` from the selected sub-category
+     * Deletes an item that matches the `ID` from the selected sub-category
      **/
     public async delete(itemId: number): Promise<ControllerResult<T>> {
         try {

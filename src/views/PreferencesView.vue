@@ -12,7 +12,7 @@
       >
         <!-- Category -->
         <div class="section-title-container">
-          <h2 class="section-title text-muted">{{ getCategoryTitle(category.id) }}</h2>
+          <h2 class="section-title text-muted">{{ preferences.getCategoryTitle(category.id) }}</h2>
         </div>
 
         <ul class="flex flex-column gap-1">
@@ -21,123 +21,67 @@
               v-for="item in category.items"
               :key="item.id"
           >
-            <App-select
-                :modelValue="getCurrentEventValue(item)"
+            <component
+                :is="preferences.getInputComponent(item)"
+                :model-value="preferences.getPreferenceValue(item.id)"
+
                 v-bind="getInputProps(category.id, item)"
-                @change="handleSelect(item.event, $event)"
-            >
-              <option
-                  v-for="option in item.options"
-                  :key="option.id"
-                  :value="option.id"
-              >
-                {{ utils.getOptionTranslate(item.id, option.id) }}
-              </option>
-            </App-select>
+
+                @update:model-value="preferences.updatePreference(item.id, $event)"
+            />
           </li>
         </ul>
       </section>
     </main>
-
-    <app-footer :page="SYS_PAGE.PREFERENCES" />
   </div>
 </template>
 
 <script setup lang="ts">
-  import { LANGUAGE_OPTIONS, preferencesView, THEME_OPTIONS, UNITS_OPTIONS } from "../locales/projectConfig"
+  import { preferencesView } from "../locales/projectConfig"
 
-  import { useLanguage } from "../composables/useLanguage"
-  import { useUnitSystem } from "../composables/useUnitSystem"
-  import { useTheme } from "../composables/useTheme"
   import { useUtils } from "../composables/useUtils"
+  import { usePreferences } from "../composables/usePreferences"
 
-  import type { SysLanguage } from "../types/sysLanguages"
-  import type { SysTheme } from "../types/sysThemes"
-  import type { UnitSystem } from "../types/sysUnits"
+  import type { PreferenceItem } from "../interfaces/components/IPreferences"
 
   import { SYS_PAGE } from "../constants/sysPages"
+  import { SYS_PREFERENCE_COMPONENT } from "../constants/sysPreferences"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
-  import AppSelect from "../components/inputs/AppSelect.vue"
-
-  // TYPES & INTERFACES
-  type Preference =
-      | typeof THEME_OPTIONS[number]["id"]
-      | typeof LANGUAGE_OPTIONS[number]["id"]
-      | typeof UNITS_OPTIONS[number]["id"]
-
-  interface PreferenceOption {
-    id: Preference
-  }
-
-  interface PreferenceItem {
-    id: string
-    name: string
-    for: string
-    event: string
-    options: PreferenceOption[]
-  }
 
   // COMPOSABLES
   const utils = useUtils()
-  const language = useLanguage()
-  const theme = useTheme()
-  const unit = useUnitSystem()
+  const preferences = usePreferences()
 
   // FUNCTIONS
-  const getCurrentEventValue = (item: PreferenceItem): string => {
-    switch(item.event) {
-      case "toggle-theme":
-        return theme.currentPreference.value
-
-      case "toggle-language":
-        return language.currentLanguage.value
-
-      case "toggle-unit":
-        return unit.currentUnit.value
-
-      default:
-        return item.for
-    }
-  }
-
-  const handleSelect = (eventType: string, event: Event | string): void => {
-    const selectedValue = typeof event === "string"
-        ? event
-        : event.target instanceof HTMLSelectElement
-            ? event.target.value
-            : null
-
-    if(selectedValue === null) return
-
-    switch(eventType) {
-      case "toggle-theme":
-        theme.initToggleTheme(selectedValue as SysTheme)
-        break
-
-      case "toggle-language":
-        language.initLanguage(selectedValue as SysLanguage)
-        break
-
-      case "toggle-unit":
-        unit.initUnitSystem(selectedValue as UnitSystem)
-        break
-    }
-  }
-
-  const getInputProps = (categoryId: string, item: PreferenceItem): Record<string, string> => {
-    const key = `views.preferences.categories.${categoryId}.items.${item.id}.title`
-
-    return {
-      label: utils.getTranslate(key),
+  const getInputProps = (categoryId: string, item: PreferenceItem) => {
+    const genericProps = {
+      label: preferences.getItemTitle(categoryId, item.id),
       name: item.name
     }
-  }
 
-  const getCategoryTitle = (categoryId: string): string => {
-    const key = `views.preferences.categories.${categoryId}.title`
-    return utils.getTranslate(key)
+    switch (item.component) {
+      case SYS_PREFERENCE_COMPONENT.COLOR_SCHEME:
+        return genericProps
+
+      case SYS_PREFERENCE_COMPONENT.TOGGLE:
+        return {
+          ...genericProps,
+          options: item.options?.map(option => ({
+            id: option,
+            label: utils.getOptionTranslate(item.id, option)
+          })) ?? []
+        }
+
+      default:
+        return {
+          ...genericProps,
+          options: item.options?.map(option => ({
+            value: option,
+            label: utils.getOptionTranslate(item.id, option)
+          })) ?? []
+        }
+    }
   }
 </script>
 

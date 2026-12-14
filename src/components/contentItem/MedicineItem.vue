@@ -27,6 +27,7 @@
         <p
           v-if="props.observation"
           class="item-text-description text-muted truncate-single"
+          :style="props.observationFontSize"
         >
           {{ props.observation }}
         </p>
@@ -38,6 +39,7 @@
       <app-badge
         :color="props.scheduledBadgeColor"
         :text="props.scheduleTime"
+
       />
     </template>
   </app-item>
@@ -63,7 +65,7 @@
    *    :observation="medicine.observations"
    *
    *    :schedule-time="medicine.scheduledTime"
-   *    :scheduled-badge-color="utils.getBadgeColor(medicine.scheduledTime)"
+   *    :scheduled-badge-color="date.getDayPeriodColor(medicine.scheduledTime)"
    * />
    */
   import { computed } from "vue"

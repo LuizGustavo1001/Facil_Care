@@ -1,6 +1,6 @@
 import SubCategoryController from "./SubCategoryController"
-import type { IAllergy } from "../interfaces/IAllergy"
 import { AllergyModel } from "../models/AllergyModel"
+import type { IAllergy } from "../interfaces/IAllergy"
 
 export default class AllergyController extends SubCategoryController<IAllergy> {
     public constructor() {

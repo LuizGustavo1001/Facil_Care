@@ -8,7 +8,7 @@
       :target="!isButton ? parsedTarget : undefined"
       :rel="buttonServices.getLinkRel(parsedTarget)"
 
-      class="featured-item flex flex-column gap-03 align-center cursor-pointer active-border width-fit"
+      class="featured-item flex flex-column gap-03 align-center cursor-pointer active-border active-border-fcs width-fit"
   >
     <icon-with-background
         :icon="props.icon"

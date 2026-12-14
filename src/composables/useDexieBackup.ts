@@ -1,5 +1,6 @@
 import { ref } from "vue"
 import { exportDB, importInto } from "dexie-export-import"
+
 import db from "../database/db.js"
 import type { DexieError } from "../types/dexie"
 
@@ -18,7 +19,8 @@ export function useDexieBackup() {
     /**
      * Export the database as a JSON backup file.
      *
-     * @return `TRUE` if the export was successfully done. Otherwise, returns `FALSE`.
+     * @return `TRUE` if the export was successfully done.
+     * Otherwise, returns `FALSE`.
      **/
     const exportToJSON = async (): Promise<boolean> => {
         isExporting.value = true
@@ -42,19 +44,19 @@ export function useDexieBackup() {
             console.error('[useDexieBackup]: ', err)
             return false
         } finally {
-            if (url) URL.revokeObjectURL(url)
+            if(url) URL.revokeObjectURL(url)
 
             isExporting.value = false
         }
     }
 
     /**
-     * Restore database via backup JSON file.
+     * Restore database via JSON backup file.
      *
      * @param file - File containing the database backup.
      *
      * @return `TRUE` if the import was successful; otherwise, returns `FALSE`.
-     **/
+     */
     const importFromJSON = async (file: File): Promise<boolean> => {
         if(!(file instanceof File)) return false
 
@@ -79,7 +81,7 @@ export function useDexieBackup() {
      * Verifies if the file represents a FacilCare patient backup file.
      **/
     const isBrandBackup = async (file: File): Promise<boolean> => {
-        if (!file.name.toLowerCase().endsWith(".json")) {
+        if(!file.name.toLowerCase().endsWith(".json")) {
             return false
         }
 

@@ -1,6 +1,8 @@
 import DatabaseModel from "../models/DatabaseModel"
 import db from "../database/db.js"
-import {type ControllerResult, fallbackReturn} from "./settings"
+
+import { fallbackReturn } from "./settings"
+import type { ControllerResult } from "./settings"
 
 export default class DatabaseController {
     private model: DatabaseModel

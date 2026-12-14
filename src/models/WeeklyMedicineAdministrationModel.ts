@@ -55,7 +55,7 @@ export class WeeklyMedicineAdministrationModel {
 
     /**
      * Toggles the completion status of a scheduled medication administration.
-     * - If a administration record **exists**: it is deleted.
+     * - If an administration record **exists**: it is deleted.
      * - If the scheduled administration is in the **future**: no changes are made.
      * - **Otherwise**, a new completed administration record is created
      *

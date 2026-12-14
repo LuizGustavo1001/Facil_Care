@@ -95,11 +95,21 @@
   })
 
   const computedTitle = computed(() => {
-    return utils.getTranslate(`infoCardMessages.${props.titleCode}.title`) ?? props.titleCode
+    const translated = utils.getTranslate(`infoCardMessages.${props.titleCode}.title`)
+
+    return translated
+        ? translated
+        : props.titleCode
   })
 
   const computedButtonLabel = computed(() => {
-    return utils.getTranslate(`infoCardMessages.${props.titleCode}.buttonLabel`) ?? utils.getTranslate(`utils.understood`)
+    utils.getTranslate(`utils.understood`)
+
+    const translated = utils.getTranslate(`infoCardMessages.${props.titleCode}.buttonLabel`)
+
+    return translated
+        ? translated
+        : utils.getTranslate(`utils.understood`)
   })
 
   const computedColor = computed<ButtonColor>(() => {

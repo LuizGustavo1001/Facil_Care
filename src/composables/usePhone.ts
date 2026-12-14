@@ -1,7 +1,7 @@
 import { AsYouType } from "libphonenumber-js"
 
 export function usePhone() {
-    // Format Brazilian phone numbers
+    // Format brazilians phone numbers
     function formatPhone(value: string){
         const digits = String(value ?? "")
             .replace(/\D/g, "")

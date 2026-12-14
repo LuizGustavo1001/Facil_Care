@@ -1,6 +1,6 @@
 import SubCategoryController from "./SubCategoryController"
-import type { ICaregiver } from "../interfaces/ICaregiver"
 import { CaregiverModel } from "../models/CaregiverModel"
+import type { ICaregiver } from "../interfaces/ICaregiver"
 
 export default class CaregiverController extends SubCategoryController<ICaregiver> {
     public constructor() {

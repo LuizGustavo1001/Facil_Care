@@ -2,7 +2,7 @@ import PatientModel from "../models/PatientModel"
 import db from "../database/db.js"
 
 import type { IPatient } from "../interfaces/IPatient"
-import {type ControllerResult, fallbackReturn} from "./settings"
+import { type ControllerResult, fallbackReturn } from "./settings"
 
 export default class PatientController {
     private readonly model: PatientModel

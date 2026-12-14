@@ -1,21 +1,18 @@
 /* 1. LIGHT MODE */
-
 body[data-theme="light"] {
     color-scheme: light;
 
     /* Text Color */
-    --color-text-primary: var(--gray-850);
+    --color-text-primary: var(--gray-800);
     --color-text-primary-muted: var(--gray-600);
     --color-text-primary-subtle: var(--gray-700);
 
-    --color-text-secondary: var(--gray-500);
-
     --color-text-inverse: var(--gray-100);
-    --color-text-inverse-muted: var(--gray-350);
+    --color-text-inverse-muted: var(--gray-300);
     --color-text-inverse-subtle: var(--gray-200);
 
-    --color-text-brand: var(--teal-600);
-    --color-text-brand-subtle: var(--teal-700);
+    --color-text-brand: var(--scheme-600);
+    --color-text-brand-subtle: var(--scheme-800);
 
     --color-text-red: var(--red-700);
     --color-text-yellow: var(--yellow-700);
@@ -24,16 +21,16 @@ body[data-theme="light"] {
     --color-text-blue: var(--blue-700);
     --color-text-purple: var(--purple-700);
 
-    --color-text-btn-primary: var(--gray-850);
+    --color-text-btn-primary: var(--gray-900);
     --color-text-btn-primary-subtle: var(--gray-600);
 
-    --color-text-btn-brand: var(--gray-100);
-    --color-text-btn-brand-subtle: var(--teal-200);
+    --color-text-btn-brand: var(--scheme-100);
+    --color-text-btn-brand-subtle: var(--scheme-200);
 
     /* Background Color */
-    --color-bg-primary: var(--gray-150);
-    --color-bg-secondary: var(--gray-200);
-    --color-bg-subtle: var(--white);
+    --color-bg-primary: var(--white);
+    --color-bg-secondary: var(--gray-150);
+    --color-bg-subtle: var(--gray-100);
     --color-bg-hover: var(--gray-200);
 
     --color-bg-primary-alpha-90: color-mix(
@@ -42,23 +39,25 @@ body[data-theme="light"] {
             transparent
     );
 
-    --color-bg-brand: var(--teal-700);
-    --color-bg-brand-subtle: var(--teal-600);
-    --color-bg-brand-hover: var(--teal-500);
+    --color-bg-brand: var(--scheme-500);
+    --color-bg-brand-subtle: var(--scheme-400);
+    --color-bg-brand-secondary: var(--scheme-600);
+    --color-bg-brand-hover: var(--scheme-500);
 
-    --color-bg-red: var(--red-100);
+    --color-bg-red: var(--red-200);
     --color-bg-red-hover: var(--red-300);
-    --color-bg-yellow: var(--yellow-100);
-    --color-bg-green: var(--green-100);
-    --color-bg-orange: var(--orange-100);
-    --color-bg-blue: var(--blue-100);
-    --color-bg-purple: var(--purple-100);
+    --color-bg-yellow: var(--yellow-200);
+    --color-bg-green: var(--green-200);
+    --color-bg-orange: var(--orange-200);
+    --color-bg-blue: var(--blue-200);
+    --color-bg-purple: var(--purple-200);
 
     /* Border Color */
     --color-border-default: var(--gray-300);
-    --color-border-default-subtle: var(--gray-200);
-    --color-border-brand: var(--teal-200);
-    --color-border-brand-alt: var(--teal-600);
+    --color-border-default-subtle: var(--gray-100);
+
+    --color-border-brand: var(--scheme-400);
+    --color-border-brand-alt: var(--scheme-500);
 
     /* Others */
     --color-overlay: var(--alpha-black-20);
@@ -84,6 +83,7 @@ body[data-theme="light"] {
     --shadow-up: 0 -2px 4px 0 var(--light-shadow);
 }
 
+/* 2. DARK MODE */
 body[data-theme="dark"] {
     color-scheme: dark;
 
@@ -93,11 +93,11 @@ body[data-theme="dark"] {
     --color-text-primary-subtle: var(--gray-300);
 
     --color-text-inverse: var(--gray-900);
-    --color-text-inverse-muted: var(--gray-600);
+    --color-text-inverse-muted: var(--gray-800);
     --color-text-inverse-subtle: var(--gray-700);
 
-    --color-text-brand: var(--teal-300);
-    --color-text-brand-subtle: var(--teal-400);
+    --color-text-brand: var(--scheme-300);
+    --color-text-brand-subtle: var(--scheme-200);
 
     --color-text-red: var(--red-200);
     --color-text-yellow: var(--yellow-200);
@@ -107,28 +107,29 @@ body[data-theme="dark"] {
     --color-text-purple: var(--purple-200);
 
     --color-text-btn-primary: var(--gray-100);
-    --color-text-btn-primary-subtle: var(--gray-400);
+    --color-text-btn-primary-subtle: var(--gray-200);
 
-    --color-text-btn-brand: var(--gray-100);
-    --color-text-btn-brand-subtle: var(--teal-100);
+    --color-text-btn-brand: var(--scheme-100);
+    --color-text-btn-brand-subtle: var(--scheme-200);
 
     /* Background Color */
-    --color-bg-primary: var(--gray-900);
-    --color-bg-secondary: var(--gray-950);
-    --color-bg-subtle: var(--gray-850);
-    --color-bg-hover: var(--gray-800);
+    --color-bg-primary: var(--gray-950);
+    --color-bg-secondary: var(--gray-900);
+    --color-bg-subtle: var(--gray-900);
+    --color-bg-hover: var(--gray-850);
 
-    --color-bg-brand: var(--teal-600);
-    --color-bg-brand-subtle: var(--teal-700);
-    --color-bg-brand-hover: var(--teal-500);
+    --color-bg-brand: var(--scheme-600);
+    --color-bg-brand-subtle: var(--scheme-700);
+    --color-bg-brand-secondary: var(--scheme-800);
+    --color-bg-brand-hover: var(--scheme-500);
 
-    --color-bg-red: color-mix(in srgb, var(--red-500) 75%, var(--gray-900));
-    --color-bg-red-hover: color-mix(in srgb, var(--red-500) 90%, var(--gray-900));
-    --color-bg-yellow: color-mix(in srgb, var(--yellow-500) 75%, var(--gray-900));
-    --color-bg-green: color-mix(in srgb, var(--green-500) 70%, var(--gray-900));
-    --color-bg-orange: color-mix(in srgb, var(--orange-500) 70%, var(--gray-900));
-    --color-bg-blue: color-mix(in srgb, var(--blue-500) 70%, var(--gray-900));
-    --color-bg-purple: color-mix(in srgb, var(--purple-500) 70%, var(--gray-900));
+    --color-bg-red: color-mix(in srgb, var(--red-500) 45%, var(--color-bg-primary));
+    --color-bg-red-hover: color-mix(in srgb, var(--red-500) 80%, var(--color-bg-primary));
+    --color-bg-yellow: color-mix(in srgb, var(--yellow-500) 45%, var(--color-bg-primary));
+    --color-bg-green: color-mix(in srgb, var(--green-500) 45%, var(--color-bg-primary));
+    --color-bg-orange: color-mix(in srgb, var(--orange-500) 45%, var(--color-bg-primary));
+    --color-bg-blue: color-mix(in srgb, var(--blue-500) 45%, var(--color-bg-primary));
+    --color-bg-purple: color-mix(in srgb, var(--purple-500) 45%, var(--color-bg-primary));
 
     --color-bg-primary-alpha-90: color-mix(
             in srgb,
@@ -139,8 +140,9 @@ body[data-theme="dark"] {
     /* Border Color */
     --color-border-default: var(--gray-700);
     --color-border-default-subtle: var(--gray-800);
-    --color-border-brand: var(--teal-700);
-    --color-border-brand-alt: var(--teal-400);
+
+    --color-border-brand: var(--scheme-700);
+    --color-border-brand-alt: var(--scheme-400);
 
     /* Others */
     --color-overlay: var(--alpha-black-60);
@@ -166,6 +168,7 @@ body[data-theme="dark"] {
     --shadow-up: 0 -2px 4px 0 var(--normal-shadow);
 }
 
+/* 3. HIGH CONTRAST */
 body[data-theme="highContrast"] {
     color-scheme: dark;
 
@@ -178,8 +181,8 @@ body[data-theme="highContrast"] {
     --color-text-inverse-muted: var(--gray-900);
     --color-text-inverse-subtle: var(--gray-950);
 
-    --color-text-brand: var(--teal-200);
-    --color-text-brand-subtle: var(--teal-300);
+    --color-text-brand: var(--yellow-200);
+    --color-text-brand-subtle: var(--yellow-300);
 
     --color-text-red: var(--red-300);
     --color-text-yellow: var(--yellow-300);
@@ -202,22 +205,22 @@ body[data-theme="highContrast"] {
 
     --color-bg-primary-alpha-90: var(--black);
 
-    --color-bg-brand: var(--teal-300);
-    --color-bg-brand-subtle: var(--teal-400);
-    --color-bg-brand-hover: var(--teal-200);
+    --color-bg-brand: var(--yellow-300);
+    --color-bg-brand-subtle: var(--yellow-400);
+    --color-bg-brand-hover: var(--yellow-200);
 
     --color-bg-red: var(--red-800);
     --color-bg-red-hover: var(--red-700);
     --color-bg-yellow: var(--yellow-800);
     --color-bg-green: var(--green-800);
     --color-bg-orange: var(--orange-800);
-    --color-bg-blue: var(--teal-900);
+    --color-bg-blue: var(--blue-800);
     --color-bg-purple: var(--purple-800);
 
     /* Border Color */
     --color-border-default: var(--white);
     --color-border-default-subtle: var(--gray-350);
-    --color-border-brand: var(--teal-200);
+    --color-border-brand: var(--yellow-200);
     --color-border-brand-alt: var(--yellow-300);
 
     /* Others */
@@ -229,17 +232,17 @@ body[data-theme="highContrast"] {
     --bold-shadow: transparent;
 
     /* Surrounding */
-    --shadow-surrouding: 0 0 0 1px var(--white);
+    --shadow-surrouding: none;
 
     /* Elevation */
-    --shadow-elevation-sm: 0 0 0 1px var(--white);
-    --shadow-elevation-md: 0 0 0 2px var(--white);
-    --shadow-elevation-lg: 0 0 0 2px var(--teal-200);
-    --shadow-elevation-xl: 0 0 0 3px var(--teal-200);
+    --shadow-elevation-sm: none;
+    --shadow-elevation-md: none;
+    --shadow-elevation-lg: none;
+    --shadow-elevation-xl: none;
 
     /* Focus (anel duplo amarelo de alta visibilidade) */
-    --shadow-focus: 0 0 0 2px var(--black), 0 0 0 4px var(--yellow-300);
+    --shadow-focus: none;
 
     /* Directional */
-    --shadow-up: 0 -2px 0 0 var(--white);
+    --shadow-up: none;
 }

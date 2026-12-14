@@ -1,6 +1,6 @@
 <template>
   <input
-      class="check-box flex-shrink active-border tap-highlight animated"
+      class="check-box flex-shrink active-border active-border-fcs tap-highlight animated"
       type="checkbox"
       :checked="props.modelValue"
       @change="handleChange"
@@ -58,7 +58,7 @@
 
     transform: scale(0);
 
-    background: var(--color-text-blue);
+    background: var(--color-text-brand);
 
     transform-origin: bottom left;
     clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);

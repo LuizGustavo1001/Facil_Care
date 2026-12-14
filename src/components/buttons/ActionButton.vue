@@ -2,7 +2,8 @@
   <app-button
       v-bind="baseProps"
       :data-variant="buttonServices.getVariantClass(props.variant)"
-      class="action-btn align-center flex gap-03"
+
+      class="action-btn align-center flex gap-1"
       :style="[props.padding]"
   >
     <!-- Left Icon -->
@@ -19,7 +20,7 @@
       <div class="btn-text flex flex-column gap-03 flex-grow-1">
         <p
             v-if="props.title"
-            class="btn-text-title truncate-single medium-weight"
+            class="btn-text-title truncate-single"
             :style="[props.titleFontSize]"
         >
           {{ props.title }}

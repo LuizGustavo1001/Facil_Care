@@ -1,20 +1,14 @@
 <template>
-  <div class="app-input-field week-days-input flex flex-column gap-03">
-
-    <!-- Week Days Input -->
-    <p
-      v-if="label"
-      class="input-label text-muted"
-    >
-      {{ label }}
-    </p>
-
-    <div class="week-days-wrapper flex gap-05">
+  <app-choice-input
+      v-bind="baseProps"
+      class="week-days-input"
+  >
+    <template #choices>
       <button
           v-for="day in weekDaysFormat"
           :key="day.value"
 
-          class="week-day-button flex align-center justify-center semi-bold-weight active-border"
+          class="week-day-button flex align-center justify-center semi-bold-weight active-border active-border-fcs"
           :class="{ active: isSelected(day.value) }"
 
           type="button"
@@ -23,18 +17,19 @@
       >
         {{ date.getDayLabel(day.value, "narrow") }}
       </button>
-    </div>
+    </template>
 
-    <!-- Selected days for FormData -->
-    <input
-        v-for="day in model"
-        :key="day"
+  </app-choice-input>
 
-        type="hidden"
-        :name="`${name}[]`"
-        :value="day"
-    >
-  </div>
+  <!-- Selected days for FormData -->
+  <input
+      v-for="day in model"
+      :key="day"
+
+      type="hidden"
+      :name="`${name}[]`"
+      :value="day"
+  >
 </template>
 
 <script setup lang="ts">
@@ -46,8 +41,15 @@
    * Row selectable input that represents the week days.
    * Can have multiple input selected.
    */
-  import { weekDaysFormat } from "../../locales/projectConfig"
-  import { useDate } from "../../composables/useDate"
+
+  import { computed } from "vue"
+  import { weekDaysFormat } from "../../../locales/projectConfig"
+
+  import { useDate } from "../../../composables/useDate"
+
+  import type { AppChoiceInputProps, WeekDaysInputProps } from "../../../interfaces/components/IInput"
+
+  import AppChoiceInput from "./AppChoiceInput.vue"
 
   // COMPOSABLES
   const date = useDate()
@@ -60,14 +62,15 @@
   // MODEL
   const model = defineModel<number[]>({ default: () => [] })
 
-  // TYPES & INTERFACES
-  interface WeekDaysInputProps {
-    label?: string
-    name?: string
-  }
-
   // PROPS
-  const props = defineProps<WeekDaysInputProps>()
+  // BASE COMPONENT PROPS
+  const baseProps = computed<AppChoiceInputProps>(() => ({
+    label: props.label
+  }))
+
+  const props = withDefaults(defineProps<WeekDaysInputProps>(), {
+    label: "-"
+  })
 
   // FUNCTIONS
   function isSelected (dayValue: number): boolean {
@@ -85,10 +88,6 @@
 </script>
 
 <style scoped>
-  .app-input-field {
-    padding-bottom: var(--spacing-md);
-  }
-
   .week-day-button {
     display: inline-flex;
     align-content: center;
@@ -109,12 +108,13 @@
   }
   .week-day-button.active,
   .week-day-button:hover {
-    background: var(--color-bg-blue);
-    color: var(--color-text-blue);
+    background: var(--color-bg-brand);
+    color: var(--color-text-btn-brand);
     border-color: transparent;
   }
 
   .week-day-button:hover {
     background: var(--color-bg-hover);
+    color: inherit;
   }
 </style>

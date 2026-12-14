@@ -1,31 +1,35 @@
 <template>
-  <!-- Medicine List -->
-  <grouped-container
-      v-if="props.medicineList.length > 0"
-      class="medicine-list"
-  >
-    <medicine-item
-      v-for="medicine in props.medicineList"
-      :key="getMedicineKey(medicine)"
+  <transition name="medicine-list-transition" mode="out-in" appear>
+    <grouped-container
+        v-if="props.medicineList.length"
+        :key="`medicine-list-${props.day}`"
+        class="medicine-list"
+    >
+      <!-- Medicine List -->
+      <medicine-item
+          v-for="medicine in props.medicineList"
+          :key="getMedicineKey(medicine)"
 
-      :isChecked="!!medicine.administeredAt"
-      @check-schedule="handleCheckEvent(medicine.medicineId, medicine.scheduledWeekDay, medicine.scheduledTime)"
+          :is-checked="!!medicine.administeredAt"
 
-      :medicine-name="getMedicineCardTitle(medicine)"
-      :observation="medicine.observations"
+          :medicine-name="getMedicineCardTitle(medicine)"
+          :observation="medicine.observations"
 
-      :schedule-time="medicine.scheduledTime"
-      :scheduled-badge-color="utils.getBadgeColor(medicine.scheduledTime)"
+          :schedule-time="medicine.scheduledTime"
+          :scheduled-badge-color="date.getDayPeriodColor(medicine.scheduledTime)"
+
+          @check-schedule="handleCheckEvent(medicine.medicineId, medicine.scheduledWeekDay, medicine.scheduledTime)"
+      />
+    </grouped-container>
+
+    <!-- Fallback -->
+    <fallback-card
+        v-else
+        :key="`no-medicines-${props.day}`"
+        :type="FALLBACK_CARD_TYPE.MEDICINE"
+        :size="FALLBACK_CARD_ICON_SIZE.MEDIUM"
     />
-  </grouped-container>
-
-  <!-- Fallback -->
-  <fallback-card
-    v-else
-    key="no-medicines"
-    :type="FALLBACK_CARD_TYPE.MEDICINE"
-    :size="FALLBACK_CARD_ICON_SIZE.MEDIUM"
-  />
+  </transition>
 </template>
 
 <script setup lang="ts">
@@ -40,7 +44,9 @@
    */
 
   import type { IFormattedMedicine } from "../../interfaces/IMedicine"
+
   import { useUtils } from "../../composables/useUtils"
+  import { useDate } from "../../composables/useDate"
 
   import { FALLBACK_CARD_ICON_SIZE, FALLBACK_CARD_TYPE } from "../../constants/components/cards"
 
@@ -51,6 +57,7 @@
 
   // COMPOSABLES
   const utils = useUtils()
+  const date = useDate()
 
   // CONTROLLERS
   const weeklyScheduleController = new WeeklyMedicineAdministrationController()
@@ -58,10 +65,13 @@
   // TYPES & INTERFACES
   interface Props {
     medicineList: IFormattedMedicine[]
+    day: number
   }
 
   // PROPS
-  const props = defineProps<Props>()
+  const props = withDefaults(defineProps<Props>(), {
+    day: 1
+  })
 
   // FUNCTIONS
   const handleCheckEvent = async (medicineId: number, scheduledWeekDay: number, scheduledTime: string): Promise<void> => {
@@ -80,5 +90,18 @@
 <style scoped>
   .medicine-list {
     max-height: 600px;
+  }
+
+  .medicine-list-transition-enter-active,
+  .medicine-list-transition-leave-active {
+    transition:
+        opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .medicine-list-transition-enter-from,
+  .medicine-list-transition-leave-to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.96);
   }
 </style>

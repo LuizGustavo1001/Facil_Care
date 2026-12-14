@@ -1,6 +1,6 @@
 import type PatientRecordModel from "../models/PatientRecordModel"
 import type { IPatientRecordBase } from "../interfaces/IPatientRecordBase"
-import {type ControllerResult, fallbackReturn} from "./settings"
+import { type ControllerResult, fallbackReturn } from "./settings"
 import type { Dexie, UpdateSpec } from "dexie"
 
 import db from "../database/db.js"

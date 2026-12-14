@@ -177,8 +177,6 @@
         </div>
       </section>
     </main>
-
-    <app-footer :page="SYS_PAGE.EXPORT" />
   </div>
 </template>
 
@@ -245,7 +243,6 @@
   import type { WarningCode } from "../types/components/layout"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import AppBadge from "../components/elements/AppBadge.vue"
   import IconWithBackground from "../components/icons/IconWithBackground.vue"
@@ -277,7 +274,7 @@
   const dexieError = computed<DexieError>(() => dexieBackup.error.value)
 
   const currentBackupType = computed<string | null>(() => {
-    return backup.getCurrentBackupType(route.params.type)
+    return backup.getCurrentBackupMethod(route.params.type)
   })
 
   // FUNCTIONS

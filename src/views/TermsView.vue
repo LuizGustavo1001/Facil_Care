@@ -52,8 +52,6 @@
         </div>
       </section>
     </main>
-
-    <app-footer page="terms" />
   </div>
 </template>
 
@@ -82,7 +80,6 @@
   import { useUtils } from "../composables/useUtils"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
   import AppIcon from "../components/icons/AppIcon.vue"
 
   // COMPOSABLES

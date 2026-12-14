@@ -13,10 +13,17 @@
       />
 
       <!-- Patient Information -->
-      <section class="home-patient-card flex flex-column gap-05 align-center">
-        <h1 class="home-patient-name medium-weight">
-          {{ utils.getTranslate(`utils.hello`) }},
-          <span class="bold-weight">{{ patient?.name ?? "" }}</span>!
+      <section class="home-patient-card flex flex-column gap-05">
+        <h1 class="home-patient-name bold-weight">
+          <day-period-greetings suffix="," :inherit-color="true" />
+
+          <br>
+
+          <em>
+            <span class="semi-bold-weight">
+              {{ patient?.name ?? "" }}!
+            </span>
+          </em>
         </h1>
 
         <!-- Current Date -->
@@ -25,19 +32,23 @@
               class="capitalize-words width-fit"
 
               :text="date.getFullDate()"
-              :icon="icons['time-fill']"
-              :spacing="BUTTON_PADDING.SMALL"
+              :icon="icons['time-line']"
+              :spacing="BUTTON_PADDING.EXTRA_SMALL"
+
+              :color="currentScheme"
+
+              :text-font-size="BADGE_FONT_SIZE.SMALL"
           />
         </div>
       </section>
     </header>
 
     <!-- Main Content -->
-    <main class="home-content flex flex-column flex-grow-1" style="gap: 2em;">
+    <main class="home-content flex flex-column flex-grow-1 width-full" style="gap: 2em;">
       <!-- Quick Access -->
       <section class="quick-access flex flex-column gap-05">
         <div class="section-title-container">
-          <p class="category-title text-uppercase">{{ utils.getTranslate(`utils.quickAccess`) }}</p>
+          <p class="category-title">{{ utils.getTranslate(`utils.quickAccess`) }}</p>
         </div>
 
         <div class="quick-access-list flex gap-15 overflow-scroll">
@@ -58,10 +69,13 @@
       <!-- Today's Medicine -->
       <section class="home-medicines flex flex-column gap-05 flex-grow-1">
         <div class="section-title-container">
-          <p class="category-title text-uppercase">{{ utils.getTranslate(`views.${SYS_PAGE.HOME}.todaysMedicines`) }}</p>
+          <p class="category-title">{{ utils.getTranslate(`views.${SYS_PAGE.HOME}.todaysMedicines`) }}</p>
         </div>
 
-        <medicine-list :medicineList="medicines" />
+        <medicine-list
+            :day="date.getDayNumber()"
+            :medicineList="medicines"
+        />
       </section>
     </main>
 
@@ -74,18 +88,16 @@
         class="width-fit fixed add-new-medicine-button"
     />
 
-    <app-nav-bar
-        :activeItem="mainNavigationBar.find(page => page.id === SYS_PAGE.HOME)?.id"
-    />
   </div>
 </template>
 
 <script setup lang="ts">
-  import { onMounted, ref } from "vue"
+  import { computed, onMounted, ref } from "vue"
 
-  import { mainNavigationBar, pages, homeView } from "../locales/projectConfig"
+  import { pages, homeView } from "../locales/projectConfig"
   import { icons } from "../assets/icons/icons"
 
+  import { currentScheme } from "../composables/useColorScheme"
   import { useSnackbar } from "../composables/components/useSnackbar"
   import { useUtils } from "../composables/useUtils"
   import { useDate } from "../composables/useDate"
@@ -97,6 +109,7 @@
   import { HEADER_TYPE, HEADER_VARIANT } from "../constants/components/layouts"
   import { BUTTON_PADDING } from "../constants/components/buttons"
   import { PADDING_SIZE } from "../constants/sysStylish"
+  import { BADGE_FONT_SIZE } from "../constants/components/elements"
   import { BUTTON_TAG } from "../constants/components/tags"
 
   import type { IFormattedMedicine } from "../interfaces/IMedicine"
@@ -105,12 +118,12 @@
   import type { WarningCode } from "../types/components/layout"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppNavBar from "../components/layout/AppNavBar.vue"
   import AppBadge from "../components/elements/AppBadge.vue"
   import FeaturedButton from "../components/buttons/FeaturedButton.vue"
   import MedicineList from "../components/lists/MedicineList.vue"
   import IconButton from "../components/buttons/IconButton.vue"
   import HorizontalDivider from "../components/elements/dividers/HorizontalDivider.vue"
+  import DayPeriodGreetings from "../components/others/DayPeriodGreetings.vue"
 
   // COMPOSABLES
   const snackbar = useSnackbar()
@@ -124,6 +137,11 @@
   // STATES
   const patient = ref<IPatient | null>(null)
   const medicines = ref<IFormattedMedicine[]>([])
+
+  // COMPUTED
+  const dayPeriodColorStyle = computed(() => {
+    return utils.getCssVar(`--color-bg-${currentScheme.value}`, document.body)
+  })
 
   // FUNCTIONS
   const getQuickAccessItemTitle = (itemId: string): string => {
@@ -159,30 +177,34 @@
 <style scoped>
   .home-view {
     border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background:
+        linear-gradient(
+            300deg,
+            var(--color-bg-primary),
+            color-mix(
+                in srgb,
+                v-bind(dayPeriodColorStyle) 40%,
+                var(--color-bg-primary)
+            )
+      );
   }
 
   .home-hero:before {
     content: "";
     position: absolute;
     inset: 0;
-    background: url("../assets/images/86451.webp") top / cover no-repeat;
 
     z-index: -1;
   }
 
   .home-patient-card {
-    padding:
-        var(--spacing-md)
-        var(--spacing-md)
-        64px;
+    padding: 64px var(--spacing-md) 128px;
   }
 
   .home-content {
     z-index: 1;
     gap: 16px;
-    margin-top: -24px;
-
-    width: 100%;
+    margin-top: -32px;
 
     padding: var(--spacing-xl) var(--spacing-md) 200px;
 
@@ -201,15 +223,8 @@
     z-index: 8;
   }
 
-  /* DARK MODE */
-  [data-theme="dark"] .home-hero:before {
-    background:
-        linear-gradient(var(--alpha-black-40), var(--alpha-black-40)),
-        url("../assets/images/Mount-Talbot-Morning.jpg") top / cover no-repeat;
-  }
-
   /* HIGH CONTRAST */
-  [data-theme="highContrast"] .home-hero {
+  [data-theme="highContrast"] .home-view {
     background: var(--color-bg-subtle);
     color: inherit;
   }

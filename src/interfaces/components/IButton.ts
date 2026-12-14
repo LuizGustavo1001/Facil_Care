@@ -83,3 +83,8 @@ export interface NavBarButtonProps extends AppButtonProps {
     // State
     isActive?: boolean
 }
+
+export interface ToggleButtonProps extends AppButtonProps {
+    text?: string,
+    isSelected?: boolean
+}

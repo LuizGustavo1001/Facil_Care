@@ -11,8 +11,6 @@
           :padding="BUTTON_PADDING.MEDIUM"
       />
     </div>
-
-    <AppFooter page="fallback" />
   </div>
 </template>
 
@@ -22,7 +20,6 @@
   import { BUTTON_PADDING } from "../constants/components/buttons"
 
   import ActionButton from "../components/buttons/ActionButton.vue"
-  import AppFooter from "../components/layout/AppFooter.vue"
 
   // COMPOSABLES
   const utils = useUtils()

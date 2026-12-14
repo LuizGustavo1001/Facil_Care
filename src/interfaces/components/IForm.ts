@@ -1,4 +1,4 @@
-import type { FormInputTag } from "../types/components/forms"
+import type { FormInputTag } from "../../types/components/forms"
 
 export interface FormPopupTemplate {
     id: string

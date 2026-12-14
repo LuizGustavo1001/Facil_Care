@@ -36,23 +36,27 @@
             :key="category.id"
             class="flex flex-column gap-05"
         >
-          <p class="category-title text-uppercase">{{ getCategoryTitle(category.id) }}</p>
+          <p class="category-title">{{ getCategoryTitle(category.id) }}</p>
 
-          <card-button-list>
-            <card-button
+          <grouped-container>
+            <action-button
                 v-for="button in category.buttons"
                 :key="button.id"
 
                 :tag="BUTTON_TAG.ROUTER"
                 :to="button.href"
+                :variant="ACTION_BUTTON_VARIANT.SUBTLE"
 
                 :title="getButtonTitle(button.id)"
-                :top-icon="button.iconFill"
-                :top-icon-color="button.color"
 
-                :variant="ACTION_BUTTON_VARIANT.SUBTLE"
+                :leftIcon="button.iconLine"
+
+                :rightIcon="icons['chevron-right']"
+                right-icon-size="15px"
+
+                :border-radius="BORDER_RADIUS.NONE"
             />
-          </card-button-list>
+          </grouped-container>
         </div>
       </section>
 
@@ -72,20 +76,19 @@
         />
       </section>
     </main>
-
-    <app-nav-bar :activeItem="mainNavigationBar.find(page => page.id === SYS_PAGE.PATIENT_DATA)?.id" />
   </div>
 </template>
 
 <script setup lang="ts">
   import { computed, onMounted, ref } from "vue"
   import { icons } from "../assets/icons/icons"
-  import { mainNavigationBar, pages, patientDataView } from "../locales/projectConfig"
+  import { pages, patientDataView } from "../locales/projectConfig"
 
   import { SYS_PAGE } from "../constants/sysPages"
   import { ACTION_BUTTON_VARIANT, BUTTON_PADDING } from "../constants/components/buttons"
   import { HEADER_TYPE } from "../constants/components/layouts"
   import { BUTTON_TAG } from "../constants/components/tags"
+  import { BORDER_RADIUS } from "../constants/sysStylish"
 
   import { useUtils } from "../composables/useUtils"
   import { useSnackbar } from "../composables/components/useSnackbar"
@@ -98,11 +101,9 @@
   import type { IPatient } from "../interfaces/IPatient"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import AppNavBar from "../components/layout/AppNavBar.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
   import AppIcon from "../components/icons/AppIcon.vue"
-  import CardButton from "../components/buttons/CardButton.vue"
-  import CardButtonList from "../components/lists/CardButtonList.vue"
+  import GroupedContainer from "../components/lists/GroupedContainer.vue"
 
   // COMPOSABLES
   const utils = useUtils()
@@ -147,7 +148,7 @@
   .patient-info {
     padding: var(--spacing-md);
     border-radius: var(--radius-sm);
-    background: var(--color-bg-brand) url("../assets/images/lm-doodles.svg") center / cover;
+    background: linear-gradient(45deg, var(--color-bg-brand), var(--color-bg-brand-secondary));
 
     box-shadow: var(--shadow-elevation-md);
 
@@ -160,14 +161,9 @@
     color: var(--color-text-btn-brand-subtle);
   }
 
-  /* DARK MODE */
-  [data-theme="dark"] .patient-info {
-    background: var(--color-bg-brand) url("../assets/images/dm-doodles.svg") center / cover;
-  }
-
   /* HIGH CONTRAST */
   [data-theme="highContrast"] .patient-info,
   [data-theme="highContrast"]  .patient-info p {
-    color: var(--color-text-inverse);
+    color: var(--white);
   }
 </style>

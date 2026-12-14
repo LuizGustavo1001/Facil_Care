@@ -16,7 +16,7 @@
 
         :input-id="computedId"
         :input-type="inputType"
-        :input-name="inputName"
+        :name="props.name"
     />
   </div>
 </template>
@@ -32,8 +32,9 @@
 
   import { computed } from "vue"
 
-  import AppInput from "./AppInput.vue"
   import type { RegularInputProps } from "../../interfaces/components/IInput"
+
+  import AppInput from "./AppInput.vue"
 
   // OPTIONS
   defineOptions({
@@ -53,7 +54,7 @@
   // COMPUTED
   // Make sure that input ID matches label id
   const computedId = computed<string | undefined>(() => {
-    return props.for || (props.inputName ? `input-${props.inputName}` : undefined)
+    return props.for || (props.name ? `input-${props.name}` : undefined)
   })
 </script>
 

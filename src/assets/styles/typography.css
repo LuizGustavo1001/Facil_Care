@@ -6,11 +6,20 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'Azeret Mono';
+    src: url('../fonts/AzeretMono-VariableFont_wght.woff2') format('woff2');
+    font-weight: 300 900;
+    font-style: normal;
+    font-display: swap;
+}
+
 :root {
     /* =-=-=-=- PRIMAL TOKENS -=-=-=-= */
 
     /* Font Families */
     --font-default: 'Albert Sans', system-ui;
+    --font-secondary: 'Azeret Mono', monospace;
 
     /* Font Scale */
     --font-size-100: 0.75rem;    /* 12px */
@@ -26,12 +35,13 @@
     /* Font Weight */
     --normal-weight: 350;
     --medium-weight: 450;
-    --semi-bold-weight: 550;
+    --semi-bold-weight: 500;
     --bold-weight: 650;
 
     /* =-=-=-=- SEMANTIC TOKENS -=-=-=-= */
 
     /* Font Size */
+    --font-heading: var(--font-size-900);
     --font-heading-1: var(--font-size-700);
     --font-heading-2: var(--font-size-600);
     --font-heading-3: var(--font-size-400);

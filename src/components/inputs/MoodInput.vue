@@ -23,9 +23,17 @@
       >
 
       <span class="flex gap-05 align-center width-full cursor-pointer">
-        <app-icon :icon="mood.icon" size="40px" />
+        <app-icon
+            :icon="mood.icon"
+            size="40px"
+        />
 
-        <label :for="`${name}-${mood.value}`" class="truncate-single flex-grow-1 cursor-pointer"> {{ utils.getTranslate(`userMoods.${mood.value}.label`) }} </label>
+        <label
+            :for="`${name}-${mood.value}`"
+            class="truncate-single flex-grow-1 cursor-pointer"
+        >
+          {{ utils.getTranslate(`userMoods.${mood.value}.label`) }}
+        </label>
       </span>
     </div>
   </div>

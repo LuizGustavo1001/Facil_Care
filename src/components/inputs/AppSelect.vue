@@ -60,7 +60,7 @@
     inheritAttrs: false
   })
 
-  interface Props {
+  interface AppSelectProps {
     label?: string
     for?: string
     name?: string
@@ -73,7 +73,7 @@
   })
 
   // PROPS DEFAULT VALUES
-  const props = withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<AppSelectProps>(), {
     options: () => []
   })
 
