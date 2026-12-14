@@ -1,14 +1,10 @@
-import type { Preference, SysPreferenceComponent } from "../types/sysPreferences"
-
-export interface PreferenceOption {
-    id: Preference
-}
+import type { Preference, SysPreferenceComponent } from "../../types/sysPreferences"
 
 export interface PreferenceItem {
     id: string
     name: string
     component: SysPreferenceComponent
-    options?: PreferenceOption[]
+    options?: Preference[]
 }
 
 export interface PreferenceHandler {

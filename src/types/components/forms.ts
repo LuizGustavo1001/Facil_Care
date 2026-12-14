@@ -1,5 +1,5 @@
 import { FORM_TYPE, INPUT_TYPE } from "../../constants/components/forms"
-import type { DynamicOption } from "../../interfaces/IForm"
+import type { DynamicOption } from "../../interfaces/components/IForm"
 
 export type Converter = (type: string, value: unknown) => unknown
 export type FormInputTag = typeof INPUT_TYPE[keyof typeof INPUT_TYPE]

@@ -1,7 +1,7 @@
 export interface AppInputProps {
     value?: string | number
     inputId?: string
-    inputName?: string
+    name?: string
     inputType?: string
 }
 
@@ -10,15 +10,20 @@ export interface InputWithLabel extends AppInputProps {
 }
 
 export interface RegularInputProps extends InputWithLabel {
-    label?: string,
     for?: string
 }
 
 export interface BloodPressureInputProps extends InputWithLabel {
-    systolicValue?: number,
+    systolicValue?: number
     diastolicValue?: number
+}
+
+export interface MultipleTimeInputProps extends RegularInputProps {
+    readonly?: boolean
 }
 
 export interface AppChoiceInputProps extends InputWithLabel {}
 
 export interface ColorSchemePickerProps extends AppChoiceInputProps {}
+
+export interface WeekDaysInputProps extends AppChoiceInputProps {}

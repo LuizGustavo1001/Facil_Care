@@ -4,7 +4,7 @@ import { FORMATTED_LANGUAGE, SYS_LANGUAGE } from "../constants/sysLanguages"
 import { DAY_PERIOD } from "../constants/dates"
 import { BUTTON_COLOR } from "../constants/components/buttons"
 
-import type { DateInput, DayPeriod, DateFormatOptions } from "../types/dates"
+import type { DateInput, DayPeriod, DateFormatOptions, WeekDayNumber } from "../types/dates"
 import type { ButtonColor } from "../types/components/buttons"
 
 // Returns the formatted language value to use as locale.
@@ -138,12 +138,12 @@ export function useDate() {
      *
      * Uses the `current date` unless a reference date is provided.
      **/
-    const getDayNumber = (day: DateInput = new Date()): number => {
+    const getDayNumber = (day: DateInput = new Date()): WeekDayNumber => {
         const date = parseDate(day)
 
         if(!date) return 0
 
-        return date.getDay()
+        return date.getDay() as WeekDayNumber
     }
 
     /**

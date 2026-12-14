@@ -142,7 +142,7 @@
   /* 5. Brand */
   .chips[data-variant="brand"] {
     background: var(--color-bg-brand);
-    color: var(--color-text-brand);
+    color: var(--color-text-btn-brand-subtle);
   }
   .chips[data-variant="brand"]:hover,
   .chips[data-variant="brand"]:focus {

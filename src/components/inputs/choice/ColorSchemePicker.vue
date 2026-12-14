@@ -1,19 +1,20 @@
 <template>
   <app-choice-input
     v-bind="baseProps"
+    class="color-scheme-picker"
   >
     <template #choices>
-      <div
-        v-for="color in SYS_COLOR_THEME"
-        :key="color"
+        <div
+            v-for="color in SYS_COLOR_THEME"
+            :key="color"
 
-        class="color-item pointer"
+            class="color-item pointer"
 
-        :data-color="color"
-        :data-selected="isSelected(color)"
+            :data-color="color"
+            :data-selected="isSelected(color)"
 
-        @click="toggleColorScheme(color)"
-      />
+            @click="toggleColorScheme(color)"
+        />
     </template>
 
     <app-select
@@ -23,18 +24,20 @@
 </template>
 
 <script setup lang="ts">
-  import { computed, ref } from "vue"
+  import { computed } from "vue"
 
   import type { AppChoiceInputProps, ColorSchemePickerProps } from "../../../interfaces/components/IInput"
 
-  import { SYS_COLOR_THEME } from "../../../constants/sysColorSchemes"
-
-  import AppChoiceInput from "./AppChoiceInput.vue"
-  import AppSelect from "../AppSelect.vue";
   import { currentScheme, useColorScheme } from "../../../composables/useColorScheme"
+
+  import { SYS_COLOR_THEME } from "../../../constants/sysColorSchemes"
 
   import type { ColorScheme } from "../../../types/sysColorSchemes"
 
+  import AppChoiceInput from "./AppChoiceInput.vue"
+  import AppSelect from "../AppSelect.vue"
+
+  // COMPOSABLES
   const colorScheme = useColorScheme()
 
   // BASE COMPONENT PROPS
@@ -47,7 +50,7 @@
     label: ""
   })
 
-  const selectedColor = ref<ColorScheme>(currentScheme.value)
+  const selectedColor = computed(() => currentScheme.value)
 
   const isSelected = (color: ColorScheme) => {
     return selectedColor.value === color
@@ -61,13 +64,17 @@
 </script>
 
 <style scoped>
+  .wrapper {
+    flex-wrap: wrap;
+  }
+
   .color-item {
-    width: 25px;
-    height: 25px;
+    width: 30px;
+    height: 30px;
 
     border-radius: var(--radius-full);
 
-    outline: 2px solid transparent;
+    outline: 3px dashed transparent;
     outline-offset: 3px;
   }
 

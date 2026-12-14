@@ -4,7 +4,7 @@ import { createPopupState, usePopup } from "./usePopup"
 
 import { FORM_TYPE } from "../../constants/components/forms"
 
-import type { FormRegularTemplate } from "../../interfaces/IForm"
+import type { FormRegularTemplate } from "../../interfaces/components/IForm"
 
 import type { FormContext } from "../../types/components/forms"
 import type { FormType, FormValues } from "../../types/components/forms"

@@ -98,7 +98,7 @@
     rightIcon: "",
 
     leftIconSize: "20px",
-    rightIconSize: "15px",
+    rightIconSize: "20px",
 
     titleFontSize: () => BUTTON_FONT_SIZE.MEDIUM,
     descriptionFontSize: () => BUTTON_FONT_SIZE.SMALL,

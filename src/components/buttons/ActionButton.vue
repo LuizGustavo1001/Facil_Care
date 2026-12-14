@@ -2,6 +2,7 @@
   <app-button
       v-bind="baseProps"
       :data-variant="buttonServices.getVariantClass(props.variant)"
+
       class="action-btn align-center flex gap-1"
       :style="[props.padding]"
   >

@@ -7,10 +7,12 @@ import { BORDER_RADIUS, PADDING_SIZE } from "../constants/sysStylish"
 import { useSnackbar } from "./components/useSnackbar"
 
 import type { WarningCode } from "../types/components/layout"
+import { useRoute } from "vue-router"
 
 export function useUtils() {
     const { t, te } = useI18n()
     const snackbar = useSnackbar()
+    const route = useRoute()
 
     /**
      * @param page - From lang or PAGES{}.
@@ -111,6 +113,13 @@ export function useUtils() {
         return value || fallback
     }
 
+    const getCurrentPageCategory = () => {
+        const category = route.params.category
+        return typeof category === "string"
+            ? category
+            : null
+    }
+
     return {
         getPageTitle,
         pageExists,
@@ -120,6 +129,8 @@ export function useUtils() {
         getBorderRadius,
         getPaddingStyle,
         copyClipboard,
-        getCssVar
+        getCssVar,
+
+        getCurrentPageCategory
     }
 }

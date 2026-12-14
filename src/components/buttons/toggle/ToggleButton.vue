@@ -50,5 +50,15 @@
   .toggle-button {
     padding: var(--spacing-sm) var(--spacing-xl);
     font-weight: var(--semi-bold-weight);
+
+    color: inherit;
+  }
+
+  .toggle-button[aria-pressed="false"]:hover {
+    background-color: var(--color-bg-hover);
+  }
+
+  .toggle-button[aria-pressed="true"] {
+    color: var(--color-text-btn-brand);
   }
 </style>

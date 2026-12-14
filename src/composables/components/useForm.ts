@@ -5,7 +5,7 @@ import { useUnitSystem } from "../useUnitSystem"
 import { useDate } from "../useDate"
 import { useUtils } from "../useUtils"
 
-import type { DynamicOption, FormButton, FormInput, FormRegularTemplate, PopupSettings, SelectOption } from "../../interfaces/IForm"
+import type { DynamicOption, FormButton, FormInput, FormRegularTemplate, PopupSettings, SelectOption } from "../../interfaces/components/IForm"
 import type { ActionButtonProps } from "../../interfaces/components/IButton"
 
 import type { DynamicData, FormRecord, Converter, FormValues, FormInputTag } from "../../types/components/forms"

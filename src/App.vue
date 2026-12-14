@@ -16,7 +16,7 @@
         :message="snackbarData.message"
         :type="snackbarData.type as SnackbarType"
 
-        @click="clearSnackar"
+        @click.stop="clearSnackbar"
     />
 
     <app-overlay />
@@ -143,7 +143,7 @@
   const {
     data: snackbarData,
     isActive: isSnackvarActive,
-    clear: clearSnackar
+    clear: clearSnackbar
   } = useSnackbar()
 
   const {

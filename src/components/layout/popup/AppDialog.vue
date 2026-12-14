@@ -31,7 +31,7 @@
 
 <script setup lang="ts">
   import type { ComponentPublicInstance } from "vue"
-  import type { PopupRefHolder } from "../../../interfaces/IPopup"
+  import type { PopupRefHolder } from "../../../interfaces/components/IPopup"
 
   interface Props {
     isOpen: boolean

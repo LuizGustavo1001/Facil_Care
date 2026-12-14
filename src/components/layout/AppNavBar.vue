@@ -1,18 +1,16 @@
 <template>
-  <div class="main-navigation-wrapper">
-    <nav class="main-navigation-bar flex gap-03 align-center justify-center">
-      <nav-bar-button
-          v-for="item in mainNavigationBar"
-          :key="item.id"
+  <nav class="main-navigation-bar flex gap-05 align-center justify-center">
+    <nav-bar-button
+        v-for="item in mainNavigationBar"
+        :key="item.id"
 
-          :to="item.href"
-          :isActive="isItemActive(item.id)"
-          :icon-line="item.iconLine"
-          :icon-fill="item.iconFill"
-          :label="getItemTitle(item.id)"
-      />
-    </nav>
-  </div>
+        :to="item.href"
+        :isActive="isItemActive(item.id)"
+        :icon-line="item.iconLine"
+        :icon-fill="item.iconFill"
+        :label="getItemTitle(item.id)"
+    />
+  </nav>
 </template>
 
 <script setup lang="ts">
@@ -65,6 +63,16 @@
 }
 
 .main-navigation-bar {
+  position: fixed;
+  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+  inset-inline: 0;
+  margin-inline: auto;
+
+  width: fit-content;
+  max-width: calc(100dvw - 2rem);
+
+  z-index: 4;
+
   padding: var(--spacing-2xs);
   border-radius: var(--radius-full);
   box-shadow: var(--shadow-elevation-sm);

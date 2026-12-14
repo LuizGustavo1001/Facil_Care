@@ -7,8 +7,8 @@
 }
 
 @font-face {
-    font-family: 'JetBrains Mono';
-    src: url('../fonts/JetBrainsMono-VariableFont_wght.ttf') format('woff2');
+    font-family: 'Azeret Mono';
+    src: url('../fonts/AzeretMono-VariableFont_wght.woff2') format('woff2');
     font-weight: 300 900;
     font-style: normal;
     font-display: swap;
@@ -19,7 +19,7 @@
 
     /* Font Families */
     --font-default: 'Albert Sans', system-ui;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-secondary: 'Azeret Mono', monospace;
 
     /* Font Scale */
     --font-size-100: 0.75rem;    /* 12px */

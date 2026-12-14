@@ -1,5 +1,5 @@
 <template>
-  <div class="app-choice-input app-input-field">
+  <div class="app-choice-input app-input-field tap-highlight">
     <p
         v-if="label"
         class="input-label text-muted"
@@ -7,7 +7,7 @@
       {{ label }}
     </p>
 
-    <div class="choices-wrapper flex gap-05">
+    <div class="choices-wrapper flex gap-1">
       <slot name="choices" />
     </div>
   </div>

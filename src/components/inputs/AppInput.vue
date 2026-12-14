@@ -3,7 +3,7 @@
       :id="props.inputId"
       v-model="formattedModel"
       :type="props.inputType"
-      :name="props.inputName"
+      :name="props.name"
       v-bind="$attrs"
       class="app-input"
   />

@@ -54,12 +54,12 @@
   import { useForm } from "../../../composables/components/useForm"
   import { useUtils } from "../../../composables/useUtils"
 
-  import type { FormRegularTemplate } from "../../../interfaces/IForm"
-  import type { FormButton } from "../../../interfaces/IForm"
+  import type { FormRegularTemplate } from "../../../interfaces/components/IForm"
+  import type { FormButton } from "../../../interfaces/components/IForm"
 
   import { FORM_TYPE } from "../../../constants/components/forms"
 
-  import type { PopupRefHolder } from "../../../interfaces/IPopup"
+  import type { PopupRefHolder } from "../../../interfaces/components/IPopup"
   import type { FormType } from "../../../types/components/forms"
 
   import AppDialog from "./AppDialog.vue"

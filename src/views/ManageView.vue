@@ -89,7 +89,7 @@
   import type { IAllergy } from "../interfaces/IAllergy"
   import type { IEmergencyContact } from "../interfaces/IEmergencyContact"
   import type { IMedicine } from "../interfaces/IMedicine"
-  import type { FormPopupTemplate } from "../interfaces/IForm"
+  import type { FormPopupTemplate } from "../interfaces/components/IForm"
 
   import type { WarningCode } from "../types/components/layout"
 

@@ -42,7 +42,7 @@
   import { useUtils } from "../composables/useUtils"
   import { usePreferences } from "../composables/usePreferences"
 
-  import type { PreferenceItem } from "../interfaces/IPreferences"
+  import type { PreferenceItem } from "../interfaces/components/IPreferences"
 
   import { SYS_PAGE } from "../constants/sysPages"
   import { SYS_PREFERENCE_COMPONENT } from "../constants/sysPreferences"
@@ -68,8 +68,8 @@
         return {
           ...genericProps,
           options: item.options?.map(option => ({
-            id: option.id,
-            label: utils.getOptionTranslate(item.id, option.id)
+            id: option,
+            label: utils.getOptionTranslate(item.id, option)
           })) ?? []
         }
 
@@ -77,8 +77,8 @@
         return {
           ...genericProps,
           options: item.options?.map(option => ({
-            value: option.id,
-            label: utils.getOptionTranslate(item.id, option.id)
+            value: option,
+            label: utils.getOptionTranslate(item.id, option)
           })) ?? []
         }
     }

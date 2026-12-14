@@ -7,6 +7,7 @@
         :popupRef="formPopup.popupRef"
         :template="formTemplate"
         :inputValue="formValues"
+
         @submitForm="handleSubmit"
     />
 
@@ -22,12 +23,12 @@
         <!-- Category Title -->
         <div class="section-title-container flex">
           <div class="flex-grow-1">
-            <h2 class="section-title">{{ getCategoryTitle(category) }}</h2>
+            <h2 class="section-title">{{ emergency.getCategoryTitle(category) }}</h2>
             <p
-                v-if="getCategoryTitle(category)"
+                v-if="emergency.getCategoryTitle(category)"
                 class="section-description text-muted"
             >
-              {{ getCategorySubtitle(category) }}
+              {{ emergency.getCategorySubtitle(category) }}
             </p>
           </div>
 
@@ -37,18 +38,21 @@
               class="edit-link"
           >
             {{ utils.getTranslate(`utils.edit`) }}
-            <app-icon :icon="icons['pencil-fill']"/>
+            <app-icon :icon="icons['pencil-fill']" />
           </router-link>
         </div>
 
         <!-- Category Item List -->
         <grouped-container>
           <component
-              :is="buttonComponent(category)"
               v-for="btn in category.buttons"
               :key="btn.id"
+
+              :is="emergency.getButtonComponent(category)"
               v-bind="getButtonProps(category, btn)"
+
               class="width-full"
+
               @click="handleButtonAction(category, btn, $event)"
           />
         </grouped-container>
@@ -60,7 +64,6 @@
 <style scoped></style>
 
 <script setup lang="ts">
-  import type { Component } from "vue"
   import { computed, onMounted, ref } from "vue"
 
   import { icons } from "../assets/icons/icons"
@@ -71,6 +74,7 @@
   import { useDate } from "../composables/useDate"
   import { useForm } from "../composables/components/useForm"
   import { useFormPopup } from "../composables/components/useFormPopup"
+  import { useEmergencyData } from "../composables/components/useEmergencyData"
 
   import PatientController from "../controllers/PatientController"
   import MedicineController from "../controllers/MedicineController"
@@ -87,43 +91,20 @@
   import type { IAllergy } from "../interfaces/IAllergy"
   import type { IEmergencyContact } from "../interfaces/IEmergencyContact"
   import type { IMedicine } from "../interfaces/IMedicine"
-  import type { FormPopupTemplate } from "../interfaces/IForm"
+  import type { FormPopupTemplate } from "../interfaces/components/IForm"
+  import type { ButtonConfig, CategoryConfig } from "../interfaces/components/IEmergencyData"
 
   import type { FormValues, FormContext } from "../types/components/forms"
   import type { WarningCode } from "../types/components/layout"
 
   import { SYS_PAGE } from "../constants/sysPages"
   import { ACTION_BUTTON_COMPONENT, BUTTON_TAG } from "../constants/components/tags"
+  import { BUTTON_ACTION } from "../constants/components/emergencyData"
 
   import AppHeader from "../components/layout/AppHeader.vue"
-  import ActionButton from "../components/buttons/ActionButton.vue"
-  import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
   import FormDialog from "../components/layout/popup/FormDialog.vue"
   import AppIcon from "../components/icons/AppIcon.vue"
   import GroupedContainer from "../components/lists/GroupedContainer.vue"
-  import EmergencyItem from "../components/contentItem/EmergencyItem.vue"
-
-  // TYPES & INTERFACES
-  // Emegergency data button template
-  interface ButtonConfig {
-    id: string
-    title?: string
-    subtitle?: string[]
-    icon?: string
-    iconFill?: string
-    color?: string
-    href?: string
-  }
-
-  // Emegergency data category template
-  interface CategoryConfig {
-    id: string
-    action?: string
-    component?: string
-    buttons?: ButtonConfig[]
-    edit?: boolean
-    href?: string
-  }
 
   // COMPOSABLES
   const utils = useUtils()
@@ -131,6 +112,7 @@
   const date = useDate()
   const form = useForm()
   const formPopup = useFormPopup()
+  const emergency = useEmergencyData()
 
   // COMPUTED PROPERTIES
   const isFormOpen = computed<boolean>(() => formPopup.isOpen.value)
@@ -193,11 +175,8 @@
           dbButtons = [
             ...emergencyContacts.value.map((contact) => ({
               id: String(contact._id),
-              title: contact.name,
-              subtitle: [
-                contact.phone || "",
-                utils.getOptionTranslate("kinship", String(contact.kinship))
-              ]
+              title: `${contact.name} (${utils.getOptionTranslate("kinship", String(contact.kinship))})`,
+              subtitle: [ contact.phone || "" ]
             })),
             ...currentButtons
           ]
@@ -260,7 +239,7 @@
   const handleButtonAction = (category: CategoryConfig, button: ButtonConfig, event: Event) => {
     formPopup.triggerRef.value = event.currentTarget as HTMLElement
 
-    if(category.action === "popup") {
+    if(category.action === BUTTON_ACTION.POPUP) {
       const popupTemplate = (formTemplates as FormPopupTemplate[])
           .find(item => item.id === button.id) ?? null
 
@@ -281,18 +260,6 @@
     }
   }
 
-  // Returns the current button component
-  const buttonComponent = (category: CategoryConfig): Component => {
-    switch(category.component) {
-      case ACTION_BUTTON_COMPONENT.COLORFUL:
-        return ActionButtonColorful
-      case ACTION_BUTTON_COMPONENT.REGULAR:
-        return ActionButton
-      default:
-        return EmergencyItem
-    }
-  }
-
   // Returns the current button properties
   const getButtonProps = (category: CategoryConfig, button: ButtonConfig): Record<string, unknown> => {
     return {
@@ -304,29 +271,29 @@
   // Returns the current button component properties
   const getButtonPropsComponent = (category: CategoryConfig, button: ButtonConfig): Record<string, unknown> => {
     if(category.component === ACTION_BUTTON_COMPONENT.COLORFUL) {
-      const title = category.action === "popup"
+      const title = category.action === BUTTON_ACTION.POPUP
           ? form.getInputLabel(button.id, button as any)
-          : getButtonTitle(category, button)
+          : emergency.getButtonTitle(category, button)
 
       return {
         leftIcon: button.icon ?? button.iconFill ?? null,
         color: button.color,
         title: title,
-        description: getButtonSubtitle(category, button)[0],
+        description: emergency.getButtonSubtitle(category, button)[0],
         to: button.href || "#"
       }
     }
 
     // Fallback
     return {
-      title: getButtonTitle(category, button),
-      description: getButtonSubtitle(category, button)
+      title: emergency.getButtonTitle(category, button),
+      description: emergency.getButtonSubtitle(category, button)
     }
   }
 
   // Returns the current button action type
   const getButtonPropsAction = (category: CategoryConfig): Record<string, unknown> => {
-    if(category.action === "popup") {
+    if(category.action === BUTTON_ACTION.POPUP) {
       return {
         rightIcon: icons["pencil-line"],
         tag: BUTTON_TAG.BUTTON,
@@ -334,14 +301,14 @@
       }
     }
 
-    if(category.action === "externalLink") {
+    if(category.action === BUTTON_ACTION.EXTERNAL_LINK) {
       return {
         rightIcon: icons["external-link"],
         target: "_blank"
       }
     }
 
-    if(category.action === "internalLink") {
+    if(category.action === BUTTON_ACTION.INTERNAL_LINK) {
       return {
         rightIcon: icons["chevron-right"],
         tag: BUTTON_TAG.ROUTER
@@ -352,35 +319,6 @@
     return {
       tag: BUTTON_TAG.BUTTON
     }
-  }
-
-  // Returns the translated button title
-  const getButtonTitle = (category: CategoryConfig, button: ButtonConfig): string => {
-    return button.title
-        ? button.title
-        : utils.getTranslate(`views.emergencyData.categories.${category.id}.buttons.${button.id}.title`)
-  }
-
-  // Returns the translated button subtitle
-  const getButtonSubtitle = (category: CategoryConfig, button: ButtonConfig): string[] => {
-    // 1. Gets from database
-    if(button.subtitle) return button.subtitle
-
-    // 2. Gets from translate or Fallback
-    const key = `views.emergencyData.categories.${category.id}.buttons.${button.id}.subtitle`
-    return [utils.getTranslate(key)]
-  }
-
-  // Returns the category translated title
-  const getCategoryTitle = (category: CategoryConfig): string => {
-    const key = `views.emergencyData.categories.${category.id}.title`
-    return utils.getTranslate(key)
-  }
-
-  // Returns the category translated subtitle
-  const getCategorySubtitle = (category: CategoryConfig): string => {
-    const key = `views.emergencyData.categories.${category.id}.subtitle`
-    return utils.getTranslate(key)
   }
 
   // Handle submit form event (updated data)

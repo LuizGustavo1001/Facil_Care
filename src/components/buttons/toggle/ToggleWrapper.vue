@@ -11,30 +11,32 @@
         class="toggle-wrapper width-fit relative"
         :style="groupStyle"
     >
+
       <!-- Selected Background -->
       <div
           class="selected-item-bg absolute"
           :style="indicatorStyle"
       />
+
       <!-- Options -->
-      <toggle-button
-          v-for="(option, index) in props.options"
-          :key="index"
+        <toggle-button
+            v-for="(option, index) in props.options"
+            :key="index"
 
-          :text="option.label"
-          :is-selected="model === option.id"
-          :style="{ gridColumn: index + 1 }"
+            :text="option.label"
+            :is-selected="model === option.id"
+            :style="{ gridColumn: index + 1 }"
 
-          @click="model = option.id"
-      />
+            @click="model = option.id"
+        />
     </div>
   </div>
 
 </template>
 
 <script setup lang="ts">
-  import ToggleButton from "./ToggleButton.vue"
   import { computed } from "vue"
+  import ToggleButton from "./ToggleButton.vue"
 
   interface ToggleOption {
     id: string
@@ -90,7 +92,7 @@
 
   .selected-item-bg {
     position: absolute;
-    background: var(--color-bg-brand-secondary);
+    background: var(--color-bg-brand);
     border-radius: var(--radius-full);
     transition:
         transform 250ms cubic-bezier(0.2, 0, 0, 1),
@@ -102,6 +104,5 @@
     position: relative;
     z-index: 1;
     width: 100%;
-    color: inherit;
   }
 </style>

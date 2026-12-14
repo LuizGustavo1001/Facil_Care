@@ -64,7 +64,7 @@
   const currentBackupCategory = computed<BackupCategory | null>(() => {
     const category = route.params.category
 
-    if (typeof category !== "string" || !Object.hasOwn(dataManagementView.categories, category)) return null
+    if(typeof category !== "string" || !Object.hasOwn(dataManagementView.categories, category)) return null
 
     return category as BackupCategory
   })

@@ -1,6 +1,6 @@
 import type { Component } from "vue"
 
-import type { PreferenceHandler, PreferenceItem } from "../interfaces/IPreferences"
+import type { PreferenceHandler, PreferenceItem } from "../interfaces/components/IPreferences"
 import type { SysPreferenceComponent, SystemPreference } from "../types/sysPreferences"
 
 import { SYS_PREFERENCE, SYS_PREFERENCE_COMPONENT } from "../constants/sysPreferences"

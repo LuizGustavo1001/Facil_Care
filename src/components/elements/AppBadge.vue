@@ -12,7 +12,7 @@
         size="20px"
     />
 
-    <p class="flex-grow-1">{{ props.text }}</p>
+    <p class="flex-grow-1 medium-weight" :class="computedAlignCenter">{{ props.text }}</p>
   </div>
 </template>
 
@@ -50,25 +50,34 @@
 
     color?: ButtonColor
     spacing?: ButtonPadding
+
+    alignCenter?: boolean
     icon?: string
   }
 
   // PROPS DEFAULT VALUES
   const props = withDefaults(defineProps<Props>(), {
     text: "",
-    textFontSize: () => BADGE_FONT_SIZE.NORMAL,
-    color: currentScheme.value as ButtonColor,
+    textFontSize: () => BADGE_FONT_SIZE.SMALL,
     spacing: () => BUTTON_PADDING.EXTRA_SMALL,
+
+    alignCenter: true,
     icon: ""
   })
 
   // COMPUTED PROPERTIES
   const computedColor = computed(() => {
-    if(!Object.values(BUTTON_COLOR).includes(props.color)) {
-      return BUTTON_COLOR.BLUE
-    }
+    const color = props.color ?? currentScheme.value
 
-    return props.color
+    return Object.values(BUTTON_COLOR).includes(color)
+        ? color
+        : BUTTON_COLOR.BLUE
+  })
+
+  const computedAlignCenter = computed(() => {
+    return props.alignCenter
+        ? "text-center"
+        : ""
   })
 </script>
 
@@ -77,7 +86,8 @@
   .badge {
     border-radius: var(--radius-lg);
     font-size: var(--font-caption);
-    font-family: var(--font-mono), monospace;
+    font-family: var(--font-secondary);
+
   }
 
   /* VARIANTS */

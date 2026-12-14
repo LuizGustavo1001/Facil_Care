@@ -67,7 +67,7 @@
   import VitalSignController from "../controllers/VitalSignController"
 
   import type { ICaregiver } from "../interfaces/ICaregiver"
-  import type { FormRegularTemplate } from "../interfaces/IForm"
+  import type { FormRegularTemplate } from "../interfaces/components/IForm"
 
   import type { WarningCode } from "../types/components/layout"
 

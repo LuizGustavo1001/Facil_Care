@@ -39,6 +39,7 @@
       <app-badge
         :color="props.scheduledBadgeColor"
         :text="props.scheduleTime"
+
       />
     </template>
   </app-item>

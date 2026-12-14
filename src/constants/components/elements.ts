@@ -10,5 +10,5 @@ export const CHIPS_VARIANT = {
 // 2. App Badge
 export const BADGE_FONT_SIZE = {
     SMALL: { fontSize: `var(--font-caption)` },
-    NORMAL: { fontSize: `var(--font-body-sm)` },
+    NORMAL: { fontSize: `var(--font-body-sm)` }
 } as const

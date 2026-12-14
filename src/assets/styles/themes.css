@@ -22,7 +22,7 @@ body[data-theme="light"] {
     --color-text-purple: var(--purple-700);
 
     --color-text-btn-primary: var(--gray-900);
-    --color-text-btn-primary-subtle: var(--gray-800);
+    --color-text-btn-primary-subtle: var(--gray-600);
 
     --color-text-btn-brand: var(--scheme-100);
     --color-text-btn-brand-subtle: var(--scheme-200);
@@ -39,9 +39,9 @@ body[data-theme="light"] {
             transparent
     );
 
-    --color-bg-brand: var(--scheme-700);
-    --color-bg-brand-subtle: var(--scheme-600);
-    --color-bg-brand-secondary: var(--scheme-500);
+    --color-bg-brand: var(--scheme-500);
+    --color-bg-brand-subtle: var(--scheme-400);
+    --color-bg-brand-secondary: var(--scheme-600);
     --color-bg-brand-hover: var(--scheme-500);
 
     --color-bg-red: var(--red-200);

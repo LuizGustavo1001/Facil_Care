@@ -35,7 +35,7 @@
               :icon="icons['time-line']"
               :spacing="BUTTON_PADDING.EXTRA_SMALL"
 
-              :color="date.getDayPeriodColor()"
+              :color="currentScheme"
 
               :text-font-size="BADGE_FONT_SIZE.SMALL"
           />
@@ -97,6 +97,7 @@
   import { pages, homeView } from "../locales/projectConfig"
   import { icons } from "../assets/icons/icons"
 
+  import { currentScheme } from "../composables/useColorScheme"
   import { useSnackbar } from "../composables/components/useSnackbar"
   import { useUtils } from "../composables/useUtils"
   import { useDate } from "../composables/useDate"
@@ -139,9 +140,7 @@
 
   // COMPUTED
   const dayPeriodColorStyle = computed(() => {
-    const dayPeriodColor = date.getDayPeriodColor()
-
-    return utils.getCssVar(`--color-bg-${dayPeriodColor}`, document.body)
+    return utils.getCssVar(`--color-bg-${currentScheme.value}`, document.body)
   })
 
   // FUNCTIONS
@@ -178,13 +177,22 @@
 <style scoped>
   .home-view {
     border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+    background:
+        linear-gradient(
+            300deg,
+            var(--color-bg-primary),
+            color-mix(
+                in srgb,
+                v-bind(dayPeriodColorStyle) 40%,
+                var(--color-bg-primary)
+            )
+      );
   }
 
   .home-hero:before {
     content: "";
     position: absolute;
     inset: 0;
-    background: linear-gradient(to right, var(--color-bg-primary), v-bind(dayPeriodColorStyle));
 
     z-index: -1;
   }
@@ -216,7 +224,7 @@
   }
 
   /* HIGH CONTRAST */
-  [data-theme="highContrast"] .home-hero {
+  [data-theme="highContrast"] .home-view {
     background: var(--color-bg-subtle);
     color: inherit;
   }
