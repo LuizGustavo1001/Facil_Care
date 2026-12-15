@@ -289,6 +289,11 @@
     border: 1px solid var(--color-border-default-subtle);
   }
 
+  .section-title {
+    font-family: var(--font-secondary);
+    font-size: var(--font-body-lg);
+  }
+
   .list-transition-enter-active,
   .list-transition-leave-active {
     transition:

@@ -23,11 +23,6 @@
 
   import AppButton from "../AppButton.vue"
 
-  const emit = defineEmits<{
-    click: []
-  }>()
-
-
   // BASE COMPONENT PROPS
   const baseProps = computed<AppButtonProps>(() => ({
     tag: BUTTON_TAG.BUTTON,

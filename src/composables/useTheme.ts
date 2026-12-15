@@ -3,7 +3,7 @@ import { ref } from "vue"
 import { THEME_PREFERENCE, SYS_THEME } from "../constants/sysThemes"
 import type { SysTheme, SysThemePreference } from "../types/sysThemes"
 
-const currentTheme = ref<SysTheme>(SYS_THEME.LIGHT) // current applied theme
+export const currentTheme = ref<SysTheme>(SYS_THEME.LIGHT) // current applied theme
 const currentPreference = ref<SysThemePreference>(THEME_PREFERENCE.SYSTEM) // user's preference selection
 
 export function useTheme() {

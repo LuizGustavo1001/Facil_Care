@@ -1,3 +1,5 @@
+import type { FormOption } from "./IForm"
+
 export interface AppInputProps {
     value?: string | number
     inputId?: string
@@ -27,3 +29,10 @@ export interface AppChoiceInputProps extends InputWithLabel {}
 export interface ColorSchemePickerProps extends AppChoiceInputProps {}
 
 export interface WeekDaysInputProps extends AppChoiceInputProps {}
+
+export interface ToggleWrapperProps {
+    label?: string
+    options: FormOption[]
+}
+
+export interface ToggleInputProps extends ToggleWrapperProps, AppInputProps {}

@@ -818,7 +818,7 @@ export const formTemplates = [
                     options: [
                         {
                             id: "o_negative",
-                            value: "o_negative",
+                            value: "o_negative"
                         },
                         {
                             id: "o_positive",
@@ -895,18 +895,20 @@ export const formTemplates = [
                 },
                 {
                     id: "routeAdmin",
-                    tag: INPUT_TYPE.SELECT,
+                    tag: INPUT_TYPE.TOGGLE_BUTTON,
                     name: "routeAdmin",
                     for: "routeAdmin",
                     required: true,
                     options: [
                         {
                             id: "oral",
-                            value: "oral"
+                            value: "oral",
+                            label: `options.routeAdmin.oral`
                         },
                         {
                             id: "cutaneous",
-                            value: "cutaneous"
+                            value: "cutaneous",
+                            label: `options.routeAdmin.cutaneous`
                         }
                     ]
                 },

@@ -24,6 +24,7 @@ import WeekdaysInput from "../../components/inputs/choice/WeekdaysInput.vue"
 import NumberPicker from "../../components/inputs/digitPicker/NumberPicker.vue"
 import MoodInput from "../../components/inputs/MoodInput.vue"
 import BloodPressureInput from "../../components/inputs/BloodPressureInput.vue"
+import ToggleInput from "../../components/inputs/ToggleInput.vue";
 
 export function useForm(){
     const isSubmitting = ref<boolean>(false)
@@ -180,6 +181,9 @@ export function useForm(){
 
             case INPUT_TYPE.BLOOD_PRESSURE:
                 return BloodPressureInput
+
+            case INPUT_TYPE.TOGGLE_BUTTON:
+                return ToggleInput
 
             default:
                 return null
@@ -383,6 +387,14 @@ export function useForm(){
                 }
             }
 
+            case INPUT_TYPE.TOGGLE_BUTTON:
+                return {
+                    label: title ?? "",
+                    name: input.name,
+                    modelValue: currentValue ?? "",
+                    options: input.options
+                }
+
             default:
                 return {}
         }
@@ -406,7 +418,7 @@ export function useForm(){
 
                 options.push({
                     placeholder: label || option.label || String(option.value),
-                    value: option.value
+                    value: option.value ?? ""
                 })
             }
         }
