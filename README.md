@@ -116,8 +116,6 @@ System Pictures
 2. **Automated Inventory Management**: Automatic deduction of available medication stock upon confirmation of a dose, with visual alerts for replenishment
 3. **Voice Synthesis (Web Speech API)**: Reading reminders and medication schedules aloud to assist individuals with visual impairments
 4. **PDF Reports**: Local generation of formatted medical reports, including charts, using the `jsPDF` library
-5. **Verify the validity of the backup file**
-6. **Adapt the blood pressure form**
 
 ---
 - `*` Generating a patient backup QR code requires an **internet connection**, due to the character limit constraints of the code format.
