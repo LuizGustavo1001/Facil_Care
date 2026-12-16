@@ -95,16 +95,15 @@
     transition: all 0.2s ease
   }
   .nav-bar-button[data-active="true"] {
-    background: var(--color-bg-hover);
+    background: var(--color-bg-subtle);
     color: var(--color-text-brand);
   }
   .nav-bar-button:hover {
-    background: var(--color-bg-subtle);
+    background: var(--color-bg-hover);
   }
 
   /* HIGH CONTRAST */
   [data-theme="highContrast"] .nav-bar-button[data-active="true"] {
     color: var(--color-text-brand);
   }
-
 </style>
