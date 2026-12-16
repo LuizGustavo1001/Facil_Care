@@ -111,13 +111,12 @@ System Pictures
 
 ---
 
-## Recursos Futuros
+## Future Features
 1. **Visual Monitoring of Lesions**: Use of the device's camera to create a photographic record of physical changes or bodily conditions
 2. **Automated Inventory Management**: Automatic deduction of available medication stock upon confirmation of a dose, with visual alerts for replenishment
 3. **Voice Synthesis (Web Speech API)**: Reading reminders and medication schedules aloud to assist individuals with visual impairments
 4. **PDF Reports**: Local generation of formatted medical reports, including charts, using the `jsPDF` library
 
----
 - `*` Generating a patient backup QR code requires an **internet connection**, due to the character limit constraints of the code format.
 - `**` Personal data is stored exclusively within the application; no developer should have intentional access to this information.
 - `***` The system serves as a tool to support daily routines; the accuracy of the scheduled times and dosage information entered is the sole responsibility of the user or caregiver.
