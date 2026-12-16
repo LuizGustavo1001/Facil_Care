@@ -115,6 +115,7 @@
   import { useConfirmPopup } from "./composables/components/useConfirmPopup"
   import { useColorScheme } from "./composables/useColorScheme"
   import { useScrollRestoration } from "vue-router/experimental"
+  import { usePWATheme } from "./composables/usePWATheme"
 
   import type { SnackbarType } from "./types/components/layout"
 
@@ -188,6 +189,7 @@
     initColorScheme()
     initLanguage()
     initUnitSystem()
+    usePWATheme()
 
     await requestPersistence()
     await notificationsController.removeOlds()

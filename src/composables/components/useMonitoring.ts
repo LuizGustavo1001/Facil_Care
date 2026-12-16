@@ -1,12 +1,18 @@
-import { useRoute } from "vue-router"
+import { toValue } from "vue"
+import type { MaybeRefOrGetter } from "vue"
+
 import { useDate } from "../useDate"
 import { useSnackbar } from "./useSnackbar"
 import { useUtils } from "../useUtils"
 
 import { FOLLOW_UPS_PAGE, SYS_PAGE, VITAL_SIGNS_PAGE } from "../../constants/sysPages"
+import { METRIC_ITEM } from "../../constants/components/monitoring"
+import { USER_MOOD_ICON } from "../../constants/components/appItems"
 
 import type { FollowUpType, MonitoringRecord, VitalSignType } from "../../types/sysPages"
 import type  { WarningCode } from "../../types/components/layout"
+import type { UserMood } from "../../types/components/appItems"
+import type { MonitoringMetricItemType }  from "../../types/components/monitoring"
 
 import FollowUpController from "../../controllers/FollowUpController"
 import VitalSignController from "../../controllers/VitalSignController"
@@ -14,8 +20,13 @@ import CaregiverController from "../../controllers/CaregiverController"
 
 import type { FormattedMonitoringItem } from "../../interfaces/components/IMonitoring"
 
-export function useMonitoring() {
-    const route = useRoute()
+import MoodItem from "../../components/contentItem/monitoring/MoodItem.vue"
+import MonitoringItem from "../../components/contentItem/MonitoringItem.vue"
+import GridList from "../../components/lists/GridList.vue"
+import GroupedContainer from "../../components/lists/GroupedContainer.vue"
+import MonitoringMetricItem from "../../components/contentItem/monitoring/MonitoringMetricItem.vue"
+
+export function useMonitoring(currentCategory: MaybeRefOrGetter<string | null>, currentMonitoring: MaybeRefOrGetter<string | null>) {
     const date = useDate()
     const utils = useUtils()
     const snackbar = useSnackbar()
@@ -24,13 +35,8 @@ export function useMonitoring() {
     const vitalSignsController = new VitalSignController()
     const caregiverController = new CaregiverController()
 
-    const getCurrentMonitoringLabel = () => {
-        const monitoring = route.params.monitoring
-
-        return typeof monitoring === "string"
-            ? monitoring
-            : null
-    }
+    const getCategory = () => toValue(currentCategory)
+    const getMonitoring = () => toValue(currentMonitoring)
 
     const getItemTitle = (item: FormattedMonitoringItem): string => {
         if(item.type === "mood") {
@@ -78,38 +84,38 @@ export function useMonitoring() {
         return `${date.getFormatted(start, false)} - ${date.getFormatted(end, false)}`
     }
 
-    const monitoringPageExists = (currentCategory: string | null, currentMonitoringLabel: string | null): boolean => {
-        if(currentCategory === SYS_PAGE['FOLLOW_UPS']) {
-            return FOLLOW_UPS_PAGE.includes(currentMonitoringLabel as FollowUpType)
+    const monitoringPageExists = (): boolean => {
+        if(getCategory() === SYS_PAGE['FOLLOW_UPS']) {
+            return FOLLOW_UPS_PAGE.includes(getMonitoring() as FollowUpType)
         }
 
-        if(currentCategory === SYS_PAGE['VITAL_SIGNS']) {
-            return VITAL_SIGNS_PAGE.includes(currentMonitoringLabel as VitalSignType)
+        if(getCategory() === SYS_PAGE['VITAL_SIGNS']) {
+            return VITAL_SIGNS_PAGE.includes(getMonitoring() as VitalSignType)
         }
 
         return false
     }
 
-    const getMonitoringRecords = async (currentCategory: string | null, currentMonitoringLabel: string | null) => {
-        switch(currentCategory) {
+    const getMonitoringRecords = async () => {
+        switch(getCategory()) {
             case SYS_PAGE.FOLLOW_UPS:
-                return followUpsController.getByField(currentMonitoringLabel as FollowUpType)
+                return followUpsController.getByField(getMonitoring() as FollowUpType)
 
             case SYS_PAGE.VITAL_SIGNS:
-                return vitalSignsController.getByField(currentMonitoringLabel as VitalSignType)
+                return vitalSignsController.getByField(getMonitoring() as VitalSignType)
 
             default:
                 return null
         }
     }
 
-    const loadMonitoringData = async (currentCategory: string | null, currentMonitoringLabel: string | null): Promise<MonitoringRecord[]> => {
-        if(!monitoringPageExists(currentCategory, currentMonitoringLabel)) {
+    const loadMonitoringData = async (): Promise<MonitoringRecord[]> => {
+        if(!monitoringPageExists()) {
             return []
         }
 
         try {
-            const result = await getMonitoringRecords(currentCategory, currentMonitoringLabel)
+            const result = await getMonitoringRecords()
 
             if(result?.success && Array.isArray(result.data)) {
                 return result.data
@@ -124,12 +130,12 @@ export function useMonitoring() {
     }
 
     // Executes the database query to delete an item
-    const handleDeleteConfirmed = async (item: FormattedMonitoringItem, currentCategory: string | null, currentMonitoring: string | null): Promise<MonitoringRecord[]> => {
+    const handleDeleteConfirmed = async (item: FormattedMonitoringItem): Promise<MonitoringRecord[]> => {
         let result
 
         const itemId = item.id as number
 
-        switch(currentCategory) {
+        switch(getCategory()) {
             case SYS_PAGE.VITAL_SIGNS:
                 result = await vitalSignsController.delete(itemId)
                 break
@@ -144,7 +150,7 @@ export function useMonitoring() {
         snackbar.open(result.code as WarningCode)
 
         if(result.success) {
-            return loadMonitoringData(currentCategory, currentMonitoring)
+            return loadMonitoringData()
         }
 
         return []
@@ -172,14 +178,56 @@ export function useMonitoring() {
         return description
     }
 
+    const isMetricItem = (): boolean => {
+        return METRIC_ITEM.includes(getMonitoring() as MonitoringMetricItemType)
+    }
+
+    const getItemCardComponent = () => {
+        if(getMonitoring() === SYS_PAGE['MOOD']) return MoodItem
+
+        if(isMetricItem()) return MonitoringMetricItem
+
+        return MonitoringItem
+    }
+
+    const getContainerComponent = () => {
+        if(getMonitoring() === SYS_PAGE.MOOD || isMetricItem()) return GridList
+
+        return GroupedContainer
+    }
+
+    const getItemCardProps = (item: FormattedMonitoringItem) => {
+        if(getMonitoring() === SYS_PAGE['MOOD']) {
+            return {
+                moodLabel: getItemTitle(item),
+                moodIcon: USER_MOOD_ICON[item.value.toUpperCase() as UserMood],
+                moodDescription: item.description
+            }
+        }
+
+        if(isMetricItem()) {
+            return {
+                metricValue: Number(item.value),
+                observations: item.description
+            }
+        }
+
+        return {
+            title: getItemTitle(item),
+            description: item.description
+        }
+    }
+
     return {
-        getCurrentMonitoringLabel,
         getCurrentPeriod,
         getPeriodLabel,
         monitoringPageExists,
         getItemTitle,
         loadMonitoringData,
         handleDeleteConfirmed,
-        formatItemDescription
+        formatItemDescription,
+        getItemCardComponent,
+        getContainerComponent,
+        getItemCardProps
     }
 }

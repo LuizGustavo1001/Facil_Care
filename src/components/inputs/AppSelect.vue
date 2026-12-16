@@ -1,5 +1,5 @@
 <template>
-  <div class="app-input-field tap-highlight">
+  <div class="app-input-field hover tap-highlight">
     <!-- Select Input -->
 
     <!-- Label -->

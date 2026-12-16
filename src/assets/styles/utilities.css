@@ -161,18 +161,19 @@
     padding-bottom: 0;
 
     background: var(--color-bg-subtle);
-    border-radius: var(--radius-md);
-    border: 1px solid var(--color-border-default-subtle);
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border-default);
 
     cursor: text;
 
     transition: all 0.2s ease;
 }
 
-.app-input-field:hover,
-.app-input-field:focus-within {
+.app-input-field.hover:hover,
+.app-input-field.hover:focus-within {
     border-color: var(--color-border-brand);
     box-shadow: var(--shadow-focus);
+    background: var(--color-bg-hover);
 }
 
 .input-label {
@@ -229,6 +230,10 @@
 .text-muted {
     color: var(--color-text-primary-muted);
 }
+.text-muted-secondary {
+    color: var(--color-text-secondary);
+}
+
 .text-destructive {
     color: var(--red-500);
 }
@@ -248,8 +253,8 @@
 }
 
 .category-title {
-    color: var(--color-text-brand-subtle);
-    font-weight: var(--semi-bold-weight);
+    color: var(--color-text-secondary);
+    font-weight: var(--bold-weight);
     font-size: var(--font-heading-3);
 }
 

@@ -580,6 +580,12 @@ export default {
                     subtitle: `To offer a complete experience, the system requires some specific permissions that operate strictly on the user’s device`,
                     contents: [
                         {
+                            title: "Device Camera",
+                            regularSubtitles: [
+                                "Device camera are used only at patient data backup throught the QR code scan"
+                            ]
+                        },
+                        {
                             title: "Notifications (under development)",
                             regularSubtitles: [
                                 `Notifications are used only to trigger visual and sound alerts at the exact administration time for each registered medication`
@@ -607,7 +613,7 @@ export default {
                         {
                             title: "Data Tranfer",
                             regularSubtitles: [
-                                `When choosing to transfer data to another device via QR Code, FácilCare establishes a direct peer-to-peer connection between the two browsers`,
+                                `When choosing to transfer data to another device via QR Code, FácilCare establishes a direct peer-to-peer connection between the two devices`,
                                 `Network Note: A temporary internet connection is required to initially establish P2P pairing via QR code. No patient data is stored on that 
                                 server—data traffic moves directly between the two devices`
                             ]

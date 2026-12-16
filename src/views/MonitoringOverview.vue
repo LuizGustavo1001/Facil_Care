@@ -29,9 +29,11 @@
 
           <icon-button
               :icon="icons['chevron-right']"
-              :variant="ICON_BTN_VARIANT.SUBTLE"
               size="25px"
+
+              :variant="ICON_BTN_VARIANT.SUBTLE"
               :disabled="selectedWeekOffset === 0"
+
               @click="navigatePeriod(1)"
           />
         </div>
@@ -55,34 +57,20 @@
                 class="main-section regular gap-1"
                 :key="selectedWeekOffset"
             >
-              <mood-list
-                  v-if="currentMonitoring === SYS_PAGE.MOOD"
-                  style="flex-wrap: wrap"
+              <component
+                :is="currentContainerComponent"
               >
-                <mood-item
-                    v-for="item in weeklyFormattedData"
-                    :key="item.id"
+                <component
+                  :is="currentMonitoringItemComponent"
 
-                    :moodLabel="monitoring.getItemTitle(item)"
-                    :moodIcon="USER_MOOD_ICON[item.value.toUpperCase() as UserMood]"
-                    :mood-description="item.description"
-                    @delete="handleDelete(item)"
+                  v-for="item in weeklyFormattedData"
+                  :key="item.id"
+
+                  v-bind="monitoring.getItemCardProps(item)"
+
+                  @delete="handleDelete(item)"
                 />
-              </mood-list>
-
-              <grouped-container
-                  v-else
-                  class="overflow-hidden"
-              >
-                <monitoring-item
-                    v-for="item in weeklyFormattedData"
-                    :key="item.id"
-
-                    :title="monitoring.getItemTitle(item)"
-                    :description="item.description"
-                    @delete="handleDelete(item)"
-                />
-              </grouped-container>
+              </component>
             </section>
           </transition>
         </template>
@@ -110,48 +98,62 @@
   import { useConfirmPopup } from "../composables/components/useConfirmPopup"
   import { useUnitSystem } from "../composables/useUnitSystem"
   import { useMonitoring } from "../composables/components/useMonitoring"
+  import { useRoute } from "vue-router"
 
   import { SYS_PAGE } from "../constants/sysPages"
   import { ICON_BTN_VARIANT } from "../constants/components/buttons"
-  import { USER_MOOD_ICON } from "../constants/components/appItems"
 
   import type { TranslatableUnitItem }  from "../types/sysUnits"
   import type { MonitoringRecord } from "../types/sysPages"
-  import type { UserMood } from "../types/components/appItems"
 
   import type { FormattedMonitoringItem } from "../interfaces/components/IMonitoring"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppFallback from "./AppFallback.vue"
   import IconButton from "../components/buttons/IconButton.vue"
-  import GroupedContainer from "../components/lists/GroupedContainer.vue"
-  import MoodList from "../components/lists/MoodList.vue"
   import AppBadge from "../components/elements/AppBadge.vue"
-  import MonitoringItem from "../components/contentItem/MonitoringItem.vue"
-  import MoodItem from "../components/contentItem/MoodItem.vue"
   import FallbackCard from "../components/card/FallbackCard.vue"
+
+  // DYNAMIC IMPORTS
+  const VitalSignsChart = defineAsyncComponent(() => import("../components/dashboard/charts/VitalSignsChart.vue"))
 
   // COMPOSABLES
   const { t } = useI18n()
   const confirmPopup = useConfirmPopup()
   const utils = useUtils()
   const unit = useUnitSystem()
-  const monitoring = useMonitoring()
-
-  // DYNAMIC IMPORTS
-  const VitalSignsChart = defineAsyncComponent(() => import("../components/dashboard/charts/VitalSignsChart.vue"))
+  const route = useRoute()
 
   // STATES
   const selectedWeekOffset = ref<number>(0)
   const monitoringData = ref<MonitoringRecord[]>([])
   const formattedData = ref<FormattedMonitoringItem[]>([])
 
-  // COMPUTED PROPERTIES
+  // PAGE COMPUTED PROPERTIES
   const currentCategory = computed<string | null>(() => utils.getCurrentPageCategory())
-  const currentMonitoring = computed<string | null>(() => monitoring.getCurrentMonitoringLabel())
+  const currentMonitoring = computed<string | null>(() => {
+    const monitoring = route.params.monitoring
+
+    return typeof monitoring === "string"
+        ? monitoring
+        : null
+  })
+
+  // DYNAMIC COMPOSABLES
+  const monitoring = useMonitoring(currentCategory, currentMonitoring)
+
+  // COMPUTED PROPERTIES
   const currentPeriod = computed(() => monitoring.getCurrentPeriod(selectedWeekOffset.value))
 
-  const pageExists = computed(() => monitoring.monitoringPageExists(currentCategory.value, currentMonitoring.value))
+  const currentContainerComponent = computed(() => {
+    return monitoring.getContainerComponent()
+  })
+
+  const currentMonitoringItemComponent = computed(() => {
+    return monitoring.getItemCardComponent()
+  })
+
+  const pageExists = computed(() => monitoring.monitoringPageExists())
 
   const periodLabel = computed(() => monitoring.getPeriodLabel(currentPeriod.value.start, currentPeriod.value.end))
 
@@ -207,7 +209,6 @@
   // Opens the confirmation popup to delete an item
   const handleDelete = (item: FormattedMonitoringItem): void => {
     const category = currentCategory.value
-    const monitoringLabel = currentMonitoring.value
 
     const itemCategory = category === SYS_PAGE.VITAL_SIGNS
         ? utils.getTranslate("utils.vitalSign")
@@ -221,12 +222,12 @@
     confirmPopup.open(
         title,
         null,
-        () => handleDeleteConfirmed(item, category, monitoringLabel)
+        () => handleDeleteConfirmed(item)
     )
   }
 
-  const handleDeleteConfirmed = async (item: FormattedMonitoringItem, category: string | null, monitoringLabel: string | null): Promise<void> => {
-    monitoringData.value = await monitoring.handleDeleteConfirmed(item, category, monitoringLabel)
+  const handleDeleteConfirmed = async (item: FormattedMonitoringItem): Promise<void> => {
+    monitoringData.value = await monitoring.handleDeleteConfirmed(item)
   }
 
   // Navigate through the visible interval
@@ -252,7 +253,7 @@
       isCancelled = true
     })
 
-    const result = await monitoring.loadMonitoringData(category, monitoringLabel)
+    const result = await monitoring.loadMonitoringData()
 
     if(isCancelled) return
 
@@ -289,6 +290,11 @@
     border: 1px solid var(--color-border-default-subtle);
   }
 
+  .section-title {
+    font-family: var(--font-secondary);
+    font-size: var(--font-body-lg);
+  }
+
   .list-transition-enter-active,
   .list-transition-leave-active {
     transition:
@@ -299,6 +305,6 @@
   .list-transition-enter-from,
   .list-transition-leave-to {
     opacity: 0;
-    transform: translateY(8px) scale(0.96);
+    transform: translateY(8px);
   }
 </style>

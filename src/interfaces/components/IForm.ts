@@ -8,7 +8,7 @@ export interface FormPopupTemplate {
 export interface FormOption {
     id: string | number
     label?: string
-    value: string | number
+    value?: string | number
 }
 
 export interface FormInput {

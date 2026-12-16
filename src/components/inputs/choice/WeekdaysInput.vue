@@ -4,19 +4,21 @@
       class="week-days-input"
   >
     <template #choices>
-      <button
-          v-for="day in weekDaysFormat"
-          :key="day.value"
+      <div class="wrapper overflow-scroll flex gap-1 tap-highlight">
+        <button
+            v-for="day in weekDaysFormat"
+            :key="day.value"
 
-          class="week-day-button flex align-center justify-center semi-bold-weight active-border active-border-fcs"
-          :class="{ active: isSelected(day.value) }"
+            class="week-day-button flex align-center justify-center semi-bold-weight active-border active-border-fcs flex-shrink"
+            :class="{ active: isSelected(day.value) }"
 
-          type="button"
+            type="button"
 
-          @click="toggleDayBtn(day.value)"
-      >
-        {{ date.getDayLabel(day.value, "narrow") }}
-      </button>
+            @click="toggleDayBtn(day.value)"
+        >
+          {{ date.getDayLabel(day.value, "narrow") }}
+        </button>
+      </div>
     </template>
 
   </app-choice-input>

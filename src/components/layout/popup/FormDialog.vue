@@ -19,7 +19,7 @@
           class="main-form flex flex-column gap-1"
           @submit.prevent="handleSubmit"
       >
-        <div class="form-inputs flex flex-column gap-05">
+        <div class="form-inputs flex flex-column gap-15">
           <component
               v-for="input in template.main?.inputs"
               :key="input.id || input.name"
@@ -36,9 +36,17 @@
           <action-button
               v-for="btn in getButtons()"
               :key="btn.id"
+
               v-bind="form.getBtnProps(btn, type)"
               :aria-disabled="form.isSubmitting.value"
+
               type="submit"
+
+              :border-radius="BORDER_RADIUS.SMALL"
+              :padding="BUTTON_PADDING.MEDIUM"
+
+              :title-font-size="BUTTON_FONT_SIZE.LARGE"
+
               style="min-width: 150px; align-self: flex-end;"
           />
         </div>
@@ -58,6 +66,8 @@
   import type { FormButton } from "../../../interfaces/components/IForm"
 
   import { FORM_TYPE } from "../../../constants/components/forms"
+  import { BORDER_RADIUS } from "../../../constants/sysStylish"
+  import { BUTTON_FONT_SIZE, BUTTON_PADDING}  from "../../../constants/components/buttons"
 
   import type { PopupRefHolder } from "../../../interfaces/components/IPopup"
   import type { FormType } from "../../../types/components/forms"

@@ -10,26 +10,17 @@
     </h3>
 
     <!-- Description Array -->
-    <span
-        v-if="props.description.length"
-        class="text-description flex flex-column"
-    >
-      <span
-          v-for="(item, index) in props.description"
-          :key="index"
-          :class="`desc-item-${index}`"
-          class="item-text-description truncate-single text-muted"
-          :style="props.descriptionFontSize"
-      >
-        {{ item }}
-      </span>
-    </span>
+    <monitoring-description
+      :description="props.description"
+      :description-font-size="props.descriptionFontSize"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
   import type { ButtonFontSize } from "../../../types/components/buttons"
   import { BUTTON_FONT_SIZE } from "../../../constants/components/buttons"
+  import MonitoringDescription from "./MonitoringDescription.vue"
 
   // INTERFACES
   interface TextContentProps {

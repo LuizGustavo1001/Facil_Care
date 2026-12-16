@@ -66,11 +66,6 @@ export const MANAGE_PAGE = [
     SYS_PAGE['EMERGENCY_CONTACTS']
 ] as const
 
-export const MONITORING_PAGE = [
-    SYS_PAGE['VITAL_SIGNS'],
-    SYS_PAGE['FOLLOW_UPS']
-] as const
-
 export const VITAL_SIGNS_PAGE = [
     SYS_PAGE['BODY_TEMPERATURE'],
     SYS_PAGE['BLOOD_PRESSURE'],
@@ -87,6 +82,11 @@ export const FOLLOW_UPS_PAGE = [
     SYS_PAGE['MEAL_ACCEPTANCE'],
     SYS_PAGE['WEIGHT'],
     SYS_PAGE['NECESSITIES']
+] as const
+
+export const MONITORING_PAGE = [
+    SYS_PAGE['VITAL_SIGNS'],
+    SYS_PAGE['FOLLOW_UPS']
 ] as const
 
 export const MAIN_PAGE = [

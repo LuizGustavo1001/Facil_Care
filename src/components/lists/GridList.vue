@@ -1,5 +1,5 @@
 <template>
-  <div class="mood-list flex gap-1 width-full">
+  <div class="grid-list flex gap-1 width-full">
     <slot />
   </div>
 </template>
@@ -20,13 +20,13 @@
 </script>
 
 <style scoped>
-.mood-list {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-}
+  .grid-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  }
 
-.mood-list > :deep(*) {
-  min-width: 0;
-  width: 100%;
-}
+  .grid-list > :deep(*) {
+    min-width: 0;
+    width: 100%;
+  }
 </style>

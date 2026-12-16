@@ -94,14 +94,12 @@
 
   .medicine-list-transition-enter-active,
   .medicine-list-transition-leave-active {
-    transition:
-        opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .medicine-list-transition-enter-from,
   .medicine-list-transition-leave-to {
     opacity: 0;
-    transform: translateY(8px) scale(0.96);
+    transform: translateY(8px);
   }
 </style>

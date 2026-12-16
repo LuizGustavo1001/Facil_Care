@@ -11,5 +11,6 @@ export const INPUT_TYPE = {
     MULT_DAY: "mpDays",
     MOOD: "mood",
     NUMBER_PICKER: "numberPicker",
-    BLOOD_PRESSURE: "bloodPressure"
+    BLOOD_PRESSURE: "bloodPressure",
+    TOGGLE_BUTTON: "toggleButton"
 } as const

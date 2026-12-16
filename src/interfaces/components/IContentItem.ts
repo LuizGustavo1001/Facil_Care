@@ -26,6 +26,14 @@ export interface MoodItemProps extends AppContentItemProps {
     hasDeleteIcon?: boolean
 }
 
+export interface MonitoringMetricItemProps extends AppContentItemProps {
+    metricValue?: number
+    observations?: string[]
+    hasDeleteIcon?: boolean
+
+    maxLevel?: number
+}
+
 export interface MedicineItemProps extends AppContentItemProps {
     medicineName?: string
     observation?: string

@@ -84,7 +84,7 @@
   .nav-bar-button {
     isolation: isolate;
 
-    padding: var(--spacing-2xs) var(--spacing-xl);
+    padding: var(--spacing-xs) var(--spacing-xl);
     border-radius: var(--radius-full);
 
     font-size: var(--font-caption);
@@ -95,17 +95,15 @@
     transition: all 0.2s ease
   }
   .nav-bar-button[data-active="true"] {
-    background: var(--color-bg-hover);
+    background: var(--color-bg-subtle);
     color: var(--color-text-brand);
   }
   .nav-bar-button:hover {
-    background: var(--color-bg-primary);
+    background: var(--color-bg-hover);
   }
-
 
   /* HIGH CONTRAST */
   [data-theme="highContrast"] .nav-bar-button[data-active="true"] {
     color: var(--color-text-brand);
   }
-
 </style>

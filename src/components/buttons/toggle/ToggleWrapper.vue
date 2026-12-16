@@ -21,42 +21,49 @@
       <!-- Options -->
         <toggle-button
             v-for="(option, index) in props.options"
-            :key="index"
+            :key="option.id ?? index"
 
-            :text="option.label"
-            :is-selected="model === option.id"
+            :text="getFormattedOptionLabel(option)"
+            :is-selected="selectedValue === getOptionValue(option)"
             :style="{ gridColumn: index + 1 }"
 
-            @click="model = option.id"
+            @click="model = getOptionValue(option)"
         />
     </div>
   </div>
-
 </template>
 
 <script setup lang="ts">
-  import { computed } from "vue"
+  import { computed, watch } from "vue"
+
+  import type { ToggleWrapperProps } from "../../../interfaces/components/IInput"
+  import { useUtils } from "../../../composables/useUtils"
+  import type { FormOption } from "../../../interfaces/components/IForm"
+
   import ToggleButton from "./ToggleButton.vue"
 
-  interface ToggleOption {
-    id: string
-    label: string
-  }
+  // COMPOSABLES
+  const utils = useUtils()
 
-  interface ToggleWrapperProps {
-    label: string
-    options: ToggleOption[]
-  }
-
+  // PROPS
   const props = defineProps<ToggleWrapperProps>()
 
+  // MODEL
   const model = defineModel<string>()
 
+  // CONSTANTS
   const INDICATOR_INSET = 4
 
-  const selectedIndex = computed(() =>
-      props.options.findIndex(option => option.id === model.value)
-  )
+  // COMPUTED
+  const selectedValue = computed(() => {
+    return model.value || (
+        props.options.length
+            ? getOptionValue(props.options[0])
+            : ""
+    )
+  })
+
+  const selectedIndex = computed(() => props.options.findIndex(option => getOptionValue(option) === selectedValue.value))
 
   const groupStyle = computed(() => ({
     gridTemplateColumns: `repeat(${props.options.length}, minmax(0, 1fr))`,
@@ -66,7 +73,7 @@
   const indicatorStyle = computed(() => {
     const count = props.options.length
 
-    if (!count || selectedIndex.value < 0) {
+    if(!count || selectedIndex.value < 0) {
       return { opacity: 0 }
     }
 
@@ -79,6 +86,28 @@
       opacity: 1
     }
   })
+
+  // FUNCTIONS
+  const getOptionValue = (option: FormOption): string => {
+    return (option.value ?? option.id) as string
+  }
+
+  const getFormattedOptionLabel = (option: FormOption) => {
+    const translated = utils.getTranslate(option.label as string)
+
+    return translated
+        ? translated
+        : option.label
+  }
+
+  // WATCHERS
+  watch(() => props.options, (options) => {
+      if(!model.value && options.length) {
+        model.value = getOptionValue(options[0])
+      }
+    },
+    { immediate: true }
+  )
 </script>
 
 <style scoped>
