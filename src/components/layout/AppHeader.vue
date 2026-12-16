@@ -6,7 +6,7 @@
       :data-variant="computedVariant"
   >
     <!-- App Header -->
-    <div class="flex align-center gap-05 flex-grow-1">
+    <div class="flex align-center gap-1 flex-grow-1">
       <!-- Left AppIcon -->
       <!-- 1. Return Button -->
       <template v-if="computedType === HEADER_TYPE.DEFAULT">
@@ -22,16 +22,16 @@
       <template v-if="computedType === HEADER_TYPE['NO_BUTTON']">
         <app-icon
           :icon="props.leftIcon"
-          size="25px"
+          size="30px"
         />
       </template>
 
       <!-- Page Title -->
-      <h3 class="title flex-grow-1 truncate-single bold-weight">
+      <h2 class="title flex-grow-1 truncate-single bold-weight">
         <slot>
           {{ props.title }}
         </slot>
-      </h3>
+      </h2>
     </div>
 
     <!-- Notifications Menu -->
@@ -66,11 +66,11 @@
 
   import { HEADER_TYPE, HEADER_VARIANT } from "../../constants/components/layouts"
   import { ICON_BTN_VARIANT } from "../../constants/components/buttons"
+  import { BUTTON_TAG } from "../../constants/components/tags"
 
   import IconButton from "../buttons/IconButton.vue"
   import AppNotificationsMenu from "./AppNotificationsMenu.vue"
   import AppIcon from "../icons/AppIcon.vue"
-  import {BUTTON_TAG} from "../../constants/components/tags";
 
   // TYPES & INTERFACES
   interface Props {
@@ -92,7 +92,7 @@
   // COMPOSABLES
   const navigation = useNavigation()
 
-  // REF PROPERTIES
+  // STATES
   const isNotificationsOpen = ref<boolean>(false)
 
   // FUNCTIONS

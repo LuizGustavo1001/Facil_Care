@@ -1,5 +1,5 @@
 <template>
-  <div class="app-input-field">
+  <div class="app-input-field hover">
     <!-- Text Area Input -->
 
     <!-- Label -->

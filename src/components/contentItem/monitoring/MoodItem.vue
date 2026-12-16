@@ -4,7 +4,7 @@
       class="mood-content-item flex align-center gap-03"
   >
     <template #middleBox>
-      <div class="mood-hero flex align-center gap-03 flex-grow-1">
+      <div class="mood-item-hero flex align-center gap-1 flex-grow-1">
         <app-icon
             :icon="props.moodIcon as string"
             size="50px"
@@ -18,31 +18,18 @@
             {{ moodLabel }}
           </h3>
 
-          <span
-              v-if="props.moodDescription.length"
-              class="item-text-description flex flex-column">
-          <span
-              v-for="(item, index) in props.moodDescription"
-              :key="index"
-              :class="`desc-item${item}`"
-              class="truncate-single text-muted"
-          >
-            {{ item }}
-          </span>
-        </span>
+          <monitoring-description
+              :description="props.moodDescription"
+          />
         </div>
       </div>
     </template>
 
     <template #rightBox>
-      <icon-button
-          v-if="props.hasDeleteIcon"
-          class="delete-icon height-full"
-          :icon="icons['delete-bin-fill']"
-          :variant="ICON_BTN_VARIANT.DESTRUCTIVE"
-          :borderRadius="'2xs'"
-          icon-size="20px"
-          @click.stop="$emit('delete')"
+      <monitoring-delete-button
+          :isActive="props.hasDeleteIcon"
+          style="align-self: flex-start"
+          @delete="$emit('delete')"
       />
     </template>
   </app-item>
@@ -70,21 +57,20 @@
    */
 
   import { computed } from "vue"
-  import { icons } from "../../assets/icons/icons"
+  import { icons } from "../../../assets/icons/icons"
 
-  import type { AppButtonProps } from "../../interfaces/components/IButton"
-  import type { MoodItemProps } from "../../interfaces/components/IContentItem"
+  import type { AppContentItemProps, MoodItemProps } from "../../../interfaces/components/IContentItem"
 
-  import { ICON_BTN_VARIANT } from "../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../constants/sysStylish"
-  import { USER_MOOD } from "../../constants/components/appItems"
+  import { BORDER_RADIUS } from "../../../constants/sysStylish"
+  import { USER_MOOD } from "../../../constants/components/appItems"
 
-  import IconButton from "../buttons/IconButton.vue"
-  import AppItem from "./AppItem.vue"
-  import AppIcon from "../icons/AppIcon.vue"
+  import AppItem from "../AppItem.vue"
+  import AppIcon from "../../icons/AppIcon.vue"
+  import MonitoringDescription from "../../others/monitoring/MonitoringDescription.vue"
+  import MonitoringDeleteButton from "../../others/monitoring/MonitoringDeleteButton.vue"
 
   // PROPS DEFAULT VALUES
-  const baseProps = computed<AppButtonProps>(() => ({
+  const baseProps = computed<AppContentItemProps>(() => ({
     borderRadius: props.borderRadius,
 
     alignCenter: props.alignCenter,
@@ -104,15 +90,9 @@
 <style scoped>
   .mood-content-item {
     width: 100%;
-  }
 
-  .mood-hero {
     background: var(--color-bg-subtle);
-    padding: var(--spacing-md);
-    border-radius: var(--radius-xs);
-}
-
-  .item-text-description {
-    font-size: var(--font-button-sm);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-sm);
   }
 </style>

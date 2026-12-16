@@ -4,7 +4,7 @@
       class="week-days-input"
   >
     <template #choices>
-      <div class="wrapper overflow-scroll flex gap-1">
+      <div class="wrapper overflow-scroll flex gap-1 tap-highlight">
         <button
             v-for="day in weekDaysFormat"
             :key="day.value"

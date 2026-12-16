@@ -31,7 +31,7 @@
     <!-- Hidden input to Concat both values -->
     <input
         type="hidden"
-        :name="props.inputName"
+        :name="props.name"
         :value="formValue"
     />
   </div>

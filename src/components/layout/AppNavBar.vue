@@ -50,34 +50,22 @@
 </script>
 
 <style scoped>
-.main-navigation-wrapper {
-  position: fixed;
-  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-  inset-inline: 0;
-  margin-inline: auto;
+  .main-navigation-bar {
+    position: fixed;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    inset-inline: 0;
+    margin-inline: auto;
 
-  width: fit-content;
-  max-width: calc(100dvw - 2rem);
+    width: fit-content;
+    max-width: calc(100dvw - 2rem);
 
-  z-index: 4;
-}
+    z-index: 4;
 
-.main-navigation-bar {
-  position: fixed;
-  bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
-  inset-inline: 0;
-  margin-inline: auto;
+    padding: var(--spacing-2xs);
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-elevation-sm);
 
-  width: fit-content;
-  max-width: calc(100dvw - 2rem);
-
-  z-index: 4;
-
-  padding: var(--spacing-2xs);
-  border-radius: var(--radius-full);
-  box-shadow: var(--shadow-elevation-sm);
-
-  border: 1px solid var(--color-border-default-subtle);
-  background: var(--color-bg-primary-alpha-90);
-}
+    border: 1px solid var(--color-border-default-subtle);
+    background: var(--color-bg-primary-alpha-90);
+  }
 </style>

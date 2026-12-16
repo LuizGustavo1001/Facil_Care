@@ -1,5 +1,5 @@
 <template>
-  <div class="app-choice-input app-input-field tap-highlight">
+  <div class="app-choice-input app-input-field">
     <p
         v-if="label"
         class="input-label text-muted"

@@ -1,5 +1,5 @@
 <template>
-  <div class="app-input-field regular-input">
+  <div class="app-input-field hover regular-input">
     <!-- Label -->
     <label
         v-if="label"

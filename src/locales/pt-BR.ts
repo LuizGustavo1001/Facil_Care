@@ -579,6 +579,12 @@ export default {
                     subtitle: `Para oferecer uma experiência completa, nosso sistema solicita permissões específicas que operam estritamente no seu dispositivo`,
                     contents: [
                         {
+                            title: "Câmera do Dispositivo",
+                            regularSubtitles: [
+                                "Câmera do dispositivo é utilizada apenas para realização da recuperação dos dados do paciente por meio da leitura do código QR"
+                            ]
+                        },
+                        {
                             title: "Notificações (em desenvolvimento)",
                             regularSubtitles: [
                                 `Notificações são utilizadas exclusivamente para disparar alertas visuais e sonoros no horário exato de administração de cada medicamento 
@@ -608,7 +614,7 @@ export default {
                             title: "Transferência de Dados",
                             regularSubtitles: [
                                 `Ao optar por transferir dados para outro dispositivo via QR Code, o FácilCare estabelece uma conexão direta ponto-a-ponto (Peer-to-Peer) 
-                                entre os dois navegadores`,
+                                entre os dois dispositivos`,
                                 `Ressalva de Rede: Para estabelecimento inicial do pareamento P2P pelo QR Code, é necessária uma conexão temporária com a internet. 
                                 Nenhum dado do paciente fica armazenado nesse servidor — a carga de dados trafega diretamente entre os dois dispositivos`
                             ]

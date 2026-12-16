@@ -52,10 +52,17 @@
 
           :tag="BUTTON_TAG.BUTTON"
           type="button"
+
           :variant="ACTION_BUTTON_VARIANT.PRIMARY"
-          :description="t(`utils.addSchedule`)"
+
+          :title="t(`utils.addSchedule`)"
+          :title-font-size="BUTTON_FONT_SIZE.SMALL"
+
           :padding="BUTTON_PADDING.MEDIUM"
-          :borderRadius="BORDER_RADIUS.FULL"
+          :borderRadius="BORDER_RADIUS.SMALL"
+
+          :left-icon="icons.add"
+          left-icon-size="20px"
 
           @click.stop="addTime"
       />
@@ -76,7 +83,12 @@
   import { computed } from "vue"
   import { icons } from "../../assets/icons/icons.js"
 
-  import { ACTION_BUTTON_VARIANT, BUTTON_PADDING, ICON_BTN_VARIANT } from "../../constants/components/buttons"
+  import {
+    ACTION_BUTTON_VARIANT,
+    BUTTON_FONT_SIZE,
+    BUTTON_PADDING,
+    ICON_BTN_VARIANT
+  } from "../../constants/components/buttons"
   import { BORDER_RADIUS } from "../../constants/sysStylish"
   import { BUTTON_TAG } from "../../constants/components/tags"
 

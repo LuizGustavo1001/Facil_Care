@@ -1,15 +1,16 @@
 <template>
   <icon-button
       v-if="props.isActive"
+
+      class="delete-icon"
+
       :icon="props.icon"
       :variant="ICON_BTN_VARIANT.DESTRUCTIVE"
-      border-radius="2xs"
+      border-radius="xs"
       icon-size="25px"
+
       @click.stop="$emit('delete')"
   />
-
-  <!-- Opens a dialog to delete a monitoring item  -->
-
 </template>
 
 <script setup lang="ts">
@@ -29,7 +30,6 @@
     isActive: true,
     icon: icons["delete-bin-line"]
   })
-
 </script>
 
 <style scoped></style>
