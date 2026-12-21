@@ -64,10 +64,6 @@
 </script>
 
 <style scoped>
-  .wrapper {
-    flex-wrap: wrap;
-  }
-
   .color-item {
     width: 30px;
     height: 30px;

@@ -57,7 +57,6 @@
 }
 .section-title-container .section-description {
     font-size: var(--font-body-sm);
-    font-weight: var(--medium-weight);
 }
 
 .main-section.regular {
@@ -243,6 +242,9 @@
 .capitalize-words {
     text-transform: capitalize;
 }
+.captalize-phrase {
+    text-transform: full-width;
+}
 
 .edit-link {
     color: var(--color-text-brand);
@@ -254,8 +256,13 @@
 
 .category-title {
     color: var(--color-text-secondary);
-    font-weight: var(--bold-weight);
-    font-size: var(--font-heading-3);
+    font-size: var(--font-heading-1);
+
+    font-family: var(--font-condensed);
+}
+
+.caption {
+    font-size: var(--font-caption);
 }
 
 .truncate-single {

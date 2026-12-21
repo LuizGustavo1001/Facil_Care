@@ -98,7 +98,7 @@
   }
   .chips[data-variant="wBorder"][data-active=true] {
     background: var(--color-bg-brand);
-    color: var(--color-text-brand);
+    color: var(--color-text-btn-brand);
     border-color: transparent;
   }
 

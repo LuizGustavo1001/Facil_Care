@@ -24,7 +24,7 @@ import WeekdaysInput from "../../components/inputs/choice/WeekdaysInput.vue"
 import NumberPicker from "../../components/inputs/digitPicker/NumberPicker.vue"
 import MoodInput from "../../components/inputs/MoodInput.vue"
 import BloodPressureInput from "../../components/inputs/BloodPressureInput.vue"
-import ToggleInput from "../../components/inputs/ToggleInput.vue";
+import ToggleInput from "../../components/inputs/ToggleInput.vue"
 
 export function useForm(){
     const isSubmitting = ref<boolean>(false)

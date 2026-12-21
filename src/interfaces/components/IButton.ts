@@ -17,7 +17,6 @@ export interface ButtonArrayDescriptionProps {
     descriptionFontSize?: ButtonFontSize
 }
 
-
 export interface AppButtonProps
     extends BaseContainerProps, ButtonTitleProps, ButtonStringDescriptionProps {
 
@@ -45,6 +44,9 @@ export interface ActionButtonProps extends AppButtonProps {
 
 export interface ColorfulButtonProps extends ActionButtonProps {
     color?: ButtonColor
+
+    // Styling
+    padding?: ButtonPadding
 }
 
 export interface CardButtonProps extends AppButtonProps {

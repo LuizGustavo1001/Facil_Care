@@ -7,14 +7,14 @@
       :icon="props.icon"
       :variant="ICON_BTN_VARIANT.DESTRUCTIVE"
       border-radius="xs"
-      icon-size="25px"
+      icon-size="20px"
 
       @click.stop="$emit('delete')"
   />
 </template>
 
 <script setup lang="ts">
-  import { icons } from "../../../assets/icons/icons"
+  import { iconLine } from "../../../assets/icons/iconLine"
   import { ICON_BTN_VARIANT } from "../../../constants/components/buttons"
 
   import IconButton from "../../buttons/IconButton.vue"
@@ -28,7 +28,7 @@
   // PROPS WITH DEFAULTS
   const props = withDefaults(defineProps<DeleteButtonProps>(), {
     isActive: true,
-    icon: icons["delete-bin-line"]
+    icon: iconLine["delete-bin"]
   })
 </script>
 

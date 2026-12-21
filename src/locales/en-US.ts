@@ -93,6 +93,9 @@ export default {
         developedBy: "Developed by",
         addSchedule: "Add Schedule",
 
+        administered: "Administered",
+        pending: "Pending",
+
         all: "All",
         today: "Today",
 
@@ -131,10 +134,19 @@ export default {
     },
 
     dayPeriod: {
-        greetings: {
-            [DAY_PERIOD.MORNING]: "Good Morning",
-            [DAY_PERIOD.EVENING]: "Good Evening",
-            [DAY_PERIOD.AFTERNOON]: "Good Afternoon"
+        [DAY_PERIOD.MORNING]: {
+            label: "Morning",
+            greetings: "Good morning",
+        },
+
+        [DAY_PERIOD.EVENING]: {
+            label: "Evening",
+            greetings: "Good evening",
+        },
+
+        [DAY_PERIOD.AFTERNOON]: {
+            label: "Afternoon",
+            greetings: "Good afternoon",
         }
     },
 

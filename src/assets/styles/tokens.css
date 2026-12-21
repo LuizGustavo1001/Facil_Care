@@ -13,10 +13,10 @@
     --gray-300: #d0d3e1;
     --gray-200: #e0e4ec;
     --gray-150: #eef3ff;
-    --gray-100: #f3f3ff;
+    --gray-100: #f5f5ff;
 
-    --blue-1000: #050710;
-    --blue-950: #060a1e;
+    --blue-1000: #060917;
+    --blue-950: #091025;
     --blue-900: #0b1126;
     --blue-850: #131f42;
     --blue-800: #1d2d5e;
@@ -28,9 +28,9 @@
     --blue-200: #cad4f7;
     --blue-150: #dce4fa;
     --blue-100: #e8edfc;
-    --blue-50: #f2f5ff;
+    --blue-50: #f7f9ff;
 
-    --red-1000: #100505;
+    --red-1000: #170606;
     --red-950: #1e060a;
     --red-900: #260b0f;
     --red-850: #421318;
@@ -43,9 +43,9 @@
     --red-200: #f7cad0;
     --red-150: #fadce0;
     --red-100: #fce8eb;
-    --red-50:  #fff2f4;
+    --red-50: #fff7f7;
 
-    --green-1000: #091005;
+    --green-1000: #081706;
     --green-950: #0b1804;
     --green-900: #16260b;
     --green-850: #224213;
@@ -58,9 +58,10 @@
     --green-200: #d4f7ca;
     --green-150: #e3fadc;
     --green-100: #eefce8;
-    --green-50: #f5fff2;
+    --green-50: #fafff7;
 
-    --yellow-950: #241b06;
+    --yellow-1000: #171506;
+    --yellow-950: #181304;
     --yellow-900: #382a0a;
     --yellow-850: #4d3a0f;
     --yellow-800: #594312;
@@ -72,9 +73,9 @@
     --yellow-200: #f7ecbe;
     --yellow-150: #faf3d4;
     --yellow-100: #fcf7e3;
-    --yellow-50:  #fffcf0;
+    --yellow-50: #fffef7;
 
-    --orange-1000: #170b02;
+    --orange-1000: #170e06;
     --orange-950: #261206;
     --orange-900: #3b1c0a;
     --orange-850: #52280f;
@@ -87,10 +88,10 @@
     --orange-200: #f7d6c1;
     --orange-150: #fae4d7;
     --orange-100: #fcede6;
-    --orange-50:  #fff6f2;
+    --orange-50: #fffbf7;
 
-    --purple-1000: #0b0317;
-    --purple-950: #180d29;
+    --purple-1000: #100617;
+    --purple-950: #15071e;
     --purple-900: #261540;
     --purple-850: #351e59;
     --purple-800: #3d2366;
@@ -102,7 +103,7 @@
     --purple-200: #dfd1fa;
     --purple-150: #ebe3fc;
     --purple-100: #f2edfd;
-    --purple-50:  #f9f5ff;
+    --purple-50: #fbf7ff;
 
     --white: #FFFFFF;
     --black: #000000;
@@ -133,4 +134,6 @@
     --spacing-md: 16px;
     --spacing-lg: 20px;
     --spacing-xl: 24px;
+    --spacing-2xl: 32px;
+    --spacing-3xl: 48px;
 }

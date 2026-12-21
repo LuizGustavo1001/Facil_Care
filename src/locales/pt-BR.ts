@@ -93,6 +93,9 @@ export default {
         developedBy: "Desenvolvido por",
         addSchedule: "Adicionar Horário",
 
+        administered: "Administrados",
+        pending: "Pendentes",
+
         all: "Tudo",
         today: "Hoje",
 
@@ -131,10 +134,19 @@ export default {
     },
 
     dayPeriod: {
-        greetings: {
-            [DAY_PERIOD.MORNING]: "Bom Dia",
-            [DAY_PERIOD.EVENING]: "Boa Noite",
-            [DAY_PERIOD.AFTERNOON]: "Boa Tarde"
+        [DAY_PERIOD.MORNING]: {
+            label: "Manhã",
+            greetings: "Bom dia",
+        },
+
+        [DAY_PERIOD.EVENING]: {
+            label: "Noite",
+            greetings: "Boa noite",
+        },
+
+        [DAY_PERIOD.AFTERNOON]: {
+            label: "Tarde",
+            greetings: "Boa tarde",
         }
     },
 

@@ -56,6 +56,9 @@
     color: ICON_WITH_BG_VARIANT.SUBTLE
   })
 
+  // CONSTANTS
+  const bgIconPadding = 32
+
   // COMPUTED
   // Removes the measurement unit from the icon size
   const formattedSize = computed(() => {
@@ -74,7 +77,7 @@
     return formattedSize.value + sizeUnit.value as ComponentSize
   })
   const bgIconSize = computed(() => {
-    return Number(Number(formattedSize.value) + 32) + sizeUnit.value as ComponentSize
+    return Number(Number(formattedSize.value) + bgIconPadding) + sizeUnit.value as ComponentSize
   })
 
   const computedColor = computed<IconWithBgVariant>(() => {

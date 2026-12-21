@@ -1,115 +1,125 @@
 <template>
-  <div class="view regular home-view overflow-hidden">
+  <div class="view regular">
     <!-- Home View -->
 
-    <!-- Header / Hero -->
-    <header class="home-hero flex-shrink relative">
-      <app-header
-          :title="utils.getPageTitle(SYS_PAGE['HOME'])"
-          :leftIcon="pages[SYS_PAGE.HOME].iconFill"
-          :hasNotifications="false"
-          :type="HEADER_TYPE['NO_BUTTON']"
-          :variant="HEADER_VARIANT.TRANSPARENT"
-      />
+    <header class="home-header">
+      <div class="home-patient-card flex gap-1 align-center">
+        <icon-with-background
+            :icon="icons['logo-fill']"
+            :color="currentScheme"
+            size="30px"
+        />
 
-      <!-- Patient Information -->
-      <section class="home-patient-card flex flex-column gap-05">
-        <h1 class="home-patient-name bold-weight">
-          <day-period-greetings suffix="," :inherit-color="true" />
+        <div class="flex flex-column gap-03">
+          <p class="text-uppercase medium-weight" style="color: var(--color-text-brand); font-size: var(--font-caption)">
+            {{ date.getFullDate() }}
+          </p>
 
-          <br>
-
-          <em>
-            <span class="semi-bold-weight">
-              {{ patient?.name ?? "" }}!
-            </span>
-          </em>
-        </h1>
-
-        <!-- Current Date -->
-        <div class="home-patient-date">
-          <app-badge
-              class="capitalize-words width-fit"
-
-              :text="date.getFullDate()"
-              :icon="icons['time-line']"
-              :spacing="BUTTON_PADDING.EXTRA_SMALL"
-
-              :color="currentScheme"
-
-              :text-font-size="BADGE_FONT_SIZE.SMALL"
-          />
+          <h3>
+            {{ computedGreetings }}, {{ patient?.name ?? "" }}!
+          </h3>
         </div>
-      </section>
+      </div>
     </header>
 
     <!-- Main Content -->
-    <main class="home-content flex flex-column flex-grow-1 width-full" style="gap: 2em;">
+    <main class="main regular gap-15">
+
       <!-- Quick Access -->
       <section class="quick-access flex flex-column gap-05">
         <div class="section-title-container">
           <p class="category-title">{{ utils.getTranslate(`utils.quickAccess`) }}</p>
         </div>
 
-        <div class="quick-access-list flex gap-15 overflow-scroll">
-          <featured-button
+        <div class="quick-access-list flex gap-1 overflow-scroll">
+          <action-button-colorful
               v-for="item in homeView.quickAccess"
               :key="item?.id"
 
-              class="list-item"
-              :icon="item.iconLine"
-              :label="getQuickAccessItemTitle(item.id)"
+              :tag="BUTTON_TAG.ROUTER"
               :to="item.href"
+
+              :title="getQuickAccessItemTitle(item.id)"
+              :title-font-size="BUTTON_FONT_SIZE.SMALL"
+
+              :leftIcon="item.iconLine"
+              left-icon-size="25px"
+              :color="item.color"
+
+              :padding="BUTTON_PADDING.EXTRA_SMALL"
+              :border-radius="BORDER_RADIUS.FULL"
+
+              class="flex-shrink"
+              style="padding-left: var(--spacing-2xs); padding-right: var(--spacing-md);"
           />
         </div>
       </section>
 
       <horizontal-divider />
 
-      <!-- Today's Medicine -->
-      <section class="home-medicines flex flex-column gap-05 flex-grow-1">
+      <div class="daily-medicines-container flex flex-column gap-1">
         <div class="section-title-container">
-          <p class="category-title">{{ utils.getTranslate(`views.${SYS_PAGE.HOME}.todaysMedicines`) }}</p>
+          <p class="category-title">
+            {{ utils.getTranslate(`views.${SYS_PAGE.HOME}.todaysMedicines`) }}
+          </p>
         </div>
 
-        <medicine-list
-            :day="date.getDayNumber()"
-            :medicineList="medicines"
-        />
-      </section>
+        <section class="daily-medicines-resume flex gap-1">
+
+          <!-- Medicine Chart -->
+
+          <div class="chart-container">
+            <medication-progress-chart
+                :administered="administeredMedicinesCount"
+                :total="totalMedicinesCount"
+            />
+          </div>
+
+
+          <!-- Today's Medicine -->
+          <div class="home-medicines flex flex-column gap-05 flex-grow-1">
+            <medicine-list
+                :day="date.getDayNumber()"
+                :medicineList="medicines"
+                @refresh="loadMedicines"
+            />
+          </div>
+
+        </section>
+      </div>
     </main>
 
     <!-- Add New Medicine Button -->
-    <icon-button
+    <action-button
         :tag="BUTTON_TAG.ROUTER"
-        :padding="PADDING_SIZE.SMALL"
-        to="/register/medicines"
-        :icon="icons['pill-add-fill']"
+        :to="`/${SYS_PAGE.REGISTER}/${SYS_PAGE.MEDICINES}`"
+
+        :left-icon="icons.add"
+        :title="utils.getTranslate(`views.${SYS_PAGE.HOME}.newMedicine`)"
+        :title-font-size="BUTTON_FONT_SIZE.SMALL"
+
         class="width-fit fixed add-new-medicine-button"
     />
-
   </div>
 </template>
 
 <script setup lang="ts">
   import { computed, onMounted, ref } from "vue"
 
-  import { pages, homeView } from "../locales/projectConfig"
+  import { homeView } from "../locales/projectConfig"
   import { icons } from "../assets/icons/icons"
 
   import { currentScheme } from "../composables/useColorScheme"
   import { useSnackbar } from "../composables/components/useSnackbar"
   import { useUtils } from "../composables/useUtils"
   import { useDate } from "../composables/useDate"
+  import { useWeeklyMedications } from "../composables/useWeeklyMedications"
 
   import PatientController from "../controllers/PatientController"
-  import WeeklyMedicineAdministrationController from "../controllers/WeeklyMedicineAdministrationController"
 
   import { SYS_PAGE } from "../constants/sysPages"
-  import { HEADER_TYPE, HEADER_VARIANT } from "../constants/components/layouts"
-  import { BUTTON_PADDING } from "../constants/components/buttons"
-  import { PADDING_SIZE } from "../constants/sysStylish"
-  import { BADGE_FONT_SIZE } from "../constants/components/elements"
+  import { BUTTON_FONT_SIZE, BUTTON_PADDING } from "../constants/components/buttons"
+  import { BORDER_RADIUS } from "../constants/sysStylish"
   import { BUTTON_TAG } from "../constants/components/tags"
 
   import type { IFormattedMedicine } from "../interfaces/IMedicine"
@@ -117,31 +127,34 @@
 
   import type { WarningCode } from "../types/components/layout"
 
-  import AppHeader from "../components/layout/AppHeader.vue"
-  import AppBadge from "../components/elements/AppBadge.vue"
-  import FeaturedButton from "../components/buttons/FeaturedButton.vue"
   import MedicineList from "../components/lists/MedicineList.vue"
-  import IconButton from "../components/buttons/IconButton.vue"
+  import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
+  import IconWithBackground from "../components/icons/IconWithBackground.vue"
+  import ActionButton from "../components/buttons/ActionButton.vue"
   import HorizontalDivider from "../components/elements/dividers/HorizontalDivider.vue"
-  import DayPeriodGreetings from "../components/others/DayPeriodGreetings.vue"
+  import MedicationProgressChart from "../components/dashboard/MedicationProgressChart.vue"
 
   // COMPOSABLES
   const snackbar = useSnackbar()
   const utils = useUtils()
   const date = useDate()
+  const weeklyMedications = useWeeklyMedications()
 
   // CONTROLLERS
   const patientController = new PatientController()
-  const weeklyAdministrationController = new WeeklyMedicineAdministrationController()
 
   // STATES
   const patient = ref<IPatient | null>(null)
   const medicines = ref<IFormattedMedicine[]>([])
 
   // COMPUTED
-  const dayPeriodColorStyle = computed(() => {
-    return utils.getCssVar(`--color-bg-${currentScheme.value}`, document.body)
+  const computedGreetings = computed(() => {
+    const dayPeriodLabel = date.getDayPeriod()
+
+    return utils.getTranslate(`dayPeriod.${dayPeriodLabel}.greetings`)
   })
+
+  const totalMedicinesCount = computed(() => medicines.value.length)
 
   // FUNCTIONS
   const getQuickAccessItemTitle = (itemId: string): string => {
@@ -149,15 +162,12 @@
     return utils.getTranslate(key)
   }
 
-  const loadDailyMedicines = async () => {
-    try {
-      medicines.value = await weeklyAdministrationController.loadDailyMedicinesByDay(date.getDayNumber()) as IFormattedMedicine[]
-    } catch(err) {
-      console.error("Error loading daily medicines:", err)
+  const administeredMedicinesCount = computed(() => {
+    return medicines.value.filter(medicine => !!medicine.administeredAt).length
+  })
 
-      medicines.value = []
-      snackbar.open("DBError" as WarningCode)
-    }
+  const loadMedicines = async () => {
+    medicines.value = await weeklyMedications.getTodayMedications()
   }
 
   // MOUNTED || UNMOUNTED
@@ -166,7 +176,7 @@
 
     const [patientData] = results
 
-    await loadDailyMedicines()
+    loadMedicines()
 
     patientData.success
         ? patient.value = patientData.data as IPatient
@@ -175,63 +185,57 @@
 </script>
 
 <style scoped>
-  .home-view {
-    border-radius: 0 0 var(--radius-sm) var(--radius-sm);
-    background:
-        linear-gradient(
-            300deg,
-            var(--color-bg-primary),
-            color-mix(
-                in srgb,
-                v-bind(dayPeriodColorStyle) 40%,
-                var(--color-bg-primary)
-            )
-      );
-  }
-
-  .home-hero:before {
-    content: "";
-    position: absolute;
-    inset: 0;
-
-    z-index: -1;
-  }
-
   .home-patient-card {
-    padding: 64px var(--spacing-md) 128px;
+    padding: var(--spacing-md);
+    padding-bottom: 0;
   }
 
-  .home-content {
-    z-index: 1;
-    gap: 16px;
-    margin-top: -32px;
+  .daily-medicines-container {
+    container-type: inline-size;
+  }
 
-    padding: var(--spacing-xl) var(--spacing-md) 200px;
+  .daily-medicines-resume {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: var(--spacing-md);
+  }
 
-    background: var(--color-bg-primary);
-    border-radius: var(--radius-2xl) var(--radius-2xl) 0 0;
-    box-shadow: var(--shadow-surrouding);
+
+  .chart-container {
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-md);
+    background: var(--color-bg-brand);
+
+    flex: 1 1 450px;
+    min-width: 0;
+    max-width: 450px;
+    height: 250px;
+  }
+
+  .home-medicines {
+    flex: 1 1 300px;
+    min-width: 0;
+  }
+
+  @container (max-width: 1024px) {
+    .daily-medicines-resume {
+      flex-direction: column;
+    }
+
+    .chart-container {
+      width: 100%;
+      max-width: none;
+      flex-basis: auto;
+    }
   }
 
   .add-new-medicine-button {
     bottom: 6em;
-    right:  calc(1rem + env(safe-area-inset-right));
+    right: calc(1rem + env(safe-area-inset-right));
 
     align-self: flex-end;
-    box-shadow: var(--shadow-elevation-sm);
+    box-shadow: var(--shadow-elevation-md);
 
     z-index: 8;
-  }
-
-  /* HIGH CONTRAST */
-  [data-theme="highContrast"] .home-view {
-    background: var(--color-bg-subtle);
-    color: inherit;
-  }
-  [data-theme="highContrast"] .app-header {
-    color: inherit;
-  }
-  [data-theme="highContrast"] .home-content {
-    border: 2px solid var(--color-border-default);
   }
 </style>

@@ -291,7 +291,7 @@
   }
 
   .section-title {
-    font-family: var(--font-secondary);
+    font-family: var(--font-mono);
     font-size: var(--font-body-lg);
   }
 

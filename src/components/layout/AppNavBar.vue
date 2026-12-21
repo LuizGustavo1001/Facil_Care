@@ -15,6 +15,7 @@
 
 <script setup lang="ts">
   import { computed } from "vue"
+
   import { mainNavigationBar } from "../../locales/projectConfig"
   import { useUtils } from "../../composables/useUtils"
 
@@ -67,5 +68,7 @@
 
     border: 1px solid var(--color-border-default-subtle);
     background: var(--color-bg-primary-alpha-90);
+
+    backdrop-filter: blur(3px);
   }
 </style>

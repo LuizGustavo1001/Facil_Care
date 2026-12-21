@@ -44,7 +44,7 @@
                 :tag="BUTTON_TAG.BUTTON"
                 :variant="ACTION_BUTTON_VARIANT.BRAND"
                 :padding="BUTTON_PADDING.LARGE"
-                :leftIcon="icons['qr-code-fill']"
+                :leftIcon="iconFill['qr-code']"
                 :title="backup.getActionLabel('export', SYS_PAGE.EXPORT_QR_CODE, 'generate')"
                 @click="handleStartP2PSession"
             />
@@ -61,7 +61,7 @@
                 <!-- Copy QR Code URL Container -->
                 <div class="qr-code-link-container flex overflow-auto">
                   <icon-button
-                      :icon="icons['copy-fill']"
+                      :icon="iconFill['copy']"
                       size="30px"
                       :borderRadius="BORDER_RADIUS.NONE"
                       @click="utils.copyClipboard(qrCodeImportURL)"
@@ -83,7 +83,7 @@
                   :tag="BUTTON_TAG.BUTTON"
                   :padding="BUTTON_PADDING.LARGE"
                   :variant="ACTION_BUTTON_VARIANT.SUBTLE"
-                  :leftIcon="icons['shut-down-line']"
+                  :leftIcon="iconFill['shut-down']"
                   :title="backup.getActionLabel('export', SYS_PAGE.EXPORT_QR_CODE, 'cancel')"
                   @click="handleCancelP2P"
               />
@@ -163,7 +163,7 @@
                 : backup.getActionLabel('export', SYS_PAGE.EXPORT_JSON, 'download')"
               :leftIcon="isDexieExporting
                 ? ''
-                : icons['save-fill']"
+                : iconFill['save']"
               :aria-disabled="isDexieExporting"
               @click="handleDownloadJSON"
           />
@@ -218,7 +218,9 @@
 
 <script setup lang="ts">
   import { computed, ref, watch } from "vue"
-  import { icons } from "../assets/icons/icons"
+
+  import { iconFill } from "../assets/icons/iconFill"
+
   import { pages } from "../locales/projectConfig"
 
   import { useDexieBackup } from "../composables/useDexieBackup"

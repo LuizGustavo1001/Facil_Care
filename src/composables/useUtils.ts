@@ -7,10 +7,14 @@ import { BORDER_RADIUS, PADDING_SIZE } from "../constants/sysStylish"
 import { useSnackbar } from "./components/useSnackbar"
 
 import type { WarningCode } from "../types/components/layout"
+import type { DayPeriod } from "../types/dates"
+
 import { useRoute } from "vue-router"
+import { useDate } from "./useDate"
 
 export function useUtils() {
     const { t, te } = useI18n()
+    const date = useDate()
     const snackbar = useSnackbar()
     const route = useRoute()
 
@@ -62,6 +66,10 @@ export function useUtils() {
     const getRouteAdminLabel = (route: string): string => {
         const key = `options.routeAdmin.${route}`
         return getTranslate(key)
+    }
+
+    const getDayPeriodTranslatedLabel = (dayPeriod: DayPeriod) => {
+        return getTranslate(`dayPeriod.${dayPeriod}.label`)
     }
 
     /**
@@ -130,6 +138,8 @@ export function useUtils() {
         getPaddingStyle,
         copyClipboard,
         getCssVar,
+
+        getDayPeriodTranslatedLabel,
 
         getCurrentPageCategory
     }

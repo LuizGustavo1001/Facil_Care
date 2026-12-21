@@ -20,7 +20,7 @@
                 :tag="BUTTON_TAG.ROUTER"
                 :to="item.href"
                 :title="getItemTitle(item.id)"
-                :leftIcon="item.iconLine"
+                :leftIcon="item?.iconDuotone ?? item.iconLine"
                 :rightIcon="icons['chevron-right']"
                 :color="item.color"
             />

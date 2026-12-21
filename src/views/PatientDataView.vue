@@ -11,6 +11,7 @@
     />
 
     <main class="main flex flex-column gap-15">
+
       <!-- Patient Data Resume -->
       <section class="main-section regular gap-15">
         <div
@@ -18,7 +19,7 @@
             class="patient-info flex gap-05 align-center"
         >
           <app-icon
-              :icon="icons['id-badge-fill']"
+              :icon="iconFill['id-badge']"
               size="30px"
           />
 
@@ -81,7 +82,10 @@
 
 <script setup lang="ts">
   import { computed, onMounted, ref } from "vue"
+
   import { icons } from "../assets/icons/icons"
+  import { iconFill } from "../assets/icons/iconFill"
+
   import { pages, patientDataView } from "../locales/projectConfig"
 
   import { SYS_PAGE } from "../constants/sysPages"

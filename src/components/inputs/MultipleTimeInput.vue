@@ -35,7 +35,7 @@
             class="remove-time-btn"
 
             :tag="BUTTON_TAG.BUTTON"
-            :icon="icons['delete-bin-fill']"
+            :icon="iconFill['delete-bin']"
             :variant="ICON_BTN_VARIANT.DESTRUCTIVE"
             size="20px"
             type="button"
@@ -81,7 +81,9 @@
    */
 
   import { computed } from "vue"
+
   import { icons } from "../../assets/icons/icons.js"
+  import { iconFill }  from "../../assets/icons/iconFill"
 
   import {
     ACTION_BUTTON_VARIANT,
@@ -100,6 +102,7 @@
   import IconButton from "../buttons/IconButton.vue"
   import ActionButton from "../buttons/ActionButton.vue"
   import AppInput from "./AppInput.vue"
+
 
   // OPTIONS
   defineOptions({
@@ -173,7 +176,7 @@
   }
 
   .alt-input-attr:focus {
-    color: var(--color-text-blue);
+    color: var(--color-text-brand);
     border-color: var(--color-border-brand);
   }
 </style>

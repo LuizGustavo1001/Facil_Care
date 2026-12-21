@@ -384,8 +384,8 @@ export function useDate() {
      *
      * Uses the current date unless a reference date is provided.
      **/
-    const getDayPeriod = (dateInput: DateInput = new Date()): DayPeriod => {
-        const date = parseDate(dateInput)
+    const getDayPeriod = (time: string): DayPeriod => {
+        const date = timeToDate(time)
 
         if(!date) return DAY_PERIOD.AFTERNOON
 
@@ -420,11 +420,7 @@ export function useDate() {
      * Returns the time badge color based at the current day period.
      */
     const getDayPeriodColor = (schedule: string = getNumericHour()): ButtonColor => {
-        const date = timeToDate(schedule)
-
-        if(!date) return BUTTON_COLOR.BLUE
-
-        const dayPeriod = getDayPeriod(date)
+        const dayPeriod = getDayPeriod(schedule)
 
         switch(dayPeriod) {
             case DAY_PERIOD.MORNING:
@@ -440,6 +436,8 @@ export function useDate() {
                 return BUTTON_COLOR.BLUE
         }
     }
+
+    const currentWeekDay: WeekDayNumber = getDayNumber()
 
     return {
         parseDate,
@@ -463,6 +461,8 @@ export function useDate() {
         getCurrentDateTimeLocal,
 
         getDayLabel,
-        getDayNumber
+        getDayNumber,
+
+        currentWeekDay
     }
 }

@@ -1,26 +1,67 @@
 <template>
   <transition name="medicine-list-transition" mode="out-in" appear>
-    <grouped-container
-        v-if="props.medicineList.length"
-        :key="`medicine-list-${props.day}`"
-        class="medicine-list"
+    <div
+      v-if="props.medicineList.length"
+      :key="`medicine-list-${props.day}`"
+
+      class="medicine-list flex flex-column gap-05"
     >
-      <!-- Medicine List -->
-      <medicine-item
-          v-for="medicine in props.medicineList"
-          :key="getMedicineKey(medicine)"
 
-          :is-checked="!!medicine.administeredAt"
+      <!-- All Day Periods Grouped Here -->
+      <template
+          v-for="group in groupedMedicines"
+          :key="group.period"
+      >
 
-          :medicine-name="getMedicineCardTitle(medicine)"
-          :observation="medicine.observations"
+        <!-- Each Day Period Container -->
+        <div
+            v-if="group.medicines.length > 0"
 
-          :schedule-time="medicine.scheduledTime"
-          :scheduled-badge-color="date.getDayPeriodColor(medicine.scheduledTime)"
+            class="list flex flex-column gap-05"
+            :class="`list-${group.period}`"
+        >
 
-          @check-schedule="handleCheckEvent(medicine.medicineId, medicine.scheduledWeekDay, medicine.scheduledTime)"
-      />
-    </grouped-container>
+          <!-- Period Title -->
+          <div class="flex gap-1 align-center">
+            <div class="flex gap-05 align-center flex-grow-1">
+              <app-icon
+                  :icon="DAY_PERIOD_ICON[group.period].iconFill"
+                  style="color: var(--color-text-brand-subtle)"
+              />
+
+              <h3 class="medium-weight truncate-single">
+                {{ utils.getDayPeriodTranslatedLabel(group.period) }}
+              </h3>
+            </div>
+
+            <span class="caption">{{ group.medicinesAdministered.length }} / {{ group.medicines.length }}</span>
+          </div>
+
+          <horizontal-divider />
+
+          <!-- Day Period Medications -->
+          <grouped-container class="period-list">
+            <medicine-item
+                v-for="medicine in group.medicines"
+                :key="getMedicineKey(medicine)"
+
+                :is-checked="!!medicine.administeredAt"
+
+                :medicine-name="getMedicineCardTitle(medicine)"
+                :observation="medicine.observations"
+
+                :schedule-time="medicine.scheduledTime"
+                :scheduled-badge-color="date.getDayPeriodColor(medicine.scheduledTime)"
+
+                :is-disabled="medicine.scheduledWeekDay > date.currentWeekDay"
+
+                @check-schedule="handleCheckEvent(medicine.medicineId, medicine.scheduledWeekDay, medicine.scheduledTime)"
+            >
+            </medicine-item>
+          </grouped-container>
+        </div>
+      </template>
+    </div>
 
     <!-- Fallback -->
     <fallback-card
@@ -43,24 +84,31 @@
    * supose to be administered.
    */
 
+  import { computed } from "vue"
   import type { IFormattedMedicine } from "../../interfaces/IMedicine"
 
   import { useUtils } from "../../composables/useUtils"
   import { useDate } from "../../composables/useDate"
+  import { useWeeklyMedications } from "../../composables/useWeeklyMedications"
 
   import { FALLBACK_CARD_ICON_SIZE, FALLBACK_CARD_TYPE } from "../../constants/components/cards"
+  import { DAY_PERIOD, DAY_PERIOD_ICON } from "../../constants/dates"
 
-  import WeeklyMedicineAdministrationController from "../../controllers/WeeklyMedicineAdministrationController"
   import GroupedContainer from "./GroupedContainer.vue"
   import MedicineItem from "../contentItem/MedicineItem.vue"
   import FallbackCard from "../card/FallbackCard.vue"
+  import AppIcon from "../icons/AppIcon.vue"
+  import HorizontalDivider from "../elements/dividers/HorizontalDivider.vue"
 
   // COMPOSABLES
   const utils = useUtils()
   const date = useDate()
+  const weeklyMedications = useWeeklyMedications()
 
-  // CONTROLLERS
-  const weeklyScheduleController = new WeeklyMedicineAdministrationController()
+  // EMITS
+  const emit = defineEmits<{
+    (event: "refresh"): void
+  }>()
 
   // TYPES & INTERFACES
   interface Props {
@@ -73,9 +121,20 @@
     day: 1
   })
 
+  // COMPUTED
+  const groupedMedicines = computed(() => {
+    return Object.values(DAY_PERIOD).map(period => ({
+      period,
+      medicines: weeklyMedications.getByDayPeriod(props.medicineList, period),
+      medicinesAdministered: weeklyMedications.getByDayPeriod(props.medicineList, period, true),
+    }))
+  })
+
   // FUNCTIONS
   const handleCheckEvent = async (medicineId: number, scheduledWeekDay: number, scheduledTime: string): Promise<void> => {
-    await weeklyScheduleController.toggleStatus(medicineId, scheduledWeekDay, scheduledTime)
+    await weeklyMedications.toggleAdministration(medicineId, scheduledWeekDay, scheduledTime)
+
+    emit("refresh")
   }
 
   const getMedicineCardTitle = (medicine: IFormattedMedicine) => {
@@ -90,6 +149,12 @@
 <style scoped>
   .medicine-list {
     max-height: 600px;
+  }
+
+  .list {
+    background: var(--color-bg-subtle);
+    padding: var(--spacing-sm);
+    border-radius: var(--radius-md);
   }
 
   .medicine-list-transition-enter-active,

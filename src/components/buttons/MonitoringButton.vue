@@ -17,7 +17,7 @@
           />
 
           <app-icon
-              :icon="icons['pencil-line']"
+              :icon="iconLine['pencil']"
               size="20px"
           />
         </div>
@@ -56,7 +56,7 @@
 
   import { computed } from "vue"
 
-  import { icons } from "../../assets/icons/icons"
+  import { iconLine } from "../../assets/icons/iconLine"
 
   import type { AppButtonProps, MonitoringButtonProps } from "../../interfaces/components/IButton"
 

@@ -6,23 +6,28 @@
       :data-variant="computedVariant"
   >
     <!-- App Header -->
-    <div class="flex align-center gap-1 flex-grow-1">
+    <div class="flex align-center gap-05 flex-grow-1">
       <!-- Left AppIcon -->
+
       <!-- 1. Return Button -->
       <template v-if="computedType === HEADER_TYPE.DEFAULT">
         <icon-button
             :icon="icons['chevron-left']"
             size="25px"
+
+            :border-radius="BORDER_RADIUS.FULL"
             :variant="ICON_BTN_VARIANT.SUBTLE"
+
             @click="navigation.handleReturn"
         />
       </template>
 
       <!-- 2. Page AppIcon -->
       <template v-if="computedType === HEADER_TYPE['NO_BUTTON']">
-        <app-icon
-          :icon="props.leftIcon"
-          size="30px"
+        <icon-with-background
+            :icon="props.leftIcon"
+            :color="currentScheme"
+            size="22px"
         />
       </template>
 
@@ -39,7 +44,7 @@
       <icon-button
           v-if="hasNotifications"
           :tag="BUTTON_TAG.BUTTON"
-          :icon="icons['notification-line']"
+          :icon="iconLine['notification']"
           size="25px"
           :variant="computedVariant === 'transparent'
             ? ICON_BTN_VARIANT.SUBTLE
@@ -58,8 +63,11 @@
 
 <script setup lang="ts">
   import { computed, ref } from "vue"
-  import { icons } from "../../assets/icons/icons"
 
+  import { icons } from "../../assets/icons/icons"
+  import { iconLine } from "../../assets/icons/iconLine"
+
+  import { currentScheme } from "../../composables/useColorScheme"
   import { useNavigation } from "../../composables/useNavigation"
 
   import type { AppHeaderType, AppHeaderVariant } from "../../types/components/layout"
@@ -67,10 +75,12 @@
   import { HEADER_TYPE, HEADER_VARIANT } from "../../constants/components/layouts"
   import { ICON_BTN_VARIANT } from "../../constants/components/buttons"
   import { BUTTON_TAG } from "../../constants/components/tags"
+  import { BORDER_RADIUS } from "../../constants/sysStylish"
 
   import IconButton from "../buttons/IconButton.vue"
   import AppNotificationsMenu from "./AppNotificationsMenu.vue"
-  import AppIcon from "../icons/AppIcon.vue"
+  import IconWithBackground from "../icons/IconWithBackground.vue"
+
 
   // TYPES & INTERFACES
   interface Props {

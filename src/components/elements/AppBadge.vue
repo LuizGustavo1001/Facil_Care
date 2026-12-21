@@ -86,8 +86,7 @@
   .badge {
     border-radius: var(--radius-lg);
     font-size: var(--font-caption);
-    font-family: var(--font-secondary);
-
+    font-family: var(--font-mono);
   }
 
   /* VARIANTS */

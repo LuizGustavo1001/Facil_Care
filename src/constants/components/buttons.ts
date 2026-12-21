@@ -34,6 +34,7 @@ export const BUTTON_COLOR = {
 } as const
 
 export const BUTTON_PADDING = {
+    NONE: { padding: 0 },
     EXTRA_SMALL_2: { paddingInline: `var(--spacing-2xs)`, paddingBloack: `var(--spacing-2xs)` },
     EXTRA_SMALL: { paddingInline: `var(--spacing-xs)`, paddingBlock: `var(--spacing-2xs)` },
     SMALL: { paddingInline: `var(--spacing-sm)`, paddingBlock: `var(--spacing-xs)` },

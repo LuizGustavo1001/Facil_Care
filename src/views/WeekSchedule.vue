@@ -17,16 +17,22 @@
       <chips-list>
         <app-chips
             v-for="weekDay in weekScheculeView.weekDaysFormat"
+            :key="weekDay.value"
+
             :label="date.getDayLabel(weekDay.value)"
             :isActive="weekDay.value === selectedDay"
-            @click="selectedDay = weekDay.value"
+            :variant="CHIPS_VARIANT.W_BORDER"
             class="capitalize-words"
+
+            @click="selectedDay = weekDay.value as WeekDayNumber"
         />
       </chips-list>
 
       <medicine-list
           :day="selectedDay"
           :medicine-list="dailyMedicines"
+
+          @refresh="loadMedicines"
       />
     </main>
   </div>
@@ -37,18 +43,17 @@
 
   import { SYS_PAGE } from "../constants/sysPages"
   import { HEADER_TYPE } from "../constants/components/layouts"
+  import { CHIPS_VARIANT } from "../constants/components/elements"
 
   import { useUtils } from "../composables/useUtils"
   import { useDate } from "../composables/useDate"
-  import { useSnackbar } from "../composables/components/useSnackbar"
+  import { useWeeklyMedications } from "../composables/useWeeklyMedications"
 
   import { pages, weekScheculeView } from "../locales/projectConfig"
 
-  import WeeklyMedicineAdministrationController from "../controllers/WeeklyMedicineAdministrationController"
-
   import type { IFormattedMedicine } from "../interfaces/IMedicine"
 
-  import type { WarningCode } from "../types/components/layout"
+  import type { WeekDayNumber } from "../types/dates"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import AppChips from "../components/elements/AppChips.vue"
@@ -58,40 +63,26 @@
   // COMPOSABLES
   const utils = useUtils()
   const date = useDate()
-  const snackbar = useSnackbar()
+  const useMedications = useWeeklyMedications()
 
   // CONSTANTS
-  const selectedDay = ref<number>(date.getDayNumber())
-
-  // CONTROLLERS
-  const weeklyAdministrationController = new WeeklyMedicineAdministrationController()
+  const selectedDay = ref<WeekDayNumber>(date.getDayNumber())
 
   // OBJECTS
   const dailyMedicines = ref<IFormattedMedicine[]>([])
 
   // FUNCTIONS
-  const loadDailyMedicines = async () => {
-    try {
-      dailyMedicines.value = await weeklyAdministrationController.loadDailyMedicinesByDay(selectedDay.value) as IFormattedMedicine[]
-    } catch(err) {
-      console.error("Error loading daily medicines:", err)
-
-      dailyMedicines.value = []
-      snackbar.open("DBError" as WarningCode)
-    }
-  }
-
   const getPageSubtitle = (): string => {
     const key = `views.${SYS_PAGE.WEEK_SCHEDULE}.subtitle`
     return utils.getTranslate(key)
   }
 
+  const loadMedicines = async (): Promise<void> => {
+    dailyMedicines.value = await useMedications.getDailyMedicines(selectedDay.value)
+  }
+
   // WATCHERS
-  watch(
-      [selectedDay],
-      loadDailyMedicines,
-      { immediate: true }
-  )
+  watch(selectedDay, loadMedicines, { immediate: true })
 </script>
 
 <style scoped></style>

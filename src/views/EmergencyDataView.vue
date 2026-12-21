@@ -38,7 +38,7 @@
               class="edit-link"
           >
             {{ utils.getTranslate(`utils.edit`) }}
-            <app-icon :icon="icons['pencil-fill']" />
+            <app-icon :icon="iconFill['pencil']" />
           </router-link>
         </div>
 
@@ -67,6 +67,9 @@
   import { computed, onMounted, ref } from "vue"
 
   import { icons } from "../assets/icons/icons"
+  import { iconFill } from "../assets/icons/iconFill"
+  import { iconLine } from "../assets/icons/iconLine"
+
   import { emergencyDataView , formTemplates } from "../locales/projectConfig"
 
   import { useUtils } from "../composables/useUtils"
@@ -295,7 +298,7 @@
   const getButtonPropsAction = (category: CategoryConfig): Record<string, unknown> => {
     if(category.action === BUTTON_ACTION.POPUP) {
       return {
-        rightIcon: icons["pencil-line"],
+        rightIcon: iconLine["pencil"],
         tag: BUTTON_TAG.BUTTON,
         ref: formPopup.triggerRef
       }
