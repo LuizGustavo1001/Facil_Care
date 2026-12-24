@@ -8,7 +8,7 @@
     >
       <template #middleBox>
         <div
-          class="hero flex align-center gap-05"
+          class="hero flex align-center gap-05 height-full"
           @click.stop="$emit('openDialog', $event)"
         >
           <monitoring-text-content
@@ -20,14 +20,14 @@
               :icon="iconLine['pencil']"
               size="20px"
           />
+
+          <monitoring-delete-button
+              :isActive="props.hasDeleteIcon"
+              @delete="$emit('delete')"
+          />
         </div>
       </template>
     </app-button>
-
-    <monitoring-delete-button
-      :isActive="props.hasDeleteIcon"
-      @delete="$emit('delete')"
-    />
   </div>
 </template>
 

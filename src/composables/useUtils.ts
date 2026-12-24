@@ -10,11 +10,9 @@ import type { WarningCode } from "../types/components/layout"
 import type { DayPeriod } from "../types/dates"
 
 import { useRoute } from "vue-router"
-import { useDate } from "./useDate"
 
 export function useUtils() {
     const { t, te } = useI18n()
-    const date = useDate()
     const snackbar = useSnackbar()
     const route = useRoute()
 

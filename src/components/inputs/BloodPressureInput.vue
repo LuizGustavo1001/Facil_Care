@@ -11,7 +11,7 @@
         :label="`${utils.getTranslate(`utils.systolic`)} ${measurementUnit}`"
         input-id="systolic-input"
         name="systolic-input"
-        :input-type="props.inputType"
+        input-type="number"
 
         :required="true"
     />
@@ -23,7 +23,7 @@
         :label="`${utils.getTranslate(`utils.diastolic`)} ${measurementUnit}`"
         input-id="diastolic-input"
         name="diastolic-input"
-        :input-type="props.inputType"
+        input-type="number"
 
         :required="true"
     />

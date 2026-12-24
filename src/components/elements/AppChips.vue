@@ -4,7 +4,7 @@
     :data-variant="variantClass"
     :data-active="props.isActive"
 
-    class="chips flex gap-03 align-center cursor-pointer active-border medium-weight flex-shrink"
+    class="chips flex gap-03 align-center cursor-pointer medium-weight flex-shrink"
     :style="[props.padding]"
   >
     <app-icon

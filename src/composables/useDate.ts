@@ -384,7 +384,7 @@ export function useDate() {
      *
      * Uses the current date unless a reference date is provided.
      **/
-    const getDayPeriod = (time: string): DayPeriod => {
+    const getDayPeriod = (time: string = getNumericHour()): DayPeriod => {
         const date = timeToDate(time)
 
         if(!date) return DAY_PERIOD.AFTERNOON

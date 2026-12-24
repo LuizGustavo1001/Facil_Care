@@ -7,7 +7,7 @@
   <template #middleBox>
     <app-icon
         :icon="computedIcon"
-        size="23px"
+        size="21px"
     />
 
     <p

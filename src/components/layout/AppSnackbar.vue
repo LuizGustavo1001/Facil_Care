@@ -3,7 +3,7 @@
     <!-- AppSnackbar -->
     <div
         v-if="isActive"
-        class="snackbar flex gap-1 align-center justify-between cursor-pointer active-border fixed tap-highlight"
+        class="snackbar flex gap-1 align-center justify-between cursor-pointer fixed tap-highlight"
 
         :data-variant="props.type"
     >

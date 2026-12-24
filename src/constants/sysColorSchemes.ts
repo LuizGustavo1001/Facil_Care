@@ -4,5 +4,7 @@ export const SYS_COLOR_THEME = {
     GREEN: "green",
     YELLOW: "yellow",
     ORANGE: "orange",
-    PURPLE: "purple"
+    PURPLE: "purple",
+    GRAY: "gray",
+    CYAN: "cyan"
 } as const

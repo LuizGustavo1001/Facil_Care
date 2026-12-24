@@ -92,6 +92,12 @@
   .color-item[data-color="purple"] {
     background: var(--purple-500);
   }
+  .color-item[data-color="gray"] {
+    background: var(--gray-500);
+  }
+  .color-item[data-color="cyan"] {
+    background: var(--cyan-500);
+  }
 
   .color-item[data-selected="true"] {
     outline-color: var(--color-bg-brand);

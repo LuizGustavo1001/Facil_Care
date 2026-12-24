@@ -1,5 +1,5 @@
 <template>
-  <div class="mood-input-list tap-highlight flex flex-column gap-1">
+  <div class="mood-input-list flex flex-column gap-1">
     <p
         v-if="label"
         class="input-label text-muted"
@@ -10,26 +10,27 @@
     <div
         v-for="mood in userMoods"
         :key="mood.value"
-        class="mood-item flex gap-1 width-full"
+        class="mood-item flex gap-1 width-full align-center"
     >
-      <input
-          type="radio"
-          :name="name"
-          :id="`${name}-${mood.value}`"
-          :value="mood.value"
-          v-model="model"
-          class="cursor-pointer"
-          required
-      >
+      <app-radio-input
+        :model-value="model === mood.value"
+        :value="mood.value"
+        :name="name"
+        :id="`${props.name}-${mood.value}`"
 
-      <span class="flex gap-05 align-center width-full cursor-pointer">
+        required
+
+        @change="model = mood.value"
+      />
+
+      <span class="flex gap-05 align-center width-full cursor-pointer no-tap-highlight">
         <app-icon
             :icon="mood.icon"
             size="40px"
         />
 
         <label
-            :for="`${name}-${mood.value}`"
+            :for="`${props.name}-${mood.value}`"
             class="truncate-single flex-grow-1 cursor-pointer"
         >
           {{ utils.getTranslate(`userMoods.${mood.value}.label`) }}
@@ -53,6 +54,7 @@
   import { useUtils } from "../../composables/useUtils"
 
   import AppIcon from "../icons/AppIcon.vue"
+  import AppRadioInput from "./AppRadioInput.vue"
 
   // OPTIONS
   defineOptions({
@@ -88,7 +90,7 @@
   }
 
   .mood-item label {
-    border-bottom: 1px solid var(--color-border-default);
+    border-bottom: 1px solid var(--color-border-default-subtle);
     margin-bottom: 0.5em;
     padding-block: 0.5em;
   }

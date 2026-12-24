@@ -7,7 +7,7 @@
         <icon-with-background
             :icon="icons['logo-fill']"
             :color="currentScheme"
-            size="30px"
+            size="20px"
         />
 
         <div class="flex flex-column gap-03">
@@ -75,7 +75,6 @@
             />
           </div>
 
-
           <!-- Today's Medicine -->
           <div class="home-medicines flex flex-column gap-05 flex-grow-1">
             <medicine-list
@@ -96,7 +95,7 @@
 
         :left-icon="icons.add"
         :title="utils.getTranslate(`views.${SYS_PAGE.HOME}.newMedicine`)"
-        :title-font-size="BUTTON_FONT_SIZE.SMALL"
+        :title-font-size="BUTTON_FONT_SIZE.MEDIUM"
 
         class="width-fit fixed add-new-medicine-button"
     />
@@ -176,7 +175,7 @@
 
     const [patientData] = results
 
-    loadMedicines()
+    await loadMedicines()
 
     patientData.success
         ? patient.value = patientData.data as IPatient
@@ -200,11 +199,14 @@
     gap: var(--spacing-md);
   }
 
+  .home-header{
+    padding-bottom: 2em;
+  }
 
   .chart-container {
     padding: var(--spacing-lg);
     border-radius: var(--radius-md);
-    background: var(--color-bg-brand);
+    background: var(--color-bg-subtle);
 
     flex: 1 1 450px;
     min-width: 0;

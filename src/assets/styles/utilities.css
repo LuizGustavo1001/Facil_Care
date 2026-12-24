@@ -191,7 +191,7 @@
     background: transparent;
     border: none;
     outline: none;
-    font-size: var(--font-body-md);
+    font-size: var(--font-body-sm);
     color: var(--color-text-primary);
 
     padding-bottom: var(--spacing-md);
@@ -203,19 +203,6 @@
 .input-label {
     font-weight: var(--medium-weight);
     color: var(--color-text-primary-muted);
-}
-
-/* Border Settings */
-.active-border {
-    outline-offset: 3px;
-    outline: transparent solid 2px;
-}
-.active-border:active {
-    outline-color: var(--color-border-brand-alt);
-}
-
-.active-border-fcs:focus-within {
-    outline-color: var(--color-border-brand-alt);
 }
 
 /* Text Variables */

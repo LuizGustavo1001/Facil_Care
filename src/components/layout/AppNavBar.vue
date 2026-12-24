@@ -7,7 +7,7 @@
         :to="item.href"
         :isActive="isItemActive(item.id)"
         :icon-line="item.iconLine"
-        :icon-fill="item.iconFill"
+        :icon-fill="item.iconDuotone"
         :label="getItemTitle(item.id)"
     />
   </nav>

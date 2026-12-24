@@ -50,10 +50,11 @@
 
                 :title="getButtonTitle(button.id)"
 
-                :leftIcon="button.iconLine"
+                :left-icon="button.iconLine"
+                left-icon-size="22px"
 
                 :rightIcon="icons['chevron-right']"
-                right-icon-size="15px"
+                right-icon-size="13px"
 
                 :border-radius="BORDER_RADIUS.NONE"
             />

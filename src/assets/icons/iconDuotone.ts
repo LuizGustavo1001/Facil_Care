@@ -1,4 +1,4 @@
-const opacityNumber = 0.2
+const opacityNumber = 0.3
 
 export const iconDuotone = {
     "book-open": `

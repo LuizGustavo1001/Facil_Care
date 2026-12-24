@@ -184,8 +184,7 @@
           },
 
           itemStyle: {
-            borderWidth: 0,
-            borderRadius: hasBothSlices ? 6 : 0
+            borderWidth: 0
           },
 
           emphasis: {
