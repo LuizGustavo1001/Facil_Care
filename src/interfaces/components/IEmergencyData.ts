@@ -1,5 +1,5 @@
 // Emegergency data button template
-import type { EmergencyButtonAction } from "../../types/components/emergencyData"
+import type { EmergencyButtonAction, EmergencyCategoryComponent } from "../../types/components/emergencyData"
 
 export interface ButtonConfig {
     id: string
@@ -15,7 +15,7 @@ export interface ButtonConfig {
 export interface CategoryConfig {
     id: string
     action?: EmergencyButtonAction
-    component?: string
+    component?: EmergencyCategoryComponent
     buttons?: ButtonConfig[]
     edit?: boolean
     href?: string

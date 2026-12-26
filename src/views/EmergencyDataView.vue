@@ -101,8 +101,8 @@
   import type { WarningCode } from "../types/components/layout"
 
   import { SYS_PAGE } from "../constants/sysPages"
-  import { ACTION_BUTTON_COMPONENT, BUTTON_TAG } from "../constants/components/tags"
-  import { BUTTON_ACTION } from "../constants/components/emergencyData"
+  import { BUTTON_TAG } from "../constants/components/tags"
+  import { BUTTON_ACTION, EMERGENCY_CATEGORY_COMPONENT } from "../constants/components/emergencyData"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import FormDialog from "../components/layout/popup/FormDialog.vue"
@@ -273,7 +273,7 @@
 
   // Returns the current button component properties
   const getButtonPropsComponent = (category: CategoryConfig, button: ButtonConfig): Record<string, unknown> => {
-    if(category.component === ACTION_BUTTON_COMPONENT.COLORFUL) {
+    if(category.component === EMERGENCY_CATEGORY_COMPONENT.COLORFUL) {
       const title = category.action === BUTTON_ACTION.POPUP
           ? form.getInputLabel(button.id, button as any)
           : emergency.getButtonTitle(category, button)
@@ -287,7 +287,7 @@
       }
     }
 
-    // Fallback
+    // Fallback (ITEM_CARD)
     return {
       title: emergency.getButtonTitle(category, button),
       description: emergency.getButtonSubtitle(category, button)

@@ -46,7 +46,6 @@
   import type { EChartsOption } from "echarts"
 
   import { SYS_PAGE } from "../../../constants/sysPages"
-  import { charts } from "../../../locales/projectConfig"
   import { UNIT_TRANSLATABLE_ITEM } from "../../../constants/sysUnits"
 
   import type { TranslatableUnitItem } from "../../../types/sysUnits"
@@ -102,13 +101,25 @@
   ])
 
   const chartOptions = computed<EChartsOption>(() => {
-    const textPrimary = utils.getCssVar("--color-text-primary-muted", document.body)
-    const backgroundColor = utils.getCssVar("--color-bg-primary-alpha-90", document.body)
-    const borderColor = utils.getCssVar("--color-border-default-subtle", document.body)
+    const CSSVar = (variable: string) => {
+      return utils.getCssVar(variable, document.body)
+    }
+
+    const textPrimary = CSSVar("--color-text-primary-muted")
+    const backgroundColor = CSSVar("--color-bg-primary-alpha-90")
+    const borderColor = CSSVar("--color-border-default-subtle")
+
+    const chartColors = [
+        CSSVar("--blue-500"),
+        CSSVar("--orange-500"),
+        CSSVar("--purple-500"),
+        CSSVar("--red-500"),
+        CSSVar("--cyan-500")
+    ]
 
     return {
       animation: true,
-      color: charts.colors,
+      color: chartColors,
 
       tooltip: {
         confine: true,
@@ -300,7 +311,7 @@
         smooth: 0.3,
 
         lineStyle: {
-          color: charts.colors[index % charts.colors.length],
+          color: chartColors[index % chartColors.length],
           width: 2,
           type: "solid",
           opacity: 0.8,
@@ -309,7 +320,7 @@
         },
 
         itemStyle: {
-          color: charts.colors[index % charts.colors.length],
+          color: chartColors[index % chartColors.length],
         },
 
         areaStyle: {

@@ -11,11 +11,11 @@ import { BUTTON_COLOR } from "../constants/components/buttons"
 import { WEEK_DAY } from "../constants/dates"
 import { USER_MOOD } from "../constants/components/appItems"
 import { INPUT_TYPE } from "../constants/components/forms"
-import { ACTION_BUTTON_COMPONENT } from "../constants/components/tags"
 import { INFO_CARD_TYPE } from "../constants/components/layouts"
 import { SYS_COLOR_THEME } from "../constants/sysColorSchemes"
 import { SYS_PREFERENCE, SYS_PREFERENCE_COMPONENT } from "../constants/sysPreferences"
 import { BUTTON_ACTION } from "../constants/components/emergencyData"
+import { EMERGENCY_CATEGORY_COMPONENT } from "../constants/components/emergencyData"
 
 import type { FormRegularTemplate } from "../interfaces/components/IForm"
 import type { FormType } from "../types/components/forms"
@@ -457,7 +457,7 @@ export const preferencesView = {
                     id: SYS_PREFERENCE.SCHEME,
                     name: "app-color-scheme",
                     component: SYS_PREFERENCE_COMPONENT.COLOR_SCHEME,
-                    options: SYS_COLOR_THEME
+                    options: Object.values(SYS_COLOR_THEME)
                 }
             ]
         }
@@ -493,7 +493,7 @@ export const emergencyDataView = {
         {
             id: "patient",
             icon: iconFill['user'],
-            component: ACTION_BUTTON_COMPONENT.COLORFUL,
+            component: EMERGENCY_CATEGORY_COMPONENT.COLORFUL,
             action: BUTTON_ACTION.POPUP,
 
             buttons: [
@@ -523,27 +523,27 @@ export const emergencyDataView = {
         {
             ...pages[SYS_PAGE.EMERGENCY_CONTACTS],
             edit: true,
-            component: "item-card",
+            component: EMERGENCY_CATEGORY_COMPONENT.ITEM_CARD,
             action: BUTTON_ACTION.NONE
         },
 
         {
             ...pages[SYS_PAGE.ALLERGIES],
             edit: true,
-            component: "item-card",
+            component: EMERGENCY_CATEGORY_COMPONENT.ITEM_CARD,
             action: BUTTON_ACTION.NONE
         },
 
         {
             ...pages[SYS_PAGE.HEALTH_PLANS],
             edit: true,
-            component: "item-card",
+            component: EMERGENCY_CATEGORY_COMPONENT.ITEM_CARD,
             action: BUTTON_ACTION.NONE
         },
 
         {
             id: "others",
-            component: ACTION_BUTTON_COMPONENT.COLORFUL,
+            component: EMERGENCY_CATEGORY_COMPONENT.COLORFUL,
             action: BUTTON_ACTION.INTERNAL_LINK,
 
             buttons: [
@@ -597,47 +597,6 @@ export const dataManagementView = {
                 { ...pages[SYS_PAGE.IMPORT_QR_CODE] },
                 { ...pages[SYS_PAGE.IMPORT_FILE] }
             ]
-        }
-    }
-}
-
-
-export const charts = {
-    colors: [
-        "#5e81ac",
-        "#d08770",
-        "#ebcb8b",
-        "#a3be8c",
-        "#b48ead"
-    ],
-    filters: {
-        today: {
-            id: "today",
-            days: 1
-        },
-        week: {
-            id: "week",
-            days: 7
-        },
-        twoWeeks: {
-            id: "twoWeeks",
-            days: 14
-        },
-        threeWeeks: {
-            id: "threeWeeks",
-            days: 21
-        },
-        month: {
-            id: "month",
-            days: 30
-        },
-        twoMonths: {
-            id: "twoMonths",
-            days: 60
-        },
-        all: {
-            id: "all",
-            days: null
         }
     }
 }
