@@ -18,8 +18,8 @@
 </template>
 
 <script setup lang="ts">
-  import type { ButtonFontSize } from "../../../types/components/buttons"
-  import { BUTTON_FONT_SIZE } from "../../../constants/components/buttons"
+  import type { ButtonFontSize } from "../../../../types/components/buttons"
+  import { BUTTON_FONT_SIZE } from "../../../../constants/components/buttons"
   import MonitoringDescription from "./MonitoringDescription.vue"
 
   // INTERFACES

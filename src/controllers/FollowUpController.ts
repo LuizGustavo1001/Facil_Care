@@ -1,7 +1,7 @@
 import PatientRecordController from "./PatientRecordController"
 import {type ControllerResult, fallbackReturn} from "./settings"
 import { FOLLOW_UPS_PAGE } from "../constants/sysPages"
-import type { IFollowUp } from "../interfaces/IFollowUp"
+import type { IFollowUp } from "../interfaces/database/IFollowUp"
 import { FollowUpModel } from "../models/FollowUpModel"
 import type { FollowUpType } from "../types/sysPages"
 

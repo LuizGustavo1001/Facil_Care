@@ -48,11 +48,11 @@
 
   import { computed } from "vue"
 
-  import type { AppButtonProps } from "../../interfaces/components/IButton"
-  import type { MonitoringItemProps } from "../../interfaces/components/IContentItem"
+  import type { AppButtonProps } from "../../../interfaces/components/IButton"
+  import type { MonitoringItemProps } from "../../../interfaces/components/IContentItem"
 
-  import { BUTTON_FONT_SIZE } from "../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../constants/sysStylish"
+  import { BUTTON_FONT_SIZE } from "../../../constants/components/buttons"
+  import { BORDER_RADIUS } from "../../../constants/sysStylish"
 
   import AppItem from "./AppItem.vue"
 

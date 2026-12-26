@@ -30,8 +30,8 @@
 
 <script setup lang="ts">
   import { computed } from "vue"
-  import type { AppContentItemProps, MonitoringMetricItemProps } from "../../../interfaces/components/IContentItem"
-  import { BORDER_RADIUS } from "../../../constants/sysStylish"
+  import type { AppContentItemProps, MonitoringMetricItemProps } from "../../../../interfaces/components/IContentItem"
+  import { BORDER_RADIUS } from "../../../../constants/sysStylish"
 
   import AppItem from "../AppItem.vue"
   import MonitoringDescription from "../../others/monitoring/MonitoringDescription.vue"

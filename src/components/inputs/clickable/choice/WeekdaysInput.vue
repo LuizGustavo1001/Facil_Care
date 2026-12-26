@@ -44,11 +44,11 @@
    */
 
   import { computed } from "vue"
-  import { weekDaysFormat } from "../../../locales/projectConfig"
+  import { weekDaysFormat } from "../../../../locales/projectConfig"
 
-  import { useDate } from "../../../composables/useDate"
+  import { useDate } from "../../../../composables/useDate"
 
-  import type { AppChoiceInputProps, WeekDaysInputProps } from "../../../interfaces/components/IInput"
+  import type { AppChoiceInputProps, WeekDaysInputProps } from "../../../../interfaces/components/IInput"
 
   import AppChoiceInput from "./AppChoiceInput.vue"
 

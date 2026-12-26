@@ -14,7 +14,7 @@
 </template>
 
 <script setup lang="ts">
-  import type { AppChoiceInputProps } from "../../../interfaces/components/IInput"
+  import type { AppChoiceInputProps } from "../../../../interfaces/components/IInput"
 
   const props = withDefaults(defineProps<AppChoiceInputProps>(), {
     label: ""

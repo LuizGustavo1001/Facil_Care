@@ -56,18 +56,18 @@
 
   import { computed } from "vue"
 
-  import { iconLine } from "../../assets/icons/iconLine"
+  import { iconLine } from "../../../assets/icons/iconLine"
 
-  import type { AppButtonProps, MonitoringButtonProps } from "../../interfaces/components/IButton"
+  import type { AppButtonProps, MonitoringButtonProps } from "../../../interfaces/components/IButton"
 
-  import { BUTTON_FONT_SIZE } from "../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../constants/sysStylish"
-  import { BUTTON_TAG } from "../../constants/components/tags"
+  import { BUTTON_FONT_SIZE } from "../../../constants/components/buttons"
+  import { BORDER_RADIUS } from "../../../constants/sysStylish"
+  import { BUTTON_TAG } from "../../../constants/components/tags"
 
-  import AppIcon from "../icons/AppIcon.vue"
-  import AppButton from "./AppButton.vue"
-  import MonitoringDeleteButton from "../others/monitoring/MonitoringDeleteButton.vue"
-  import MonitoringTextContent from "../others/monitoring/MonitoringTextContent.vue"
+  import AppIcon from "../../icons/AppIcon.vue"
+  import AppButton from "../AppButton.vue"
+  import MonitoringDeleteButton from "../../elements/others/monitoring/MonitoringDeleteButton.vue"
+  import MonitoringTextContent from "../../elements/others/monitoring/MonitoringTextContent.vue"
 
   // PROPS DEFAULT VALUES
   const props = withDefaults(defineProps<MonitoringButtonProps>(), {

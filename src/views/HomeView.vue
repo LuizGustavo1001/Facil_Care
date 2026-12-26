@@ -44,6 +44,7 @@
 
               :leftIcon="item.iconLine"
               left-icon-size="25px"
+              :left-icon-border-radius="BORDER_RADIUS.FULL"
               :color="item.color"
 
               :padding="BUTTON_PADDING.EXTRA_SMALL"
@@ -83,7 +84,6 @@
                 @refresh="loadMedicines"
             />
           </div>
-
         </section>
       </div>
     </main>
@@ -121,8 +121,8 @@
   import { BORDER_RADIUS } from "../constants/sysStylish"
   import { BUTTON_TAG } from "../constants/components/tags"
 
-  import type { IFormattedMedicine } from "../interfaces/IMedicine"
-  import type { IPatient } from "../interfaces/IPatient"
+  import type { IFormattedMedicine } from "../interfaces/database/IMedicine"
+  import type { IPatient } from "../interfaces/database/IPatient"
 
   import type { WarningCode } from "../types/components/layout"
 
@@ -186,7 +186,10 @@
 <style scoped>
   .home-patient-card {
     padding: var(--spacing-md);
-    padding-bottom: 0;
+    padding-bottom: var(--spacing-lg);
+    margin-bottom: 2em;
+
+    background: linear-gradient(to bottom, var(--color-bg-secondary), var(--color-bg-primary));
   }
 
   .daily-medicines-container {
@@ -199,14 +202,13 @@
     gap: var(--spacing-md);
   }
 
-  .home-header{
-    padding-bottom: 2em;
-  }
 
   .chart-container {
     padding: var(--spacing-lg);
     border-radius: var(--radius-md);
     background: var(--color-bg-subtle);
+
+    box-shadow: var(--shadow-surrouding);
 
     flex: 1 1 450px;
     min-width: 0;

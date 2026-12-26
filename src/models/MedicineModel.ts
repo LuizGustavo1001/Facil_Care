@@ -1,7 +1,7 @@
 import Dexie from "dexie"
 import type { Table } from "dexie"
 
-import type { IMedicine } from "../interfaces/IMedicine"
+import type { IMedicine } from "../interfaces/database/IMedicine"
 import { PatientSubCategoryModel } from "./PatientSubCategoryModel"
 
 export class MedicineModel extends PatientSubCategoryModel<IMedicine> {

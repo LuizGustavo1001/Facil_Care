@@ -1,4 +1,5 @@
 // Defines the result returned by controller methods
+
 export type ControllerResult<T> =
     {
         success: true

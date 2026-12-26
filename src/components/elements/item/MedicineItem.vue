@@ -73,15 +73,15 @@
    */
   import { computed } from "vue"
 
-  import type { AppButtonProps } from "../../interfaces/components/IButton"
-  import type { MedicineItemProps } from "../../interfaces/components/IContentItem"
+  import type { AppButtonProps } from "../../../interfaces/components/IButton"
+  import type { MedicineItemProps } from "../../../interfaces/components/IContentItem"
 
-  import { BORDER_RADIUS } from "../../constants/sysStylish"
-  import { BUTTON_COLOR, BUTTON_FONT_SIZE } from "../../constants/components/buttons"
+  import { BORDER_RADIUS } from "../../../constants/sysStylish"
+  import { BUTTON_COLOR, BUTTON_FONT_SIZE } from "../../../constants/components/buttons"
 
   import AppItem from "./AppItem.vue"
-  import AppCheckBox from "../inputs/AppCheckBox.vue"
-  import AppBadge from "../elements/AppBadge.vue"
+  import AppCheckBox from "../../inputs/clickable/AppCheckBox.vue"
+  import AppBadge from "../AppBadge.vue"
 
   // PROPS WITH DEFAULTS
   const props = withDefaults(defineProps<MedicineItemProps>(), {

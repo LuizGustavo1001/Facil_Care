@@ -32,9 +32,9 @@
 
   import { computed } from "vue"
 
-  import type { RegularInputProps } from "../../interfaces/components/IInput"
+  import type { RegularInputProps } from "../../../interfaces/components/IInput"
 
-  import AppInput from "./AppInput.vue"
+  import AppInput from "../AppInput.vue"
 
   // OPTIONS
   defineOptions({

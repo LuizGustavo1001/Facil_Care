@@ -44,12 +44,12 @@
 
   import { computed } from "vue"
 
-  import { icons } from "../../assets/icons/icons"
+  import { icons } from "../../../assets/icons/icons"
 
-  import type { AppButtonProps, NavBarButtonProps } from "../../interfaces/components/IButton"
+  import type { AppButtonProps, NavBarButtonProps } from "../../../interfaces/components/IButton"
 
-  import AppButton from "./AppButton.vue"
-  import AppIcon from "../icons/AppIcon.vue"
+  import AppButton from "../AppButton.vue"
+  import AppIcon from "../../icons/AppIcon.vue"
 
   // PROPS WITH DEFAULTS
   const props = withDefaults(defineProps<NavBarButtonProps>(), {
@@ -98,12 +98,16 @@
     background: var(--color-bg-subtle);
     color: var(--color-text-brand);
   }
-  .nav-bar-button:hover {
-    background: var(--color-bg-hover);
-  }
 
   /* HIGH CONTRAST */
   [data-theme="highContrast"] .nav-bar-button[data-active="true"] {
     color: var(--color-text-brand);
+  }
+
+  /* QUERIES */
+  @media(min-width: 1024px) {
+    .nav-bar-button:hover {
+      background: var(--color-bg-hover);
+    }
   }
 </style>

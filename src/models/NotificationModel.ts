@@ -1,5 +1,5 @@
 import type { Table } from "dexie"
-import type { INotification } from "../interfaces/INotification"
+import type { INotification } from "../interfaces/database/INotification"
 
 export default class NotificationModel {
     private readonly table: Table<INotification, number>

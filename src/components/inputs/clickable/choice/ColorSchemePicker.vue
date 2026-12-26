@@ -26,13 +26,13 @@
 <script setup lang="ts">
   import { computed } from "vue"
 
-  import type { AppChoiceInputProps, ColorSchemePickerProps } from "../../../interfaces/components/IInput"
+  import type { AppChoiceInputProps, ColorSchemePickerProps } from "../../../../interfaces/components/IInput"
 
-  import { currentScheme, useColorScheme } from "../../../composables/useColorScheme"
+  import { currentScheme, useColorScheme } from "../../../../composables/useColorScheme"
 
-  import { SYS_COLOR_THEME } from "../../../constants/sysColorSchemes"
+  import { SYS_COLOR_THEME } from "../../../../constants/sysColorSchemes"
 
-  import type { ColorScheme } from "../../../types/sysColorSchemes"
+  import type { ColorScheme } from "../../../../types/sysColorSchemes"
 
   import AppChoiceInput from "./AppChoiceInput.vue"
   import AppSelect from "../AppSelect.vue"

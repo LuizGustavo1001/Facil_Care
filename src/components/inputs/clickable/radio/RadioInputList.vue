@@ -40,10 +40,10 @@
 </template>
 
 <script setup lang="ts">
-  import { useUtils } from "../../composables/useUtils"
+  import { useUtils } from "../../../../composables/useUtils"
 
   import AppRadioInput from "./AppRadioInput.vue"
-  import AppIcon from "../icons/AppIcon.vue"
+  import AppIcon from "../../../icons/AppIcon.vue"
 
   // COMPOSABLES
   const utils = useUtils()

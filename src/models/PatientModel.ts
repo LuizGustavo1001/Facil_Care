@@ -1,5 +1,5 @@
 import type { Table } from "dexie"
-import type { IPatient } from "../interfaces/IPatient"
+import type { IPatient } from "../interfaces/database/IPatient"
 
 export default class PatientModel {
     private readonly table: Table<IPatient, number>;

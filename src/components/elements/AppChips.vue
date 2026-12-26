@@ -90,6 +90,7 @@
   .chips[data-variant="wBorder"] {
     background: transparent;
     border: 1px solid var(--color-border-default);
+    color: var(--color-text-primary-muted);
   }
   .chips[data-variant="wBorder"]:hover,
   .chips[data-variant="wBorder"]:focus {

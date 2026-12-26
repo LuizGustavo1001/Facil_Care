@@ -64,14 +64,14 @@
 
   import { computed } from "vue"
 
-  import { useButton } from "../../composables/components/useButton"
-  import type { AppButtonProps, CardButtonProps } from "../../interfaces/components/IButton"
+  import { useButton } from "../../../composables/components/useButton"
+  import type { AppButtonProps, CardButtonProps } from "../../../interfaces/components/IButton"
 
-  import { BUTTON_FONT_SIZE } from "../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../constants/sysStylish"
+  import { BUTTON_FONT_SIZE } from "../../../constants/components/buttons"
+  import { BORDER_RADIUS } from "../../../constants/sysStylish"
 
-  import IconWithBackground from "../icons/IconWithBackground.vue"
-  import AppButton from "./AppButton.vue"
+  import IconWithBackground from "../../icons/IconWithBackground.vue"
+  import AppButton from "../AppButton.vue"
 
   // COMPOSABLES
   const buttonServices = useButton()

@@ -20,11 +20,11 @@ import CaregiverController from "../../controllers/CaregiverController"
 
 import type { FormattedMonitoringItem } from "../../interfaces/components/IMonitoring"
 
-import MoodItem from "../../components/contentItem/monitoring/MoodItem.vue"
-import MonitoringItem from "../../components/contentItem/monitoring/MonitoringItem.vue"
+import MoodItem from "../../components/elements/item/monitoring/MoodItem.vue"
+import MonitoringItem from "../../components/elements/item/monitoring/MonitoringItem.vue"
 import GridList from "../../components/lists/GridList.vue"
 import GroupedContainer from "../../components/lists/GroupedContainer.vue"
-import MonitoringMetricItem from "../../components/contentItem/monitoring/MonitoringMetricItem.vue"
+import MonitoringMetricItem from "../../components/elements/item/monitoring/MonitoringMetricItem.vue"
 
 export function useMonitoring(currentCategory: MaybeRefOrGetter<string | null>, currentMonitoring: MaybeRefOrGetter<string | null>) {
     const date = useDate()

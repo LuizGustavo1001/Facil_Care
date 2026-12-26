@@ -1,4 +1,4 @@
-import type { IPatientSubCategoryBase } from "../interfaces/IPatientSubCategoryBase"
+import type { IPatientSubCategoryBase } from "../interfaces/database/IPatientSubCategoryBase"
 import { type ControllerResult, fallbackReturn } from "./settings"
 import type { Dexie, UpdateSpec } from "dexie"
 import { PatientSubCategoryModel } from "../models/PatientSubCategoryModel"

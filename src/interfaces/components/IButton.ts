@@ -1,5 +1,5 @@
 import type { AppButtonVariant, ButtonColor, ButtonFontSize, ButtonPadding, ButtonTag} from "../../types/components/buttons"
-import type { ComponentSize, PaddingSize }from "../../types/sysStylish"
+import type {BorderSize, ComponentSize, PaddingSize} from "../../types/sysStylish"
 import type { BaseContainerProps } from "./sysStylish"
 
 export interface ButtonTitleProps {
@@ -44,6 +44,8 @@ export interface ActionButtonProps extends AppButtonProps {
 
 export interface ColorfulButtonProps extends ActionButtonProps {
     color?: ButtonColor
+
+    leftIconBorderRadius?: BorderSize
 
     // Styling
     padding?: ButtonPadding

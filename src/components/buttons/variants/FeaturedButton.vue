@@ -40,16 +40,16 @@
 
   import { computed } from "vue"
 
-  import { iconFill } from "../../assets/icons/iconFill"
+  import { iconFill } from "../../../assets/icons/iconFill"
 
-  import { BUTTON_TAG } from "../../constants/components/tags"
+  import { BUTTON_TAG } from "../../../constants/components/tags"
 
-  import type { ButtonTag } from "../../types/components/buttons"
-  import type { ComponentSize } from "../../types/sysStylish"
+  import type { ButtonTag } from "../../../types/components/buttons"
+  import type { ComponentSize } from "../../../types/sysStylish"
 
-  import { useButton } from "../../composables/components/useButton"
+  import { useButton } from "../../../composables/components/useButton"
 
-  import IconWithBackground from "../icons/IconWithBackground.vue"
+  import IconWithBackground from "../../icons/IconWithBackground.vue"
 
   // COMPOSABLES
   const buttonServices = useButton()

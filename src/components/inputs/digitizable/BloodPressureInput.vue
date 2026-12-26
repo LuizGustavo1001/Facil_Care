@@ -52,10 +52,10 @@
 
   import { computed } from "vue"
 
-  import type { BloodPressureInputProps } from "../../interfaces/components/IInput"
+  import type { BloodPressureInputProps } from "../../../interfaces/components/IInput"
 
-  import { useUtils } from "../../composables/useUtils"
-  import { useUnitSystem } from "../../composables/useUnitSystem"
+  import { useUtils } from "../../../composables/useUtils"
+  import { useUnitSystem } from "../../../composables/useUnitSystem"
 
   import RegularInput from "./RegularInput.vue"
 

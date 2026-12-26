@@ -3,7 +3,7 @@
       class="info-card flex flex-column gap-15 flex-grow-1"
       :class="computedAlignCenterBox"
   >
-      <div class="hero flex flex-column align-center gap-1">
+      <div class="hero flex flex-column align-center gap-05">
         <icon-with-background
             :icon="props.icon"
             :color="computedColor"

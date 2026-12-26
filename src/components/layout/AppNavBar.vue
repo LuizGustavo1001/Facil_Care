@@ -19,7 +19,7 @@
   import { mainNavigationBar } from "../../locales/projectConfig"
   import { useUtils } from "../../composables/useUtils"
 
-  import NavBarButton from "../buttons/NavBarButton.vue"
+  import NavBarButton from "../buttons/variants/NavBarButton.vue"
 
   // TYPES & INTERFACES
   interface Props {
@@ -64,7 +64,7 @@
 
     padding: var(--spacing-2xs);
     border-radius: var(--radius-full);
-    box-shadow: var(--shadow-elevation-sm);
+    box-shadow: var(--shadow-elevation-md);
 
     border: 1px solid var(--color-border-default-subtle);
     background: var(--color-bg-primary-alpha-90);

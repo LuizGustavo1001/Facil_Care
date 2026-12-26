@@ -1,5 +1,5 @@
 import type { Table, Dexie, UpdateSpec } from "dexie"
-import type { IPatientRecordBase } from "../interfaces/IPatientRecordBase"
+import type { IPatientRecordBase } from "../interfaces/database/IPatientRecordBase"
 
 export default abstract class PatientRecordModel <T extends IPatientRecordBase> {
     private readonly table: Table<T, number>

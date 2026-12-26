@@ -66,7 +66,7 @@
   import FollowUpController from "../controllers/FollowUpController"
   import VitalSignController from "../controllers/VitalSignController"
 
-  import type { ICaregiver } from "../interfaces/ICaregiver"
+  import type { ICaregiver } from "../interfaces/database/ICaregiver"
   import type { FormRegularTemplate } from "../interfaces/components/IForm"
 
   import type { WarningCode } from "../types/components/layout"
@@ -218,7 +218,7 @@
 }
 
 .popup-bts > * {
-  box-shadow: var(--shadow-elevation-lg);
+  box-shadow: var(--shadow-elevation-md);
   min-width: 300px;
   max-width: 80dvw;
 }

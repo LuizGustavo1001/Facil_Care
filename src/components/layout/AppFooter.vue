@@ -31,7 +31,7 @@
   import { BORDER_RADIUS } from "../../constants/sysStylish"
   import { BUTTON_PADDING } from "../../constants/components/buttons"
 
-  import type { FooterPage } from "../../interfaces/ILayout"
+  import type { FooterPage } from "../../interfaces/components/ILayout"
 
   import { useUtils } from "../../composables/useUtils"
 

@@ -85,7 +85,7 @@
    */
 
   import { computed } from "vue"
-  import type { IFormattedMedicine } from "../../interfaces/IMedicine"
+  import type { IFormattedMedicine } from "../../interfaces/database/IMedicine"
 
   import { useUtils } from "../../composables/useUtils"
   import { useDate } from "../../composables/useDate"
@@ -95,7 +95,7 @@
   import { DAY_PERIOD, DAY_PERIOD_ICON } from "../../constants/dates"
 
   import GroupedContainer from "./GroupedContainer.vue"
-  import MedicineItem from "../contentItem/MedicineItem.vue"
+  import MedicineItem from "../elements/item/MedicineItem.vue"
   import FallbackCard from "../card/FallbackCard.vue"
   import AppIcon from "../icons/AppIcon.vue"
   import HorizontalDivider from "../elements/dividers/HorizontalDivider.vue"
@@ -155,6 +155,8 @@
     background: var(--color-bg-subtle);
     padding: var(--spacing-sm);
     border-radius: var(--radius-md);
+
+    box-shadow: var(--shadow-surrouding);
   }
 
   .medicine-list-transition-enter-active,

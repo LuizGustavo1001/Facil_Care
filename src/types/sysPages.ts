@@ -1,6 +1,6 @@
 import { FOLLOW_UPS_PAGE, MANAGE_PAGE, MONITORING_PAGE, VITAL_SIGNS_PAGE } from "../constants/sysPages"
-import type { IVitalSign } from "../interfaces/IVitalSign"
-import type { IFollowUp } from "../interfaces/IFollowUp"
+import type { IVitalSign } from "../interfaces/database/IVitalSign"
+import type { IFollowUp } from "../interfaces/database/IFollowUp"
 
 export type FollowUpType = typeof FOLLOW_UPS_PAGE[number]
 export type VitalSignType = typeof VITAL_SIGNS_PAGE[number]

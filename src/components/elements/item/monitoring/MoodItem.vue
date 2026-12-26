@@ -57,15 +57,15 @@
    */
 
   import { computed } from "vue"
-  import { icons } from "../../../assets/icons/icons"
+  import { icons } from "../../../../assets/icons/icons"
 
-  import type { AppContentItemProps, MoodItemProps } from "../../../interfaces/components/IContentItem"
+  import type { AppContentItemProps, MoodItemProps } from "../../../../interfaces/components/IContentItem"
 
-  import { BORDER_RADIUS } from "../../../constants/sysStylish"
-  import { USER_MOOD } from "../../../constants/components/appItems"
+  import { BORDER_RADIUS } from "../../../../constants/sysStylish"
+  import { USER_MOOD } from "../../../../constants/components/appItems"
 
   import AppItem from "../AppItem.vue"
-  import AppIcon from "../../icons/AppIcon.vue"
+  import AppIcon from "../../../icons/AppIcon.vue"
   import MonitoringDescription from "../../others/monitoring/MonitoringDescription.vue"
   import MonitoringDeleteButton from "../../others/monitoring/MonitoringDeleteButton.vue"
 

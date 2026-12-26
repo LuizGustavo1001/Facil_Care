@@ -1,5 +1,5 @@
 import type { Dexie } from "dexie"
-import type { IFollowUp } from "../interfaces/IFollowUp"
+import type { IFollowUp } from "../interfaces/database/IFollowUp"
 import PatientRecordModel from "./PatientRecordModel"
 
 export class FollowUpModel extends PatientRecordModel<IFollowUp> {

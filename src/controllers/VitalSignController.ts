@@ -1,5 +1,5 @@
 import PatientRecordController from "./PatientRecordController"
-import type { IVitalSign } from "../interfaces/IVitalSign"
+import type { IVitalSign } from "../interfaces/database/IVitalSign"
 import { VitalSignModel } from "../models/VitalSignModel"
 import { type ControllerResult, fallbackReturn } from "./settings"
 import { VITAL_SIGNS_PAGE } from "../constants/sysPages"

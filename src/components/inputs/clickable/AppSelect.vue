@@ -50,10 +50,11 @@
    */
 
   import { computed } from "vue"
-  import { useUtils } from "../../composables/useUtils"
+  import { useUtils } from "../../../composables/useUtils"
   
-  import type { SelectOptionItem } from "../../types/components/inputs"
-  import type { NormalizedOption } from "../../interfaces/IInput"
+  import type { SelectOptionItem } from "../../../types/components/inputs"
+
+  import type {NormalizedOption} from "../../../interfaces/components/IInput";
 
   // OPTIONS
   defineOptions({

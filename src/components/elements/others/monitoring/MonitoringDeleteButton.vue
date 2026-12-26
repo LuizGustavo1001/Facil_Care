@@ -14,10 +14,10 @@
 </template>
 
 <script setup lang="ts">
-  import { iconLine } from "../../../assets/icons/iconLine"
-  import { ICON_BTN_VARIANT } from "../../../constants/components/buttons"
+  import { iconLine } from "../../../../assets/icons/iconLine"
+  import { ICON_BTN_VARIANT } from "../../../../constants/components/buttons"
 
-  import IconButton from "../../buttons/IconButton.vue"
+  import IconButton from "../../../buttons/IconButton.vue"
 
   // INTERFACES
   interface DeleteButtonProps {

@@ -15,9 +15,9 @@
 </template>
 
 <script setup lang="ts">
-  import type { ToggleInputProps } from "../../interfaces/components/IInput"
+  import type { ToggleInputProps } from "../../../interfaces/components/IInput"
 
-  import ToggleWrapper from "../buttons/toggle/ToggleWrapper.vue"
+  import ToggleWrapper from "../../buttons/toggle/ToggleWrapper.vue"
 
   const model = defineModel<string>({ default: "" })
 

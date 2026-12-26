@@ -1,5 +1,6 @@
 import type { PICKER_ORIENTATION } from "../../constants/components/inputs"
-import type { SelectOptionObj } from "../../interfaces/IInput"
+
+import type { SelectOptionObj } from "../../interfaces/components/IInput"
 
 // 1. Number Digit Picker
 export type NumberPickerOrientation = typeof PICKER_ORIENTATION[keyof typeof PICKER_ORIENTATION]

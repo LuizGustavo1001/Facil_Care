@@ -115,7 +115,7 @@
   import FallbackCard from "../components/card/FallbackCard.vue"
 
   // DYNAMIC IMPORTS
-  const VitalSignsChart = defineAsyncComponent(() => import("../components/dashboard/charts/VitalSignsChart.vue"))
+  const VitalSignsChart = defineAsyncComponent(() => import("../components/dashboard/monitoring/VitalSignsChart.vue"))
 
   // COMPOSABLES
   const { t } = useI18n()

@@ -2,8 +2,6 @@
   <div
       class="badge flex gap-05 align-center semi-bold-weight width-fit flex-shrink"
       :style="[props.textFontSize, props.spacing]"
-
-      :data-color="computedColor"
   >
     <app-icon
         v-if="props.icon"
@@ -66,12 +64,20 @@
   })
 
   // COMPUTED PROPERTIES
-  const computedColor = computed(() => {
+  const computedBackgroundColor = computed(() => {
     const color = props.color ?? currentScheme.value
 
     return Object.values(BUTTON_COLOR).includes(color)
-        ? color
-        : BUTTON_COLOR.BLUE
+        ? `var(--color-bg-${color})`
+        : `var(--color-bg-${BUTTON_COLOR.BLUE})`
+  })
+
+  const computedTextColor = computed(() => {
+    const color = props.color ?? currentScheme.value
+
+    return Object.values(BUTTON_COLOR).includes(color)
+       ? `var(--color-text-${color})`
+      : `var(--color-text-${BUTTON_COLOR.BLUE})`
   })
 
   const computedAlignCenter = computed(() => {
@@ -87,38 +93,9 @@
     border-radius: var(--radius-lg);
     font-size: var(--font-caption);
     font-family: var(--font-mono);
+
+    background: v-bind(computedBackgroundColor);
+    color: v-bind(computedTextColor);
   }
 
-  /* VARIANTS */
-
-  /* 1. Blue */
-  .badge[data-color="blue"] {
-    background: var(--color-bg-blue);
-    color: var(--color-text-blue);
-  }
-  /* 2. Red */
-  .badge[data-color="red"] {
-    background: var(--color-bg-red);
-    color: var(--color-text-red);
-  }
-  /* 3. Green */
-  .badge[data-color="green"] {
-    background: var(--color-bg-green);
-    color: var(--color-text-green);
-  }
-  /* 4. Yellow */
-  .badge[data-color="yellow"] {
-    background: var(--color-bg-yellow);
-    color: var(--color-text-yellow);
-  }
-  /* 5. Purple */
-  .badge[data-color="purple"] {
-    background: var(--color-bg-purple);
-    color: var(--color-text-purple);
-  }
-  /* 6. Orange */
-  .badge[data-color="orange"] {
-    background: var(--color-bg-orange);
-    color: var(--color-text-orange);
-  }
 </style>

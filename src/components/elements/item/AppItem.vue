@@ -30,9 +30,9 @@
    */
 
   import { computed } from "vue"
-  import { useUtils } from "../../composables/useUtils"
-  import { BORDER_RADIUS } from "../../constants/sysStylish"
-  import type { AppContentItemProps } from "../../interfaces/components/IContentItem"
+  import { useUtils } from "../../../composables/useUtils"
+  import { BORDER_RADIUS } from "../../../constants/sysStylish"
+  import type { AppContentItemProps } from "../../../interfaces/components/IContentItem"
 
   // COMPOSABLES
   const utils = useUtils()

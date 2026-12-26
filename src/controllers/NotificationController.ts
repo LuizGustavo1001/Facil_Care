@@ -2,7 +2,7 @@ import NotificationModel from "../models/NotificationModel"
 import db from "../database/db.js"
 
 import { type ControllerResult, fallbackReturn } from "./settings"
-import type { INotification } from "../interfaces/INotification"
+import type { INotification } from "../interfaces/database/INotification"
 
 export default class NotificationController {
     private readonly model: NotificationModel

@@ -1,5 +1,5 @@
 import SubCategoryController from "./SubCategoryController"
-import type { IDoctor } from "../interfaces/IDoctor"
+import type { IDoctor } from "../interfaces/database/IDoctor"
 import { DoctorModel } from "../models/DoctorModel"
 
 export default class DoctorController extends SubCategoryController<IDoctor> {

@@ -1,5 +1,5 @@
 import Dexie from "dexie"
-import type { ICaregiver } from "../interfaces/ICaregiver"
+import type { ICaregiver } from "../interfaces/database/ICaregiver"
 import { PatientSubCategoryModel } from "./PatientSubCategoryModel"
 
 export class CaregiverModel extends PatientSubCategoryModel<ICaregiver> {
