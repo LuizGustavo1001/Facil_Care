@@ -32,13 +32,13 @@ System Pictures
       <img src="/docs/preview/registries.webp" alt="Manage Example Page">
     </td>
     <td>
-      <img src="/docs/preview/register.webp" alt="Registry Example Page">
+      <img src="/docs/preview/registry.webp" alt="Registry Example Page">
     </td>
     <td>
       <img src="/docs/preview/statistics.webp" alt="Statistics Example Page">
     </td>
     <td>
-      <img src="/docs/preview/week-schedule.webp" alt="Week Schedule Example Page">
+      <img src="/docs/preview/schedule.webp" alt="Week Schedule Example Page">
     </td>
   </tr>
 </table>
