@@ -7,6 +7,7 @@ import { USER_MOOD } from "../constants/components/appItems"
 import { DAY_PERIOD } from "../constants/dates"
 import { SYS_COLOR_THEME } from "../constants/sysColorSchemes"
 import { SYS_PREFERENCE } from "../constants/sysPreferences"
+import { ROUTE_ADMIN } from "./projectConfig"
 
 export default {
     pageTitle: {
@@ -182,8 +183,10 @@ export default {
             other: "Other"
         },
         routeAdmin: {
-            oral: "Oral",
-            cutaneous: "Cutaneous"
+            [ROUTE_ADMIN.ORAL]: "Oral",
+            [ROUTE_ADMIN.TOPICAL]: "Topical (Cutaneous)",
+            [ROUTE_ADMIN.INTRAVENOUS]: "Intravenous",
+            [ROUTE_ADMIN.SUSPENSORION]: "Suspensorion"
         },
         bloodType: {
             o_negative: "O-",

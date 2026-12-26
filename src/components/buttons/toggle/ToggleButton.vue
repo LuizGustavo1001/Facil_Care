@@ -1,12 +1,12 @@
 <template>
   <app-button
     v-bind="baseProps"
-    class="toggle-button"
+    class="toggle-button flex-shrink"
     :aria-pressed="props.isSelected"
     @click="$emit('click')"
   >
     <template #middleBox>
-      <span class="text">
+      <span class="text truncate-single">
         {{ props.text }}
       </span>
     </template>
@@ -43,17 +43,22 @@
 
 <style scoped>
   .toggle-button {
+    min-width: 0;
+    max-width: 100%;
+
     padding: var(--spacing-sm) var(--spacing-xl);
+
     font-weight: var(--semi-bold-weight);
-
     color: inherit;
-  }
-
-  .toggle-button[aria-pressed="false"]:hover {
-    background-color: var(--color-bg-hover);
   }
 
   .toggle-button[aria-pressed="true"] {
     color: var(--color-text-btn-brand);
+  }
+
+  @media (hover: hover) {
+    .toggle-button[aria-pressed="false"]:hover {
+      background-color: var(--color-bg-hover);
+    }
   }
 </style>

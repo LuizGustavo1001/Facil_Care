@@ -20,32 +20,12 @@ import { BUTTON_ACTION } from "../constants/components/emergencyData"
 import type { FormRegularTemplate } from "../interfaces/components/IForm"
 import type { FormType } from "../types/components/forms"
 
-export const THEME_OPTIONS = [
-    THEME_PREFERENCE.LIGHT,
-    THEME_PREFERENCE.DARK,
-    THEME_PREFERENCE.HIGH_CONTRAST,
-    THEME_PREFERENCE.SYSTEM
-]
-
-export const LANGUAGE_OPTIONS = [
-    SYS_LANGUAGE.PT_BR,
-    SYS_LANGUAGE.EN_US
-]
-
-export const UNITS_OPTIONS = [
-    SYS_UNIT.METRIC,
-    SYS_UNIT.IMPERIAL
-]
-
-export const COLOR_SCHEME_OPTIONS = [
-    SYS_COLOR_THEME.BLUE,
-    SYS_COLOR_THEME.GRAY,
-    SYS_COLOR_THEME.RED,
-    SYS_COLOR_THEME.GREEN,
-    SYS_COLOR_THEME.ORANGE,
-    SYS_COLOR_THEME.YELLOW,
-    SYS_COLOR_THEME.PURPLE
-]
+export const ROUTE_ADMIN = {
+    ORAL: "oral",
+    TOPICAL: "topical",
+    INTRAVENOUS: "intravenous",
+    SUSPENSORION: "suspensorion"
+} as const
 
 export const weekDaysFormat = {
     [WEEK_DAY.SUNDAY]: { value: 0, label: WEEK_DAY.SUNDAY },
@@ -60,31 +40,38 @@ export const weekDaysFormat = {
 export const userMoods = {
     [USER_MOOD.AWESOME]: {
         icon: icons["mood-awesome"],
-        value: USER_MOOD.AWESOME
+        value: USER_MOOD.AWESOME,
+        label: `userMoods.${USER_MOOD.AWESOME}.label`
     },
     [USER_MOOD.HAPPY]: {
         icon: icons["mood-happy"],
-        value: USER_MOOD.HAPPY
+        value: USER_MOOD.HAPPY,
+        label: `userMoods.${USER_MOOD.HAPPY}.label`
     },
     [USER_MOOD.FRUSTRATED]: {
         icon: icons["mood-frustrated"],
-        value: USER_MOOD.FRUSTRATED
+        value: USER_MOOD.FRUSTRATED,
+        label: `userMoods.${USER_MOOD.FRUSTRATED}.label`
     },
     [USER_MOOD.SAD]: {
         icon: icons["mood-sad"],
-        value:  USER_MOOD.SAD
+        value: USER_MOOD.SAD,
+        label: `userMoods.${USER_MOOD.SAD}.label`
     },
     [USER_MOOD.SCARED]: {
         icon: icons["mood-scared"],
-        value:  USER_MOOD.SCARED
+        value: USER_MOOD.SCARED,
+        label: `userMoods.${USER_MOOD.SCARED}.label`
     },
     [USER_MOOD.ANGRY]: {
         icon: icons["mood-angry"],
-        value: USER_MOOD.ANGRY
+        value: USER_MOOD.ANGRY,
+        label: `userMoods.${USER_MOOD.ANGRY}.label`
     },
     [USER_MOOD.STRESSED]: {
         icon: icons["mood-stressed"],
-        value:  USER_MOOD.STRESSED
+        value: USER_MOOD.STRESSED,
+        label: `userMoods.${USER_MOOD.STRESSED}.label`
     }
 }
 
@@ -452,25 +439,25 @@ export const preferencesView = {
                     id: SYS_PREFERENCE.THEME,
                     name: "app-theme",
                     component: SYS_PREFERENCE_COMPONENT.SELECT,
-                    options: THEME_OPTIONS
+                    options: Object.values(THEME_PREFERENCE),
                 },
                 {
                     id: SYS_PREFERENCE.LANGUAGE,
                     name: "app-lang",
                     component: SYS_PREFERENCE_COMPONENT.SELECT,
-                    options: LANGUAGE_OPTIONS
+                    options: Object.values(SYS_LANGUAGE),
                 },
                 {
                     id: SYS_PREFERENCE.UNIT,
                     name: "app-unit",
                     component: SYS_PREFERENCE_COMPONENT.TOGGLE,
-                    options: UNITS_OPTIONS
+                    options: Object.values(SYS_UNIT),
                 },
                 {
                     id: SYS_PREFERENCE.SCHEME,
                     name: "app-color-scheme",
                     component: SYS_PREFERENCE_COMPONENT.COLOR_SCHEME,
-                    options: COLOR_SCHEME_OPTIONS
+                    options: SYS_COLOR_THEME
                 }
             ]
         }
@@ -935,21 +922,31 @@ export const formTemplates = [
                 },
                 {
                     id: "routeAdmin",
-                    tag: INPUT_TYPE.TOGGLE_BUTTON,
+                    tag: INPUT_TYPE.RADIO_LIST,
                     name: "routeAdmin",
                     for: "routeAdmin",
                     required: true,
                     options: [
                         {
-                            id: "oral",
-                            value: "oral",
-                            label: `options.routeAdmin.oral`
+                            id: ROUTE_ADMIN.ORAL,
+                            value: ROUTE_ADMIN.ORAL,
+                            label: `options.routeAdmin.${ROUTE_ADMIN.ORAL}`
                         },
                         {
-                            id: "cutaneous",
-                            value: "cutaneous",
-                            label: `options.routeAdmin.cutaneous`
-                        }
+                            id: ROUTE_ADMIN.TOPICAL,
+                            value: ROUTE_ADMIN.TOPICAL,
+                            label: `options.routeAdmin.${ROUTE_ADMIN.TOPICAL}`
+                        },
+                        {
+                            id: ROUTE_ADMIN.INTRAVENOUS,
+                            value: ROUTE_ADMIN.INTRAVENOUS,
+                            label: `options.routeAdmin.${ROUTE_ADMIN.INTRAVENOUS}`
+                        },
+                        {
+                            id: ROUTE_ADMIN.SUSPENSORION,
+                            value: ROUTE_ADMIN.SUSPENSORION,
+                            label: `options.routeAdmin.${ROUTE_ADMIN.SUSPENSORION}`
+                        },
                     ]
                 },
                 {
@@ -1337,9 +1334,9 @@ export const formTemplates = [
           inputs: [
               {
                   id: "value",
-                  tag: INPUT_TYPE.MOOD,
+                  tag: INPUT_TYPE.RADIO_LIST,
                   name: "value",
-                  for: "value",
+                  options: Object.values(userMoods),
                   autoCapitalize: "sentences",
                   required: true
               },
@@ -1731,7 +1728,7 @@ export const aboutView = {
     social: [
         socialMedias['github']
     ],
-    version: "2.3.0"
+    version: "2.4.0"
 }
 
 export const weekScheculeView = {

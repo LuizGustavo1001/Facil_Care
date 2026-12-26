@@ -12,7 +12,7 @@
 
         <div class="flex flex-column gap-03">
           <p class="text-uppercase medium-weight" style="color: var(--color-text-brand); font-size: var(--font-caption)">
-            {{ date.getFullDate() }}
+            {{ date.getFullDate("short") }}
           </p>
 
           <h3>

@@ -19,16 +19,16 @@
       />
 
       <!-- Options -->
-        <toggle-button
-            v-for="(option, index) in props.options"
-            :key="option.id ?? index"
+      <toggle-button
+          v-for="(option, index) in props.options"
+          :key="option.id ?? index"
 
-            :text="getFormattedOptionLabel(option)"
-            :is-selected="selectedValue === getOptionValue(option)"
-            :style="{ gridColumn: index + 1 }"
+          :text="getFormattedOptionLabel(option)"
+          :is-selected="selectedValue === getOptionValue(option)"
+          :style="{ gridColumn: index + 1 }"
 
-            @click="model = getOptionValue(option)"
-        />
+          @click="model = getOptionValue(option)"
+      />
     </div>
   </div>
 </template>
@@ -114,19 +114,24 @@
   .toggle-wrapper {
     position: relative;
     display: grid;
-    width: fit-content;
+    width: max-content;
+    max-width: 100%;
+
     background: var(--color-bg-subtle);
     border-radius: var(--radius-full);
   }
 
   .selected-item-bg {
     position: absolute;
+
     background: var(--color-bg-brand);
     border-radius: var(--radius-full);
+
+    pointer-events: none;
+
     transition:
         transform 250ms cubic-bezier(0.2, 0, 0, 1),
         opacity 150ms ease;
-    pointer-events: none;
   }
 
   .toggle-wrapper :deep(.toggle-button) {

@@ -24,12 +24,11 @@
   }>()
 
   const emit = defineEmits<{
-    change: [checked: boolean]
+    change: [value: string]
   }>()
 
-  const handleChange = (event: Event) => {
-    const target = event.target as HTMLInputElement
-    emit("change", target.checked)
+  const handleChange = () => {
+    emit("change", props.value ?? "")
   }
 </script>
 
@@ -74,7 +73,12 @@
     transform: scale(1);
   }
 
-  input[type="radio"]:focus {
+  input[type="radio"]:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  input[type="radio"]:focus-visible {
     outline: max(2px, 0.15em) solid currentColor;
     outline-offset: max(2px, 0.15em);
   }
