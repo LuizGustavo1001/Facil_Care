@@ -22,9 +22,9 @@ import AppSelect from "../../components/inputs/AppSelect.vue"
 import MultipleTimeInput from "../../components/inputs/MultipleTimeInput.vue"
 import WeekdaysInput from "../../components/inputs/choice/WeekdaysInput.vue"
 import NumberPicker from "../../components/inputs/digitPicker/NumberPicker.vue"
-import MoodInput from "../../components/inputs/MoodInput.vue"
 import BloodPressureInput from "../../components/inputs/BloodPressureInput.vue"
-import ToggleInput from "../../components/inputs/ToggleInput.vue";
+import ToggleInput from "../../components/inputs/ToggleInput.vue"
+import RadioInputList from "../../components/inputs/RadioInputList.vue"
 
 export function useForm(){
     const isSubmitting = ref<boolean>(false)
@@ -173,8 +173,8 @@ export function useForm(){
             case INPUT_TYPE.MULT_DAY:
                 return WeekdaysInput
 
-            case INPUT_TYPE.MOOD:
-                return MoodInput
+            case INPUT_TYPE.RADIO_LIST:
+                return RadioInputList
 
             case INPUT_TYPE.NUMBER_PICKER:
                 return NumberPicker
@@ -343,11 +343,10 @@ export function useForm(){
                     modelValue: currentValue ?? []
                 }
 
-            case INPUT_TYPE.MOOD:
+            case INPUT_TYPE.RADIO_LIST:
                 return {
-                    label: title ?? "",
-                    name: input.name,
-
+                    listLabel: title ?? "",
+                    itemList: input.options ?? [],
                     modelValue: currentValue ?? ""
                 }
 

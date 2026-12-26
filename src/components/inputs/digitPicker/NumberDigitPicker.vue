@@ -55,7 +55,7 @@
 
   import { computed, ref, watch } from "vue"
 
-  import {PICKER_ORIENTATION, ITEM_HEIGHT, ITEM_STEP, DIGIT_MIN, DIGIT_STEP} from "../../../constants/components/inputs"
+  import { PICKER_ORIENTATION, ITEM_HEIGHT, ITEM_STEP } from "../../../constants/components/inputs"
   import type { NumberPickerOrientation } from "../../../types/components/inputs"
 
   const emit = defineEmits<{

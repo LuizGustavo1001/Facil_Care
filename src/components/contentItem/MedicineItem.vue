@@ -9,6 +9,9 @@
       <AppCheckBox
           :model-value="props.isChecked"
           @change="$emit('checkSchedule')"
+
+          :is-disabled="props.isDisabled"
+
           class="flex-shrink"
       />
     </template>
@@ -92,6 +95,7 @@
     scheduledBadgeColor: BUTTON_COLOR.BLUE,
     scheduleTime: "00:00",
     isChecked: false,
+    isDisabled: true,
 
     borderRadius: BORDER_RADIUS.NONE
   })
@@ -107,7 +111,7 @@
 
 <style scoped>
   .medicine-item {
-    padding: var(--spacing-md);
+    padding-block: var(--spacing-sm);
     background: var(--color-bg-subtle);
   }
 </style>

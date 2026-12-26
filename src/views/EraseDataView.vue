@@ -29,7 +29,7 @@
 
         <action-button
             :tag="BUTTON_TAG.BUTTON"
-            :leftIcon="icons['warning-circle-fill']"
+            :leftIcon="iconFill['warning-circle']"
             :title="utils.getTranslate('views.eraseData.categories.erase.buttons[0]')"
             :padding="BUTTON_PADDING.LARGE"
             :variant="ACTION_BUTTON_VARIANT.DESTRUCTIVE"
@@ -50,8 +50,9 @@
 
 <script setup lang="ts">
   import { ref } from "vue"
-  import { icons } from "../assets/icons/icons"
+
   import { pages } from "../locales/projectConfig"
+  import { iconFill } from "../assets/icons/iconFill"
 
   import { useI18n } from "vue-i18n"
   import { useUtils } from "../composables/useUtils"

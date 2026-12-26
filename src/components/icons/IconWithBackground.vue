@@ -56,6 +56,9 @@
     color: ICON_WITH_BG_VARIANT.SUBTLE
   })
 
+  // CONSTANTS
+  const bgIconPadding = 32
+
   // COMPUTED
   // Removes the measurement unit from the icon size
   const formattedSize = computed(() => {
@@ -74,7 +77,7 @@
     return formattedSize.value + sizeUnit.value as ComponentSize
   })
   const bgIconSize = computed(() => {
-    return Number(Number(formattedSize.value) + 32) + sizeUnit.value as ComponentSize
+    return Number(Number(formattedSize.value) + bgIconPadding) + sizeUnit.value as ComponentSize
   })
 
   const computedColor = computed<IconWithBgVariant>(() => {
@@ -108,55 +111,15 @@
 
   /* VARIANTS */
 
-  /* 1. YELLOW */
-  .icon-with-bg[data-color="yellow"] .icon-bg {
-    color: var(--color-bg-yellow);
+  /* 1. COLORFUL */
+  .icon-with-bg .icon-bg {
+    color: var(--color-bg-brand);
   }
-  .icon-with-bg[data-color="yellow"] .featured-icon {
-    color: var(--color-text-yellow);
-  }
-
-  /* 2. BLUE */
-  .icon-with-bg[data-color="blue"] .icon-bg {
-    color: var(--color-bg-blue);
-  }
-  .icon-with-bg[data-color="blue"] .featured-icon {
-    color: var(--color-text-blue);
+  .icon-with-bg .featured-icon {
+    color: var(--color-text-brand);
   }
 
-  /* 3. RED */
-  .icon-with-bg[data-color="red"] .icon-bg {
-    color: var(--color-bg-red);
-  }
-  .icon-with-bg[data-color="red"] .featured-icon {
-    color: var(--color-text-red);
-  }
-
-  /* 4. GREEN */
-  .icon-with-bg[data-color="green"] .icon-bg {
-    color: var(--color-bg-green);
-  }
-  .icon-with-bg[data-color="green"] .featured-icon {
-    color: var(--color-text-green);
-  }
-
-  /* 5. ORANGE */
-  .icon-with-bg[data-color="orange"] .icon-bg {
-    color: var(--color-bg-orange);
-  }
-  .icon-with-bg[data-color="orange"] .featured-icon {
-    color: var(--color-text-orange);
-  }
-
-  /* 5. PURPLE */
-  .icon-with-bg[data-color="purple"] .icon-bg {
-    color: var(--color-bg-purple);
-  }
-  .icon-with-bg[data-color="purple"] .featured-icon {
-    color: var(--color-text-purple);
-  }
-
-  /* 6. SUBTLE */
+  /* 2. SUBTLE */
   .icon-with-bg[data-color="subtle"] .icon-bg {
     color: var(--color-bg-subtle);
   }

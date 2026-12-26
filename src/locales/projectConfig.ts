@@ -1,4 +1,7 @@
 import { icons } from "../assets/icons/icons"
+import { iconDuotone } from "../assets/icons/iconDuotone"
+import { iconLine } from "../assets/icons/iconLine"
+import { iconFill } from "../assets/icons/iconFill"
 
 import { THEME_PREFERENCE } from "../constants/sysThemes"
 import { SYS_LANGUAGE } from "../constants/sysLanguages"
@@ -17,31 +20,12 @@ import { BUTTON_ACTION } from "../constants/components/emergencyData"
 import type { FormRegularTemplate } from "../interfaces/components/IForm"
 import type { FormType } from "../types/components/forms"
 
-export const THEME_OPTIONS = [
-    THEME_PREFERENCE.LIGHT,
-    THEME_PREFERENCE.DARK,
-    THEME_PREFERENCE.HIGH_CONTRAST,
-    THEME_PREFERENCE.SYSTEM
-]
-
-export const LANGUAGE_OPTIONS = [
-    SYS_LANGUAGE.PT_BR,
-    SYS_LANGUAGE.EN_US
-]
-
-export const UNITS_OPTIONS = [
-    SYS_UNIT.METRIC,
-    SYS_UNIT.IMPERIAL
-]
-
-export const COLOR_SCHEME_OPTIONS = [
-    SYS_COLOR_THEME.BLUE,
-    SYS_COLOR_THEME.RED,
-    SYS_COLOR_THEME.GREEN,
-    SYS_COLOR_THEME.ORANGE,
-    SYS_COLOR_THEME.YELLOW,
-    SYS_COLOR_THEME.PURPLE
-]
+export const ROUTE_ADMIN = {
+    ORAL: "oral",
+    TOPICAL: "topical",
+    INTRAVENOUS: "intravenous",
+    SUSPENSORION: "suspensorion"
+} as const
 
 export const weekDaysFormat = {
     [WEEK_DAY.SUNDAY]: { value: 0, label: WEEK_DAY.SUNDAY },
@@ -56,232 +40,268 @@ export const weekDaysFormat = {
 export const userMoods = {
     [USER_MOOD.AWESOME]: {
         icon: icons["mood-awesome"],
-        value: USER_MOOD.AWESOME
+        value: USER_MOOD.AWESOME,
+        label: `userMoods.${USER_MOOD.AWESOME}.label`
     },
     [USER_MOOD.HAPPY]: {
         icon: icons["mood-happy"],
-        value: USER_MOOD.HAPPY
+        value: USER_MOOD.HAPPY,
+        label: `userMoods.${USER_MOOD.HAPPY}.label`
     },
     [USER_MOOD.FRUSTRATED]: {
         icon: icons["mood-frustrated"],
-        value: USER_MOOD.FRUSTRATED
+        value: USER_MOOD.FRUSTRATED,
+        label: `userMoods.${USER_MOOD.FRUSTRATED}.label`
     },
     [USER_MOOD.SAD]: {
         icon: icons["mood-sad"],
-        value:  USER_MOOD.SAD
+        value: USER_MOOD.SAD,
+        label: `userMoods.${USER_MOOD.SAD}.label`
     },
     [USER_MOOD.SCARED]: {
         icon: icons["mood-scared"],
-        value:  USER_MOOD.SCARED
+        value: USER_MOOD.SCARED,
+        label: `userMoods.${USER_MOOD.SCARED}.label`
     },
     [USER_MOOD.ANGRY]: {
         icon: icons["mood-angry"],
-        value: USER_MOOD.ANGRY
+        value: USER_MOOD.ANGRY,
+        label: `userMoods.${USER_MOOD.ANGRY}.label`
     },
     [USER_MOOD.STRESSED]: {
         icon: icons["mood-stressed"],
-        value:  USER_MOOD.STRESSED
+        value: USER_MOOD.STRESSED,
+        label: `userMoods.${USER_MOOD.STRESSED}.label`
     }
 }
 
 export const pages = {
     [SYS_PAGE.HOME]: {
         id: SYS_PAGE.HOME,
-        iconFill: icons['logo-fill'],
-        iconLine: icons['logo-line'],
+        iconFill: iconFill['home'],
+        iconLine: iconLine['home'],
+        iconDuotone: iconDuotone['home'],
         href: "/"
     },
     [SYS_PAGE.REGISTRIES]: {
         id: SYS_PAGE.REGISTRIES,
-        iconFill: icons['hospital-fill'],
-        iconLine: icons['hospital-line'],
+        iconFill: iconFill['hospital'],
+        iconLine: iconLine['hospital'],
+        iconDuotone: iconDuotone['hospital'],
         href: `/${SYS_PAGE.REGISTRIES}`
     },
     [SYS_PAGE.PATIENT_DATA]: {
         id: SYS_PAGE.PATIENT_DATA,
-        iconFill: icons['user-circle-gear-fill'],
-        iconLine: icons['user-circle-gear-line'],
+        iconFill: iconFill['user-circle-gear'],
+        iconLine: iconLine['user-circle-gear'],
+        iconDuotone: iconDuotone["user-circle-settings"],
         href: `/${SYS_PAGE.PATIENT_DATA}`
     },
     [SYS_PAGE.WEEK_SCHEDULE]: {
         id: SYS_PAGE.WEEK_SCHEDULE,
-        iconFill: icons['calendar-schedule-fill'],
-        iconLine: icons['calendar-schedule-line'],
+        iconFill: iconFill['calendar-schedule'],
+        iconLine: iconLine['calendar-schedule'],
+        iconDuotone: iconDuotone['calendar-schedule'],
         href: `/${SYS_PAGE.WEEK_SCHEDULE}`
     },
     [SYS_PAGE.VITAL_SIGNS]: {
         id: SYS_PAGE.VITAL_SIGNS,
         iconFill: icons['vital-sign'],
         iconLine: icons['vital-sign'],
+        iconDuotone: iconDuotone["pulse"],
         href: `/${SYS_PAGE.MONITORING}/${SYS_PAGE.VITAL_SIGNS}`,
         color: BUTTON_COLOR.RED
     },
     [SYS_PAGE.FOLLOW_UPS]: {
         id: SYS_PAGE.FOLLOW_UPS,
-        iconFill: icons['brain-fill'],
-        iconLine: icons['brain-line'],
+        iconFill: iconFill['brain'],
+        iconLine: iconLine['brain'],
+        iconDuotone: iconDuotone['brain'],
         href: `/${SYS_PAGE.MONITORING}/${SYS_PAGE.FOLLOW_UPS}`,
         color: BUTTON_COLOR.BLUE
     },
     [SYS_PAGE.MEDICINES]: {
         id: SYS_PAGE.MEDICINES,
-        iconFill: icons['medicine-bottle-fill'],
-        iconLine: icons['medicine-bottle-line'],
+        iconFill: iconFill['pill'],
+        iconLine: iconLine['pill'],
+        iconDuotone: iconDuotone['pill'],
         href: `/${SYS_PAGE.MANAGE}/${SYS_PAGE.MEDICINES}`,
         color: BUTTON_COLOR.GREEN
     },
     [SYS_PAGE.ALLERGIES]: {
         id: SYS_PAGE.ALLERGIES,
-        iconFill: icons['virus-fill'],
-        iconLine: icons['virus-line'],
+        iconFill: iconFill['virus'],
+        iconLine: iconLine['virus'],
+        iconDuotone: iconDuotone['virus'],
         href: `/${SYS_PAGE.MANAGE}/${SYS_PAGE.ALLERGIES}`,
         color: BUTTON_COLOR.PURPLE
     },
     [SYS_PAGE.HEALTH_PLANS]: {
         id: SYS_PAGE.HEALTH_PLANS,
-        iconFill: icons['first-aid-fill'],
-        iconLine: icons['first-aid-line'],
+        iconFill: iconFill['first-aid'],
+        iconLine: iconLine['first-aid'],
+        iconDuotone: iconDuotone['first-aid'],
         href: `${SYS_PAGE.MANAGE}/${SYS_PAGE.HEALTH_PLANS}`,
         color: BUTTON_COLOR.BLUE
     },
     [SYS_PAGE.EMERGENCY_CONTACTS]: {
         id: SYS_PAGE.EMERGENCY_CONTACTS,
-        iconFill: icons['contacts-fill'],
-        iconLine: icons['contacts-line'],
+        iconFill: iconFill['contacts'],
+        iconLine: iconLine['contacts'],
+        iconDuotone: iconDuotone['contacts'],
         href: `${SYS_PAGE.MANAGE}/${SYS_PAGE.EMERGENCY_CONTACTS}`,
         color: BUTTON_COLOR.ORANGE
     },
     [SYS_PAGE.CAREGIVERS]: {
         id: SYS_PAGE.CAREGIVERS,
-        iconFill: icons['nurse-fill'],
-        iconLine: icons['nurse-line'],
+        iconFill: iconFill['nurse'],
+        iconLine: iconLine['nurse'],
+        iconDuotone: iconLine['nurse'],
         href: `${SYS_PAGE.MANAGE}/${SYS_PAGE.CAREGIVERS}`,
         color: BUTTON_COLOR.YELLOW
     },
     [SYS_PAGE.DOCTORS]: {
         id: SYS_PAGE.DOCTORS,
-        iconFill: icons['stethoscope-line'],
-        iconLine: icons['stethoscope-line'],
+        iconFill: iconFill['stethoscope'],
+        iconLine: iconLine['stethoscope'],
+        iconDuotone: iconLine['stethoscope'],
         href: `${SYS_PAGE.MANAGE}/${SYS_PAGE.DOCTORS}`,
         color: BUTTON_COLOR.BLUE
     },
     [SYS_PAGE.BODY_TEMPERATURE]: {
         id: SYS_PAGE['BODY_TEMPERATURE'],
-        iconFill: icons["thermometer-line"],
-        iconLine: icons["thermometer-line"],
+        iconFill: iconFill["thermometer"],
+        iconLine: iconLine["thermometer"],
+        iconDuotone: iconDuotone["thermometer"],
         href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['VITAL_SIGNS']}/${SYS_PAGE['BODY_TEMPERATURE']}`,
         color: BUTTON_COLOR.RED
     },
     [SYS_PAGE.BLOOD_PRESSURE]: {
         id: SYS_PAGE['BLOOD_PRESSURE'],
-        iconFill: icons["blood-pressure-fill"],
-        iconLine: icons["blood-pressure-line"],
+        iconFill: iconFill["blood-pressure"],
+        iconLine: iconLine["blood-pressure"],
+        iconDuotone: iconDuotone["blood-pressure"],
         href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['VITAL_SIGNS']}/${SYS_PAGE['BLOOD_PRESSURE']}`,
         color: BUTTON_COLOR.YELLOW
     },
     [SYS_PAGE.OXYGEN_SATURATION]: {
         id: SYS_PAGE['OXYGEN_SATURATION'],
-        iconFill: icons["oxygen-fill"],
-        iconLine: icons["oxygen-line"],
+        iconFill: iconFill["oxygen"],
+        iconLine: iconLine["oxygen"],
+        iconDuotone: iconLine["oxygen"],
         href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['VITAL_SIGNS']}/${SYS_PAGE['OXYGEN_SATURATION']}`,
         color: BUTTON_COLOR.BLUE
     },
     [SYS_PAGE.BLOOD_GLUCOSE]: {
         id: SYS_PAGE['BLOOD_GLUCOSE'],
-        iconFill: icons["glucose-fill"],
-        iconLine: icons["glucose-line"],
+        iconFill: iconFill["glucose"],
+        iconLine: iconLine["glucose"],
+        iconDuotone: iconLine["glucose"],
         href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['VITAL_SIGNS']}/${SYS_PAGE['BLOOD_GLUCOSE']}`,
         color: BUTTON_COLOR.RED
     },
     [SYS_PAGE.HEART_RATE]: {
         id: SYS_PAGE['HEART_RATE'],
-        iconFill: icons["heart-pulse-fill"],
-        iconLine: icons["heart-pulse-line"],
+        iconFill: iconFill["heart-pulse"],
+        iconLine: iconLine["heart-pulse"],
+        iconDuotone: iconLine["heart-pulse"],
         href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['VITAL_SIGNS']}/${SYS_PAGE['HEART_RATE']}`,
         color: BUTTON_COLOR.GREEN
     },
     [SYS_PAGE.MOOD]: {
         id: SYS_PAGE['MOOD'],
-        iconFill: icons["user-smile-fill"],
-        iconLine: icons["user-smile-line"],
+        iconFill: iconFill["user-smile"],
+        iconLine: iconLine["user-smile"],
+        iconDuotone: iconDuotone["user-smile"],
         href: `/${SYS_PAGE.MONITORING}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['MOOD']}`,
         color: BUTTON_COLOR.YELLOW
     },
     [SYS_PAGE.PAIN_LEVEL]: {
         id: SYS_PAGE['PAIN_LEVEL'],
-        iconFill: icons["emotion-unhappy-fill"],
-        iconLine:  icons["emotion-unhappy-line"],
+        iconFill: iconFill["user-unhappy"],
+        iconLine: iconLine["user-unhappy"],
+        iconDuotone: iconDuotone["user-unhappy"],
         href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['PAIN_LEVEL']}`,
         color: BUTTON_COLOR.RED
     },
     [SYS_PAGE.SLEEP]: {
         id: SYS_PAGE['SLEEP'],
-        iconFill: icons["rest-time-fill"],
-        iconLine: icons["rest-time-line"],
+        iconFill: iconFill["rest-time"],
+        iconLine: iconLine["rest-time"],
+        iconDuotone: iconLine["rest-time"],
         href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['SLEEP']}`,
         color: BUTTON_COLOR.BLUE
     },
     [SYS_PAGE.WATER_INTAKE]: {
         id: SYS_PAGE['WATER_INTAKE'],
-        iconFill: icons["drop-fill"],
-        iconLine: icons["drop-line"],
+        iconFill: iconFill["drop"],
+        iconLine: iconLine["drop"],
+        iconDuotone: iconDuotone["drop"],
         href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['WATER_INTAKE']}`,
         color: BUTTON_COLOR.BLUE
     },
     [SYS_PAGE.MEAL_ACCEPTANCE]: {
         id:SYS_PAGE['MEAL_ACCEPTANCE'],
-        iconFill: icons["fork-knife-fill"],
-        iconLine: icons["fork-knife-line"],
+        iconFill: iconFill["fork-knife"],
+        iconLine: iconLine["fork-knife"],
+        iconDuotone: iconDuotone["fork-knife"],
         href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['MEAL_ACCEPTANCE']}`,
         color: BUTTON_COLOR.GREEN
     },
     [SYS_PAGE.WEIGHT]: {
         id: SYS_PAGE['WEIGHT'],
-        iconFill: icons["weight-fill"],
-        iconLine: icons["weight-line"],
+        iconFill: iconFill["weight"],
+        iconLine: iconLine["weight"],
+        iconDuotone: iconLine["weight"],
         href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['WEIGHT']}`,
         color: BUTTON_COLOR.ORANGE
     },
     [SYS_PAGE.NECESSITIES]: {
         id: SYS_PAGE['NECESSITIES'],
-        iconFill: icons["toilet-fill"],
-        iconLine: icons["toilet-line"],
+        iconFill: iconFill["toilet"],
+        iconLine: iconLine["toilet"],
+        iconDuotone: iconDuotone["toilet"],
         href: `/${SYS_PAGE['MONITORING']}/${SYS_PAGE['FOLLOW_UPS']}/${SYS_PAGE['NECESSITIES']}`,
         color: BUTTON_COLOR.YELLOW
     },
     [SYS_PAGE.EMERGENCY_DATA]: {
         id: SYS_PAGE['EMERGENCY_DATA'],
-        iconFill: icons["emergency-fill"],
-        iconLine: icons["emergency-line"],
+        iconFill: iconFill["emergency"],
+        iconLine: iconLine["emergency"],
+        iconDuotone: iconLine["emergency"],
         href: `/${SYS_PAGE['EMERGENCY_DATA']}`,
         color: BUTTON_COLOR.RED
     },
     [SYS_PAGE.PREFERENCES]: {
         id: SYS_PAGE['PREFERENCES'],
-        iconFill: icons["settings-fill"],
-        iconLine: icons["settings-line"],
+        iconFill: iconFill["settings"],
+        iconLine: iconLine["settings"],
+        iconDuotone: iconDuotone["settings"],
         href: `/${SYS_PAGE.PREFERENCES}`,
         color: BUTTON_COLOR.YELLOW
     },
 
     [SYS_PAGE.EXPORT]: {
         id: SYS_PAGE['EXPORT'],
-        iconFill: icons["export"],
-        iconLine: icons["export"],
+        iconFill: iconFill["export"],
+        iconLine: iconLine["export"],
+        iconDuotone: iconDuotone["export"],
         href: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.EXPORT}`,
         color: BUTTON_COLOR.GREEN
     },
     [SYS_PAGE.EXPORT_QR_CODE]: {
         id: SYS_PAGE.EXPORT_QR_CODE,
-        iconFill: icons["qr-code-fill"],
-        iconLine: icons["qr-code-line"],
+        iconFill: iconFill["qr-code"],
+        iconLine: iconLine["qr-code"],
+        iconDuotone: iconDuotone["qr-code"],
         href: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.EXPORT}/${SYS_PAGE.EXPORT_QR_CODE}`,
         color: BUTTON_COLOR.GREEN
     },
     [SYS_PAGE.EXPORT_JSON]: {
         id: SYS_PAGE.EXPORT_JSON,
-        iconFill: icons["file-add-fill"],
-        iconLine: icons["file-add-line"],
+        iconFill: iconFill["file-add"],
+        iconLine: iconLine["file-add"],
+        iconDuotone: iconDuotone["file-add"],
         href: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.EXPORT}/${SYS_PAGE.EXPORT_JSON}`,
         color: BUTTON_COLOR.YELLOW
     },
@@ -289,50 +309,57 @@ export const pages = {
     [SYS_PAGE.IMPORT]: {
         id: SYS_PAGE['IMPORT'],
         iconFill: icons["import"],
-        iconLine: icons["import"],
+        iconLine: iconLine["download"],
+        iconDuotone: iconDuotone["download"],
         href: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.IMPORT}`,
         color: BUTTON_COLOR.YELLOW
     },
     [SYS_PAGE.IMPORT_QR_CODE]: {
         id: SYS_PAGE.IMPORT_QR_CODE,
-        iconFill: icons["qr-scan-fill"],
-        iconLine: icons["qr-scan-line"],
+        iconFill: iconFill["qr-scan"],
+        iconLine: iconLine["qr-scan"],
+        iconDuotone: iconDuotone["qr-scan"],
         href: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.IMPORT}/${SYS_PAGE.IMPORT_QR_CODE}`,
         color: BUTTON_COLOR.YELLOW
     },
     [SYS_PAGE.IMPORT_FILE]: {
         id: SYS_PAGE.IMPORT_FILE,
-        iconFill: icons["folder-open-fill"],
-        iconLine: icons["folder-open-line"],
+        iconFill: iconFill["folder-open"],
+        iconLine: iconLine["folder-open"],
+        iconDuotone: iconDuotone["folder-open"],
         href: `/${SYS_PAGE.DATA_MANAGEMENT}/${SYS_PAGE.IMPORT}/${SYS_PAGE.IMPORT_FILE}`,
         color: BUTTON_COLOR.BLUE
     },
 
     [SYS_PAGE.USER_MANUAL]: {
         id: SYS_PAGE['USER_MANUAL'],
-        iconFill: icons['book-open-text-fill'],
-        iconLine: icons["book-open-text-line"],
+        iconFill: iconFill['book-open'],
+        iconLine: iconLine["book-open"],
+        iconDuotone: iconDuotone["book-open"],
         href: `/${SYS_PAGE.USER_MANUAL}`,
         color: BUTTON_COLOR.BLUE
     },
     [SYS_PAGE.TERMS]: {
         id: SYS_PAGE['TERMS'],
-        iconFill: icons["shield-star-fill"],
-        iconLine: icons["shield-star-line"],
+        iconFill: iconFill["shield-star"],
+        iconLine: iconLine["shield-star"],
+        iconDuotone: iconDuotone["shield-star"],
         href: `/${SYS_PAGE.TERMS}`,
         color: BUTTON_COLOR.PURPLE
     },
     [SYS_PAGE.ABOUT]: {
         id: SYS_PAGE['ABOUT'],
-        iconFill: icons['information-circle-fill'],
-        iconLine: icons["information-circle-line"],
+        iconFill: iconFill['information-circle'],
+        iconLine: iconLine["information-circle"],
+        iconDuotone: iconDuotone["information-circle"],
         href: `/${SYS_PAGE.ABOUT}`,
         color: BUTTON_COLOR.BLUE
     },
     [SYS_PAGE.ERASE]: {
         id: SYS_PAGE['ERASE'],
-        iconFill: icons["delete-bin-fill"],
-        iconLine: icons["delete-bin-line"],
+        iconFill: iconFill["delete-bin"],
+        iconLine: iconLine["delete-bin"],
+        iconDuotone: iconDuotone["delete-bin"],
         href: `/${SYS_PAGE.ERASE}`,
         color: BUTTON_COLOR.RED
     }
@@ -412,25 +439,25 @@ export const preferencesView = {
                     id: SYS_PREFERENCE.THEME,
                     name: "app-theme",
                     component: SYS_PREFERENCE_COMPONENT.SELECT,
-                    options: THEME_OPTIONS
+                    options: Object.values(THEME_PREFERENCE),
                 },
                 {
                     id: SYS_PREFERENCE.LANGUAGE,
                     name: "app-lang",
                     component: SYS_PREFERENCE_COMPONENT.SELECT,
-                    options: LANGUAGE_OPTIONS
+                    options: Object.values(SYS_LANGUAGE),
                 },
                 {
                     id: SYS_PREFERENCE.UNIT,
                     name: "app-unit",
                     component: SYS_PREFERENCE_COMPONENT.TOGGLE,
-                    options: UNITS_OPTIONS
+                    options: Object.values(SYS_UNIT),
                 },
                 {
                     id: SYS_PREFERENCE.SCHEME,
                     name: "app-color-scheme",
                     component: SYS_PREFERENCE_COMPONENT.COLOR_SCHEME,
-                    options: COLOR_SCHEME_OPTIONS
+                    options: SYS_COLOR_THEME
                 }
             ]
         }
@@ -465,7 +492,7 @@ export const emergencyDataView = {
     categories: [
         {
             id: "patient",
-            icon: icons['user-fill'],
+            icon: iconFill['user'],
             component: ACTION_BUTTON_COMPONENT.COLORFUL,
             action: BUTTON_ACTION.POPUP,
 
@@ -473,22 +500,22 @@ export const emergencyDataView = {
                 {
                     id: "name",
                     color: BUTTON_COLOR.BLUE,
-                    icon: icons["user-fill"]
+                    icon: iconFill["user"]
                 },
                 {
                     id: "birthDate",
                     color: BUTTON_COLOR.GREEN,
-                    icon: icons["cake-fill"]
+                    icon: iconFill["cake"]
                 },
                 {
                     id: "bloodType",
                     color: BUTTON_COLOR.RED,
-                    icon: icons["blood-type-fill"]
+                    icon: iconFill["blood-type"]
                 },
                 {
                     id: "address",
                     color: BUTTON_COLOR.BLUE,
-                    icon: icons["pin-user-fill"]
+                    icon: iconFill["pin-user"]
                 }
             ]
         },
@@ -532,27 +559,27 @@ export const termsView = {
     categories: [
         {
             id: "consciousUse",
-            icon: icons['user-smile-fill']
+            icon: iconFill['user-smile']
         },
         {
             id: "dataPrivacy",
-            icon: icons['database-fill']
+            icon: iconFill['database']
         },
         {
             id: "telemetry",
-            icon: icons['pin-user-fill']
+            icon: iconFill['pin-user']
         },
         {
             id: "devicePermissions",
-            icon: icons['shield-keyhole-fill']
+            icon: iconFill['shield-star']
         },
         {
             id: "dataManagement",
-            icon: icons['qr-scan-fill']
+            icon: iconFill['qr-scan']
         },
         {
             id: "dataExclusion",
-            icon: icons['delete-bin-fill']
+            icon: iconFill['delete-bin']
         }
     ]
 }
@@ -895,21 +922,31 @@ export const formTemplates = [
                 },
                 {
                     id: "routeAdmin",
-                    tag: INPUT_TYPE.TOGGLE_BUTTON,
+                    tag: INPUT_TYPE.RADIO_LIST,
                     name: "routeAdmin",
                     for: "routeAdmin",
                     required: true,
                     options: [
                         {
-                            id: "oral",
-                            value: "oral",
-                            label: `options.routeAdmin.oral`
+                            id: ROUTE_ADMIN.ORAL,
+                            value: ROUTE_ADMIN.ORAL,
+                            label: `options.routeAdmin.${ROUTE_ADMIN.ORAL}`
                         },
                         {
-                            id: "cutaneous",
-                            value: "cutaneous",
-                            label: `options.routeAdmin.cutaneous`
-                        }
+                            id: ROUTE_ADMIN.TOPICAL,
+                            value: ROUTE_ADMIN.TOPICAL,
+                            label: `options.routeAdmin.${ROUTE_ADMIN.TOPICAL}`
+                        },
+                        {
+                            id: ROUTE_ADMIN.INTRAVENOUS,
+                            value: ROUTE_ADMIN.INTRAVENOUS,
+                            label: `options.routeAdmin.${ROUTE_ADMIN.INTRAVENOUS}`
+                        },
+                        {
+                            id: ROUTE_ADMIN.SUSPENSORION,
+                            value: ROUTE_ADMIN.SUSPENSORION,
+                            label: `options.routeAdmin.${ROUTE_ADMIN.SUSPENSORION}`
+                        },
                     ]
                 },
                 {
@@ -1297,9 +1334,9 @@ export const formTemplates = [
           inputs: [
               {
                   id: "value",
-                  tag: INPUT_TYPE.MOOD,
+                  tag: INPUT_TYPE.RADIO_LIST,
                   name: "value",
-                  for: "value",
+                  options: Object.values(userMoods),
                   autoCapitalize: "sentences",
                   required: true
               },
@@ -1680,8 +1717,8 @@ export const mainNavigationBar = [
 export const socialMedias = {
     github: {
         id: "github",
-        iconFill: icons["github-fill"],
-        iconLine: icons["github-line"],
+        iconFill: iconFill["github"],
+        iconLine: iconLine["github"],
         href: "https://github.com/LuizGustavo1001",
         name: "GitHub"
     }
@@ -1691,7 +1728,7 @@ export const aboutView = {
     social: [
         socialMedias['github']
     ],
-    version: "2.2.1"
+    version: "2.4.0"
 }
 
 export const weekScheculeView = {

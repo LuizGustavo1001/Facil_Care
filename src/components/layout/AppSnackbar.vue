@@ -3,13 +3,13 @@
     <!-- AppSnackbar -->
     <div
         v-if="isActive"
-        class="snackbar flex gap-1 align-center justify-between cursor-pointer active-border fixed tap-highlight"
+        class="snackbar flex gap-1 align-center justify-between cursor-pointer fixed tap-highlight"
 
         :data-variant="props.type"
     >
     <span class="flex gap-05 align-center flex-grow-1">
       <app-icon
-          :icon="icons['warning-circle-fill']"
+          :icon="iconFill['warning-circle']"
           size="25px"
       />
 
@@ -39,6 +39,7 @@
    */
 
   import { icons } from "../../assets/icons/icons"
+  import { iconFill } from "../../assets/icons/iconFill"
 
   import { SNACKBAR_TYPE } from "../../constants/components/layouts"
   import type { SnackbarType } from "../../types/components/layout"

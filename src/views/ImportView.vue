@@ -83,7 +83,7 @@
               :tag="BUTTON_TAG.BUTTON"
               :padding="BUTTON_PADDING.LARGE"
               :title="backup.getActionLabel(SYS_PAGE.IMPORT, SYS_PAGE.IMPORT_QR_CODE, 'readQRCode')"
-              :leftIcon="icons['qr-code-fill']"
+              :leftIcon="iconFill['qr-code']"
               @click="openQRScanner"
           />
 
@@ -116,7 +116,7 @@
               :tag="BUTTON_TAG.BUTTON"
               :padding="BUTTON_PADDING.LARGE"
               :title="utils.getTranslate(`utils.cancel`)"
-              :leftIcon="icons['shut-down-line']"
+              :leftIcon="iconLine['shut-down']"
               @click="closeQrScanner"
           />
         </section>
@@ -180,7 +180,7 @@
             "
               :leftIcon="isDexieImporting
                 ? ''
-                : icons['folder-open-fill']
+                : iconFill['folder-open']
             "
               :aria-disabled="isDexieImporting"
               @click="triggerFileInput"
@@ -206,7 +206,9 @@
 
 <script setup lang="ts">
   import { computed, nextTick, onMounted, onUnmounted, ref, watch } from "vue"
-  import { icons } from "../assets/icons/icons"
+
+  import { iconFill } from "../assets/icons/iconFill"
+  import { iconLine } from "../assets/icons/iconLine"
   import { pages } from "../locales/projectConfig"
 
   import { useDexieBackup } from "../composables/useDexieBackup"

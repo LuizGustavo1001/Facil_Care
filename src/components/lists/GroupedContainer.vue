@@ -26,18 +26,18 @@
   .grouped-container {
     display: flex;
     flex-direction: column;
-    gap: 0.3em;
+    gap: 0.2em;
 
-    border-radius: var(--radius-xl);
+    border-radius: var(--radius-md);
   }
   .grouped-container > * {
     border-radius: var(--radius-2xs);
   }
 
   .grouped-container > *:first-child {
-    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+    border-radius: var(--radius-md) var(--radius-md) var(--spacing-2xs) var(--spacing-2xs);
   }
   .grouped-container > *:last-child {
-    border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+    border-radius: var(--spacing-2xs) var(--spacing-2xs) var(--radius-md) var(--radius-md);
   }
 </style>

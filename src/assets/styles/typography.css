@@ -14,12 +14,20 @@
     font-display: swap;
 }
 
+@font-face {
+    font-family: 'Big Shoulders';
+    src: url('../fonts/BigShoulders-VariableFont_opsz,wght.woff2') format('woff2');
+    font-weight: 500 900;
+    font-display: swap;
+}
+
 :root {
     /* =-=-=-=- PRIMAL TOKENS -=-=-=-= */
 
     /* Font Families */
     --font-default: 'Inter', system-ui;
-    --font-secondary: 'Azeret Mono', monospace;
+    --font-mono: 'Azeret Mono', monospace;
+    --font-condensed: 'Big Shoulders', system-ui;
 
     /* Font Scale */
     --font-size-100: 0.75rem;    /* 12px */
@@ -34,10 +42,10 @@
     --font-size-1000: 2rem;
 
     /* Font Weight */
-    --normal-weight: 350;
+    --normal-weight: 400;
     --medium-weight: 450;
     --semi-bold-weight: 500;
-    --bold-weight: 650;
+    --bold-weight: 600;
 
     /* =-=-=-=- SEMANTIC TOKENS -=-=-=-= */
 
@@ -58,33 +66,11 @@
 
     --font-caption: var(--font-size-100);
 
-    --font-button-lg: var(--font-size-500);
-    --font-button-md: var(--font-size-400);
-    --font-button-sm: var(--font-size-300);
+    --font-button-lg: var(--font-size-400);
+    --font-button-md: var(--font-size-300);
+    --font-button-sm: var(--font-size-200);
 
     --font-error: var(--font-size-300);
-
-    @media(min-width: 768px) {
-        --font-heading-1: var(--font-size-800);
-        --font-heading-2: var(--font-size-700);
-        --font-heading-3: var(--font-size-600);
-
-        --font-body-lg: var(--font-size-600);
-        --font-body-md: var(--font-size-500);
-        --font-body-sm: var(--font-size-400);
-
-        --font-label-lg: var(--font-size-500);
-        --font-label-md: var(--font-size-400);
-        --font-label-sm: var(--font-size-300);
-
-        --font-caption: var(--font-size-200);
-
-        --font-button-lg: var(--font-size-600);
-        --font-button-md: var(--font-size-500);
-        --font-button-sm: var(--font-size-400);
-
-        --font-error: var(--font-size-400);
-    }
 }
 
 .normal-weight {

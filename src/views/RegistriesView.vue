@@ -27,7 +27,7 @@
                 :tag="BUTTON_TAG.ROUTER"
                 :to="button.href"
                 :title="getButtonTitle(button.id)"
-                :leftIcon="button.iconFill"
+                :leftIcon="button?.iconDuotone ?? button.iconFill"
                 :rightIcon="icons['chevron-right']"
                 :color="button?.color ?? null"
             />

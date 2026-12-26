@@ -58,7 +58,7 @@
     max-height: 90dvh;
 
     padding: var(--spacing-md);
-    border-radius: var(--radius-lg);
+    border-radius: var(--radius-md);
     background: var(--color-bg-primary);
 
     box-shadow: var(--shadow-focus);

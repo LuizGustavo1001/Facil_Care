@@ -8,7 +8,7 @@
     >
       <template #middleBox>
         <div
-          class="hero flex align-center gap-05"
+          class="hero flex align-center gap-05 height-full"
           @click.stop="$emit('openDialog', $event)"
         >
           <monitoring-text-content
@@ -17,17 +17,17 @@
           />
 
           <app-icon
-              :icon="icons['pencil-line']"
+              :icon="iconLine['pencil']"
               size="20px"
+          />
+
+          <monitoring-delete-button
+              :isActive="props.hasDeleteIcon"
+              @delete="$emit('delete')"
           />
         </div>
       </template>
     </app-button>
-
-    <monitoring-delete-button
-      :isActive="props.hasDeleteIcon"
-      @delete="$emit('delete')"
-    />
   </div>
 </template>
 
@@ -56,7 +56,7 @@
 
   import { computed } from "vue"
 
-  import { icons } from "../../assets/icons/icons"
+  import { iconLine } from "../../assets/icons/iconLine"
 
   import type { AppButtonProps, MonitoringButtonProps } from "../../interfaces/components/IButton"
 

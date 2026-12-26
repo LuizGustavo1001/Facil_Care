@@ -1,22 +1,23 @@
 <template>
-  <div class="monitoring-content-wrapper flex gap-03">
-    <app-item
-        v-bind="baseProps"
-        class="monitoring-content flex-grow-1"
-    >
-      <template #middleBox>
+  <app-item
+      v-bind="baseProps"
+      class="monitoring-content flex-grow-1"
+  >
+    <template #middleBox>
+      <div class="flex height-full">
         <monitoring-text-content
             :title="props.title"
             :description="props.description"
         />
-      </template>
-    </app-item>
 
-    <monitoring-delete-button
-        :isActive="props.hasDeleteIcon"
-        @delete="$emit('delete')"
-    />
-  </div>
+        <monitoring-delete-button
+            :isActive="props.hasDeleteIcon"
+
+            @delete="$emit('delete')"
+        />
+      </div>
+    </template>
+  </app-item>
 </template>
 
 <script setup lang="ts">
@@ -40,14 +41,14 @@
    */
   import { computed } from "vue"
 
-  import type { AppContentItemProps, MonitoringItemProps } from "../../interfaces/components/IContentItem"
+  import type { AppContentItemProps, MonitoringItemProps } from "../../../interfaces/components/IContentItem"
 
-  import { BUTTON_FONT_SIZE } from "../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../constants/sysStylish"
+  import { BUTTON_FONT_SIZE } from "../../../constants/components/buttons"
+  import { BORDER_RADIUS } from "../../../constants/sysStylish"
 
-  import AppItem from "./AppItem.vue"
-  import MonitoringDeleteButton from "../others/monitoring/MonitoringDeleteButton.vue"
-  import MonitoringTextContent from "../others/monitoring/MonitoringTextContent.vue"
+  import AppItem from "../AppItem.vue"
+  import MonitoringDeleteButton from "../../others/monitoring/MonitoringDeleteButton.vue"
+  import MonitoringTextContent from "../../others/monitoring/MonitoringTextContent.vue"
 
   // PROPS DEFAULT VALUES
   const props = withDefaults(defineProps<MonitoringItemProps>(), {

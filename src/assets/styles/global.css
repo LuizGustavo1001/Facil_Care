@@ -41,7 +41,11 @@ button, a, .tap-highlight {
     transition: transform 0.1s ease, background-color 0.1s ease;
 }
 button:active, a:active, .tap-highlight:active {
-    background: var(--alpha-black-10);
+    background: var(--alpha-black-05) !important;
+}
+
+.no-tap-highlight {
+    -webkit-tap-highlight-color: transparent;
 }
 
 .tap-highlight.animated:active {

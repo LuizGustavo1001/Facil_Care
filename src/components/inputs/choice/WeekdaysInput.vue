@@ -4,12 +4,12 @@
       class="week-days-input"
   >
     <template #choices>
-      <div class="wrapper overflow-scroll flex gap-1 tap-highlight">
+      <div class="wrapper overflow-scroll flex gap-1">
         <button
             v-for="day in weekDaysFormat"
             :key="day.value"
 
-            class="week-day-button flex align-center justify-center semi-bold-weight active-border active-border-fcs flex-shrink"
+            class="week-day-button flex align-center justify-center semi-bold-weight flex-shrink"
             :class="{ active: isSelected(day.value) }"
 
             type="button"
@@ -20,7 +20,6 @@
         </button>
       </div>
     </template>
-
   </app-choice-input>
 
   <!-- Selected days for FormData -->

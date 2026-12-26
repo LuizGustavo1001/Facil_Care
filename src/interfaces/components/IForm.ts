@@ -6,9 +6,10 @@ export interface FormPopupTemplate {
 }
 
 export interface FormOption {
-    id: string | number
+    id?: string | number
     label?: string
     value?: string | number
+    icon?: string
 }
 
 export interface FormInput {

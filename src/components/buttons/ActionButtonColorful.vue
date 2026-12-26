@@ -2,6 +2,8 @@
   <app-button
       v-bind="baseProps"
       class="action-btn-colorful flex align-center gap-1"
+
+      :style="[props.padding]"
       :data-color="props.color"
   >
     <!-- Left Icon -->
@@ -70,7 +72,7 @@
    */
 
   import { computed } from "vue"
-  import { BUTTON_COLOR, BUTTON_FONT_SIZE } from "../../constants/components/buttons"
+  import {BUTTON_COLOR, BUTTON_FONT_SIZE, BUTTON_PADDING} from "../../constants/components/buttons"
   import { BORDER_RADIUS } from "../../constants/sysStylish"
 
   import type { AppButtonProps, ColorfulButtonProps } from "../../interfaces/components/IButton"
@@ -85,7 +87,7 @@
     to: props.to,
     target: props.target,
 
-    borderRadius: BORDER_RADIUS.NONE,
+    borderRadius: props.borderRadius,
 
     alignCenter: props.alignCenter,
     shadowFocus: props.shadowFocus
@@ -96,6 +98,9 @@
 
     leftIcon: "",
     rightIcon: "",
+
+    borderRadius: BORDER_RADIUS.NONE,
+    padding: () => BUTTON_PADDING.MEDIUM,
 
     leftIconSize: "20px",
     rightIconSize: "20px",

@@ -1,10 +1,12 @@
+import { SYS_COLOR } from "../sysStylish"
+
 export const APP_BUTTON_VARIANT = {
     BRAND: "brand",
     W_BORDER: "wBorder",
     TRANSPARENT: "transparent",
     PRIMARY: "primary",
     SUBTLE: "subtle",
-    DESTRUCTIVE: "destructive",
+    DESTRUCTIVE: "destructive"
 } as const
 
 export const ICON_BTN_VARIANT = {
@@ -25,15 +27,11 @@ export const ACTION_BUTTON_VARIANT = {
 } as const
 
 export const BUTTON_COLOR = {
-    RED: "red",
-    YELLOW: "yellow",
-    PURPLE: "purple",
-    GREEN: "green",
-    ORANGE: "orange",
-    BLUE: "blue"
+    ...SYS_COLOR
 } as const
 
 export const BUTTON_PADDING = {
+    NONE: { padding: 0 },
     EXTRA_SMALL_2: { paddingInline: `var(--spacing-2xs)`, paddingBloack: `var(--spacing-2xs)` },
     EXTRA_SMALL: { paddingInline: `var(--spacing-xs)`, paddingBlock: `var(--spacing-2xs)` },
     SMALL: { paddingInline: `var(--spacing-sm)`, paddingBlock: `var(--spacing-xs)` },

@@ -7,6 +7,7 @@ import { USER_MOOD } from "../constants/components/appItems"
 import { DAY_PERIOD } from "../constants/dates"
 import { SYS_COLOR_THEME } from "../constants/sysColorSchemes"
 import { SYS_PREFERENCE } from "../constants/sysPreferences"
+import { ROUTE_ADMIN } from "./projectConfig"
 
 export default {
     pageTitle: {
@@ -93,6 +94,9 @@ export default {
         developedBy: "Developed by",
         addSchedule: "Add Schedule",
 
+        administered: "Administered",
+        pending: "Pending",
+
         all: "All",
         today: "Today",
 
@@ -131,10 +135,19 @@ export default {
     },
 
     dayPeriod: {
-        greetings: {
-            [DAY_PERIOD.MORNING]: "Good Morning",
-            [DAY_PERIOD.EVENING]: "Good Evening",
-            [DAY_PERIOD.AFTERNOON]: "Good Afternoon"
+        [DAY_PERIOD.MORNING]: {
+            label: "Morning",
+            greetings: "Good morning",
+        },
+
+        [DAY_PERIOD.EVENING]: {
+            label: "Evening",
+            greetings: "Good evening",
+        },
+
+        [DAY_PERIOD.AFTERNOON]: {
+            label: "Afternoon",
+            greetings: "Good afternoon",
         }
     },
 
@@ -170,8 +183,10 @@ export default {
             other: "Other"
         },
         routeAdmin: {
-            oral: "Oral",
-            cutaneous: "Cutaneous"
+            [ROUTE_ADMIN.ORAL]: "Oral",
+            [ROUTE_ADMIN.TOPICAL]: "Topical (Cutaneous)",
+            [ROUTE_ADMIN.INTRAVENOUS]: "Intravenous",
+            [ROUTE_ADMIN.SUSPENSORION]: "Suspensorion"
         },
         bloodType: {
             o_negative: "O-",

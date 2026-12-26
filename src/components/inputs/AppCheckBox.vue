@@ -1,9 +1,11 @@
 <template>
   <input
-      class="check-box flex-shrink active-border active-border-fcs tap-highlight animated"
+      class="check-box flex-shrink tap-highlight animated"
       type="checkbox"
       :checked="props.modelValue"
       @change="handleChange"
+
+      :disabled="props.isDisabled"
   >
 </template>
 
@@ -17,7 +19,8 @@
    */
 
   const props = defineProps<{
-    modelValue?: boolean
+    modelValue?: boolean,
+    isDisabled?: boolean
   }>()
 
   const emit = defineEmits<{
@@ -68,5 +71,9 @@
 
   .check-box:checked::before {
     transform: scale(1);
+  }
+
+  .check-box:disabled {
+    cursor: not-allowed;
   }
 </style>

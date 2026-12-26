@@ -7,6 +7,7 @@ import { USER_MOOD } from "../constants/components/appItems"
 import { DAY_PERIOD } from "../constants/dates"
 import { SYS_COLOR_THEME } from "../constants/sysColorSchemes"
 import { SYS_PREFERENCE } from "../constants/sysPreferences"
+import { ROUTE_ADMIN } from "./projectConfig"
 
 export default {
     pageTitle: {
@@ -93,6 +94,9 @@ export default {
         developedBy: "Desenvolvido por",
         addSchedule: "Adicionar Horário",
 
+        administered: "Administrados",
+        pending: "Pendentes",
+
         all: "Tudo",
         today: "Hoje",
 
@@ -131,10 +135,19 @@ export default {
     },
 
     dayPeriod: {
-        greetings: {
-            [DAY_PERIOD.MORNING]: "Bom Dia",
-            [DAY_PERIOD.EVENING]: "Boa Noite",
-            [DAY_PERIOD.AFTERNOON]: "Boa Tarde"
+        [DAY_PERIOD.MORNING]: {
+            label: "Manhã",
+            greetings: "Bom dia",
+        },
+
+        [DAY_PERIOD.EVENING]: {
+            label: "Noite",
+            greetings: "Boa noite",
+        },
+
+        [DAY_PERIOD.AFTERNOON]: {
+            label: "Tarde",
+            greetings: "Boa tarde",
         }
     },
 
@@ -170,8 +183,10 @@ export default {
             other: "Outro"
         },
         routeAdmin: {
-            oral: "Oral",
-            cutaneous: "Cutânea"
+            [ROUTE_ADMIN.ORAL]: "Oral",
+            [ROUTE_ADMIN.TOPICAL]: "Tópica (Cutânea)",
+            [ROUTE_ADMIN.INTRAVENOUS]: "Intravenosa",
+            [ROUTE_ADMIN.SUSPENSORION]: "Suspensão"
         },
         bloodType: {
             o_negative: "O-",

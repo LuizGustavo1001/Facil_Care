@@ -18,3 +18,14 @@ export const BORDER_RADIUS = {
     EXTRA_LARGE_2: "2xl",
     FULL: "full"
 } as const
+
+export const SYS_COLOR = {
+    BLUE: "blue",
+    RED: "red",
+    GREEN: "green",
+    PURPLE: "purple",
+    YELLOW: "yellow",
+    ORANGE: "orange",
+    GRAY: "gray",
+    CYAN: "cyan"
+} as const

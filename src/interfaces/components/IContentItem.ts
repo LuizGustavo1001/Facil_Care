@@ -44,6 +44,8 @@ export interface MedicineItemProps extends AppContentItemProps {
     hasCheckBox?: boolean
     isChecked?: boolean
 
+    isDisabled?: boolean
+
     scheduleTime?: string
     scheduledBadgeColor?: ButtonColor
 }

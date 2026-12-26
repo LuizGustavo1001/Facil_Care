@@ -21,7 +21,7 @@ import CaregiverController from "../../controllers/CaregiverController"
 import type { FormattedMonitoringItem } from "../../interfaces/components/IMonitoring"
 
 import MoodItem from "../../components/contentItem/monitoring/MoodItem.vue"
-import MonitoringItem from "../../components/contentItem/MonitoringItem.vue"
+import MonitoringItem from "../../components/contentItem/monitoring/MonitoringItem.vue"
 import GridList from "../../components/lists/GridList.vue"
 import GroupedContainer from "../../components/lists/GroupedContainer.vue"
 import MonitoringMetricItem from "../../components/contentItem/monitoring/MonitoringMetricItem.vue"

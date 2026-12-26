@@ -64,10 +64,6 @@
 </script>
 
 <style scoped>
-  .wrapper {
-    flex-wrap: wrap;
-  }
-
   .color-item {
     width: 30px;
     height: 30px;
@@ -95,6 +91,12 @@
   }
   .color-item[data-color="purple"] {
     background: var(--purple-500);
+  }
+  .color-item[data-color="gray"] {
+    background: var(--gray-500);
+  }
+  .color-item[data-color="cyan"] {
+    background: var(--cyan-500);
   }
 
   .color-item[data-selected="true"] {

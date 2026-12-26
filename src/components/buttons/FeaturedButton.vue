@@ -8,7 +8,7 @@
       :target="!isButton ? parsedTarget : undefined"
       :rel="buttonServices.getLinkRel(parsedTarget)"
 
-      class="featured-item flex flex-column gap-03 align-center cursor-pointer active-border active-border-fcs width-fit"
+      class="featured-item flex flex-column gap-03 align-center cursor-pointer width-fit"
   >
     <icon-with-background
         :icon="props.icon"
@@ -40,7 +40,7 @@
 
   import { computed } from "vue"
 
-  import { icons } from "../../assets/icons/icons"
+  import { iconFill } from "../../assets/icons/iconFill"
 
   import { BUTTON_TAG } from "../../constants/components/tags"
 
@@ -67,7 +67,7 @@
   // PROPS DEFAULT VALUES
   const props = withDefaults(defineProps<Props>(), {
     tag: BUTTON_TAG.ROUTER,
-    icon: icons["heart-pulse-fill"],
+    icon: iconFill["heart-pulse"],
     label: "",
     target: "_self",
     iconSize: "27px",
