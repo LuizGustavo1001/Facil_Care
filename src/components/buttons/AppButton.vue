@@ -14,7 +14,7 @@
     class="app-button cursor-pointer"
   >
     <slot name="leftBox" />
-    <slot name="middleBox"/>
+    <slot name="middleBox" />
     <slot name="rightBox"/>
   </component>
 </template>

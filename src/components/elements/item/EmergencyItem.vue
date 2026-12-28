@@ -7,6 +7,7 @@
       <div class="emergency-item-text flex-grow-1 flex flex-column gap-03">
         <h3
             v-if="props.title"
+
             class="item-text-title"
             :style="props.titleFontSize"
         >
@@ -15,10 +16,13 @@
 
         <span
             v-if="props.description.length > 0"
-            class="item-text-description flex flex-column">
+
+            class="item-text-description flex flex-column"
+        >
           <span
               v-for="(item, index) in props.description"
               :key="index"
+
               :class="`desc-item${item}`"
               class="truncate-single text-muted"
               :style="props.descriptionFontSize"

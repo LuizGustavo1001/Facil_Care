@@ -6,8 +6,10 @@
 
         :to="item.href"
         :isActive="isItemActive(item.id)"
+
         :icon-line="item.iconLine"
         :icon-fill="item.iconDuotone"
+
         :label="getItemTitle(item.id)"
     />
   </nav>
@@ -22,12 +24,12 @@
   import NavBarButton from "../buttons/variants/NavBarButton.vue"
 
   // TYPES & INTERFACES
-  interface Props {
+  interface AppNavBarProps {
     activeItem?: string | null | undefined
   }
 
   // PROPS DEFAULT VALUES
-  const props = withDefaults(defineProps<Props>(), { activeItem: null })
+  const props = withDefaults(defineProps<AppNavBarProps>(), { activeItem: null })
 
   // COMPOSABLES
   const utils = useUtils()
@@ -66,7 +68,7 @@
     border-radius: var(--radius-full);
     box-shadow: var(--shadow-elevation-md);
 
-    border: 1px solid var(--color-border-default-subtle);
+    border: 1px solid var(--color-border-default);
     background: var(--color-bg-primary-alpha-90);
 
     backdrop-filter: blur(3px);

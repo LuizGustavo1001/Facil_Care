@@ -1,4 +1,5 @@
 import { Dexie } from 'dexie'
+import {SYS_PAGE} from "../constants/sysPages.ts";
 
 const db = new Dexie('facilCareDB')
 
@@ -27,6 +28,10 @@ db.version(3).stores({
     weeklyMedicineAdministrations: "++_id, medicineId, scheduledWeekDay, scheduledTime, administeredAt, &[medicineId+scheduledWeekDay+scheduledTime]"
 })
 
+db.version(4).stores({
+    quickAccessItems: "++_id, name"
+})
+
 // Populate Event
 db.on("populate", async (transaction) => {
     const patientIds = await transaction.table('patient').bulkAdd([
@@ -39,6 +44,15 @@ db.on("populate", async (transaction) => {
     ], { allKeys: true })
 
     const patientId = patientIds[0]
+
+    await transaction.table('quickAccessItems').bulkAdd([
+        { name: SYS_PAGE.VITAL_SIGNS },
+        { name: SYS_PAGE.EMERGENCY_DATA },
+        { name: SYS_PAGE.DOCTORS },
+        { name: SYS_PAGE.IMPORT },
+        { name: SYS_PAGE.EXPORT },
+        { name: SYS_PAGE.PREFERENCES },
+    ])
 
     await transaction.table('allergies').bulkAdd([
         {

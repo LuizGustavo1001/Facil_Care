@@ -7,7 +7,7 @@
       {{ label }}
     </p>
 
-    <div class="choices-wrapper flex gap-1">
+    <div class="choices-wrapper flex gap-1 overflow-scroll">
       <slot name="choices" />
     </div>
   </div>

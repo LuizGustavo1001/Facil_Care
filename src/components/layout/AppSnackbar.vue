@@ -2,7 +2,7 @@
   <transition name="snackbar-transition" mode="out-in">
     <!-- AppSnackbar -->
     <div
-        v-if="isActive"
+        v-if="props.isActive"
         class="snackbar flex gap-1 align-center justify-between cursor-pointer fixed tap-highlight"
 
         :data-variant="props.type"
@@ -47,14 +47,14 @@
   import AppIcon from "../icons/AppIcon.vue"
 
   // TYPES & INTERFACES
-  interface Props {
+  interface AppSnackbarProps {
     message?: string
     type?: SnackbarType
     isActive: boolean
   }
 
   // PROPS DEFAULT VALUES
-  const props = withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<AppSnackbarProps>(), {
     message: "",
     type: SNACKBAR_TYPE.SUCCESS
   })

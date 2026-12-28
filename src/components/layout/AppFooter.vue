@@ -38,12 +38,12 @@
   import ActionButton from "../buttons/ActionButton.vue"
 
   // TYPES & INTERFACES
-  interface Props {
+  interface AppFooterProps {
     page?: string
   }
 
   // PROPS DEFAULT VALUES
-  const props = withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<AppFooterProps>(), {
     page: ""
   })
 

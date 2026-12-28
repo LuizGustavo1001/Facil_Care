@@ -1,6 +1,7 @@
 import type { AppButtonVariant, ButtonColor, ButtonFontSize, ButtonPadding, ButtonTag} from "../../types/components/buttons"
 import type {BorderSize, ComponentSize, PaddingSize} from "../../types/sysStylish"
 import type { BaseContainerProps } from "./sysStylish"
+import type {IconWithBgVariant} from "../../types/components/icons";
 
 export interface ButtonTitleProps {
     title?: string
@@ -75,6 +76,12 @@ export interface MonitoringButtonProps
     extends BaseContainerProps, ButtonTitleProps, ButtonArrayDescriptionProps {
 
     hasDeleteIcon?: boolean
+}
+
+export interface QuickAccessButtonProps extends BaseContainerProps, ButtonTitleProps {
+    isActive?: boolean
+    icon?: string
+    iconColor?: IconWithBgVariant
 }
 
 export interface NavBarButtonProps extends AppButtonProps {

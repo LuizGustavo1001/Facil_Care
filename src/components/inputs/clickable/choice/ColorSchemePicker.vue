@@ -8,7 +8,7 @@
             v-for="color in SYS_COLOR_THEME"
             :key="color"
 
-            class="color-item pointer"
+            class="color-item pointer flex-shrink"
 
             :data-color="color"
             :data-selected="isSelected(color)"

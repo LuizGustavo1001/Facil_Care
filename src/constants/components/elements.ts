@@ -12,3 +12,9 @@ export const BADGE_FONT_SIZE = {
     SMALL: { fontSize: `var(--font-caption)` },
     NORMAL: { fontSize: `var(--font-body-sm)` }
 } as const
+
+// 3. Edit Link
+export const EDIT_LINK_VARIANT = {
+    PRIMARY: "primary",
+    MUTED: "muted"
+} as const

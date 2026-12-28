@@ -10,9 +10,10 @@
     </h3>
 
     <!-- Description Array -->
-    <monitoring-description
+    <grouped-descriptions
       :description="props.description"
       :description-font-size="props.descriptionFontSize"
+      :truncate-text="true"
     />
   </div>
 </template>
@@ -20,7 +21,7 @@
 <script setup lang="ts">
   import type { ButtonFontSize } from "../../../../types/components/buttons"
   import { BUTTON_FONT_SIZE } from "../../../../constants/components/buttons"
-  import MonitoringDescription from "./MonitoringDescription.vue"
+  import GroupedDescriptions from "../GroupedDescriptions.vue"
 
   // INTERFACES
   interface TextContentProps {

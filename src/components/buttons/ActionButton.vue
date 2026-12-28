@@ -20,6 +20,7 @@
       <div class="btn-text flex flex-column gap-03 flex-grow-1">
         <p
             v-if="props.title"
+
             class="btn-text-title truncate-single"
             :style="[props.titleFontSize]"
         >
@@ -28,6 +29,7 @@
 
         <p
             v-if="props.description"
+
             class="btn-text-description truncate-multi"
             :style="[props.descriptionFontSize]"
         >

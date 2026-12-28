@@ -1,14 +1,14 @@
 <template>
   <AppDialog
       class="form-popup"
-      :isOpen="isOpen"
-      :popupRef="popupRef"
+      :isOpen="props.isOpen"
+      :popupRef="props.popupRef"
   >
     <!-- Form Popup -->
 
     <!-- Header -->
     <template #header>
-      <h2>
+      <h2 style="margin-bottom: 1em;">
         {{ getPopupTitle() }}
       </h2>
     </template>
@@ -19,7 +19,7 @@
           class="main-form flex flex-column gap-1"
           @submit.prevent="handleSubmit"
       >
-        <div class="form-inputs flex flex-column gap-15">
+        <div class="form-inputs flex flex-column gap-1">
           <component
               v-for="input in template.main?.inputs"
               :key="input.id || input.name"
@@ -37,13 +37,13 @@
               v-for="btn in getButtons()"
               :key="btn.id"
 
-              v-bind="form.getBtnProps(btn, type)"
+              v-bind="form.getBtnProps(btn, props.type)"
               :aria-disabled="form.isSubmitting.value"
 
               type="submit"
 
               :border-radius="BORDER_RADIUS.SMALL"
-              :padding="BUTTON_PADDING.MEDIUM"
+              :padding="BUTTON_PADDING.LARGE"
 
               :title-font-size="BUTTON_FONT_SIZE.LARGE"
 

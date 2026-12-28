@@ -8,11 +8,11 @@
     <template #leftBox>
       <AppCheckBox
           :model-value="props.isChecked"
-          @change="$emit('checkSchedule')"
-
           :is-disabled="props.isDisabled"
 
           class="flex-shrink"
+
+          @change="$emit('checkSchedule')"
       />
     </template>
 

@@ -125,6 +125,7 @@
     position: absolute;
 
     background: var(--color-bg-brand);
+    border: 1px solid var(--color-border-brand);
     border-radius: var(--radius-full);
 
     pointer-events: none;

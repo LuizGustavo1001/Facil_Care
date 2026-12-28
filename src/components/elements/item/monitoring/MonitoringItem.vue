@@ -10,7 +10,7 @@
             :description="props.description"
         />
 
-        <monitoring-delete-button
+        <delete-icon-button
             :isActive="props.hasDeleteIcon"
 
             @delete="$emit('delete')"
@@ -47,7 +47,7 @@
   import { BORDER_RADIUS } from "../../../../constants/sysStylish"
 
   import AppItem from "../AppItem.vue"
-  import MonitoringDeleteButton from "../../others/monitoring/MonitoringDeleteButton.vue"
+  import DeleteIconButton from "../../../buttons/variants/DeleteIconButton.vue"
   import MonitoringTextContent from "../../others/monitoring/MonitoringTextContent.vue"
 
   // PROPS DEFAULT VALUES

@@ -15,7 +15,7 @@
             {{ date.getFullDate("short") }}
           </p>
 
-          <h3>
+          <h3 class="header-title">
             {{ computedGreetings }}, {{ patient?.name ?? "" }}!
           </h3>
         </div>
@@ -26,20 +26,25 @@
     <main class="main regular gap-15">
 
       <!-- Quick Access -->
-      <section class="quick-access flex flex-column gap-05">
-        <div class="section-title-container">
+      <section
+          v-if="!isLoading"
+          class="quick-access flex flex-column gap-05"
+      >
+
+        <div class="section-title-container flex gap-1 justify-between">
           <p class="category-title">{{ utils.getTranslate(`utils.quickAccess`) }}</p>
+          <edit-link href="/customize/quickAccess" />
         </div>
 
         <div class="quick-access-list flex gap-1 overflow-scroll">
           <action-button-colorful
-              v-for="item in homeView.quickAccess"
+              v-for="item in translatedSelectedItems"
               :key="item?.id"
 
               :tag="BUTTON_TAG.ROUTER"
               :to="item.href"
 
-              :title="getQuickAccessItemTitle(item.id)"
+              :title="item.title"
               :title-font-size="BUTTON_FONT_SIZE.SMALL"
 
               :leftIcon="item.iconLine"
@@ -68,7 +73,6 @@
         <section class="daily-medicines-resume flex gap-1">
 
           <!-- Medicine Chart -->
-
           <div class="chart-container">
             <medication-progress-chart
                 :administered="administeredMedicinesCount"
@@ -105,7 +109,6 @@
 <script setup lang="ts">
   import { computed, onMounted, ref } from "vue"
 
-  import { homeView } from "../locales/projectConfig"
   import { icons } from "../assets/icons/icons"
 
   import { currentScheme } from "../composables/useColorScheme"
@@ -113,6 +116,7 @@
   import { useUtils } from "../composables/useUtils"
   import { useDate } from "../composables/useDate"
   import { useWeeklyMedications } from "../composables/useWeeklyMedications"
+  import { useQuickAccess } from "../composables/components/useQuickAccess"
 
   import PatientController from "../controllers/PatientController"
 
@@ -125,6 +129,7 @@
   import type { IPatient } from "../interfaces/database/IPatient"
 
   import type { WarningCode } from "../types/components/layout"
+  import type { QuickAccessItem } from "../types/components/quickAccess"
 
   import MedicineList from "../components/lists/MedicineList.vue"
   import ActionButtonColorful from "../components/buttons/ActionButtonColorful.vue"
@@ -132,12 +137,14 @@
   import ActionButton from "../components/buttons/ActionButton.vue"
   import HorizontalDivider from "../components/elements/dividers/HorizontalDivider.vue"
   import MedicationProgressChart from "../components/dashboard/MedicationProgressChart.vue"
+  import EditLink from "../components/elements/others/EditLink.vue"
 
   // COMPOSABLES
   const snackbar = useSnackbar()
   const utils = useUtils()
   const date = useDate()
   const weeklyMedications = useWeeklyMedications()
+  const quickAccess = useQuickAccess()
 
   // CONTROLLERS
   const patientController = new PatientController()
@@ -145,6 +152,8 @@
   // STATES
   const patient = ref<IPatient | null>(null)
   const medicines = ref<IFormattedMedicine[]>([])
+  const quickAccessList = ref<QuickAccessItem[]>([])
+  const isLoading = ref<boolean>(false)
 
   // COMPUTED
   const computedGreetings = computed(() => {
@@ -155,22 +164,38 @@
 
   const totalMedicinesCount = computed(() => medicines.value.length)
 
+  const translatedSelectedItems = computed(() =>
+      quickAccessList.value.map(item => ({
+        data: item,
+        ...quickAccess.getItemTranslated(item),
+      }))
+  )
+
   // FUNCTIONS
-  const getQuickAccessItemTitle = (itemId: string): string => {
-    const key = `views.${SYS_PAGE.HOME}.quickAccess.${itemId}.title`
-    return utils.getTranslate(key)
+  const loadItems = async () => {
+    isLoading.value = true
+
+    try {
+      const result = await quickAccess.loadItems()
+
+      quickAccessList.value = result.selected as QuickAccessItem[]
+    } finally {
+      isLoading.value = false
+    }
+  }
+
+  const loadMedicines = async () => {
+    medicines.value = await weeklyMedications.getTodayMedications()
   }
 
   const administeredMedicinesCount = computed(() => {
     return medicines.value.filter(medicine => !!medicine.administeredAt).length
   })
 
-  const loadMedicines = async () => {
-    medicines.value = await weeklyMedications.getTodayMedications()
-  }
-
   // MOUNTED || UNMOUNTED
   onMounted(async () => {
+    loadItems()
+
     const results = await Promise.all([patientController.getPatient()])
 
     const [patientData] = results
@@ -202,6 +227,9 @@
     gap: var(--spacing-md);
   }
 
+  .home-header {
+    font-family: var(--font-condensed);
+  }
 
   .chart-container {
     padding: var(--spacing-lg);

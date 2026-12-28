@@ -18,15 +18,16 @@
             {{ moodLabel }}
           </h3>
 
-          <monitoring-description
+          <grouped-descriptions
               :description="props.moodDescription"
+              :truncate-text="true"
           />
         </div>
       </div>
     </template>
 
     <template #rightBox>
-      <monitoring-delete-button
+      <delete-icon-button
           :isActive="props.hasDeleteIcon"
           style="align-self: flex-start"
           @delete="$emit('delete')"
@@ -66,8 +67,8 @@
 
   import AppItem from "../AppItem.vue"
   import AppIcon from "../../../icons/AppIcon.vue"
-  import MonitoringDescription from "../../others/monitoring/MonitoringDescription.vue"
-  import MonitoringDeleteButton from "../../others/monitoring/MonitoringDeleteButton.vue"
+  import GroupedDescriptions from "../../others/GroupedDescriptions.vue"
+  import DeleteIconButton from "../../../buttons/variants/DeleteIconButton.vue"
 
   // PROPS DEFAULT VALUES
   const baseProps = computed<AppContentItemProps>(() => ({

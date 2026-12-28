@@ -31,15 +31,10 @@
               {{ emergency.getCategorySubtitle(category) }}
             </p>
           </div>
-
-          <router-link
+          <edit-link
               v-if="category.edit"
-              :to="category.href as string"
-              class="edit-link"
-          >
-            {{ utils.getTranslate(`utils.edit`) }}
-            <app-icon :icon="iconFill['pencil']" />
-          </router-link>
+              :href="category.href as string"
+          />
         </div>
 
         <!-- Category Item List -->
@@ -67,7 +62,6 @@
   import { computed, onMounted, ref } from "vue"
 
   import { icons } from "../assets/icons/icons"
-  import { iconFill } from "../assets/icons/iconFill"
   import { iconLine } from "../assets/icons/iconLine"
 
   import { emergencyDataView , formTemplates } from "../locales/projectConfig"
@@ -106,8 +100,8 @@
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import FormDialog from "../components/layout/popup/FormDialog.vue"
-  import AppIcon from "../components/icons/AppIcon.vue"
   import GroupedContainer from "../components/lists/GroupedContainer.vue"
+  import EditLink from "../components/elements/others/EditLink.vue"
 
   // COMPOSABLES
   const utils = useUtils()

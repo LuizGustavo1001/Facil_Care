@@ -1,8 +1,10 @@
 <template>
   <input
       class="check-box flex-shrink tap-highlight animated"
+
       type="checkbox"
       :checked="props.modelValue"
+
       @change="handleChange"
 
       :disabled="props.isDisabled"

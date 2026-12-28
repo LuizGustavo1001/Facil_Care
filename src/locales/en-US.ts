@@ -16,6 +16,8 @@ export default {
         [SYS_PAGE.PATIENT_DATA]: "Patient Data",
         [SYS_PAGE.WEEK_SCHEDULE]: "Week Medication Schedule",
 
+        [SYS_PAGE.QUICK_ACCESS]: "Customize Quick Access",
+
         [SYS_PAGE.VITAL_SIGNS]: "Vital Signs",
         [SYS_PAGE.FOLLOW_UPS]: "Physiological and Behavioral Monitoring",
         [SYS_PAGE.REGISTER]: "Register",
@@ -68,6 +70,8 @@ export default {
         [SYS_PAGE.REGISTRIES]: "Registries",
         [SYS_PAGE.PATIENT_DATA]: "Patient Data",
         [SYS_PAGE.WEEK_SCHEDULE]: "Week Medication Schedule",
+
+        [SYS_PAGE.QUICK_ACCESS]: "Customize Quick Access",
 
         [SYS_PAGE.MONITORING]: "Monitoring",
         [SYS_PAGE.MANAGE]: "Manage",
@@ -228,11 +232,49 @@ export default {
             newMedicine: "New Medication",
             quickAccess: {
                 [SYS_PAGE.VITAL_SIGNS]: { title: "Vital Signs" },
-                [SYS_PAGE.EMERGENCY_DATA]: { title: "Emergency" },
+                [SYS_PAGE.FOLLOW_UPS]: { title: "Follow Ups" },
+
+                [SYS_PAGE.MOOD]: { title: "Mood" },
+                [SYS_PAGE.PAIN_LEVEL]: { title: "Pain" },
+                [SYS_PAGE.SLEEP]: { title: "Sleepness" },
+                [SYS_PAGE.WATER_INTAKE]: { title: "Water" },
+                [SYS_PAGE.MEAL_ACCEPTANCE]: { title: "Meal" },
+                [SYS_PAGE.WEIGHT]: { title: "Weight" },
+                [SYS_PAGE.NECESSITIES]: { title: "Necessities" },
+
+                [SYS_PAGE.BODY_TEMPERATURE]: { title: "Body Temperature" },
+                [SYS_PAGE.BLOOD_PRESSURE]: { title: "Pressure" },
+                [SYS_PAGE.OXYGEN_SATURATION]: { title: "Oxygen" },
+                [SYS_PAGE.BLOOD_GLUCOSE]: { title: "Glucose" },
+                [SYS_PAGE.HEART_RATE]: { title: "Heart Rate" },
+
+                [SYS_PAGE.ALLERGIES]: { title: "Allergies" },
                 [SYS_PAGE.DOCTORS]: { title: "Doctors" },
+                [SYS_PAGE.CAREGIVERS]: { title: "Caregivers" },
+                [SYS_PAGE.MEDICINES]: { title: "Medications" },
+                [SYS_PAGE.MEDICINE_REGISTRIES]: { title: "Registries" },
+                [SYS_PAGE.HEALTH_PLANS]: { title: "Plans" },
+                [SYS_PAGE.EMERGENCY_CONTACTS]: { title: "Contacts" },
+
+                [SYS_PAGE.EMERGENCY_DATA]: { title: "Emergency" },
+
                 [SYS_PAGE.IMPORT]: { title: "Import" },
                 [SYS_PAGE.EXPORT]: { title: "Export" },
+
                 [SYS_PAGE.PREFERENCES]: { title: "Preferences" }
+            }
+        },
+
+        [SYS_PAGE.QUICK_ACCESS]: {
+            descriptions: [
+                "Here you can toggle the home page shortcuts displayed at \"quick access\"",
+                "Click an item bellow to remove or add a shortcut to the quick access"
+            ],
+            selected: {
+                title: "Selected Items"
+            },
+            available: {
+                title: "Available Items",
             }
         },
 

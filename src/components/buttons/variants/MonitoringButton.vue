@@ -1,10 +1,7 @@
 <template>
-  <div
-      class="monitoring-content-wrapper monitoring-button flex gap-03"
-  >
     <app-button
       v-bind="baseProps"
-      class="monitoring-content flex-grow-1"
+      class="monitoring-button flex-grow-1"
     >
       <template #middleBox>
         <div
@@ -21,14 +18,13 @@
               size="20px"
           />
 
-          <monitoring-delete-button
+          <delete-icon-button
               :isActive="props.hasDeleteIcon"
               @delete="$emit('delete')"
           />
         </div>
       </template>
     </app-button>
-  </div>
 </template>
 
 <script setup lang="ts">
@@ -66,7 +62,7 @@
 
   import AppIcon from "../../icons/AppIcon.vue"
   import AppButton from "../AppButton.vue"
-  import MonitoringDeleteButton from "../../elements/others/monitoring/MonitoringDeleteButton.vue"
+  import DeleteIconButton from "./DeleteIconButton.vue"
   import MonitoringTextContent from "../../elements/others/monitoring/MonitoringTextContent.vue"
 
   // PROPS DEFAULT VALUES

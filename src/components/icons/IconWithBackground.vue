@@ -106,7 +106,7 @@
   }
 
   .featured-icon {
-    z-index: 1;
+    z-index: 0;
   }
 
   /* VARIANTS */

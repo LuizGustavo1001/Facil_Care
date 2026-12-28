@@ -2,7 +2,7 @@
   <transition name="popup-fade" mode="out-in">
     <!-- App Popup Template -->
     <div
-        v-if="isOpen"
+        v-if="props.isOpen"
         :ref="setPopupRef"
         class="popup fixed flex flex-column gap-1 overflow-auto"
     >

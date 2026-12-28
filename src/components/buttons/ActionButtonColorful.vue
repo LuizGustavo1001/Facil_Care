@@ -10,9 +10,12 @@
     <template v-if="props.leftIcon" #leftBox>
       <app-icon
           class="left-icon"
+
           :icon="props.leftIcon"
           :size="props.leftIconSize"
+
           :bg-color="props.color"
+
           :padding="PADDING_SIZE.EXTRA_SMALL_1"
           :border-radius="props.leftIconBorderRadius"
       />
@@ -23,6 +26,7 @@
       <div class="btn-text flex flex-column gap-03 width-full">
         <p
             v-if="props.title"
+
             class="btn-text-title truncate-multi medium-weight width-full"
             :style="[props.titleFontSize]"
         >
@@ -31,6 +35,7 @@
 
         <p
             v-if="props.description"
+
             class="btn-text-description truncate-multi text-muted width-full"
             :style="[props.descriptionFontSize]"
         >

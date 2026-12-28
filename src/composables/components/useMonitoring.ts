@@ -123,7 +123,7 @@ export function useMonitoring(currentCategory: MaybeRefOrGetter<string | null>, 
 
             snackbar.open(result?.code as WarningCode)
             return []
-        } catch (err) {
+        } catch(err) {
             console.error("Error loading monitoring records:", err)
             return []
         }

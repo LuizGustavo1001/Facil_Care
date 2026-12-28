@@ -2,6 +2,7 @@
   <div class="radio-input-list app-input-field">
     <p
       v-if="props.listLabel"
+      class="input-label"
     >
       {{ props.listLabel }}
     </p>

@@ -233,17 +233,9 @@
     text-transform: full-width;
 }
 
-.edit-link {
-    color: var(--color-text-brand);
-    font-weight: var(--bold-weight);
-    display: flex;
-    align-items: center;
-    gap: 0.3em;
-}
-
 .category-title {
     color: var(--color-text-secondary);
-    font-size: var(--font-heading-1);
+    font-size: var(--font-heading-2);
 
     font-family: var(--font-condensed);
 }

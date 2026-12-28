@@ -42,7 +42,8 @@
     <!-- Notifications Menu -->
     <div class="relative">
       <icon-button
-          v-if="hasNotifications"
+          v-if="props.hasNotifications"
+
           :tag="BUTTON_TAG.BUTTON"
           :icon="iconLine['notification']"
           size="25px"
@@ -50,6 +51,7 @@
             ? ICON_BTN_VARIANT.SUBTLE
             : ICON_BTN_VARIANT.TRANSPARENT
           "
+
           @click="toggleNotifications"
       />
 
@@ -80,7 +82,6 @@
   import IconButton from "../buttons/IconButton.vue"
   import AppNotificationsMenu from "./AppNotificationsMenu.vue"
   import IconWithBackground from "../icons/IconWithBackground.vue"
-
 
   // TYPES & INTERFACES
   interface Props {
@@ -130,6 +131,10 @@
     padding-block: var(--spacing-sm);
 
     z-index: 1;
+  }
+
+  .title {
+    font-family: var(--font-condensed);
   }
 
   /* VARIANTS */

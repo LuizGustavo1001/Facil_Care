@@ -5,6 +5,7 @@
           utils.getPaddingStyle(props.padding),
           utils.getBorderRadius(props.borderRadius)
       ]"
+
       v-html="props.icon"
       :data-variant="computedBgColor"
   />
@@ -33,12 +34,12 @@
   import { useUtils } from "../../composables/useUtils"
 
   import { ICON_BG_COLOR } from "../../constants/components/icons"
-  import { PADDING_SIZE } from "../../constants/sysStylish"
+  import { BORDER_RADIUS, PADDING_SIZE } from "../../constants/sysStylish"
 
   // COMPOSABLES
   const utils = useUtils()
 
-  interface Props {
+  interface IconProps {
     icon: string
 
     size?: ComponentSize
@@ -49,11 +50,11 @@
   }
 
   // PROPS DEFAULT VALUES
-  const props = withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<IconProps>(), {
     padding: PADDING_SIZE.NONE,
     size: "20px",
     bgColor: ICON_BG_COLOR.TRANSPARENT,
-    borderRadius: "0"
+    borderRadius: BORDER_RADIUS.NONE,
   })
 
   // Defines the icon and the icon background color set

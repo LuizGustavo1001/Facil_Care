@@ -163,7 +163,7 @@
 
   .alt-input-attr {
     border-radius: var(--radius-xs);
-    border: 2px solid var(--color-border-default);
+    border: 1px solid var(--color-border-default);
 
     padding: var(--spacing-md);
     font-weight: var(--medium-weight);

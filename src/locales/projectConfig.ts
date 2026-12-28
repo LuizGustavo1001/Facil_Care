@@ -81,29 +81,42 @@ export const pages = {
         iconFill: iconFill['home'],
         iconLine: iconLine['home'],
         iconDuotone: iconDuotone['home'],
-        href: "/"
+        href: "/",
+        color: BUTTON_COLOR.BLUE
     },
     [SYS_PAGE.REGISTRIES]: {
         id: SYS_PAGE.REGISTRIES,
         iconFill: iconFill['hospital'],
         iconLine: iconLine['hospital'],
         iconDuotone: iconDuotone['hospital'],
-        href: `/${SYS_PAGE.REGISTRIES}`
+        href: `/${SYS_PAGE.REGISTRIES}`,
+        color: BUTTON_COLOR.YELLOW
     },
     [SYS_PAGE.PATIENT_DATA]: {
         id: SYS_PAGE.PATIENT_DATA,
         iconFill: iconFill['user-circle-gear'],
         iconLine: iconLine['user-circle-gear'],
         iconDuotone: iconDuotone["user-circle-settings"],
-        href: `/${SYS_PAGE.PATIENT_DATA}`
+        href: `/${SYS_PAGE.PATIENT_DATA}`,
+        color: BUTTON_COLOR.RED
     },
     [SYS_PAGE.WEEK_SCHEDULE]: {
         id: SYS_PAGE.WEEK_SCHEDULE,
         iconFill: iconFill['calendar-schedule'],
         iconLine: iconLine['calendar-schedule'],
         iconDuotone: iconDuotone['calendar-schedule'],
-        href: `/${SYS_PAGE.WEEK_SCHEDULE}`
+        href: `/${SYS_PAGE.WEEK_SCHEDULE}`,
+        color: BUTTON_COLOR.CYAN
     },
+
+    [SYS_PAGE.QUICK_ACCESS]: {
+      id: SYS_PAGE.QUICK_ACCESS,
+      iconFill: iconFill['pencil'],
+      iconLine: iconLine['pencil'],
+      iconDuotone: iconFill['pencil'],
+      href: `/customize/${SYS_PAGE.QUICK_ACCESS}`
+    },
+
     [SYS_PAGE.VITAL_SIGNS]: {
         id: SYS_PAGE.VITAL_SIGNS,
         iconFill: icons['vital-sign'],
@@ -128,6 +141,16 @@ export const pages = {
         href: `/${SYS_PAGE.MANAGE}/${SYS_PAGE.MEDICINES}`,
         color: BUTTON_COLOR.GREEN
     },
+    [SYS_PAGE.MEDICINE_REGISTRIES]: {
+        id: SYS_PAGE.MEDICINE_REGISTRIES,
+        iconFill: iconFill['pill'],
+        iconLine: iconLine['pill'],
+        iconDuotone: iconDuotone['pill'],
+        href: `/${SYS_PAGE.REGISTER}/${SYS_PAGE.MEDICINES}`,
+        color: BUTTON_COLOR.GREEN
+    },
+
+
     [SYS_PAGE.ALLERGIES]: {
         id: SYS_PAGE.ALLERGIES,
         iconFill: iconFill['virus'],
@@ -363,17 +386,6 @@ export const pages = {
         href: `/${SYS_PAGE.ERASE}`,
         color: BUTTON_COLOR.RED
     }
-}
-
-export const homeView = {
-    quickAccess: [
-        pages[SYS_PAGE.VITAL_SIGNS],
-        pages[SYS_PAGE.EMERGENCY_DATA],
-        pages[SYS_PAGE.DOCTORS],
-        pages[SYS_PAGE.IMPORT],
-        pages[SYS_PAGE.EXPORT],
-        pages[SYS_PAGE.PREFERENCES]
-    ]
 }
 
 export const registriesView = [
@@ -1687,7 +1699,7 @@ export const aboutView = {
     social: [
         socialMedias['github']
     ],
-    version: "2.4.1"
+    version: "2.5.0"
 }
 
 export const weekScheculeView = {

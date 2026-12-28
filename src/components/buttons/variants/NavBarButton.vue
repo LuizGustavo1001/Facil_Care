@@ -2,6 +2,7 @@
   <app-button
     v-bind="baseProps"
     class="nav-bar-button flex flex-column align-center gap-03 tap-highlight animated overflow-hidden medium-weight"
+
     :data-active="props.isActive"
   >
   <template #middleBox>

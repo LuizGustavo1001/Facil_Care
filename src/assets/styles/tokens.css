@@ -1,4 +1,3 @@
-/* =-=-=-=- PRIMAL TOKENS -=-=-=--= */
 :root {
     /* Colors */
 
@@ -32,9 +31,9 @@
     --blue-100: #e8edfc;
     --blue-50: #f7f9ff;
 
-    --cyan-1000: #061417;
-    --cyan-950: #091f25;
-    --cyan-900: #0b2126;
+    --cyan-1000: #061712;
+    --cyan-950: #061d1e;
+    --cyan-900: #0f3133;
     --cyan-850: #134042;
     --cyan-800: #1d545e;
     --cyan-700: #276d79;
@@ -62,34 +61,34 @@
     --red-100: #fce8eb;
     --red-50: #fff7f7;
 
-    --green-1000: #081706;
-    --green-950: #0b1804;
-    --green-900: #16260b;
-    --green-850: #224213;
-    --green-800: #265e1d;
-    --green-700: #4b7927;
-    --green-600: #519330;
-    --green-500: #71d145;
-    --green-400: #83e368;
-    --green-300: #baf2ab;
-    --green-200: #d4f7ca;
-    --green-150: #e3fadc;
-    --green-100: #eefce8;
-    --green-50: #fafff7;
+    --green-1000: #06170b;
+    --green-950: #09250d;
+    --green-900: #0b260f;
+    --green-850: #13421a;
+    --green-800: #1d5e1e;
+    --green-700: #277928;
+    --green-600: #30933d;
+    --green-500: #45d14e;
+    --green-400: #68e37a;
+    --green-300: #abf2ba;
+    --green-200: #caf7d4;
+    --green-150: #dcfadf;
+    --green-100: #e8fcec;
+    --green-50: #f7fff9;
 
-    --yellow-1000: #171506;
-    --yellow-950: #181304;
-    --yellow-900: #382a0a;
-    --yellow-850: #4d3a0f;
-    --yellow-800: #594312;
-    --yellow-700: #785b19;
-    --yellow-600: #a37d22;
-    --yellow-500: #cfa02b;
-    --yellow-400: #e0b64c;
-    --yellow-300: #f2df9b;
-    --yellow-200: #f7ecbe;
-    --yellow-150: #faf3d4;
-    --yellow-100: #fcf7e3;
+    --yellow-1000: #171406;
+    --yellow-950: #252109;
+    --yellow-900: #261f0b;
+    --yellow-850: #423113;
+    --yellow-800: #5e501d;
+    --yellow-700: #796d27;
+    --yellow-600: #937930;
+    --yellow-500: #d1b745;
+    --yellow-400: #e3db68;
+    --yellow-300: #f2e3ab;
+    --yellow-200: #f7efca;
+    --yellow-150: #faf5dc;
+    --yellow-100: #fcf8e8;
     --yellow-50: #fffef7;
 
     --orange-1000: #170e06;

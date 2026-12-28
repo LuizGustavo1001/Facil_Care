@@ -15,8 +15,8 @@
 }
 
 @font-face {
-    font-family: 'Big Shoulders';
-    src: url('../fonts/BigShoulders-VariableFont_opsz,wght.woff2') format('woff2');
+    font-family: 'Mona Sans';
+    src: url('../fonts/MonaSans-VariableFont_wdth,wght.woff2') format('woff2');
     font-weight: 500 900;
     font-display: swap;
 }
@@ -27,7 +27,7 @@
     /* Font Families */
     --font-default: 'Inter', system-ui;
     --font-mono: 'Azeret Mono', monospace;
-    --font-condensed: 'Big Shoulders', system-ui;
+    --font-condensed: 'Mona Sans', system-ui;
 
     /* Font Scale */
     --font-size-100: 0.75rem;    /* 12px */

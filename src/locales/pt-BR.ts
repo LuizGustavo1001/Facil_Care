@@ -16,6 +16,8 @@ export default {
         [SYS_PAGE.PATIENT_DATA]: "Dados do Paciente",
         [SYS_PAGE.WEEK_SCHEDULE]: "Medicamentos da Semana",
 
+        [SYS_PAGE.QUICK_ACCESS]: "Customizar Acesso Rápido",
+
         [SYS_PAGE.VITAL_SIGNS]: "Sinais Vitais",
         [SYS_PAGE.FOLLOW_UPS]: "Acompanhamento Fisiológico e Comportamental",
         [SYS_PAGE.REGISTER]: "Registrar",
@@ -68,6 +70,8 @@ export default {
         [SYS_PAGE.REGISTRIES]: "Registros",
         [SYS_PAGE.PATIENT_DATA]: "Dados do Paciente",
         [SYS_PAGE.WEEK_SCHEDULE]: "Medicamentos da Semana",
+
+        [SYS_PAGE.QUICK_ACCESS]: "Customizar Acesso Rápido",
 
         [SYS_PAGE.MONITORING]: "Monitoramento",
         [SYS_PAGE.MANAGE]: "Gerenciamento",
@@ -228,11 +232,49 @@ export default {
             newMedicine: "Novo Medicamento",
             quickAccess: {
                 [SYS_PAGE.VITAL_SIGNS]: { title: "Sinais Vitais" },
-                [SYS_PAGE.EMERGENCY_DATA]: { title: "Emergência" },
+                [SYS_PAGE.FOLLOW_UPS]: { title: "Acompanhamentos" },
+
+                [SYS_PAGE.MOOD]: { title: "Humor" },
+                [SYS_PAGE.PAIN_LEVEL]: { title: "Nível Dor" },
+                [SYS_PAGE.SLEEP]: { title: "Sono" },
+                [SYS_PAGE.WATER_INTAKE]: { title: "Água" },
+                [SYS_PAGE.MEAL_ACCEPTANCE]: { title: "Alimentação" },
+                [SYS_PAGE.WEIGHT]: { title: "Peso" },
+                [SYS_PAGE.NECESSITIES]: { title: "Necessidades" },
+
+                [SYS_PAGE.BODY_TEMPERATURE]: { title: "Temperatura" },
+                [SYS_PAGE.BLOOD_PRESSURE]: { title: "Pressão" },
+                [SYS_PAGE.OXYGEN_SATURATION]: { title: "Oxigênio" },
+                [SYS_PAGE.BLOOD_GLUCOSE]: { title: "Glicemia" },
+                [SYS_PAGE.HEART_RATE]: { title: "Batimentos" },
+
+                [SYS_PAGE.ALLERGIES]: { title: "Alergias" },
                 [SYS_PAGE.DOCTORS]: { title: "Médicos" },
+                [SYS_PAGE.CAREGIVERS]: { title: "Cuidadores" },
+                [SYS_PAGE.MEDICINES]: { title: "Medicamentos" },
+                [SYS_PAGE.MEDICINE_REGISTRIES]: { title: "Registros" },
+                [SYS_PAGE.HEALTH_PLANS]: { title: "Planos" },
+                [SYS_PAGE.EMERGENCY_CONTACTS]: { title: "Contatos" },
+
+                [SYS_PAGE.EMERGENCY_DATA]: { title: "Emergência" },
+
                 [SYS_PAGE.IMPORT]: { title: "Importar" },
                 [SYS_PAGE.EXPORT]: { title: "Exportar" },
+
                 [SYS_PAGE.PREFERENCES]: { title: "Preferências" }
+            }
+        },
+
+        [SYS_PAGE.QUICK_ACCESS]: {
+            descriptions: [
+                "Aqui você pode alterar os atalhos que vão aparecer na página inicial em \"acesso rápido\"",
+                "Clique em um item abaixo para removê-lo ou adicioná-lo ao atalho de acesso rápido"
+            ],
+            selected: {
+              title: "Selecionados"
+            },
+            available: {
+                title: "Disponíveis"
             }
         },
 

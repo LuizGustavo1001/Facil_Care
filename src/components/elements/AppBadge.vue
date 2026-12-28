@@ -5,6 +5,7 @@
   >
     <app-icon
         v-if="props.icon"
+
         :icon="props.icon"
         class="flex-shrink"
         size="20px"
@@ -42,7 +43,7 @@
   import AppIcon from "../icons/AppIcon.vue"
 
   // TYPES & INTERFACES
-  interface Props {
+  interface BadgeProps {
     text?: string
     textFontSize?: BadgeFontSize
 
@@ -54,7 +55,7 @@
   }
 
   // PROPS DEFAULT VALUES
-  const props = withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<BadgeProps>(), {
     text: "",
     textFontSize: () => BADGE_FONT_SIZE.SMALL,
     spacing: () => BUTTON_PADDING.EXTRA_SMALL,
