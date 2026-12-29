@@ -1430,7 +1430,7 @@ export const formTemplates = [
                     integerDigits: 3,
                     decimalDigits: 1,
                     modelValue: 90,
-                    maxVisibleNumber: [5, 9, 9],
+                    maxVisibleNumber: [5, 9, 9, 9],
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
@@ -1699,7 +1699,7 @@ export const aboutView = {
     social: [
         socialMedias['github']
     ],
-    version: "2.5.0"
+    version: "2.6.0"
 }
 
 export const weekScheculeView = {

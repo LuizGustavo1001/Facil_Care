@@ -26,7 +26,7 @@
             <div class="flex gap-05 align-center flex-grow-1">
               <app-icon
                   :icon="DAY_PERIOD_ICON[group.period].iconFill"
-                  style="color: var(--color-text-brand-subtle)"
+                  style="color: var(--color-text-brand)"
               />
 
               <h3 class="medium-weight truncate-single">

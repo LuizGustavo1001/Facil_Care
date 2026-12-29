@@ -72,13 +72,11 @@
 
     const textPrimary = getVar("--color-text-primary")
     const textMuted = getVar("--color-text-primary-muted")
-    const brandColor = getVar("--color-text-brand")
+    const brandColor = getVar("--color-text-brand-subtle")
     const pendingColor = getVar("--color-border-default-subtle")
     const backgroundColor = getVar("--color-bg-primary-alpha-90")
     const borderColor = getVar("--color-border-default-subtle")
     const fontFamily = getVar("--font-default") || "inherit"
-
-    const hasBothSlices = administered.value > 0 && pending.value > 0
 
     return {
       animation: true,

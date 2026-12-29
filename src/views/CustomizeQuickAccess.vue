@@ -29,7 +29,7 @@
             >
               <quick-access-button
                   :icon="item.iconFill"
-                  :icon-color="item.color"
+                  :color-theme="item.color"
 
                   :title="item.title"
 
@@ -39,8 +39,10 @@
 
               <delete-icon-button
                   class="absolute"
-                  :icon="icons['close']"
+                  :icon="icons['minus']"
                   icon-size="17px"
+
+                  :border-radius="BORDER_RADIUS.FULL"
 
                   @click="handleRemove(item.data)"
               />
@@ -60,7 +62,7 @@
                 :key="item.id"
 
                 :icon="item.iconFill"
-                :icon-color="item.color"
+                :color-theme="item.color"
 
                 :title="item.title"
 
@@ -84,6 +86,7 @@
 
   import { SYS_PAGE } from "../constants/sysPages"
   import { BUTTON_FONT_SIZE } from "../constants/components/buttons"
+  import { BORDER_RADIUS } from "../constants/sysStylish"
 
   import type { QuickAccessItem } from "../types/components/quickAccess"
 
@@ -133,13 +136,13 @@
   }
 
   const handleCreate = async (item: QuickAccessItem) => {
-    quickAccess.addItem(item)
-    loadItems()
+    await quickAccess.addItem(item)
+    await loadItems()
   }
 
   const handleRemove = async(item: QuickAccessItem) => {
-    quickAccess.removeItem(item)
-    loadItems()
+    await quickAccess.removeItem(item)
+    await loadItems()
   }
 
   const getSectionTitle = (section: string) => {
@@ -156,8 +159,10 @@
   }
 
   .delete-icon {
-    top: 1em;
-    right: 1em;
+    top: -0.3em;
+    right: -0.3em;
+
+    border: 4px solid var(--color-bg-primary);
   }
 
   .quick-access-list-transition-enter-active,

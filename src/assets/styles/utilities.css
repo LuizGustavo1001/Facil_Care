@@ -236,8 +236,7 @@
 .category-title {
     color: var(--color-text-secondary);
     font-size: var(--font-heading-2);
-
-    font-family: var(--font-condensed);
+    font-weight: var(--bold-weight);
 }
 
 .caption {

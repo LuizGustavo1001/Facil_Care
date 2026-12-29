@@ -133,10 +133,6 @@
     z-index: 1;
   }
 
-  .title {
-    font-family: var(--font-condensed);
-  }
-
   /* VARIANTS */
   /* 1. Transparent */
   .app-header[data-variant="transparent"] {

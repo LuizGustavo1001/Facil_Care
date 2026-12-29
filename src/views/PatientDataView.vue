@@ -153,7 +153,7 @@
   .patient-info {
     padding: var(--spacing-md);
     border-radius: var(--radius-sm);
-    background: linear-gradient(45deg, var(--color-bg-brand), var(--color-bg-brand-secondary));
+    background: linear-gradient(45deg, var(--color-bg-brand), var(--color-bg-brand-subtle));
 
     box-shadow: var(--shadow-elevation-sm);
 

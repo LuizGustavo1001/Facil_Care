@@ -6,7 +6,7 @@
 
       :icon="props.icon"
       :variant="ICON_BTN_VARIANT.DESTRUCTIVE"
-      :border-radius="BORDER_RADIUS.EXTRA_SMALL_1"
+      :border-radius="props.borderRadius"
       :icon-size="props.iconSize"
 
       @click.stop="$emit('delete')"
@@ -18,7 +18,7 @@
   import { ICON_BTN_VARIANT } from "../../../constants/components/buttons"
   import { BORDER_RADIUS } from "../../../constants/sysStylish"
 
-  import type { ComponentSize } from "../../../types/sysStylish"
+  import type { BorderSize, ComponentSize } from "../../../types/sysStylish"
 
   import IconButton from "../IconButton.vue"
 
@@ -27,13 +27,15 @@
     isActive?: boolean
     icon?: string
     iconSize?: ComponentSize
+    borderRadius?: BorderSize
   }
 
   // PROPS WITH DEFAULTS
   const props = withDefaults(defineProps<DeleteButtonProps>(), {
     isActive: true,
     icon: iconLine["delete-bin"],
-    iconSize: "20px"
+    iconSize: "20px",
+    borderRadius: BORDER_RADIUS.EXTRA_SMALL_1
   })
 </script>
 

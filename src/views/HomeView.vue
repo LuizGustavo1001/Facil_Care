@@ -227,10 +227,6 @@
     gap: var(--spacing-md);
   }
 
-  .home-header {
-    font-family: var(--font-condensed);
-  }
-
   .chart-container {
     padding: var(--spacing-lg);
     border-radius: var(--radius-md);

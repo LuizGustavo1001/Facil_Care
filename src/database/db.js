@@ -184,7 +184,7 @@ db.on("populate", async (transaction) => {
         },
         {
             record: 'waterIntake',
-            value: 1.5,
+            value: 250,
             dateTime: new Date(),
             patientId: patientId,
             caregiverId: caregivers[0]

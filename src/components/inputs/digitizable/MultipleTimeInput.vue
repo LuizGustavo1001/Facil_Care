@@ -29,18 +29,15 @@
           @update:model-value="updateTime(index, String($event))"
         />
 
-        <icon-button
-            v-if="timeValues.length > 1 && !readonly"
+        <delete-icon-button
+          v-if="timeValues.length > 1 && !readonly"
 
-            class="remove-time-btn"
+          type="button"
 
-            :tag="BUTTON_TAG.BUTTON"
-            :icon="iconFill['delete-bin']"
-            :variant="ICON_BTN_VARIANT.DESTRUCTIVE"
-            size="20px"
-            type="button"
+          :icon="icons['minus']"
+          icon-size="17px"
 
-            @click.stop="removeTime(index)"
+          @delete="removeTime(index)"
         />
       </div>
 
@@ -59,10 +56,10 @@
           :title-font-size="BUTTON_FONT_SIZE.SMALL"
 
           :padding="BUTTON_PADDING.MEDIUM"
-          :borderRadius="BORDER_RADIUS.SMALL"
+          :borderRadius="BORDER_RADIUS.EXTRA_SMALL_1"
 
           :left-icon="icons.add"
-          left-icon-size="20px"
+          left-icon-size="15px"
 
           @click.stop="addTime"
       />
@@ -83,14 +80,8 @@
   import { computed } from "vue"
 
   import { icons } from "../../../assets/icons/icons.js"
-  import { iconFill }  from "../../../assets/icons/iconFill"
 
-  import {
-    ACTION_BUTTON_VARIANT,
-    BUTTON_FONT_SIZE,
-    BUTTON_PADDING,
-    ICON_BTN_VARIANT
-  } from "../../../constants/components/buttons"
+  import { ACTION_BUTTON_VARIANT, BUTTON_FONT_SIZE, BUTTON_PADDING } from "../../../constants/components/buttons"
   import { BORDER_RADIUS } from "../../../constants/sysStylish"
   import { BUTTON_TAG } from "../../../constants/components/tags"
 
@@ -99,16 +90,14 @@
 
   import type { MultipleTimeInputProps } from "../../../interfaces/components/IInput"
 
-  import IconButton from "../../buttons/IconButton.vue"
   import ActionButton from "../../buttons/ActionButton.vue"
   import AppInput from "../AppInput.vue"
-
+  import DeleteIconButton from "../../buttons/variants/DeleteIconButton.vue"
 
   // OPTIONS
   defineOptions({
     inheritAttrs: false
   })
-
 
   // MODEL
   const model = defineModel<string[]>({

@@ -2,7 +2,6 @@
   <app-button
       v-bind="baseProps"
       class="quick-access-button"
-      :data-active="props.isActive"
   >
     <template #middleBox>
       <div
@@ -12,7 +11,7 @@
         <icon-with-background
             :icon="props.icon"
             size="17px"
-            :color="props.iconColor"
+            :color="props.colorTheme"
         />
 
         <h3
@@ -50,8 +49,7 @@
     borderRadius: BORDER_RADIUS.NONE,
 
     icon: iconLine["pencil"],
-    iconColor: ICON_WITH_BG_VARIANT.BLUE,
-    isActive: false
+    colorTheme: ICON_WITH_BG_VARIANT.BLUE
   })
 
   // BASE COMPONENT PROPS
@@ -62,18 +60,20 @@
     alignCenter: props.alignCenter,
     shadowFocus: props.shadowFocus
   }))
+
+  // COMPUTED
+  const computedBackgroundColor = computed(() => {
+    return `color-mix(in srgb, var(--color-bg-${props.colorTheme}) 30%, transparent)`
+  })
 </script>
 
 <style scoped>
   .quick-access-button {
-    border: 1px solid var(--color-border-default);
+    background: v-bind(computedBackgroundColor);
 
     padding: var(--spacing-sm);
     border-radius: var(--radius-sm);
 
     color: inherit;
-  }
-  .quick-access-button[data-active="true"] {
-    background: var(--color-bg-subtle);
   }
 </style>
