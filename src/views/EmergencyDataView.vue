@@ -31,15 +31,10 @@
               {{ emergency.getCategorySubtitle(category) }}
             </p>
           </div>
-
-          <router-link
+          <edit-link
               v-if="category.edit"
-              :to="category.href as string"
-              class="edit-link"
-          >
-            {{ utils.getTranslate(`utils.edit`) }}
-            <app-icon :icon="iconFill['pencil']" />
-          </router-link>
+              :href="category.href as string"
+          />
         </div>
 
         <!-- Category Item List -->
@@ -67,7 +62,6 @@
   import { computed, onMounted, ref } from "vue"
 
   import { icons } from "../assets/icons/icons"
-  import { iconFill } from "../assets/icons/iconFill"
   import { iconLine } from "../assets/icons/iconLine"
 
   import { emergencyDataView , formTemplates } from "../locales/projectConfig"
@@ -87,13 +81,13 @@
   import DoctorController from "../controllers/DoctorController"
   import CaregiverController from "../controllers/CaregiverController"
 
-  import type { IPatient } from "../interfaces/IPatient"
-  import type { ICaregiver } from "../interfaces/ICaregiver"
-  import type { IHealthPlan } from "../interfaces/IHealthPlan"
-  import type { IDoctor } from "../interfaces/IDoctor"
-  import type { IAllergy } from "../interfaces/IAllergy"
-  import type { IEmergencyContact } from "../interfaces/IEmergencyContact"
-  import type { IMedicine } from "../interfaces/IMedicine"
+  import type { IPatient } from "../interfaces/database/IPatient"
+  import type { ICaregiver } from "../interfaces/database/ICaregiver"
+  import type { IHealthPlan } from "../interfaces/database/IHealthPlan"
+  import type { IDoctor } from "../interfaces/database/IDoctor"
+  import type { IAllergy } from "../interfaces/database/IAllergy"
+  import type { IEmergencyContact } from "../interfaces/database/IEmergencyContact"
+  import type { IMedicine } from "../interfaces/database/IMedicine"
   import type { FormPopupTemplate } from "../interfaces/components/IForm"
   import type { ButtonConfig, CategoryConfig } from "../interfaces/components/IEmergencyData"
 
@@ -101,13 +95,13 @@
   import type { WarningCode } from "../types/components/layout"
 
   import { SYS_PAGE } from "../constants/sysPages"
-  import { ACTION_BUTTON_COMPONENT, BUTTON_TAG } from "../constants/components/tags"
-  import { BUTTON_ACTION } from "../constants/components/emergencyData"
+  import { BUTTON_TAG } from "../constants/components/tags"
+  import { BUTTON_ACTION, EMERGENCY_CATEGORY_COMPONENT } from "../constants/components/emergencyData"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import FormDialog from "../components/layout/popup/FormDialog.vue"
-  import AppIcon from "../components/icons/AppIcon.vue"
   import GroupedContainer from "../components/lists/GroupedContainer.vue"
+  import EditLink from "../components/elements/others/EditLink.vue"
 
   // COMPOSABLES
   const utils = useUtils()
@@ -273,7 +267,7 @@
 
   // Returns the current button component properties
   const getButtonPropsComponent = (category: CategoryConfig, button: ButtonConfig): Record<string, unknown> => {
-    if(category.component === ACTION_BUTTON_COMPONENT.COLORFUL) {
+    if(category.component === EMERGENCY_CATEGORY_COMPONENT.COLORFUL) {
       const title = category.action === BUTTON_ACTION.POPUP
           ? form.getInputLabel(button.id, button as any)
           : emergency.getButtonTitle(category, button)
@@ -287,7 +281,7 @@
       }
     }
 
-    // Fallback
+    // Fallback (ITEM_CARD)
     return {
       title: emergency.getButtonTitle(category, button),
       description: emergency.getButtonSubtitle(category, button)

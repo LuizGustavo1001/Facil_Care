@@ -1,14 +1,14 @@
 <template>
   <app-dialog
       class="confirm-popup"
-      :isOpen="isOpen"
-      :popupRef="popupRef"
+      :isOpen="props.isOpen"
+      :popupRef="props.popupRef"
   >
     <!-- Confirm Popup -->
 
     <!-- Header -->
     <template #header>
-      <h2 class="semi-bold-weight"> {{ title }} </h2>
+      <h2 class="semi-bold-weight">{{ title }}</h2>
     </template>
 
     <!-- Main Message -->
@@ -22,20 +22,26 @@
     <template #footer>
       <div class="popup-btns flex align-center gap-1">
         <action-button
-          :title="cancelLabelText"
           :tag="BUTTON_TAG.BUTTON"
           :type="BUTTON_TAG.BUTTON"
+
+          :title="cancelLabelText"
+
           :variant="ACTION_BUTTON_VARIANT.DESTRUCTIVE"
           :alignCenter="true"
+
           @click="handleCancel"
         />
 
         <action-button
-          :title="confirmLabelText"
-          :tag="BUTTON_TAG.BUTTON"
-          :variant="ACTION_BUTTON_VARIANT.SUBTLE"
-          :alignCenter="true"
-          @click="handleConfirm($event)"
+            :tag="BUTTON_TAG.BUTTON"
+
+            :title="confirmLabelText"
+
+            :variant="ACTION_BUTTON_VARIANT.SUBTLE"
+            :alignCenter="true"
+
+            @click="handleConfirm($event)"
         />
       </div>
     </template>
@@ -47,11 +53,12 @@
 
   import { useUtils } from "../../composables/useUtils"
   import type { PopupRefHolder } from "../../interfaces/components/IPopup"
+
   import { ACTION_BUTTON_VARIANT } from "../../constants/components/buttons"
+  import { BUTTON_TAG } from "../../constants/components/tags"
 
   import AppDialog from "./popup/AppDialog.vue"
   import ActionButton from "../buttons/ActionButton.vue"
-  import {BUTTON_TAG} from "../../constants/components/tags";
 
   // TYPES & INTERFACES
   interface Props {

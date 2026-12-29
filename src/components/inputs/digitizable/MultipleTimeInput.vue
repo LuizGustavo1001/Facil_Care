@@ -1,0 +1,171 @@
+<template>
+  <div class="app-input-field multiple-time-input">
+    <!-- Multiple Time Input -->
+    <label
+        v-if="label"
+        :for="computedId"
+        class="input-label"
+    >
+      {{ label }}
+    </label>
+
+    <div class="flex flex-column gap-05">
+      <div
+        v-for="(time, index) in timeValues"
+        :key="index"
+        class="time-input-row flex align-center justify-center gap-05"
+      >
+        <app-input
+          v-bind="$attrs"
+
+          class="alt-input-attr flex-grow-1 medium-weight"
+
+          :id="index === 0 ? computedId : `${computedId}-${index}`"
+          :name="`${props.name || 'time'}[]`"
+          input-type="time"
+          :readonly="readonly"
+
+          :model-value="time"
+          @update:model-value="updateTime(index, String($event))"
+        />
+
+        <delete-icon-button
+          v-if="timeValues.length > 1 && !readonly"
+
+          type="button"
+
+          :icon="icons['minus']"
+          icon-size="17px"
+
+          @delete="removeTime(index)"
+        />
+      </div>
+
+      <action-button
+          v-if="!readonly"
+
+          class="add-time-btn width-fit"
+          style="align-self: flex-end"
+
+          :tag="BUTTON_TAG.BUTTON"
+          type="button"
+
+          :variant="ACTION_BUTTON_VARIANT.PRIMARY"
+
+          :title="t(`utils.addSchedule`)"
+          :title-font-size="BUTTON_FONT_SIZE.SMALL"
+
+          :padding="BUTTON_PADDING.MEDIUM"
+          :borderRadius="BORDER_RADIUS.EXTRA_SMALL_1"
+
+          :left-icon="icons.add"
+          left-icon-size="15px"
+
+          @click.stop="addTime"
+      />
+    </div>
+  </div>
+</template>
+
+<script setup lang="ts">
+  /**
+   * @file MultipleTimeInput.vue
+   * @author FacilCare Development Team
+   *
+   * @description
+   * Time input wrapper. Can add more than one input
+   * by clicking at the 'addTime' button.
+   */
+
+  import { computed } from "vue"
+
+  import { icons } from "../../../assets/icons/icons.js"
+
+  import { ACTION_BUTTON_VARIANT, BUTTON_FONT_SIZE, BUTTON_PADDING } from "../../../constants/components/buttons"
+  import { BORDER_RADIUS } from "../../../constants/sysStylish"
+  import { BUTTON_TAG } from "../../../constants/components/tags"
+
+  import { useI18n } from "vue-i18n"
+  import { useDate } from "../../../composables/useDate"
+
+  import type { MultipleTimeInputProps } from "../../../interfaces/components/IInput"
+
+  import ActionButton from "../../buttons/ActionButton.vue"
+  import AppInput from "../AppInput.vue"
+  import DeleteIconButton from "../../buttons/variants/DeleteIconButton.vue"
+
+  // OPTIONS
+  defineOptions({
+    inheritAttrs: false
+  })
+
+  // MODEL
+  const model = defineModel<string[]>({
+    default: () => [""]
+  })
+
+  // COMPOSABLES
+  const { t } = useI18n()
+  const date = useDate()
+
+  // PROPS DEFAULT VALUES
+  const props = withDefaults(defineProps<MultipleTimeInputProps>(), {
+    readonly: false
+  })
+
+  // COMPUTED PROPERTIES
+  const computedId = computed<string | undefined>(() => {
+    return props.for || (props.name ? `input-${props.name}` : undefined)
+  })
+
+  // Keep at least one input visible
+  const timeValues = computed<string[]>(() => {
+    return model.value.length ? model.value : [""]
+  })
+
+  // METHODS
+  function updateTime(index: number, value: string): void {
+    const updatedTimes = [...timeValues.value]
+    updatedTimes[index] = value
+
+    model.value = updatedTimes
+  }
+
+  function addTime(): void {
+    model.value = [...timeValues.value, date.dateToTime()]
+  }
+
+  function removeTime(index: number): void {
+    if(timeValues.value.length <= 1) {
+      model.value = [""]
+      return
+    }
+
+    model.value = timeValues.value.filter((_, i) => i !== index)
+  }
+</script>
+
+<style scoped>
+  .app-input-field {
+    padding-bottom: var(--spacing-md);
+  }
+
+  .alt-input-attr {
+    border-radius: var(--radius-xs);
+    border: 1px solid var(--color-border-default);
+
+    padding: var(--spacing-md);
+    font-weight: var(--medium-weight);
+    font-size: var(--font-label-md);
+    color: var(--color-text-primary-muted);
+
+    background: transparent;
+
+    transition: all 0.2s ease;
+  }
+
+  .alt-input-attr:focus {
+    color: var(--color-text-brand);
+    border-color: var(--color-border-brand);
+  }
+</style>

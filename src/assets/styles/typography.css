@@ -14,20 +14,12 @@
     font-display: swap;
 }
 
-@font-face {
-    font-family: 'Big Shoulders';
-    src: url('../fonts/BigShoulders-VariableFont_opsz,wght.woff2') format('woff2');
-    font-weight: 500 900;
-    font-display: swap;
-}
-
 :root {
     /* =-=-=-=- PRIMAL TOKENS -=-=-=-= */
 
     /* Font Families */
-    --font-default: 'Inter', system-ui;
+    --font-default: 'Mona Sans', system-ui;
     --font-mono: 'Azeret Mono', monospace;
-    --font-condensed: 'Big Shoulders', system-ui;
 
     /* Font Scale */
     --font-size-100: 0.75rem;    /* 12px */

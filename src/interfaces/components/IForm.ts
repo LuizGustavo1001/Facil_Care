@@ -1,4 +1,5 @@
 import type { FormInputTag } from "../../types/components/forms"
+import type {ButtonTag} from "../../types/components/buttons";
 
 export interface FormPopupTemplate {
     id: string
@@ -42,7 +43,7 @@ export interface FormInput {
 
 export interface FormButton {
     id?: string
-    tag?: string
+    tag?: ButtonTag
     type?: string
 }
 
@@ -61,12 +62,6 @@ export interface SelectOption {
 
 export interface PopupSettings {
     readOnly?: boolean
-}
-
-export interface FormButton {
-    id?: string
-    tag?: string
-    type?: string
 }
 
 export interface DynamicOption {

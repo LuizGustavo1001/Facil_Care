@@ -8,7 +8,11 @@ export default defineConfig({
     vue(),
     VitePWA({
       registerType: 'prompt',
-      includeAssets: ['favicon.ico', 'apple-touch-icon.png'],
+      includeAssets: [
+          'favicon.ico',
+          'apple-touch-icon.png',
+          'shortcuts/*.svg'
+      ],
 
       manifest: {
         id: "/",
@@ -59,8 +63,8 @@ export default defineConfig({
             purpose: 'maskable'
           },
           {
-            src: '/icon-monochrome.png',
-            sizes: '512x512',
+            src: '/ic_launcher_monochrome.png',
+            sizes: '432x432',
             type: 'image/png',
             purpose: 'monochrome'
           }
@@ -69,7 +73,7 @@ export default defineConfig({
         shortcuts: [
           {
             name: "Add new Medicine",
-            short_name: "Add new Medicine",
+            short_name: "New Medicine",
             url: "/register/medicines",
             icons: [
               {
@@ -81,7 +85,7 @@ export default defineConfig({
           },
           {
             name: "Emergency Data",
-            short_name: "Emergency Data",
+            short_name: "Emergency",
             url: "/emergencyData",
             icons: [
               {
@@ -92,8 +96,8 @@ export default defineConfig({
             ]
           },
           {
-            name: "Weekly Schedule Medicines",
-            short_name: "Weekly Schedule Medicines",
+            name: "Weekly Schedule Medications",
+            short_name: "Schedule",
             url: "/weekSchedule",
             icons: [
               {

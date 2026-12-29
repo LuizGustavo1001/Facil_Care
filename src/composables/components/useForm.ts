@@ -8,23 +8,22 @@ import { useUtils } from "../useUtils"
 import type { DynamicOption, FormButton, FormInput, FormRegularTemplate, PopupSettings, SelectOption } from "../../interfaces/components/IForm"
 import type { ActionButtonProps } from "../../interfaces/components/IButton"
 
-import type { DynamicData, FormRecord, Converter, FormValues, FormInputTag } from "../../types/components/forms"
-import type { ButtonTag } from "../../types/components/buttons"
+import type { DynamicData, FormRecord, Converter, FormValues, FormInputTag, FormType } from "../../types/components/forms"
 
 import { BUTTON_PADDING } from "../../constants/components/buttons"
 import { BORDER_RADIUS } from "../../constants/sysStylish"
 import { INPUT_TYPE } from "../../constants/components/forms"
 import { BUTTON_TAG } from "../../constants/components/tags"
 
-import RegularInput from "../../components/inputs/RegularInput.vue"
-import TextArea from "../../components/inputs/TextArea.vue"
-import AppSelect from "../../components/inputs/AppSelect.vue"
-import MultipleTimeInput from "../../components/inputs/MultipleTimeInput.vue"
-import WeekdaysInput from "../../components/inputs/choice/WeekdaysInput.vue"
-import NumberPicker from "../../components/inputs/digitPicker/NumberPicker.vue"
-import BloodPressureInput from "../../components/inputs/BloodPressureInput.vue"
-import ToggleInput from "../../components/inputs/ToggleInput.vue"
-import RadioInputList from "../../components/inputs/RadioInputList.vue"
+import ToggleInput from "../../components/inputs/clickable/ToggleInput.vue"
+import RadioInputList from "../../components/inputs/clickable/radio/RadioInputList.vue"
+import RegularInput from "../../components/inputs/digitizable/RegularInput.vue"
+import TextArea from "../../components/inputs/digitizable/TextArea.vue"
+import AppSelect from "../../components/inputs/clickable/AppSelect.vue"
+import MultipleTimeInput from "../../components/inputs/digitizable/MultipleTimeInput.vue"
+import WeekdaysInput from "../../components/inputs/clickable/choice/WeekdaysInput.vue"
+import NumberPicker from "../../components/inputs/slidable/NumberPicker.vue"
+import BloodPressureInput from "../../components/inputs/digitizable/BloodPressureInput.vue"
 
 export function useForm(){
     const isSubmitting = ref<boolean>(false)
@@ -346,6 +345,7 @@ export function useForm(){
             case INPUT_TYPE.RADIO_LIST:
                 return {
                     listLabel: title ?? "",
+                    name: input.name,
                     itemList: input.options ?? [],
                     modelValue: currentValue ?? ""
                 }
@@ -424,24 +424,21 @@ export function useForm(){
 
         // 2. Dynamic options from database
         if(input.dynamicKey && dynamicData[input.dynamicKey]) {
-            const dbItems = dynamicData[input.dynamicKey]
-                .map((item: DynamicOption): SelectOption | null => {
-                    const placeholder =
-                        item.name ?? item.title ?? item.label
+            const dbItems = dynamicData[input.dynamicKey].map((item: DynamicOption): SelectOption | null => {
+                const placeholder = item.name ?? item.title ?? item.label
 
-                    const value =
-                        item.id ?? item._id ?? item.name
+                const value = item.id ?? item._id ?? item.name
 
-                    if(placeholder === undefined || value === undefined) {
-                        return null
-                    }
+                if(placeholder === undefined || value === undefined) {
+                    return null
+                }
 
-                    return {
-                        placeholder,
-                        value
-                    }
-                })
-                .filter((item): item is SelectOption => item !== null)
+                return {
+                    placeholder,
+                    value
+                }
+            })
+            .filter((item): item is SelectOption => item !== null)
 
             options = [...options, ...dbItems]
         }
@@ -452,7 +449,7 @@ export function useForm(){
     /**
      * Returns form submit button component properties.
      */
-    const getBtnProps = (btn: FormButton, type: string): ActionButtonProps => {
+    const getBtnProps = (btn: FormButton, type: FormType): ActionButtonProps => {
         const key = `formPopupTypes.${type}.title`
         const title = utils.getTranslate(key)
 
@@ -461,17 +458,19 @@ export function useForm(){
             padding: BUTTON_PADDING.EXTRA_LARGE,
             borderRadius: BORDER_RADIUS.FULL,
             alignCenter: true,
-            tag: btn.tag as ButtonTag ?? BUTTON_TAG.BUTTON
+            tag: btn.tag ?? BUTTON_TAG.BUTTON
         }
     }
 
     return {
-        extractData,
         isSubmitting,
         formWarning,
-        getInputValue,
+
+        extractData,
         normalizeFormValues,
         convertFormValues,
+
+        getInputValue,
         getInputComponent,
         getInputProps,
         getSelectOptions,

@@ -10,11 +10,14 @@
     <template v-if="props.leftIcon" #leftBox>
       <app-icon
           class="left-icon"
+
           :icon="props.leftIcon"
           :size="props.leftIconSize"
+
           :bg-color="props.color"
-          :padding="'xs'"
-          border-radius="full"
+
+          :padding="PADDING_SIZE.EXTRA_SMALL_1"
+          :border-radius="props.leftIconBorderRadius"
       />
     </template>
 
@@ -23,6 +26,7 @@
       <div class="btn-text flex flex-column gap-03 width-full">
         <p
             v-if="props.title"
+
             class="btn-text-title truncate-multi medium-weight width-full"
             :style="[props.titleFontSize]"
         >
@@ -31,6 +35,7 @@
 
         <p
             v-if="props.description"
+
             class="btn-text-description truncate-multi text-muted width-full"
             :style="[props.descriptionFontSize]"
         >
@@ -72,8 +77,8 @@
    */
 
   import { computed } from "vue"
-  import {BUTTON_COLOR, BUTTON_FONT_SIZE, BUTTON_PADDING} from "../../constants/components/buttons"
-  import { BORDER_RADIUS } from "../../constants/sysStylish"
+  import { BUTTON_COLOR, BUTTON_FONT_SIZE, BUTTON_PADDING } from "../../constants/components/buttons"
+  import { BORDER_RADIUS, PADDING_SIZE } from "../../constants/sysStylish"
 
   import type { AppButtonProps, ColorfulButtonProps } from "../../interfaces/components/IButton"
 
@@ -104,6 +109,8 @@
 
     leftIconSize: "20px",
     rightIconSize: "20px",
+
+    leftIconBorderRadius: BORDER_RADIUS.SMALL,
 
     titleFontSize: () => BUTTON_FONT_SIZE.MEDIUM,
     descriptionFontSize: () => BUTTON_FONT_SIZE.SMALL,

@@ -1,5 +1,5 @@
 import type { Table } from "dexie"
-import type { IWeeklyMedicineAdministration } from "../interfaces/IWeeklyMedicineAdministration"
+import type { IWeeklyMedicineAdministration } from "../interfaces/database/IWeeklyMedicineAdministration"
 import { useDate } from "../composables/useDate"
 
 // COMPOSABLES

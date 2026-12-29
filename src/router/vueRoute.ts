@@ -38,6 +38,14 @@ const routes: RouteRecordRaw[] = [
         }
     },
     {
+        path: `/customize/${SYS_PAGE.QUICK_ACCESS}`,
+        name: 'quick-access',
+        component: () => import("../views/CustomizeQuickAccess.vue"),
+        meta: {
+            title: SYS_PAGE.QUICK_ACCESS
+        }
+    },
+    {
         path: `/${SYS_PAGE.MONITORING}/:category`,
         name: 'monitoring',
         component: () => import('../views/MonitoringView.vue'),

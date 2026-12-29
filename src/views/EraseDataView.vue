@@ -8,14 +8,18 @@
       <!-- Reset Confirmation Section -->
       <section v-if="!dataGotReset" class="main-section center text-center align-center gap-15">
 
-        <icon-with-background
-            :icon="pages[SYS_PAGE.ERASE].iconFill"
-            size="40px"
-            :color="BUTTON_COLOR.RED"
-        />
+        <div class="section-title-container flex flex-column gap-1">
+          <div class="flex flex-column gap-05 align-center">
+            <icon-with-background
+                :icon="pages[SYS_PAGE.ERASE].iconFill"
+                size="40px"
+                :color="BUTTON_COLOR.RED"
+            />
 
-        <div class="section-title-container flex flex-column gap-05">
-          <h1>{{ utils.getTranslate(`views.eraseData.categories.erase.title`) }}</h1>
+            <h1>
+              {{ utils.getTranslate(`views.eraseData.categories.erase.title`) }}
+            </h1>
+          </div>
           <div class="section-description flex flex-column gap-03">
             <p v-for="(desc, index) in tm('views.eraseData.categories.erase.regularSubtitles')" :key="index" class="text-muted">
               {{ desc }}.

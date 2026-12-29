@@ -1,6 +1,6 @@
 <template>
   <component
-    is="button"
+    :is="BUTTON_TAG.BUTTON"
     :data-variant="variantClass"
     :data-active="props.isActive"
 
@@ -43,11 +43,12 @@
 
   import { CHIPS_VARIANT } from "../../constants/components/elements"
   import { BUTTON_PADDING } from "../../constants/components/buttons"
+  import { BUTTON_TAG } from "../../constants/components/tags"
 
   import AppIcon from "../icons/AppIcon.vue"
 
   // TYPES & INTERFACES
-  interface Props {
+  interface ChipsProps {
     icon?: string
     label: string
 
@@ -58,7 +59,7 @@
   }
 
   // PROPS DEFAULT VALUES
-  const props = withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<ChipsProps>(), {
     padding: () => BUTTON_PADDING.SMALL,
     variant: CHIPS_VARIANT.SUBTLE,
     isActive: false
@@ -90,6 +91,7 @@
   .chips[data-variant="wBorder"] {
     background: transparent;
     border: 1px solid var(--color-border-default);
+    color: var(--color-text-primary-muted);
   }
   .chips[data-variant="wBorder"]:hover,
   .chips[data-variant="wBorder"]:focus {

@@ -1,4 +1,4 @@
-import type { IFormattedMedicine } from "../interfaces/IMedicine"
+import type { IFormattedMedicine } from "../interfaces/database/IMedicine"
 
 import type {DayPeriod, WeekDayNumber} from "../types/dates"
 

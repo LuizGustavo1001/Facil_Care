@@ -4,6 +4,8 @@ export const SYS_PAGE = {
     PATIENT_DATA: "patientData",
     WEEK_SCHEDULE: "weekSchedule",
 
+    QUICK_ACCESS: "quickAccess",
+
     MONITORING: "monitoring",
     MANAGE: "manage",
     REGISTER: "register",

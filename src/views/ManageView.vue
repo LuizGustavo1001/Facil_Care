@@ -17,6 +17,7 @@
           :template="formTemplate"
           :inputValue="formValues"
           :dynamicData="dynamicData"
+
           @submitForm="handleSubmit"
       />
 
@@ -83,12 +84,12 @@
   import AllergyController from "../controllers/AllergyController"
   import EmergencyContactController from "../controllers/EmergencyContactController"
 
-  import type { ICaregiver } from "../interfaces/ICaregiver"
-  import type { IHealthPlan } from "../interfaces/IHealthPlan"
-  import type { IDoctor } from "../interfaces/IDoctor"
-  import type { IAllergy } from "../interfaces/IAllergy"
-  import type { IEmergencyContact } from "../interfaces/IEmergencyContact"
-  import type { IMedicine } from "../interfaces/IMedicine"
+  import type { ICaregiver } from "../interfaces/database/ICaregiver"
+  import type { IHealthPlan } from "../interfaces/database/IHealthPlan"
+  import type { IDoctor } from "../interfaces/database/IDoctor"
+  import type { IAllergy } from "../interfaces/database/IAllergy"
+  import type { IEmergencyContact } from "../interfaces/database/IEmergencyContact"
+  import type { IMedicine } from "../interfaces/database/IMedicine"
   import type { FormPopupTemplate } from "../interfaces/components/IForm"
 
   import type { WarningCode } from "../types/components/layout"
@@ -97,7 +98,7 @@
   import AppFallback from "./AppFallback.vue"
   import FormDialog from "../components/layout/popup/FormDialog.vue"
   import GroupedContainer from "../components/lists/GroupedContainer.vue"
-  import MonitoringButton from "../components/buttons/MonitoringButton.vue"
+  import MonitoringButton from "../components/buttons/variants/MonitoringButton.vue"
   import FallbackCard from "../components/card/FallbackCard.vue"
 
   // TYPES & INTERFACES

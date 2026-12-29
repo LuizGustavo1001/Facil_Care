@@ -2,30 +2,36 @@
   <transition name="prompt-transition" mode="out-in">
     <div
         v-if="isPromptVisible"
+
         class="update-prompt flex flex-column gap-1"
-        role="status"
-        aria-live="polite"
-        aria-labelledby="update-title"
     >
       <template v-if="needRefresh && !isUpdateDelayed">
+
         <!-- New Version Available -->
-      <div>
-        <h2 id="update-title" class="truncate-single">{{ getTranslate("newVersion", "title") }}</h2>
-        <p class="truncate-multi text-muted subtitle">{{ getTranslate("newVersion", "description") }}</p>
-      </div>
+        <div>
+          <h2 id="update-title" class="truncate-single">{{ getTranslate("newVersion", "title") }}</h2>
+          <p class="truncate-multi text-muted subtitle">{{ getTranslate("newVersion", "description") }}</p>
+        </div>
+
         <div class="actions flex align-center">
           <action-button
             :tag="BUTTON_TAG.BUTTON"
+
             :title="utils.getTranslate('utils.later')"
             :variant="ACTION_BUTTON_VARIANT.SUBTLE"
+
             :disabled="isUpdating"
+
             @click="delayUpdate"
           />
 
           <action-button
               :tag="BUTTON_TAG.BUTTON"
+
               :title="utils.getTranslate('utils.updateNow')"
+
               :disabled="isUpdating"
+
               @click="updateApplication"
           />
 
@@ -43,9 +49,11 @@
          <action-button
             :tag="BUTTON_TAG.BUTTON"
             :title="utils.getTranslate(`utils.understood`)"
-            @click="closePrompt"
+
             class="width-fit"
             style="align-self: flex-end;"
+
+            @click="closePrompt"
           />
       </template>
 

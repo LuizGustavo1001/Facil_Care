@@ -1,5 +1,5 @@
 import Dexie from "dexie"
-import type { IEmergencyContact } from "../interfaces/IEmergencyContact"
+import type { IEmergencyContact } from "../interfaces/database/IEmergencyContact"
 import { PatientSubCategoryModel } from "./PatientSubCategoryModel"
 
 export class EmergencyContactModel extends PatientSubCategoryModel<IEmergencyContact> {

@@ -8,7 +8,7 @@ import { useUtils } from "../useUtils"
 
 import ActionButtonColorful from "../../components/buttons/ActionButtonColorful.vue"
 import ActionButton from "../../components/buttons/ActionButton.vue"
-import EmergencyItem from "../../components/contentItem/EmergencyItem.vue"
+import EmergencyItem from "../../components/elements/item/EmergencyItem.vue"
 
 export function useEmergencyData () {
     const utils = useUtils()

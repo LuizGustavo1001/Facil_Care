@@ -3,12 +3,11 @@
 </template>
 
 <script setup lang="ts">
+  import type { ComponentSize } from "../../../types/sysStylish"
 
-import type { ComponentSize } from "../../../types/sysStylish"
-
-interface HorizontalDividerProps {
-  thickness?: ComponentSize
-}
+  interface HorizontalDividerProps {
+    thickness?: ComponentSize
+  }
 
   const props = withDefaults(defineProps<HorizontalDividerProps>(), {
     thickness: "1px"

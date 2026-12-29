@@ -1,7 +1,6 @@
 <template>
   <div
       class="icon-with-bg width-fit relative"
-      :data-color="computedColor"
   >
     <app-icon
         :icon="icons['bg-shape']"
@@ -12,7 +11,7 @@
     <app-icon
         :icon="props.icon"
         class="featured-icon"
-        :size="featuredIconSize"
+        :size="props.size"
     />
   </div>
 </template>
@@ -44,14 +43,14 @@
   import AppIcon from "./AppIcon.vue"
 
   // TYPES & INTERFACES
-  interface Props {
+  interface IconWithBackgroundProps {
     icon: string,
     size?: ComponentSize
     color?: IconWithBgVariant
   }
 
   // PROPS DEFAULT VALUES
-  const props = withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<IconWithBackgroundProps>(), {
     size: "45px",
     color: ICON_WITH_BG_VARIANT.SUBTLE
   })
@@ -73,17 +72,18 @@
   })
 
   // Dimensions with the measurement unit concatened
-  const featuredIconSize = computed(() => {
-    return formattedSize.value + sizeUnit.value as ComponentSize
-  })
-  const bgIconSize = computed(() => {
-    return Number(Number(formattedSize.value) + bgIconPadding) + sizeUnit.value as ComponentSize
+  const bgIconSize = computed<ComponentSize>(() => {
+    return `${Number(formattedSize.value) + bgIconPadding}${sizeUnit.value}` as ComponentSize
   })
 
-  const computedColor = computed<IconWithBgVariant>(() => {
-    return Object.values(ICON_WITH_BG_VARIANT).includes(props.color)
-        ? props.color
-        : ICON_WITH_BG_VARIANT.SUBTLE
+  const computedBackgroundColor = computed(() => {
+    return `var(--color-bg-${props.color})`
+  })
+
+  const computedTextColor = computed(() => {
+    return props.color === ICON_WITH_BG_VARIANT.SUBTLE
+        ? "var(--color-text-muted)"
+        : `var(--color-text-${props.color})`
   })
 </script>
 
@@ -113,20 +113,9 @@
 
   /* 1. COLORFUL */
   .icon-with-bg .icon-bg {
-    color: var(--color-bg-brand);
+    color: v-bind(computedBackgroundColor);
   }
   .icon-with-bg .featured-icon {
-    color: var(--color-text-brand);
-  }
-
-  /* 2. SUBTLE */
-  .icon-with-bg[data-color="subtle"] .icon-bg {
-    color: var(--color-bg-subtle);
-  }
-  .icon-with-bg[data-color="subtle"]:hover .icon-bg {
-    color: var(--color-bg-hover);
-  }
-  .icon-with-bg[data-color="subtle"] .featured-icon {
-    color: var(--color-text-btn-primary-subtle);
+    color: v-bind(computedTextColor);
   }
 </style>

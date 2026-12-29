@@ -108,7 +108,7 @@
 
   import NotificationController from "../../controllers/NotificationController"
 
-  import type { INotification } from "../../interfaces/INotification"
+  import type { INotification } from "../../interfaces/database/INotification"
 
   import { ICON_BTN_VARIANT } from "../../constants/components/buttons"
   import { FALLBACK_CARD_ICON_SIZE, FALLBACK_CARD_TYPE } from "../../constants/components/cards"

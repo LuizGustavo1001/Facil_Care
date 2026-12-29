@@ -7,7 +7,7 @@ import type { DataConnection } from "peerjs"
 import db from "../database/db.js"
 
 import type { PeerStatus, PeerSyncError } from "../types/peerSyncs"
-import type { DatabaseBackupMessage } from "../interfaces/IBackup"
+import type { DatabaseBackupMessage } from "../interfaces/database/IBackup"
 
 import { PEER_STATUS, PEER_SYNC_ERROR } from "../constants/peerSyncs"
 

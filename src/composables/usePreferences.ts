@@ -15,8 +15,8 @@ import type { SysLanguage } from "../types/sysLanguages"
 import type { UnitSystem } from "../types/sysUnits"
 import type { ColorScheme } from "../types/sysColorSchemes"
 
-import ColorSchemePicker from "../components/inputs/choice/ColorSchemePicker.vue"
-import AppSelect from "../components/inputs/AppSelect.vue"
+import ColorSchemePicker from "../components/inputs/clickable/choice/ColorSchemePicker.vue"
+import AppSelect from "../components/inputs/clickable/AppSelect.vue"
 import ToggleWrapper from "../components/buttons/toggle/ToggleWrapper.vue"
 
 // COMPONENT REGISTRY

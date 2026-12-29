@@ -11,11 +11,11 @@ import { BUTTON_COLOR } from "../constants/components/buttons"
 import { WEEK_DAY } from "../constants/dates"
 import { USER_MOOD } from "../constants/components/appItems"
 import { INPUT_TYPE } from "../constants/components/forms"
-import { ACTION_BUTTON_COMPONENT } from "../constants/components/tags"
 import { INFO_CARD_TYPE } from "../constants/components/layouts"
 import { SYS_COLOR_THEME } from "../constants/sysColorSchemes"
 import { SYS_PREFERENCE, SYS_PREFERENCE_COMPONENT } from "../constants/sysPreferences"
 import { BUTTON_ACTION } from "../constants/components/emergencyData"
+import { EMERGENCY_CATEGORY_COMPONENT } from "../constants/components/emergencyData"
 
 import type { FormRegularTemplate } from "../interfaces/components/IForm"
 import type { FormType } from "../types/components/forms"
@@ -81,29 +81,42 @@ export const pages = {
         iconFill: iconFill['home'],
         iconLine: iconLine['home'],
         iconDuotone: iconDuotone['home'],
-        href: "/"
+        href: "/",
+        color: BUTTON_COLOR.BLUE
     },
     [SYS_PAGE.REGISTRIES]: {
         id: SYS_PAGE.REGISTRIES,
         iconFill: iconFill['hospital'],
         iconLine: iconLine['hospital'],
         iconDuotone: iconDuotone['hospital'],
-        href: `/${SYS_PAGE.REGISTRIES}`
+        href: `/${SYS_PAGE.REGISTRIES}`,
+        color: BUTTON_COLOR.YELLOW
     },
     [SYS_PAGE.PATIENT_DATA]: {
         id: SYS_PAGE.PATIENT_DATA,
         iconFill: iconFill['user-circle-gear'],
         iconLine: iconLine['user-circle-gear'],
         iconDuotone: iconDuotone["user-circle-settings"],
-        href: `/${SYS_PAGE.PATIENT_DATA}`
+        href: `/${SYS_PAGE.PATIENT_DATA}`,
+        color: BUTTON_COLOR.RED
     },
     [SYS_PAGE.WEEK_SCHEDULE]: {
         id: SYS_PAGE.WEEK_SCHEDULE,
         iconFill: iconFill['calendar-schedule'],
         iconLine: iconLine['calendar-schedule'],
         iconDuotone: iconDuotone['calendar-schedule'],
-        href: `/${SYS_PAGE.WEEK_SCHEDULE}`
+        href: `/${SYS_PAGE.WEEK_SCHEDULE}`,
+        color: BUTTON_COLOR.CYAN
     },
+
+    [SYS_PAGE.QUICK_ACCESS]: {
+      id: SYS_PAGE.QUICK_ACCESS,
+      iconFill: iconFill['pencil'],
+      iconLine: iconLine['pencil'],
+      iconDuotone: iconFill['pencil'],
+      href: `/customize/${SYS_PAGE.QUICK_ACCESS}`
+    },
+
     [SYS_PAGE.VITAL_SIGNS]: {
         id: SYS_PAGE.VITAL_SIGNS,
         iconFill: icons['vital-sign'],
@@ -128,6 +141,16 @@ export const pages = {
         href: `/${SYS_PAGE.MANAGE}/${SYS_PAGE.MEDICINES}`,
         color: BUTTON_COLOR.GREEN
     },
+    [SYS_PAGE.MEDICINE_REGISTRIES]: {
+        id: SYS_PAGE.MEDICINE_REGISTRIES,
+        iconFill: iconFill['pill'],
+        iconLine: iconLine['pill'],
+        iconDuotone: iconDuotone['pill'],
+        href: `/${SYS_PAGE.REGISTER}/${SYS_PAGE.MEDICINES}`,
+        color: BUTTON_COLOR.GREEN
+    },
+
+
     [SYS_PAGE.ALLERGIES]: {
         id: SYS_PAGE.ALLERGIES,
         iconFill: iconFill['virus'],
@@ -365,17 +388,6 @@ export const pages = {
     }
 }
 
-export const homeView = {
-    quickAccess: [
-        pages[SYS_PAGE.VITAL_SIGNS],
-        pages[SYS_PAGE.EMERGENCY_DATA],
-        pages[SYS_PAGE.DOCTORS],
-        pages[SYS_PAGE.IMPORT],
-        pages[SYS_PAGE.EXPORT],
-        pages[SYS_PAGE.PREFERENCES]
-    ]
-}
-
 export const registriesView = [
     {
       id: "registers",
@@ -457,7 +469,7 @@ export const preferencesView = {
                     id: SYS_PREFERENCE.SCHEME,
                     name: "app-color-scheme",
                     component: SYS_PREFERENCE_COMPONENT.COLOR_SCHEME,
-                    options: SYS_COLOR_THEME
+                    options: Object.values(SYS_COLOR_THEME)
                 }
             ]
         }
@@ -493,7 +505,7 @@ export const emergencyDataView = {
         {
             id: "patient",
             icon: iconFill['user'],
-            component: ACTION_BUTTON_COMPONENT.COLORFUL,
+            component: EMERGENCY_CATEGORY_COMPONENT.COLORFUL,
             action: BUTTON_ACTION.POPUP,
 
             buttons: [
@@ -523,27 +535,27 @@ export const emergencyDataView = {
         {
             ...pages[SYS_PAGE.EMERGENCY_CONTACTS],
             edit: true,
-            component: "item-card",
+            component: EMERGENCY_CATEGORY_COMPONENT.ITEM_CARD,
             action: BUTTON_ACTION.NONE
         },
 
         {
             ...pages[SYS_PAGE.ALLERGIES],
             edit: true,
-            component: "item-card",
+            component: EMERGENCY_CATEGORY_COMPONENT.ITEM_CARD,
             action: BUTTON_ACTION.NONE
         },
 
         {
             ...pages[SYS_PAGE.HEALTH_PLANS],
             edit: true,
-            component: "item-card",
+            component: EMERGENCY_CATEGORY_COMPONENT.ITEM_CARD,
             action: BUTTON_ACTION.NONE
         },
 
         {
             id: "others",
-            component: ACTION_BUTTON_COMPONENT.COLORFUL,
+            component: EMERGENCY_CATEGORY_COMPONENT.COLORFUL,
             action: BUTTON_ACTION.INTERNAL_LINK,
 
             buttons: [
@@ -597,47 +609,6 @@ export const dataManagementView = {
                 { ...pages[SYS_PAGE.IMPORT_QR_CODE] },
                 { ...pages[SYS_PAGE.IMPORT_FILE] }
             ]
-        }
-    }
-}
-
-
-export const charts = {
-    colors: [
-        "#5e81ac",
-        "#d08770",
-        "#ebcb8b",
-        "#a3be8c",
-        "#b48ead"
-    ],
-    filters: {
-        today: {
-            id: "today",
-            days: 1
-        },
-        week: {
-            id: "week",
-            days: 7
-        },
-        twoWeeks: {
-            id: "twoWeeks",
-            days: 14
-        },
-        threeWeeks: {
-            id: "threeWeeks",
-            days: 21
-        },
-        month: {
-            id: "month",
-            days: 30
-        },
-        twoMonths: {
-            id: "twoMonths",
-            days: 60
-        },
-        all: {
-            id: "all",
-            days: null
         }
     }
 }
@@ -1459,7 +1430,7 @@ export const formTemplates = [
                     integerDigits: 3,
                     decimalDigits: 1,
                     modelValue: 90,
-                    maxVisibleNumber: [5, 9, 9],
+                    maxVisibleNumber: [5, 9, 9, 9],
                     required: true,
                     mods: {
                         hasMeasurementUnit: true,
@@ -1728,7 +1699,7 @@ export const aboutView = {
     social: [
         socialMedias['github']
     ],
-    version: "2.4.0"
+    version: "2.6.0"
 }
 
 export const weekScheculeView = {

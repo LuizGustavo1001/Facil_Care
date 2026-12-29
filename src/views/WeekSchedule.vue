@@ -51,7 +51,7 @@
 
   import { pages, weekScheculeView } from "../locales/projectConfig"
 
-  import type { IFormattedMedicine } from "../interfaces/IMedicine"
+  import type { IFormattedMedicine } from "../interfaces/database/IMedicine"
 
   import type { WeekDayNumber } from "../types/dates"
 

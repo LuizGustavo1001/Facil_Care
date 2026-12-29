@@ -31,19 +31,19 @@
   import { BORDER_RADIUS } from "../../constants/sysStylish"
   import { BUTTON_PADDING } from "../../constants/components/buttons"
 
-  import type { FooterPage } from "../../interfaces/ILayout"
+  import type { FooterPage } from "../../interfaces/components/ILayout"
 
   import { useUtils } from "../../composables/useUtils"
 
   import ActionButton from "../buttons/ActionButton.vue"
 
   // TYPES & INTERFACES
-  interface Props {
+  interface AppFooterProps {
     page?: string
   }
 
   // PROPS DEFAULT VALUES
-  const props = withDefaults(defineProps<Props>(), {
+  const props = withDefaults(defineProps<AppFooterProps>(), {
     page: ""
   })
 

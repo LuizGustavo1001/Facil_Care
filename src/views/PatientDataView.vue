@@ -103,7 +103,7 @@
 
   import PatientController from "../controllers/PatientController"
 
-  import type { IPatient } from "../interfaces/IPatient"
+  import type { IPatient } from "../interfaces/database/IPatient"
 
   import AppHeader from "../components/layout/AppHeader.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
@@ -153,9 +153,9 @@
   .patient-info {
     padding: var(--spacing-md);
     border-radius: var(--radius-sm);
-    background: linear-gradient(45deg, var(--color-bg-brand), var(--color-bg-brand-secondary));
+    background: linear-gradient(45deg, var(--color-bg-brand), var(--color-bg-brand-subtle));
 
-    box-shadow: var(--shadow-elevation-md);
+    box-shadow: var(--shadow-elevation-sm);
 
     color: var(--color-text-btn-brand);
   }
