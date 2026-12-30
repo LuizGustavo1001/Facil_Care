@@ -116,7 +116,7 @@
   import { useUtils } from "../composables/useUtils"
   import { useDate } from "../composables/useDate"
   import { useWeeklyMedications } from "../composables/useWeeklyMedications"
-  import { useQuickAccess } from "../composables/components/useQuickAccess"
+  import { useQuickAccess } from "../composables/components/views/useQuickAccess"
 
   import PatientController from "../controllers/PatientController"
 

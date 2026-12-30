@@ -180,41 +180,6 @@
   </div>
 </template>
 
-<style scoped>
-  .status-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.5em;
-  }
-
-  .qr-code-link-container {
-    max-width: 500px;
-
-    width: calc(100dvw - 1em);
-    border-radius: var(--radius-sm);
-
-    box-shadow: var(--shadow-surrouding);
-  }
-
-  .qr-code-link {
-    display: block;
-    white-space: nowrap;
-    overflow-x: auto;
-    overflow-y: hidden;
-    word-break: normal;
-
-    -webkit-overflow-scrolling: touch;
-    scrollbar-width: thin;
-
-    padding: var(--spacing-sm);
-    background: var(--color-bg-subtle);
-  }
-
-  .qr-code-image {
-    border-radius: var(--radius-md);
-  }
-</style>
 
 <script setup lang="ts">
   import { computed, ref, watch } from "vue"
@@ -316,3 +281,39 @@
     if(newPeerError) snackbar.open(newPeerError as WarningCode)
   })
 </script>
+
+<style scoped>
+  .status-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5em;
+  }
+
+  .qr-code-link-container {
+    max-width: 500px;
+
+    width: calc(100dvw - 1em);
+    border-radius: var(--radius-sm);
+
+    box-shadow: var(--shadow-surrouding);
+  }
+
+  .qr-code-link {
+    display: block;
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    word-break: normal;
+
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+
+    padding: var(--spacing-sm);
+    background: var(--color-bg-subtle);
+  }
+
+  .qr-code-image {
+    border-radius: var(--radius-md);
+  }
+</style>

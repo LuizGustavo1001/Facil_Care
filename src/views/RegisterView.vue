@@ -1,33 +1,39 @@
 <template>
   <div class="view regular">
+
     <!-- Register View -->
 
     <app-header :title="getPageTitle()"/>
 
     <main class="main regular gap-1">
-      <!-- Form Section -->
+
+      <!-- Form -->
       <section class="main-section regular gap-15">
         <form
             v-if="template"
+
             class="main-form flex flex-column gap-1"
             @submit.prevent="handleSubmit"
         >
+          <!-- Form Inputs List -->
           <div class="form-inputs flex flex-column gap-1">
             <component
                 v-for="input in template?.main?.inputs ?? []"
                 :key="input.id || input.name"
+
                 :is="form.getInputComponent(input.tag)"
                 v-bind="form.getInputProps(input, { readOnly: false }, template?.id, null, dynamicData)"
             />
           </div>
 
-          <div
-              class="popup-bts fixed flex flex-column gap-05"
-          >
+          <!-- Form Buttons List -->
+          <div class="form-bts fixed flex flex-column gap-05">
             <action-button
                 v-for="btn in getButtons()"
                 :key="btn.id"
+
                 v-bind="form.getBtnProps(btn, FORM_TYPE.CREATE)"
+
                 type="submit"
                 :title-font-size="BUTTON_FONT_SIZE.LARGE"
             />
@@ -45,10 +51,8 @@
 
   import { SYS_PAGE } from "../constants/sysPages"
   import { FORM_TYPE } from "../constants/components/forms"
-  import { VITAL_SIGNS_PAGE, FOLLOW_UPS_PAGE } from "../constants/sysPages"
   import { BUTTON_FONT_SIZE } from "../constants/components/buttons"
 
-  import type { FollowUpType, VitalSignType } from "../types/sysPages"
   import type { FormRecord } from "../types/components/forms"
 
   import { useRoute } from "vue-router"
@@ -56,15 +60,9 @@
   import { useForm } from "../composables/components/useForm"
   import { useUtils } from "../composables/useUtils"
   import { useNavigation } from "../composables/useNavigation"
+  import { useRegisterPage } from "../composables/components/views/useRegisterPage"
 
-  import MedicinesController from "../controllers/MedicineController"
-  import HealthPlanController from "../controllers/HealthPlanController"
-  import AllergyController from "../controllers/AllergyController"
   import CaregiverController from "../controllers/CaregiverController"
-  import DoctorController from "../controllers/DoctorController"
-  import EmergencyContactController from "../controllers/EmergencyContactController"
-  import FollowUpController from "../controllers/FollowUpController"
-  import VitalSignController from "../controllers/VitalSignController"
 
   import type { ICaregiver } from "../interfaces/database/ICaregiver"
   import type { FormRegularTemplate } from "../interfaces/components/IForm"
@@ -74,33 +72,16 @@
   import AppHeader from "../components/layout/AppHeader.vue"
   import ActionButton from "../components/buttons/ActionButton.vue"
 
-  // TYPES & INTERFACES
-  type RegisterResult =
-      | Awaited<ReturnType<typeof caregiverController.create>>
-      | Awaited<ReturnType<typeof healthPlanController.create>>
-      | Awaited<ReturnType<typeof allergyController.create>>
-      | Awaited<ReturnType<typeof doctorController.create>>
-      | Awaited<ReturnType<typeof emergencyContactController.create>>
-      | Awaited<ReturnType<typeof medicineController.create>>
-      | Awaited<ReturnType<typeof vitalSignController.create>>
-      | Awaited<ReturnType<typeof followUpController.create>>
-
   // COMPOSABLES
   const snackbar = useSnackbar()
   const route = useRoute()
   const form = useForm()
   const utils = useUtils()
   const navigation = useNavigation()
+  const register = useRegisterPage()
 
   // CONTROLLERS
-  const medicineController = new MedicinesController()
-  const healthPlanController = new HealthPlanController()
-  const allergyController = new AllergyController()
   const caregiverController = new CaregiverController()
-  const doctorController = new DoctorController()
-  const emergencyContactController = new EmergencyContactController()
-  const followUpController = new FollowUpController()
-  const vitalSignController = new VitalSignController()
 
   // COMPUTED PROPERTIES
 
@@ -128,9 +109,7 @@
 
   // Returns the current form template based on the current category
   const template = computed<FormRegularTemplate | null>(() => {
-    return formTemplates.find(
-        item => item.id === currentCategory.value
-    ) ?? null
+    return formTemplates.find(item => item.id === currentCategory.value) ?? null
   })
 
   // FUNCTIONS
@@ -149,38 +128,6 @@
     return template.value?.main?.buttons ?? []
   }
 
-  const handleRegisterByCategory = async (category: string, formData: FormRecord): Promise<RegisterResult | undefined> => {
-    // Cast payload to any / target input type per controller mapping
-    const payload = formData as any
-
-    if(category === SYS_PAGE.CAREGIVERS) {
-      return caregiverController.create(payload)
-    }
-    if(category === SYS_PAGE.HEALTH_PLANS) {
-      return healthPlanController.create(payload)
-    }
-    if(category === SYS_PAGE.ALLERGIES) {
-      return allergyController.create(payload)
-    }
-    if(category === SYS_PAGE.DOCTORS) {
-      return doctorController.create(payload)
-    }
-    if(category === SYS_PAGE.EMERGENCY_CONTACTS) {
-      return emergencyContactController.create(payload)
-    }
-    if(category === SYS_PAGE.MEDICINES) {
-      return medicineController.create(payload)
-    }
-    if(VITAL_SIGNS_PAGE.includes(category as VitalSignType)) {
-      return vitalSignController.create(payload, category as VitalSignType)
-    }
-    if(FOLLOW_UPS_PAGE.includes(category as FollowUpType)) {
-      return followUpController.create(payload, category as FollowUpType)
-    }
-
-    return undefined
-  }
-
   const handleSubmit = async (event: SubmitEvent) => {
     const formElement = event.currentTarget
     if(!(formElement instanceof HTMLFormElement)) return
@@ -195,13 +142,15 @@
       data.dateTime = new Date(data.dateTime as string)
     }
 
-    const result = await handleRegisterByCategory(category, data)
+    const controller = register.getCategoryConfig(category)
+
+    if(!controller) return
+
+    const result = await controller.create(data as any)
 
     if(result?.success) {
       formElement.reset()
-
       navigation.handleReturn()
-      snackbar.open(result.code as WarningCode)
     }
 
     if(result?.code) {
@@ -211,15 +160,15 @@
 </script>
 
 <style scoped>
-.popup-bts {
-  bottom: 4em;
-  left: 50%;
-  transform: translateX(-50%);
-}
+  .form-bts {
+    bottom: 4em;
+    left: 50%;
+    transform: translateX(-50%);
+  }
 
-.popup-bts > * {
-  box-shadow: var(--shadow-elevation-md);
-  min-width: 300px;
-  max-width: 80dvw;
-}
+  .form-bts > * {
+    box-shadow: var(--shadow-elevation-md);
+    min-width: 300px;
+    max-width: 80dvw;
+  }
 </style>

@@ -29,14 +29,8 @@ export default class QuickAccessController {
                 code: null,
                 data: result
             }
-        } catch (err: any) {
-            console.log("DB error: ", err)
-
-            return {
-                success: false,
-                code: "DatabaseError",
-                data: null
-            }
+        } catch(err: any) {
+            return fallbackReturn(err)
         }
     }
 
@@ -57,7 +51,7 @@ export default class QuickAccessController {
                 code: "QuickAccessItemFound",
                 data: null
             }
-        } catch (err: any) {
+        } catch(err: any) {
             return fallbackReturn(err, false)
         }
     }

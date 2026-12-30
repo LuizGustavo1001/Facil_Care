@@ -1,15 +1,19 @@
 <template>
   <div class="view regular">
+
     <!-- System Terms View -->
     <app-header :title="utils.getPageTitle(SYS_PAGE['TERMS'])" />
 
     <main class="main regular gap-1">
+      <!-- Terms Category -->
       <section class="main-section regular gap-2">
         <div
             v-for="category in termsView.categories"
             :key="category.id"
             class="item flex flex-column gap-05"
         >
+
+          <!-- Category Title -->
           <div class="title flex align-center gap-03">
             <app-icon
                 v-if="category.icon"
@@ -20,6 +24,7 @@
             <h2>{{ utils.getTranslate(`views.${SYS_PAGE.TERMS}.categories.${category.id}.title`) }}</h2>
           </div>
 
+          <!-- Category Text Content -->
           <ul class="content flex flex-column gap-03 overflow-hidden">
             <li
                 v-for="(item, index) in tm(`views.${SYS_PAGE.TERMS}.categories.${category.id}.contents`)"

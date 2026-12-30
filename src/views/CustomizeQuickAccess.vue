@@ -80,7 +80,7 @@
 
   import { icons } from "../assets/icons/icons"
 
-  import { useQuickAccess } from "../composables/components/useQuickAccess"
+  import { useQuickAccess } from "../composables/components/views/useQuickAccess"
   import { useUtils } from "../composables/useUtils"
   import { useI18n } from "vue-i18n"
 

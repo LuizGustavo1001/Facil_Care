@@ -1,14 +1,14 @@
 import type { Component }  from "vue"
 
-import type { ButtonConfig, CategoryConfig } from "../../interfaces/components/IEmergencyData"
+import type { ButtonConfig, CategoryConfig } from "../../../interfaces/components/IEmergencyData"
 
-import { ACTION_BUTTON_COMPONENT } from "../../constants/components/tags"
+import { ACTION_BUTTON_COMPONENT } from "../../../constants/components/tags"
 
-import { useUtils } from "../useUtils"
+import { useUtils } from "../../useUtils"
 
-import ActionButtonColorful from "../../components/buttons/ActionButtonColorful.vue"
-import ActionButton from "../../components/buttons/ActionButton.vue"
-import EmergencyItem from "../../components/elements/item/EmergencyItem.vue"
+import ActionButtonColorful from "../../../components/buttons/ActionButtonColorful.vue"
+import ActionButton from "../../../components/buttons/ActionButton.vue"
+import EmergencyItem from "../../../components/elements/item/EmergencyItem.vue"
 
 export function useEmergencyData () {
     const utils = useUtils()

@@ -97,7 +97,7 @@
   import { useUtils } from "../composables/useUtils"
   import { useConfirmPopup } from "../composables/components/useConfirmPopup"
   import { useUnitSystem } from "../composables/useUnitSystem"
-  import { useMonitoring } from "../composables/components/useMonitoring"
+  import { useMonitoring } from "../composables/components/views/useMonitoring"
   import { useRoute } from "vue-router"
 
   import { SYS_PAGE } from "../constants/sysPages"

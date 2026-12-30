@@ -23,7 +23,7 @@ export default abstract class SubCategoryController <T extends IPatientSubCatego
     protected readonly model: M
 
     protected constructor(Model: PatientSubCategoryModelConstructor<T, M>, codeLabel: string) {
-        if (!Model) {
+        if(!Model) {
             throw new Error("Model class must be provided to PatientSubCategoryController")
         }
 

@@ -1611,6 +1611,19 @@ export default {
             title: "Error trying to remove medication, try again later"
         },
 
+        QuickAccessListEmpty: {
+            title: "No quick access shortcut was found"
+        },
+        QuickAccessItemNotFound: {
+            title: "Shortcut added to the quick access was not found"
+        },
+        QuickAccessItemFound: {
+            title: "Shortcut added to the quick access with success"
+        },
+        QuickAccessItemRemoved: {
+            title: "Shortcut removed from the quick access successfully"
+        },
+
         MedicineScheduleEmpty: {
             title: "No administration founded"
         },

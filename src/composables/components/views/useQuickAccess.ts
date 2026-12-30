@@ -1,16 +1,16 @@
-import QuickAccessController from "../../controllers/QuickAccessController"
+import QuickAccessController from "../../../controllers/QuickAccessController"
 
-import { useSnackbar } from "./useSnackbar"
+import { useSnackbar } from "../useSnackbar"
 
-import type { WarningCode } from "../../types/components/layout"
-import type { QuickAccessItem } from "../../types/components/quickAccess"
+import type { WarningCode } from "../../../types/components/layout"
+import type { QuickAccessItem } from "../../../types/components/quickAccess"
 
-import { QUICK_ACCESS_ITEM } from "../../constants/quickAccess"
-import { SYS_PAGE } from "../../constants/sysPages"
+import { QUICK_ACCESS_ITEM } from "../../../constants/quickAccess"
+import { SYS_PAGE } from "../../../constants/sysPages"
 
-import { useUtils } from "../useUtils"
+import { useUtils } from "../../useUtils"
 
-import { pages } from "../../locales/projectConfig"
+import { pages } from "../../../locales/projectConfig"
 
 export function useQuickAccess() {
     const quickAccessController = new QuickAccessController()

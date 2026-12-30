@@ -1620,13 +1620,26 @@ export default {
             title: "Administração encontrada"
         },
         MedicineScheduleNotFound: {
-            title: "Administração especificada não foi encontrada"
+            title: "Administração específica não foi encontrada"
         },
         MedicineScheduleDeleted: {
             title: "Adminitração removida com sucesso"
         },
         MedicineScheduleCreated: {
-            title: "Adminisrtação adicionada com sucesso"
+            title: "Administração adicionada com sucesso"
+        },
+
+        QuickAccessListEmpty: {
+            title: "Nenhum item foi selecionado para o acesso rápido ainda"
+        },
+        QuickAccessItemNotFound: {
+            title: "Atalho inserido no acesso rápido não foi encontrado"
+        },
+        QuickAccessItemFound: {
+            title: "Atalho inserido no acesso rápido encontrado"
+        },
+        QuickAccessItemRemoved: {
+            title: "Atalho selecionado removido do acesso rápido"
         },
 
         NoMedicineForToday: {

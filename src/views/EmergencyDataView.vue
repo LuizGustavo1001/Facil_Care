@@ -71,7 +71,7 @@
   import { useDate } from "../composables/useDate"
   import { useForm } from "../composables/components/useForm"
   import { useFormPopup } from "../composables/components/useFormPopup"
-  import { useEmergencyData } from "../composables/components/useEmergencyData"
+  import { useEmergencyData } from "../composables/components/views/useEmergencyData"
 
   import PatientController from "../controllers/PatientController"
   import MedicineController from "../controllers/MedicineController"

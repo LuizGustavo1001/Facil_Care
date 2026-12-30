@@ -1,5 +1,6 @@
 <template>
   <div class="view regular">
+
     <!-- System Registries View -->
     <app-header
         :title="utils.getPageTitle(SYS_PAGE['REGISTRIES'])"
@@ -9,6 +10,7 @@
     />
 
     <main class="main regular gap-2">
+
       <!-- Categories List -->
       <section class="main-section regular gap-15">
         <div
@@ -26,10 +28,12 @@
 
                 :tag="BUTTON_TAG.ROUTER"
                 :to="button.href"
+
                 :title="getButtonTitle(button.id)"
+                :color="button?.color ?? null"
+
                 :leftIcon="button?.iconDuotone ?? button.iconFill"
                 :rightIcon="icons['chevron-right']"
-                :color="button?.color ?? null"
             />
           </grouped-container>
         </div>

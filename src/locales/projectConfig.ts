@@ -709,6 +709,11 @@ export const warningMessages = {
     MedicineScheduleDeleted: "success",
     MedicineScheduleCreated: "success",
 
+    QuickAccessListEmpty: "info",
+    QuickAccessItemNotFound: "warning",
+    QuickAccessItemFound: "success",
+    QuickAccessItemRemoved: "info",
+
     NoMedicineForToday: "info",
 
     InvalidDateInterval: "error",
@@ -1699,7 +1704,7 @@ export const aboutView = {
     social: [
         socialMedias['github']
     ],
-    version: "2.6.0"
+    version: "2.6.1"
 }
 
 export const weekScheculeView = {

@@ -132,12 +132,12 @@
   const notificationsController = new NotificationController()
 
   // COMPOSABLES
+  useScrollRestoration()
   const { initToggleTheme } = useTheme()
   const { initColorScheme } = useColorScheme()
   const { initLanguage } = useLanguage()
   const { initUnitSystem } = useUnitSystem()
   const { requestPersistence } = usePersistentStorage()
-  useScrollRestoration()
 
   const medicineAdministrationController = new WeeklyMedicineAdministrationController()
 

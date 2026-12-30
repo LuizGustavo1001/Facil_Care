@@ -22,10 +22,10 @@
               :key="item.id"
           >
             <component
-                :is="preferences.getInputComponent(item)"
+                :is="preferences.getInputComponent(item as any)"
                 :model-value="preferences.getPreferenceValue(item.id)"
 
-                v-bind="getInputProps(category.id, item)"
+                v-bind="getInputProps(category.id, item as any)"
 
                 @update:model-value="preferences.updatePreference(item.id, $event)"
             />
@@ -69,7 +69,7 @@
           ...genericProps,
           options: item.options?.map(option => ({
             id: option,
-            label: utils.getOptionTranslate(item.id, option)
+            label: utils.getOptionTranslate(item.id, option as any)
           })) ?? []
         }
 
@@ -78,7 +78,7 @@
           ...genericProps,
           options: item.options?.map(option => ({
             value: option,
-            label: utils.getOptionTranslate(item.id, option)
+            label: utils.getOptionTranslate(item.id, option as any)
           })) ?? []
         }
     }
