@@ -14,8 +14,8 @@ import { INPUT_TYPE } from "../constants/components/forms"
 import { INFO_CARD_TYPE } from "../constants/components/layouts"
 import { SYS_COLOR_THEME } from "../constants/sysColorSchemes"
 import { SYS_PREFERENCE, SYS_PREFERENCE_COMPONENT } from "../constants/sysPreferences"
-import { BUTTON_ACTION } from "../constants/components/emergencyData"
-import { EMERGENCY_CATEGORY_COMPONENT } from "../constants/components/emergencyData"
+import { BUTTON_ACTION } from "../constants/components/views/emergencyData"
+import { EMERGENCY_CATEGORY_COMPONENT } from "../constants/components/views/emergencyData"
 
 import type { FormRegularTemplate } from "../interfaces/components/IForm"
 import type { FormType } from "../types/components/forms"
@@ -1704,7 +1704,7 @@ export const aboutView = {
     social: [
         socialMedias['github']
     ],
-    version: "2.6.1"
+    version: "2.6.2"
 }
 
 export const weekScheculeView = {

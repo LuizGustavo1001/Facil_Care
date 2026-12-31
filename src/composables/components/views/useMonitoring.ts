@@ -4,15 +4,19 @@ import type { MaybeRefOrGetter } from "vue"
 import { useDate } from "../../useDate"
 import { useSnackbar } from "../useSnackbar"
 import { useUtils } from "../../useUtils"
+import { useUnitSystem } from "../../useUnitSystem"
+import { useI18n } from "vue-i18n"
+import { useConfirmPopup } from "../useConfirmPopup"
 
 import { FOLLOW_UPS_PAGE, SYS_PAGE, VITAL_SIGNS_PAGE } from "../../../constants/sysPages"
-import { METRIC_ITEM } from "../../../constants/components/monitoring"
+import { METRIC_ITEM } from "../../../constants/components/views/monitoring"
 import { USER_MOOD_ICON } from "../../../constants/components/appItems"
 
 import type { FollowUpType, MonitoringRecord, VitalSignType } from "../../../types/sysPages"
 import type  { WarningCode } from "../../../types/components/layout"
 import type { UserMood } from "../../../types/components/appItems"
-import type { MonitoringMetricItemType }  from "../../../types/components/monitoring"
+import type { MonitoringMetricItemType }  from "../../../types/components/views/monitoring"
+import type { TranslatableUnitItem } from "../../../types/sysUnits"
 
 import FollowUpController from "../../../controllers/FollowUpController"
 import VitalSignController from "../../../controllers/VitalSignController"
@@ -27,16 +31,27 @@ import GroupedContainer from "../../../components/lists/GroupedContainer.vue"
 import MonitoringMetricItem from "../../../components/elements/item/monitoring/MonitoringMetricItem.vue"
 
 export function useMonitoring(currentCategory: MaybeRefOrGetter<string | null>, currentMonitoring: MaybeRefOrGetter<string | null>) {
+    // COMPOSABLES
     const date = useDate()
     const utils = useUtils()
     const snackbar = useSnackbar()
+    const unit = useUnitSystem()
+    const { t } = useI18n()
+    const confirmPopup = useConfirmPopup()
 
+    // CONTROLLERS
     const followUpsController = new FollowUpController()
     const vitalSignsController = new VitalSignController()
     const caregiverController = new CaregiverController()
 
+    // HELPERS
     const getCategory = () => toValue(currentCategory)
     const getMonitoring = () => toValue(currentMonitoring)
+
+    // FUNCTIONS
+    const isMetricItem = (): boolean => {
+        return METRIC_ITEM.includes(getMonitoring() as MonitoringMetricItemType)
+    }
 
     const getItemTitle = (item: FormattedMonitoringItem): string => {
         if(item.type === "mood") {
@@ -129,6 +144,26 @@ export function useMonitoring(currentCategory: MaybeRefOrGetter<string | null>, 
         }
     }
 
+    // Opens the confirmation popup to delete an item
+    const handleDelete = (item: FormattedMonitoringItem): void => {
+        const category = getCategory()
+
+        const itemCategory = category === SYS_PAGE.VITAL_SIGNS
+            ? utils.getTranslate("utils.vitalSign")
+            : utils.getTranslate("utils.followUp")
+
+        const title = t(
+            "confirmPopupTemplates.deleteConfirm.title",
+            { item: itemCategory.toLocaleLowerCase() }
+        ) + "?"
+
+        confirmPopup.open(
+            title,
+            null,
+            () => handleDeleteConfirmed(item)
+        )
+    }
+
     // Executes the database query to delete an item
     const handleDeleteConfirmed = async (item: FormattedMonitoringItem): Promise<MonitoringRecord[]> => {
         let result
@@ -178,8 +213,24 @@ export function useMonitoring(currentCategory: MaybeRefOrGetter<string | null>, 
         return description
     }
 
-    const isMetricItem = (): boolean => {
-        return METRIC_ITEM.includes(getMonitoring() as MonitoringMetricItemType)
+    // DATA FORMATTING
+    const formatMonitoringRecord = async (item: MonitoringRecord): Promise<FormattedMonitoringItem> => {
+        // formatting the item value and the value measurement unit
+        const { value, unit: translatedUnit } = unit.getTranslatedUnit(
+            item.record as TranslatableUnitItem,
+            item.value
+        )
+
+        return {
+            id: item._id,
+            value: [
+                value,
+                translatedUnit
+            ].filter(Boolean).join(" "),
+            description: await formatItemDescription(item),
+            type: item.record,
+            originalRecord: { ...item }
+        }
     }
 
     const getItemCardComponent = () => {
@@ -219,15 +270,21 @@ export function useMonitoring(currentCategory: MaybeRefOrGetter<string | null>, 
     }
 
     return {
+        monitoringPageExists,
+
+        loadMonitoringData,
+
+        handleDeleteConfirmed,
+        handleDelete,
+
         getCurrentPeriod,
         getPeriodLabel,
-        monitoringPageExists,
         getItemTitle,
-        loadMonitoringData,
-        handleDeleteConfirmed,
-        formatItemDescription,
         getItemCardComponent,
         getContainerComponent,
-        getItemCardProps
+        getItemCardProps,
+
+        formatMonitoringRecord,
+        formatItemDescription,
     }
 }

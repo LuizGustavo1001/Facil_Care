@@ -194,7 +194,7 @@
 
   // MOUNTED || UNMOUNTED
   onMounted(async () => {
-    loadItems()
+    await loadItems()
 
     const results = await Promise.all([patientController.getPatient()])
 

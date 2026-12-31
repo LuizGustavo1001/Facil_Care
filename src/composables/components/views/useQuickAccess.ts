@@ -5,7 +5,7 @@ import { useSnackbar } from "../useSnackbar"
 import type { WarningCode } from "../../../types/components/layout"
 import type { QuickAccessItem } from "../../../types/components/quickAccess"
 
-import { QUICK_ACCESS_ITEM } from "../../../constants/quickAccess"
+import { QUICK_ACCESS_ITEM } from "../../../constants/components/quickAccess"
 import { SYS_PAGE } from "../../../constants/sysPages"
 
 import { useUtils } from "../../useUtils"

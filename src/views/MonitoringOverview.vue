@@ -68,7 +68,7 @@
 
                   v-bind="monitoring.getItemCardProps(item)"
 
-                  @delete="handleDelete(item)"
+                  @delete="monitoring.handleDelete(item)"
                 />
               </component>
             </section>
@@ -93,17 +93,13 @@
   import { computed, defineAsyncComponent, ref, watch } from "vue"
   import { icons } from "../assets/icons/icons"
 
-  import { useI18n } from "vue-i18n"
   import { useUtils } from "../composables/useUtils"
-  import { useConfirmPopup } from "../composables/components/useConfirmPopup"
-  import { useUnitSystem } from "../composables/useUnitSystem"
   import { useMonitoring } from "../composables/components/views/useMonitoring"
   import { useRoute } from "vue-router"
 
   import { SYS_PAGE } from "../constants/sysPages"
   import { ICON_BTN_VARIANT } from "../constants/components/buttons"
 
-  import type { TranslatableUnitItem }  from "../types/sysUnits"
   import type { MonitoringRecord } from "../types/sysPages"
 
   import type { FormattedMonitoringItem } from "../interfaces/components/IMonitoring"
@@ -118,10 +114,7 @@
   const VitalSignsChart = defineAsyncComponent(() => import("../components/dashboard/monitoring/VitalSignsChart.vue"))
 
   // COMPOSABLES
-  const { t } = useI18n()
-  const confirmPopup = useConfirmPopup()
   const utils = useUtils()
-  const unit = useUnitSystem()
   const route = useRoute()
 
   // STATES
@@ -185,51 +178,7 @@
     })
   })
 
-  // DATA FORMATTING
-  const formatMonitoringRecord = async (item: MonitoringRecord): Promise<FormattedMonitoringItem> => {
-    // formatting the item value and the value measurement unit
-    const { value, unit: translatedUnit } = unit.getTranslatedUnit(
-        item.record as TranslatableUnitItem,
-        item.value
-    )
-
-    return {
-      id: item._id,
-      value: [
-        value,
-        translatedUnit
-      ].filter(Boolean).join(" "),
-      description: await monitoring.formatItemDescription(item),
-      type: item.record,
-      originalRecord: { ...item }
-    }
-  }
-
-  // DELETE
-  // Opens the confirmation popup to delete an item
-  const handleDelete = (item: FormattedMonitoringItem): void => {
-    const category = currentCategory.value
-
-    const itemCategory = category === SYS_PAGE.VITAL_SIGNS
-        ? utils.getTranslate("utils.vitalSign")
-        : utils.getTranslate("utils.followUp")
-
-    const title = t(
-        "confirmPopupTemplates.deleteConfirm.title",
-        { item: itemCategory.toLocaleLowerCase() }
-    ) + "?"
-
-    confirmPopup.open(
-        title,
-        null,
-        () => handleDeleteConfirmed(item)
-    )
-  }
-
-  const handleDeleteConfirmed = async (item: FormattedMonitoringItem): Promise<void> => {
-    monitoringData.value = await monitoring.handleDeleteConfirmed(item)
-  }
-
+  // FUNCTIONS
   // Navigate through the visible interval
   // -1: returns a week
   // 1: advances a week
@@ -240,8 +189,8 @@
     )
   }
 
-  // WATCHERS
-  watch([currentCategory, currentMonitoring], async ([category, monitoringLabel], _, onCleanup) => {
+  // LIFECYCLE
+  watch([currentCategory, currentMonitoring], async ([], _, onCleanup) => {
     selectedWeekOffset.value = 0
 
     monitoringData.value = []
@@ -269,7 +218,7 @@
       isCancelled = true
     })
 
-    const result = await Promise.all(records.map(formatMonitoringRecord))
+    const result = await Promise.all(records.map(monitoring.formatMonitoringRecord))
 
     if(isCancelled) return
 

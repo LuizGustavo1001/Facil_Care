@@ -1,5 +1,5 @@
-import { FOLLOW_UPS_PAGE, MANAGE_PAGE, MONITORING_PAGE, SYS_PAGE, VITAL_SIGNS_PAGE } from "./sysPages"
-import type { pages } from "../locales/projectConfig"
+import { FOLLOW_UPS_PAGE, MANAGE_PAGE, MONITORING_PAGE, SYS_PAGE, VITAL_SIGNS_PAGE } from "../sysPages"
+import type { pages } from "../../locales/projectConfig"
 
 export const QUICK_ACCESS_ITEM = [
     ...MONITORING_PAGE,

@@ -84,7 +84,7 @@ const categoryConfig = {
     )
 }
 
-export type CategoryKey = keyof typeof categoryConfig
+type RegisterCategoryKey = keyof typeof categoryConfig
 
 export function useRegisterPage() {
 
@@ -92,7 +92,7 @@ export function useRegisterPage() {
     const getCategoryConfig = (category: string | null) => {
         if (!category || !(category in categoryConfig)) return null
 
-        return categoryConfig[category as CategoryKey]
+        return categoryConfig[category as RegisterCategoryKey]
     }
 
     return {

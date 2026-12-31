@@ -165,7 +165,7 @@
   }
 
   // Executes the database update query for the selected item
-  const handleSubmit = async (formData: Record<string, unknown>) => {
+  const handleSubmit = async (formData: FormValues) => {
     const context = formPopup.context.value as FormContext | null
 
     if(!context || !context.itemId) return
@@ -175,9 +175,9 @@
     if(!config) return
 
     const itemId = context.itemId as number
-    const cleanData = JSON.parse(JSON.stringify(formData))
+    const cleanData = { ...formData }
 
-    const result = await config.controller.update(itemId, cleanData)
+    const result = await config.controller.update(itemId, cleanData as any)
 
     if(!result) return
 

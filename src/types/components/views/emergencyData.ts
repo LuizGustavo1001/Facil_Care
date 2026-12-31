@@ -1,5 +1,5 @@
-import { BUTTON_ACTION } from "../../constants/components/emergencyData"
-import { EMERGENCY_CATEGORY_COMPONENT } from "../../constants/components/emergencyData"
+import { BUTTON_ACTION } from "../../../constants/components/views/emergencyData"
+import { EMERGENCY_CATEGORY_COMPONENT } from "../../../constants/components/views/emergencyData"
 
 export type EmergencyButtonAction = typeof BUTTON_ACTION[keyof typeof BUTTON_ACTION]
 

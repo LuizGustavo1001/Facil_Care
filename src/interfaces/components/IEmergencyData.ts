@@ -1,5 +1,5 @@
 // Emegergency data button template
-import type { EmergencyButtonAction, EmergencyCategoryComponent } from "../../types/components/emergencyData"
+import type { EmergencyButtonAction, EmergencyCategoryComponent } from "../../types/components/views/emergencyData"
 
 export interface ButtonConfig {
     id: string

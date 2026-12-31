@@ -1,4 +1,4 @@
-import { ACTION_BUTTON_COMPONENT } from "./tags"
+import { ACTION_BUTTON_COMPONENT } from "../tags"
 
 export const BUTTON_ACTION = {
     POPUP: "popup",
